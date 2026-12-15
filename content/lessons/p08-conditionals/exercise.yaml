@@ -1,0 +1,41 @@
+task: |
+  함수 `classify(score)`를 작성하라. 점수가 **90 이상이면 `"A"`, 80 이상이면 `"B"`, 70 이상이면 `"C"`, 그 아래는 `"D"`**를 반환한다. 출력은 하지 않고 반환만 한다.
+
+  경계값(90, 89, 80, 79, 70, 69)에서 어느 쪽으로 가는지가 핵심이다.
+starter: |
+  # 여기에 작성하세요
+tests:
+  - name: 90과 89
+    append: |
+      print(classify(90))
+      print(classify(89))
+    expect: |
+      A
+      B
+  - name: 80과 79
+    append: |
+      print(classify(80))
+      print(classify(79))
+    expect: |
+      B
+      C
+  - name: 70과 69, 0, 100
+    append: |
+      print(classify(70))
+      print(classify(69))
+      print(classify(0))
+      print(classify(100))
+    expect: |
+      C
+      D
+      D
+      A
+solution: |
+  def classify(score):
+      if score >= 90:
+          return "A"
+      elif score >= 80:
+          return "B"
+      elif score >= 70:
+          return "C"
+      return "D"

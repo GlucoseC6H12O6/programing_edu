@@ -1,0 +1,27 @@
+task: |
+  `raw = ["10.2", "bad", "9.8"]`을 순회하며 각 원소를 `float`으로 바꿔라. **`float` 변환만** `try`로 감싼다.
+
+  - 변환에 성공하면 그 값을 리스트 `values`에 넣는다.
+  - `ValueError`가 나면 **원래 문자열**을 리스트 `invalid`에 넣는다.
+
+  끝나면 `values`, `invalid` 순서로 한 줄씩 출력한다.
+starter: |
+  # 여기에 작성하세요
+tests:
+  - name: values와 invalid
+    expect: |
+      [10.2, 9.8]
+      ['bad']
+solution: |
+  raw = ["10.2", "bad", "9.8"]
+  values = []
+  invalid = []
+  for text in raw:
+      try:
+          number = float(text)
+      except ValueError:
+          invalid.append(text)
+      else:
+          values.append(number)
+  print(values)
+  print(invalid)

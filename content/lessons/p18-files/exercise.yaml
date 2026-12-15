@@ -1,0 +1,24 @@
+task: |
+  파일 `status.txt`를 다음 순서로 다뤄라.
+
+  1. `w` 모드로 `START`를 한 줄 쓴다. (줄바꿈 `\n`을 직접 붙인다.)
+  2. `a` 모드로 열어 `PASS`와 `REVIEW`를 각각 한 줄씩 **추가**한다.
+  3. 파일을 `r` 모드로 다시 열어 **전체 내용을 읽어** 출력한다.
+
+  출력은 `START`, `PASS`, `REVIEW` 세 줄이어야 한다. (`print`는 끝에 줄바꿈을 더하므로 읽은 내용 끝의 줄바꿈은 `end=""`로 없애거나 비교 시 무시된다.)
+starter: |
+  # 여기에 작성하세요
+tests:
+  - name: 세 줄이 순서대로
+    expect: |
+      START
+      PASS
+      REVIEW
+solution: |
+  with open("status.txt", "w") as f:
+      f.write("START\n")
+  with open("status.txt", "a") as f:
+      f.write("PASS\n")
+      f.write("REVIEW\n")
+  with open("status.txt", "r") as f:
+      print(f.read(), end="")

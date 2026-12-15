@@ -1,0 +1,21 @@
+task: |
+  변수 `raw_value`와 `offset`을 만들고, 둘의 합을 `final_value`에 저장한 뒤 `print(final_value)`로 출력하라. 출력이 정확히 `13.0`이 되도록 두 값을 정한다.
+
+  `final_value`에 `13.0`을 직접 적지 말고 **계산식**으로 만들어라. 그래야 `raw_value`를 바꿨을 때 결과가 따라 바뀐다.
+starter: |
+  # 여기에 작성하세요
+tests:
+  - name: 출력이 13.0
+    expect: |
+      13.0
+  - name: final_value가 raw_value + offset으로 계산됨
+    append: |
+      print(final_value == raw_value + offset)
+    expect: |
+      13.0
+      True
+solution: |
+  raw_value = 10.5
+  offset = 2.5
+  final_value = raw_value + offset
+  print(final_value)

@@ -1,0 +1,44 @@
+task: |
+  다음 세 함수를 작성하라.
+
+  1. `all_positive(values)` — 모든 값이 0보다 크면 `True`. (`all` 사용)
+  2. `any_out_of_range(values, low, high)` — 하나라도 `low` 미만이거나 `high` 초과이면 `True`. (`any` 사용)
+  3. `positives(values)` — 0보다 큰 값만 **하나씩 `yield`** 하는 제너레이터 함수.
+
+  세 함수 모두 출력은 하지 않고 반환(또는 yield)만 한다.
+starter: |
+  # 여기에 작성하세요
+tests:
+  - name: all_positive
+    append: |
+      print(all_positive([10.1, 10.2, 10.8, 9.9]))
+      print(all_positive([10.1, -1, 10.8]))
+    expect: |
+      True
+      False
+  - name: any_out_of_range
+    append: |
+      print(any_out_of_range([10.1, 10.2], 10.0, 10.5))
+      print(any_out_of_range([10.1, 10.8], 10.0, 10.5))
+    expect: |
+      False
+      True
+  - name: positives 제너레이터
+    append: |
+      print(list(positives([10.1, -2, 0, 9.9])))
+      import types
+      print(isinstance(positives([1]), types.GeneratorType))
+    expect: |
+      [10.1, 9.9]
+      True
+solution: |
+  def all_positive(values):
+      return all(v > 0 for v in values)
+
+  def any_out_of_range(values, low, high):
+      return any(v < low or v > high for v in values)
+
+  def positives(values):
+      for v in values:
+          if v > 0:
+              yield v

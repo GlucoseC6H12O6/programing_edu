@@ -1,0 +1,35 @@
+task: |
+  (한 파일 안에서 모듈처럼 만들어 본다.) 다음을 작성하라.
+
+  1. 상수 `LOW = 9.8`, `HIGH = 10.2`
+  2. 함수 `in_range(value)` — `LOW` 이상 `HIGH` 이하이면 `True`, 아니면 `False`를 반환한다.
+  3. 파일 맨 아래 `if __name__ == "__main__":` 블록 안에서 `print(in_range(10.0))`을 실행한다.
+
+  다른 파일이 이 파일을 import 하면 3번의 출력이 나오면 안 된다. 그래서 이 블록이 필요하다.
+starter: |
+  # 여기에 작성하세요
+tests:
+  - name: 직접 실행하면 True 한 줄
+    expect: |
+      True
+  - name: 경계와 바깥 값 (직접 실행 출력 포함)
+    append: |
+      print(in_range(9.8))
+      print(in_range(10.2))
+      print(in_range(9.7))
+      print(in_range(10.3))
+    expect: |
+      True
+      True
+      True
+      False
+      False
+solution: |
+  LOW = 9.8
+  HIGH = 10.2
+
+  def in_range(value):
+      return LOW <= value <= HIGH
+
+  if __name__ == "__main__":
+      print(in_range(10.0))

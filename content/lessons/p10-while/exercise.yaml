@@ -1,0 +1,25 @@
+task: |
+  `while` 반복으로 **1부터 시작해 홀수만** 합산하라. 한 회차마다 `n=<n> total=<합계>` 한 줄을 출력하고, **합계가 20을 넘으면 반복을 끝낸다**.
+
+  예를 들어 첫 줄은 `n=1 total=1`이다. 짝수는 `continue`로 건너뛴다. 합계가 20을 넘은 그 회차의 줄까지 출력하고 끝낸다.
+starter: |
+  # 여기에 작성하세요
+tests:
+  - name: 5회차에서 종료
+    expect: |
+      n=1 total=1
+      n=3 total=4
+      n=5 total=9
+      n=7 total=16
+      n=9 total=25
+solution: |
+  n = 0
+  total = 0
+  while True:
+      n += 1
+      if n % 2 == 0:
+          continue
+      total += n
+      print(f"n={n} total={total}")
+      if total > 20:
+          break

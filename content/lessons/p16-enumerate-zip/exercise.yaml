@@ -1,0 +1,17 @@
+task: |
+  `lots = ["L01", "L02", "L03"]`, `values = [10.1, 9.8, 10.5]`를 `zip(..., strict=True)`로 묶고, `enumerate(..., start=1)`로 행 번호를 붙여 한 줄에 하나씩 출력하라.
+
+  한 줄의 모양은 `<번호> <lot> <value>`이다. 예: `1 L01 10.1`
+starter: |
+  # 여기에 작성하세요
+tests:
+  - name: 세 줄 출력
+    expect: |
+      1 L01 10.1
+      2 L02 9.8
+      3 L03 10.5
+solution: |
+  lots = ["L01", "L02", "L03"]
+  values = [10.1, 9.8, 10.5]
+  for number, (lot, value) in enumerate(zip(lots, values, strict=True), start=1):
+      print(number, lot, value)

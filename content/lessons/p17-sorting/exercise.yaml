@@ -1,0 +1,23 @@
+task: |
+  함수 `sort_samples(samples)`를 작성하라. `("W03", 10.2)`처럼 `(ID, 값)` 튜플의 리스트를 받아 **값 오름차순, 값이 같으면 ID 오름차순**으로 정렬한 **새 리스트를 반환**한다. `sorted`의 `key`에 `lambda`를 써 보자.
+starter: |
+  # 여기에 작성하세요
+tests:
+  - name: 예제 입력
+    append: |
+      print(sort_samples([("W03", 10.2), ("W01", 9.8), ("W02", 10.2)]))
+    expect: |
+      [('W01', 9.8), ('W02', 10.2), ('W03', 10.2)]
+  - name: 값이 모두 같을 때는 ID 순서
+    append: |
+      print(sort_samples([("C", 1), ("A", 1), ("B", 1)]))
+    expect: |
+      [('A', 1), ('B', 1), ('C', 1)]
+  - name: 빈 리스트
+    append: |
+      print(sort_samples([]))
+    expect: |
+      []
+solution: |
+  def sort_samples(samples):
+      return sorted(samples, key=lambda item: (item[1], item[0]))

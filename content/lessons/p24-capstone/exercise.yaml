@@ -1,0 +1,79 @@
+task: |
+  측정값 요약기를 만든다. 함수 `summarize(raw_values, low=9.5, high=10.5)`를 작성하라. 필요하면 `import math`를 쓴다.
+
+  **입력 정책** — 아래에 해당하면 *유효하지 않은 값(invalid)* 으로 센다.
+  - `None`, `True`/`False`(bool)
+  - 공백을 뗀 문자열이 비어 있거나 `"N/A"`
+  - `float`으로 바꿀 수 없는 문자열(`"bad"`)
+  - 바꾼 결과가 `nan`이나 무한대(`" nan "`, `float("inf")`)
+
+  그 밖의 값은 유효하다. 숫자 문자열(`"9.8"`)은 `float`으로 바꿔서 쓴다. `0`도 유효하다.
+
+  **반환값** — 다음 키를 **이 순서로** 가진 딕셔너리를 반환한다.
+
+  `valid_count`, `invalid_count`, `pass_count`(`low` 이상 `high` 이하), `review_count`(그 밖의 유효값), `average`
+
+  `average`는 유효값의 평균을 **소수 셋째 자리까지 반올림**한 값이고, 유효값이 하나도 없으면 `None`이다.
+starter: |
+  # 여기에 작성하세요
+tests:
+  - name: 교재 예제 입력
+    append: |
+      print(summarize([10.2, "9.8", "N/A", None, "bad", 10.7, "10.0"]))
+    expect: |
+      {'valid_count': 4, 'invalid_count': 3, 'pass_count': 3, 'review_count': 1, 'average': 10.175}
+  - name: 좁힌 범위 low=9.8, high=10.2
+    append: |
+      print(summarize([10.2, "9.8", "N/A", None, "bad", 10.7, "10.0"], 9.8, 10.2))
+    expect: |
+      {'valid_count': 4, 'invalid_count': 3, 'pass_count': 3, 'review_count': 1, 'average': 10.175}
+  - name: 까다로운 입력 True, " nan ", inf, 0
+    append: |
+      print(summarize([True, " nan ", float("inf"), 0]))
+    expect: |
+      {'valid_count': 1, 'invalid_count': 3, 'pass_count': 0, 'review_count': 1, 'average': 0.0}
+    hidden: true
+  - name: 유효값이 없으면 average는 None
+    append: |
+      print(summarize([]))
+    expect: |
+      {'valid_count': 0, 'invalid_count': 0, 'pass_count': 0, 'review_count': 0, 'average': None}
+    hidden: true
+solution: |
+  import math
+
+  def parse_value(raw):
+      if raw is None or isinstance(raw, bool):
+          return None
+      if isinstance(raw, str):
+          text = raw.strip()
+          if text == "" or text.upper() == "N/A":
+              return None
+      else:
+          text = raw
+      try:
+          value = float(text)
+      except (TypeError, ValueError):
+          return None
+      if not math.isfinite(value):
+          return None
+      return value
+
+  def summarize(raw_values, low=9.5, high=10.5):
+      valid = []
+      invalid_count = 0
+      for raw in raw_values:
+          value = parse_value(raw)
+          if value is None:
+              invalid_count += 1
+          else:
+              valid.append(value)
+      passed = sum(1 for v in valid if low <= v <= high)
+      average = round(sum(valid) / len(valid), 3) if valid else None
+      return {
+          "valid_count": len(valid),
+          "invalid_count": invalid_count,
+          "pass_count": passed,
+          "review_count": len(valid) - passed,
+          "average": average,
+      }

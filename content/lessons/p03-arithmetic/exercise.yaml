@@ -1,0 +1,14 @@
+task: |
+  전체 검사 수 `total = 25`, 통과 수 `passed = 22`로 **통과율(%)**을 계산해 `print`로 출력하라. 출력이 정확히 `88.0`이어야 한다.
+
+  정수 나눗셈이 아니라 실수 결과가 나오는 연산자를 골라라.
+starter: |
+  # 여기에 작성하세요
+tests:
+  - name: 출력이 88.0
+    expect: |
+      88.0
+solution: |
+  total = 25
+  passed = 22
+  print(passed / total * 100)
