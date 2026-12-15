@@ -17,23 +17,23 @@ task: |
 starter: |
   # 여기에 작성하세요
 tests:
-  - name: 교재 예제 입력
+  - name: "교재 예제 입력"
     append: |
       print(summarize([10.2, "9.8", "N/A", None, "bad", 10.7, "10.0"]))
     expect: |
       {'valid_count': 4, 'invalid_count': 3, 'pass_count': 3, 'review_count': 1, 'average': 10.175}
-  - name: 좁힌 범위 low=10.0, high=10.2
+  - name: "좁힌 범위 low=10.0, high=10.2"
     append: |
       print(summarize([10.2, "9.8", "N/A", None, "bad", 10.7, "10.0"], 10.0, 10.2))
     expect: |
       {'valid_count': 4, 'invalid_count': 3, 'pass_count': 2, 'review_count': 2, 'average': 10.175}
-  - name: 까다로운 입력 True, " nan ", inf, 0
+  - name: "까다로운 입력 True, \" nan \", inf, 0"
     append: |
       print(summarize([True, " nan ", float("inf"), 0]))
     expect: |
       {'valid_count': 1, 'invalid_count': 3, 'pass_count': 0, 'review_count': 1, 'average': 0.0}
     hidden: true
-  - name: 유효값이 없으면 average는 None
+  - name: "유효값이 없으면 average는 None"
     append: |
       print(summarize([]))
     expect: |

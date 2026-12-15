@@ -102,7 +102,7 @@ export function ExerciseBox({ lessonId, language, path, starter, tests, solution
   return (
     <div className="grade-box exercise" data-state={solved ? "pass" : verdicts ? "fail" : "idle"} onPointerEnter={warm} onFocus={warm}>
       <p className="grade-title">
-        <strong>⌨ 직접 짜기</strong>
+        <strong>✎ 직접 짜기</strong>
         <span>
           {language === "javascript" ? "JavaScript" : "Python"} · 코드를 쓰고 <b>채점</b>을 누르면 브라우저에서 실행해 검사합니다
           {solved && " · ✅ 통과한 문제"}

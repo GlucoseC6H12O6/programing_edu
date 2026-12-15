@@ -9,28 +9,29 @@ task: |
 starter: |
   # 여기에 작성하세요
 tests:
-  - name: all_positive
+  - name: "all_positive"
     append: |
       print(all_positive([10.1, 10.2, 10.8, 9.9]))
       print(all_positive([10.1, -1, 10.8]))
     expect: |
       True
       False
-  - name: any_out_of_range
+  - name: "any_out_of_range"
     append: |
       print(any_out_of_range([10.1, 10.2], 10.0, 10.5))
       print(any_out_of_range([10.1, 10.8], 10.0, 10.5))
     expect: |
       False
       True
-  - name: positives 제너레이터
+  - name: "positives 제너레이터는 for로 하나씩 꺼낸다"
     append: |
       print(list(positives([10.1, -2, 0, 9.9])))
-      import types
-      print(isinstance(positives([1]), types.GeneratorType))
+      for v in positives([5, -1, 7]):
+          print(v)
     expect: |
       [10.1, 9.9]
-      True
+      5
+      7
 solution: |
   def all_positive(values):
       return all(v > 0 for v in values)

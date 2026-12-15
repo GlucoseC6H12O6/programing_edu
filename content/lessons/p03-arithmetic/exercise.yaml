@@ -5,7 +5,7 @@ task: |
 starter: |
   # 여기에 작성하세요
 tests:
-  - name: 출력이 88.0
+  - name: "출력이 88.0"
     expect: |
       88.0
 solution: |

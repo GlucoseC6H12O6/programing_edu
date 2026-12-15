@@ -9,10 +9,10 @@ task: |
 starter: |
   # 여기에 작성하세요
 tests:
-  - name: 직접 실행하면 True 한 줄
+  - name: "직접 실행하면 True 한 줄"
     expect: |
       True
-  - name: 경계와 바깥 값 (직접 실행 출력 포함)
+  - name: "경계와 바깥 값 (직접 실행 출력 포함)"
     append: |
       print(in_range(9.8))
       print(in_range(10.2))

@@ -1,0 +1,30 @@
+task: |
+  함수 `makeHighChecker(limit)`를 작성하라. **기준값 `limit`을 기억해 두었다가**, 값을 받아 `value > limit`을 반환하는 **함수**를 돌려준다. (클로저)
+
+  서로 다른 기준값으로 만든 두 검사 함수는 같은 값에도 다른 답을 낼 수 있어야 한다. 각 함수가 자기 `limit`을 따로 기억한다.
+starter: |
+  // 여기에 작성하세요
+tests:
+  - name: "기준 10"
+    append: |
+      const over10 = makeHighChecker(10);
+      console.log(over10(12));
+      console.log(over10(10));
+      console.log(over10(3));
+    expect: |
+      true
+      false
+      false
+  - name: "두 검사 함수는 서로 독립"
+    append: |
+      const low = makeHighChecker(5);
+      const high = makeHighChecker(15);
+      console.log(low(10));
+      console.log(high(10));
+    expect: |
+      true
+      false
+solution: |
+  function makeHighChecker(limit) {
+    return (value) => value > limit;
+  }

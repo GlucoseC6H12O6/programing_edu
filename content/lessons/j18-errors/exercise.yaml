@@ -1,0 +1,51 @@
+task: |
+  함수 두 개를 작성하라.
+
+  1. `validate(record)` — `record`는 `{ id, measurement }` 객체이다.
+     - `id`가 없으면 `new TypeError("missing id")`를 **던진다**.
+     - `measurement`가 **0 미만이거나 100 초과**이면 `new RangeError("out of range")`를 던진다.
+  2. `report(record)` — `validate`를 `try`로 호출한다. 성공하면 `"ok"`, `TypeError`면 `"bad id"`, `RangeError`면 `"bad range"`를 **반환**한다. **그 밖의 종류의 오류는 `throw error`로 다시 던진다.**
+starter: |
+  // 여기에 작성하세요
+tests:
+  - name: "정상 레코드"
+    append: |
+      console.log(report({ id: "W1", measurement: 50 }));
+    expect: |
+      ok
+  - name: "id가 없으면 TypeError"
+    append: |
+      console.log(report({ measurement: 5 }));
+    expect: |
+      bad id
+  - name: "범위 밖이면 RangeError"
+    append: |
+      console.log(report({ id: "W1", measurement: 500 }));
+      console.log(report({ id: "W1", measurement: -1 }));
+    expect: |
+      bad range
+      bad range
+  - name: "예상하지 못한 오류는 다시 던져진다"
+    append: |
+      const origin = validate;
+      validate = () => { throw new Error("boom"); };
+      try { report({ id: "W1", measurement: 5 }); } catch (e) { console.log(`${e.name}: ${e.message}`); }
+    expect: |
+      Error: boom
+    hidden: true
+solution: |
+  function validate(record) {
+    if (!record.id) throw new TypeError("missing id");
+    if (record.measurement < 0 || record.measurement > 100) throw new RangeError("out of range");
+  }
+
+  function report(record) {
+    try {
+      validate(record);
+      return "ok";
+    } catch (error) {
+      if (error instanceof TypeError) return "bad id";
+      if (error instanceof RangeError) return "bad range";
+      throw error;
+    }
+  }

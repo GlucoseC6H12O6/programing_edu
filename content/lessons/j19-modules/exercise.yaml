@@ -1,0 +1,40 @@
+task: |
+  (한 파일 안에서 두 모듈의 **의존 방향**을 연습한다.)
+
+  1. `isValid(value)` — `value`가 **유한한 숫자**이면 `true` (`typeof`과 `Number.isFinite`)
+  2. `sumValid(values)` — `isValid`를 사용해 유효한 값만 더한 합계를 반환
+
+  실제로는 `isValid`가 `validators.js`, `sumValid`가 `summaries.js`에 있고 `summaries.js`가 `validators.js`를 `import` 한다. 의존이 **한 방향**(합계 → 검증)이라는 점을 코드로 옮겨 보자.
+starter: |
+  // 여기에 작성하세요
+tests:
+  - name: "isValid"
+    append: |
+      console.log(isValid(3));
+      console.log(isValid(NaN));
+      console.log(isValid("3"));
+      console.log(isValid(Infinity));
+    expect: |
+      true
+      false
+      false
+      false
+  - name: "sumValid"
+    append: |
+      console.log(sumValid([1, "x", 2, NaN]));
+      console.log(sumValid([]));
+    expect: |
+      3
+      0
+solution: |
+  function isValid(value) {
+    return typeof value === "number" && Number.isFinite(value);
+  }
+
+  function sumValid(values) {
+    let total = 0;
+    for (const value of values) {
+      if (isValid(value)) total += value;
+    }
+    return total;
+  }

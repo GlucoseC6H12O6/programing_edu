@@ -391,8 +391,9 @@ const railGroups = book
     여기서 붙인다. 실행창이 아직 켜지기 전에 눌리면 이벤트가 사라지므로, 실행창이
     준비되었다고 알리기 전까지는 CSS가 버튼을 숨겨 둔다.
   */
-  // §13·§14는 직접 짜 보는 자리다. 코드를 눌러 돌리게 하면 짜기 전에 답을 본다.
-  const NO_RUN = "#s13, #s14";
+  // §8은 예측하는 자리, §13·§14는 직접 짜 보는 자리다. 코드를 눌러 돌리게 하면
+  // 예측하거나 짜기 전에 답을 본다. §8의 확인은 바로 아래 단계 실행이 한다.
+  const NO_RUN = "#s8, #s13, #s14";
   for (const block of document.querySelectorAll<HTMLElement>(".prose pre")) {
     if (block.closest(NO_RUN)) continue;
     const code = block.querySelector("code");

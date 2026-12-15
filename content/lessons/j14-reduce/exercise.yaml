@@ -1,0 +1,29 @@
+task: |
+  함수 `countStatus(list)`를 작성하라. `["PASS", "FAIL", "PASS"]` 같은 문자열 배열을 `reduce`로 집계해 `{ PASS: 2, FAIL: 1 }` 모양의 객체를 **반환**한다. 처음 보는 값은 1부터 시작한다.
+
+  `reduce`의 콜백에서 **누적 객체를 반환(`return acc`)** 하는 것을 잊지 않도록 하자.
+starter: |
+  // 여기에 작성하세요
+tests:
+  - name: "PASS 2, FAIL 1"
+    append: |
+      console.log(JSON.stringify(countStatus(["PASS", "FAIL", "PASS"])));
+    expect: |
+      {"PASS":2,"FAIL":1}
+  - name: "빈 배열은 빈 객체"
+    append: |
+      console.log(JSON.stringify(countStatus([])));
+    expect: |
+      {}
+  - name: "종류가 늘어나도"
+    append: |
+      console.log(JSON.stringify(countStatus(["A", "B", "C", "B"])));
+    expect: |
+      {"A":1,"B":2,"C":1}
+solution: |
+  function countStatus(list) {
+    return list.reduce((acc, status) => {
+      acc[status] = (acc[status] ?? 0) + 1;
+      return acc;
+    }, {});
+  }

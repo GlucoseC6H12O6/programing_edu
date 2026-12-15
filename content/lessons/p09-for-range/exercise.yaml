@@ -5,7 +5,7 @@ task: |
 starter: |
   # 여기에 작성하세요
 tests:
-  - name: 값 4개와 합계
+  - name: "값 4개와 합계"
     expect: |
       10
       8

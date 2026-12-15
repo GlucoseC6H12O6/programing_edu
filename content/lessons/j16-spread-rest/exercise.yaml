@@ -1,0 +1,28 @@
+task: |
+  함수 `updateWafer(wafer, measurement, status)`를 작성하라. **원본을 바꾸지 않고**, `measurement`와 `status`만 바뀐 **새 객체**를 반환한다. (spread `...`)
+
+  단, spread는 **얕은 복사**다. 객체 안에 객체(`details`)가 있으면 그 안쪽은 원본과 **공유**된다는 것을 아래 검사로 확인해 보자.
+starter: |
+  // 여기에 작성하세요
+tests:
+  - name: "새 객체는 바뀌고 원본은 그대로"
+    append: |
+      const w = { id: "W1", measurement: 1, status: "PASS" };
+      const c = updateWafer(w, 2, "HIGH");
+      console.log(JSON.stringify(c));
+      console.log(JSON.stringify(w));
+    expect: |
+      {"id":"W1","measurement":2,"status":"HIGH"}
+      {"id":"W1","measurement":1,"status":"PASS"}
+  - name: "안쪽 객체는 공유된다"
+    append: |
+      const w = { id: "W1", measurement: 1, status: "PASS", details: { note: "a" } };
+      const c = updateWafer(w, 2, "HIGH");
+      c.details.note = "b";
+      console.log(w.details.note);
+    expect: |
+      b
+solution: |
+  function updateWafer(wafer, measurement, status) {
+    return { ...wafer, measurement, status };
+  }

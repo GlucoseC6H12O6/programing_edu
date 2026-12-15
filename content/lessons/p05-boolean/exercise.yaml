@@ -3,21 +3,21 @@ task: |
 starter: |
   # 여기에 작성하세요
 tests:
-  - name: 경계 안쪽 20, 24.9
+  - name: "경계 안쪽 20, 24.9"
     append: |
       print(is_acceptable(20, True))
       print(is_acceptable(24.9, True))
     expect: |
       True
       True
-  - name: 경계 바깥 25, 19.9
+  - name: "경계 바깥 25, 19.9"
     append: |
       print(is_acceptable(25, True))
       print(is_acceptable(19.9, True))
     expect: |
       False
       False
-  - name: 교정이 안 된 경우
+  - name: "교정이 안 된 경우"
     append: |
       print(is_acceptable(22, False))
     expect: |

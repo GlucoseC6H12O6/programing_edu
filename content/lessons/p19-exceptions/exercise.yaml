@@ -8,7 +8,7 @@ task: |
 starter: |
   # 여기에 작성하세요
 tests:
-  - name: values와 invalid
+  - name: "values와 invalid"
     expect: |
       [10.2, 9.8]
       ['bad']

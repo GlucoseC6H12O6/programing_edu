@@ -1,0 +1,29 @@
+task: |
+  다음을 선언하고 출력하라.
+
+  1. 바뀌지 않는 Lot ID — `const lotId = "L03"`
+  2. 변하는 처리 개수 — `let count = 5`
+  3. 아직 없는 오류 메시지 — `let error = null`
+
+  그다음 `count`를 **두 번** 1씩 줄이고, 줄일 때마다 `count`를 출력한다. 마지막에 `lotId`와 `error`를 차례로 출력한다.
+
+  출력은 `4`, `3`, `L03`, `null` 네 줄이다.
+starter: |
+  // 여기에 작성하세요
+tests:
+  - name: "네 줄 출력"
+    expect: |
+      4
+      3
+      L03
+      null
+solution: |
+  const lotId = "L03";
+  let count = 5;
+  let error = null;
+  count -= 1;
+  console.log(count);
+  count -= 1;
+  console.log(count);
+  console.log(lotId);
+  console.log(error);

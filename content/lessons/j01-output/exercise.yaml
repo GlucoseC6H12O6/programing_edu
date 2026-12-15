@@ -1,0 +1,14 @@
+task: |
+  `console.log`로 정확히 **두 줄**을 출력하라. 첫 줄은 `L03 W02`, 둘째 줄은 `PASS`이다.
+
+  첫 줄은 `console.log` 한 번에 값을 **두 개** 넘겨서 만든다. (값 사이는 쉼표로 구분하면 공백이 자동으로 들어간다.)
+starter: |
+  // 여기에 작성하세요
+tests:
+  - name: "두 줄 출력"
+    expect: |
+      L03 W02
+      PASS
+solution: |
+  console.log("L03", "W02");
+  console.log("PASS");

@@ -1,0 +1,37 @@
+task: |
+  함수 `summarize(values)`를 작성하라. 숫자 배열에서 **유한한 수만** 골라 다음 키를 가진 객체를 **이 순서로** 반환한다.
+
+  `count`(유효 개수), `max`, `min`, `average`
+
+  유효한 값이 하나도 없으면 `{ count: 0, max: null, min: null, average: null }`이다. **어떤 경우에도 키는 같아야** 한다. 키가 달라지면 받는 쪽 코드가 경우마다 따로 분기해야 한다.
+starter: |
+  // 여기에 작성하세요
+tests:
+  - name: "정상 입력"
+    append: |
+      console.log(JSON.stringify(summarize([10, 20, 30])));
+    expect: |
+      {"count":3,"max":30,"min":10,"average":20}
+  - name: "잘못된 값은 뺀다"
+    append: |
+      console.log(JSON.stringify(summarize([4, NaN, 8, Infinity])));
+    expect: |
+      {"count":2,"max":8,"min":4,"average":6}
+  - name: "빈 배열도 키는 같다"
+    append: |
+      console.log(JSON.stringify(summarize([])));
+    expect: |
+      {"count":0,"max":null,"min":null,"average":null}
+  - name: "모두 잘못된 값"
+    append: |
+      console.log(JSON.stringify(summarize([NaN, NaN])));
+    expect: |
+      {"count":0,"max":null,"min":null,"average":null}
+    hidden: true
+solution: |
+  function summarize(values) {
+    const valid = values.filter((v) => Number.isFinite(v));
+    if (valid.length === 0) return { count: 0, max: null, min: null, average: null };
+    const sum = valid.reduce((a, b) => a + b, 0);
+    return { count: valid.length, max: Math.max(...valid), min: Math.min(...valid), average: sum / valid.length };
+  }

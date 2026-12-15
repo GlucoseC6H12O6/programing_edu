@@ -5,7 +5,7 @@ task: |
 starter: |
   # 여기에 작성하세요
 tests:
-  - name: 5회차에서 종료
+  - name: "5회차에서 종료"
     expect: |
       n=1 total=1
       n=3 total=4

@@ -10,7 +10,7 @@ task: |
 starter: |
   # 여기에 작성하세요
 tests:
-  - name: 네 줄 출력
+  - name: "네 줄 출력"
     expect: |
       [3, -1, 8, 0]
       [3, 8]

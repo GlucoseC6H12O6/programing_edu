@@ -6,7 +6,7 @@ task: |
 starter: |
   # 여기에 작성하세요
 tests:
-  - name: 두 줄 출력
+  - name: "두 줄 출력"
     expect: |
       {'lot': 'L09', 'value': 11.2, 'unit': 'nm'}
       UNKNOWN

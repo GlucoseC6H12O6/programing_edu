@@ -5,7 +5,7 @@ task: |
 starter: |
   # 여기에 작성하세요
 tests:
-  - name: B2에서 안쪽만 종료
+  - name: "B2에서 안쪽만 종료"
     expect: |
       A1
       A2

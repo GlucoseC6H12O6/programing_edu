@@ -10,11 +10,11 @@ task: |
 starter: |
   # 여기에 작성하세요
 tests:
-  - name: 지역·전역 출력 um, nm
+  - name: "지역·전역 출력 um, nm"
     expect: |
       um
       nm
-  - name: describe(5, "um")과 describe(2.5, "nm")
+  - name: "describe(5, \"um\")과 describe(2.5, \"nm\")"
     append: |
       print(describe(5, "um"))
       print(describe(2.5, "nm"))

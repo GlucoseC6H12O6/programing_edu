@@ -5,7 +5,7 @@ task: |
 starter: |
   # 여기에 작성하세요
 tests:
-  - name: 세 줄 출력
+  - name: "세 줄 출력"
     expect: |
       1 L01 10.1
       2 L02 9.8

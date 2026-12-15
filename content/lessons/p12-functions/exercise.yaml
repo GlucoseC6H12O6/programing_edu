@@ -7,12 +7,12 @@ task: |
 starter: |
   # 여기에 작성하세요
 tests:
-  - name: L03, W02, 10.4567
+  - name: "L03, W02, 10.4567"
     append: |
       print(format_sample("L03", "W02", 10.4567))
     expect: |
       L03-W02: 10.46 nm
-  - name: 다른 입력으로 한 번 더
+  - name: "다른 입력으로 한 번 더"
     append: |
       print(format_sample("L11", "W07", 8))
     expect: |

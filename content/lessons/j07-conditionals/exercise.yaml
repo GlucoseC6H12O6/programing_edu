@@ -1,0 +1,36 @@
+task: |
+  함수 `label(value)`를 작성하라.
+
+  - `null` 또는 `undefined`이면 `"UNKNOWN"`
+  - 빈 문자열 `""`이면 `"EMPTY"`
+  - 그 밖에는 **원래 값을 그대로** 반환 (`0`도 그대로 `0`)
+
+  `0`은 거짓처럼 보이지만 "값이 없다"가 아니다. `if (!value)`로 쓰면 어떻게 되는지 생각해 보자.
+starter: |
+  // 여기에 작성하세요
+tests:
+  - name: "null, undefined"
+    append: |
+      console.log(label(null));
+      console.log(label(undefined));
+    expect: |
+      UNKNOWN
+      UNKNOWN
+  - name: "빈 문자열과 일반 값"
+    append: |
+      console.log(label(""));
+      console.log(label("EQ-01"));
+    expect: |
+      EMPTY
+      EQ-01
+  - name: "0은 0 그대로"
+    append: |
+      console.log(label(0));
+    expect: |
+      0
+solution: |
+  function label(value) {
+    if (value === null || value === undefined) return "UNKNOWN";
+    if (value === "") return "EMPTY";
+    return value;
+  }

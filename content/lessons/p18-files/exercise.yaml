@@ -9,7 +9,7 @@ task: |
 starter: |
   # 여기에 작성하세요
 tests:
-  - name: 세 줄이 순서대로
+  - name: "세 줄이 순서대로"
     expect: |
       START
       PASS

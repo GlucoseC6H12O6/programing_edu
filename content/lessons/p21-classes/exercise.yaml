@@ -8,7 +8,7 @@ task: |
 starter: |
   # 여기에 작성하세요
 tests:
-  - name: 두 객체가 독립적
+  - name: "두 객체가 독립적"
     append: |
       a = LotSummary("L01")
       b = LotSummary("L02")
@@ -21,7 +21,7 @@ tests:
     expect: |
       L01 2 1
       L02 0 1
-  - name: 새 객체는 0에서 시작
+  - name: "새 객체는 0에서 시작"
     append: |
       c = LotSummary("L09")
       print(c.lot_id, c.pass_count, c.review_count)

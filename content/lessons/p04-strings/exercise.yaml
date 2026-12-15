@@ -7,7 +7,7 @@ task: |
 starter: |
   # 여기에 작성하세요
 tests:
-  - name: 출력이 EQ-7 | value=12.35 | passed=True
+  - name: "출력이 EQ-7 | value=12.35 | passed=True"
     expect: |
       EQ-7 | value=12.35 | passed=True
 solution: |
