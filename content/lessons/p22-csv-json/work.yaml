@@ -1,0 +1,35 @@
+task: |
+  CSV에서 읽은 행(딕셔너리, 값은 모두 문자열)을 정리하는 함수 `clean_row(row)`를 짜라. 새 딕셔너리를 반환한다.
+
+  - `"lot"`, `"wafer"` — 앞뒤 공백을 지운 문자열
+  - `"value"` — 공백을 지운 뒤 `""`이거나 `"N/A"`이면 `None`, 아니면 `float`
+
+  키 순서는 `lot`, `wafer`, `value`.
+starter: |
+  # 여기에 작성하세요
+tests:
+  - name: "정상 행"
+    append: |
+      print(clean_row({"lot": " L01", "wafer": "W02 ", "value": " 10.2 "}))
+    expect: |
+      {'lot': 'L01', 'wafer': 'W02', 'value': 10.2}
+  - name: "결측"
+    append: |
+      print(clean_row({"lot": "L01", "wafer": "W03", "value": "N/A"}))
+    expect: |
+      {'lot': 'L01', 'wafer': 'W03', 'value': None}
+  - name: "빈 값"
+    append: |
+      print(clean_row({"lot": "L01", "wafer": "W04", "value": "  "})["value"])
+    expect: |
+      None
+    hidden: true
+solution: |
+  def clean_row(row):
+      raw_value = row["value"].strip()
+      value = None if raw_value in {"", "N/A"} else float(raw_value)
+      return {
+          "lot": row["lot"].strip(),
+          "wafer": row["wafer"].strip(),
+          "value": value,
+      }

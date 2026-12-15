@@ -1,0 +1,30 @@
+task: |
+  판정 함수 `classify(value, lower_limit, upper_limit)`를 짜라. 한계 값은 **매개변수로만** 받는다(함수 밖의 변수를 몰래 읽지 않는다).
+
+  범위 안(경계 포함)이면 `"PASS"`, 아니면 `"REVIEW"`를 반환한다.
+starter: |
+  # 여기에 작성하세요
+tests:
+  - name: "예시"
+    append: |
+      print(classify(10.2, 9.5, 10.5))
+    expect: |
+      PASS
+  - name: "한계를 바꾸면 결과가 바뀐다"
+    append: |
+      print(classify(10.2, 10.3, 10.5))
+    expect: |
+      REVIEW
+  - name: "경계"
+    append: |
+      print(classify(9.5, 9.5, 10.5))
+      print(classify(10.5, 9.5, 10.5))
+    expect: |
+      PASS
+      PASS
+    hidden: true
+solution: |
+  def classify(value, lower_limit, upper_limit):
+      if lower_limit <= value <= upper_limit:
+          return "PASS"
+      return "REVIEW"

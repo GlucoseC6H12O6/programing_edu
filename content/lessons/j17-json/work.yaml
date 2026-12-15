@@ -1,0 +1,35 @@
+task: |
+  JSON 문자열을 받아 **쓸 수 있는 행만** 정리해 돌려주는 함수 `usableRows(json)`를 짜라.
+
+  1. `JSON.parse`로 배열을 만든다. 각 행은 `{ "id": "W01", "measurement": "94.2" }` 모양이고 `measurement`는 문자열이다.
+  2. `map`으로 `{ id, value }`로 바꾼다. `value`는 `Number(measurement)`.
+  3. `filter`로 `Number.isFinite(value)`인 것만 남긴다.
+  4. 결과 배열을 반환한다. (파싱 → 변환 → 선별)
+starter: |
+  // 여기에 작성하세요
+tests:
+  - name: "하나는 걸러진다"
+    append: |
+      console.log(JSON.stringify(usableRows('[{"id":"W01","measurement":"94.2"},{"id":"W02","measurement":"N/A"}]')));
+    expect: |
+      [{"id":"W01","value":94.2}]
+  - name: "모두 정상"
+    append: |
+      console.log(usableRows('[{"id":"A","measurement":"1"},{"id":"B","measurement":"2.5"}]').length);
+    expect: |
+      2
+  - name: "빈 배열"
+    append: |
+      console.log(JSON.stringify(usableRows("[]")));
+    expect: |
+      []
+    hidden: true
+solution: |
+  function usableRows(json) {
+    const rows = JSON.parse(json);
+    const parsed = rows.map((row) => ({
+      id: row.id,
+      value: Number(row.measurement),
+    }));
+    return parsed.filter((row) => Number.isFinite(row.value));
+  }

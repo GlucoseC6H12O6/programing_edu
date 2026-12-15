@@ -1,0 +1,59 @@
+task: |
+  `async`/`await`로 두 함수를 짜라.
+
+  1. `readValue(text)` — 10ms 기다린 뒤(`await`로 `setTimeout` Promise를 기다린다) `Number(text)`를 반환한다. 유한한 수가 아니면 `new RangeError(`숫자가 아닙니다: ${text}`)`를 **던진다**.
+  2. `sumAll(inputs)` — 입력을 **하나씩**(반복문 안에서 `await`) 읽는다. 성공하면 `OK 값`을 출력하고 합에 더한다. 실패하면 `try`/`catch`로 잡아 `실패 이름 메시지`를 출력하고 계속한다. 끝에 합을 **반환**한다.
+starter: |
+  // 여기에 작성하세요
+tests:
+  - name: "섞인 입력"
+    append: |
+      sumAll(["94.2", "N/A", "101.3"]).then((t) => console.log(t.toFixed(1)));
+    expect: |
+      OK 94.2
+      실패 RangeError 숫자가 아닙니다: N/A
+      OK 101.3
+      195.5
+  - name: "동기 코드가 먼저"
+    append: |
+      sumAll(["1"]).then((t) => console.log(t));
+      console.log("동기");
+    expect: |
+      동기
+      OK 1
+      1
+  - name: "모두 실패"
+    append: |
+      sumAll(["x"]).then((t) => console.log(t));
+    expect: |
+      실패 RangeError 숫자가 아닙니다: x
+      0
+    hidden: true
+solution: |
+  function delay(ms, value) {
+    return new Promise((resolve) => {
+      setTimeout(() => resolve(value), ms);
+    });
+  }
+
+  async function readValue(text) {
+    const value = await delay(10, Number(text));
+    if (!Number.isFinite(value)) {
+      throw new RangeError(`숫자가 아닙니다: ${text}`);
+    }
+    return value;
+  }
+
+  async function sumAll(inputs) {
+    let total = 0;
+    for (const text of inputs) {
+      try {
+        const value = await readValue(text);
+        total = total + value;
+        console.log("OK", value);
+      } catch (error) {
+        console.log("실패", error.name, error.message);
+      }
+    }
+    return total;
+  }

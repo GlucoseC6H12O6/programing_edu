@@ -1,0 +1,30 @@
+task: |
+  범위를 벗어난 측정값의 개수를 세는 함수 `count_out(values, low, high)`를 짜라. 개수를 **반환**한다.
+
+  `low`보다 작거나 `high`보다 큰 값이 "범위 밖"이다. `low`, `high`와 같은 값은 범위 안이다.
+starter: |
+  # 여기에 작성하세요
+tests:
+  - name: "예시"
+    append: |
+      print(count_out([9.8, 10.2, 10.7, 9.4], 9.5, 10.5))
+    expect: |
+      2
+  - name: "빈 목록"
+    append: |
+      print(count_out([], 9.5, 10.5))
+    expect: |
+      0
+  - name: "경계는 안쪽"
+    append: |
+      print(count_out([9.5, 10.5], 9.5, 10.5))
+    expect: |
+      0
+    hidden: true
+solution: |
+  def count_out(values, low, high):
+      out_count = 0
+      for value in values:
+          if value < low or value > high:
+              out_count += 1
+      return out_count

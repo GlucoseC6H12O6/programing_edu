@@ -1,0 +1,26 @@
+task: |
+  장비 시작 조건을 판정하는 함수 `can_start(equipment_status, recipe_loaded)`를 짜라. **불리언**을 반환한다.
+
+  장비 상태가 `"READY"`**이고** 레시피가 올라가 있을 때(`recipe_loaded`가 `True`)만 `True`다.
+starter: |
+  # 여기에 작성하세요
+tests:
+  - name: "준비됨 + 레시피 있음"
+    append: |
+      print(can_start("READY", True))
+    expect: |
+      True
+  - name: "레시피 없음"
+    append: |
+      print(can_start("READY", False))
+    expect: |
+      False
+  - name: "준비 안 됨"
+    append: |
+      print(can_start("BUSY", True))
+    expect: |
+      False
+    hidden: true
+solution: |
+  def can_start(equipment_status, recipe_loaded):
+      return equipment_status == "READY" and recipe_loaded

@@ -1,0 +1,25 @@
+task: |
+  Wafer 목록을 다루는 프로그램을 짜라. 배열은 `JSON.stringify`로 출력한다.
+
+  1. `const wafers = ["W01", "W02", "W03"]`
+  2. 끝에 `"W04"`를 추가한다.
+  3. 둘째 칸(인덱스 1)을 `"W02-R"`로 바꾼다.
+  4. `wafers`를 출력한다.
+  5. `slice`로 앞의 두 칸만 복사한 `firstTwo`를 출력한다.
+  6. 다시 `wafers`를 출력해 **원본이 그대로**인지 확인한다.
+starter: |
+  // 여기에 작성하세요
+tests:
+  - name: "세 줄"
+    expect: |
+      ["W01","W02-R","W03","W04"]
+      ["W01","W02-R"]
+      ["W01","W02-R","W03","W04"]
+solution: |
+  const wafers = ["W01", "W02", "W03"];
+  wafers.push("W04");
+  wafers[1] = "W02-R";
+  console.log(JSON.stringify(wafers));
+  const firstTwo = wafers.slice(0, 2);
+  console.log(JSON.stringify(firstTwo));
+  console.log(JSON.stringify(wafers));

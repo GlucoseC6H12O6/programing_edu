@@ -1,0 +1,49 @@
+task: |
+  클래스 `Lot`을 짜라.
+
+  - `new Lot("L01")` — `this.id`에 ID를, `this.wafers`에 빈 배열을 저장한다.
+  - `record(waferId, measurement)` — `{ id: waferId, measurement }`를 `wafers`에 추가하고 **현재 개수**를 반환한다.
+  - `summary(limit)` — `L01: 3장 중 초과 1장` 모양의 문자열을 반환한다. 초과는 `measurement > limit`.
+starter: |
+  // 여기에 작성하세요
+tests:
+  - name: "기록과 요약"
+    append: |
+      const lot = new Lot("L01");
+      console.log(lot.record("W01", 94.2));
+      console.log(lot.record("W02", 101.3));
+      console.log(lot.record("W03", 96.0));
+      console.log(lot.summary(100.0));
+    expect: |
+      1
+      2
+      3
+      L01: 3장 중 초과 1장
+  - name: "비어 있는 Lot"
+    append: |
+      console.log(new Lot("L09").summary(100));
+    expect: |
+      L09: 0장 중 초과 0장
+  - name: "Lot마다 따로 기록"
+    append: |
+      const a = new Lot("A");
+      const b = new Lot("B");
+      console.log(a.record("W", 1), b.record("W", 2));
+    expect: |
+      1 1
+    hidden: true
+solution: |
+  class Lot {
+    constructor(id) {
+      this.id = id;
+      this.wafers = [];
+    }
+    record(waferId, measurement) {
+      this.wafers.push({ id: waferId, measurement });
+      return this.wafers.length;
+    }
+    summary(limit) {
+      const high = this.wafers.filter((wafer) => wafer.measurement > limit);
+      return `${this.id}: ${this.wafers.length}장 중 초과 ${high.length}장`;
+    }
+  }

@@ -1,0 +1,38 @@
+task: |
+  Wafer 객체(`{ id, measurement }`) 배열을 다루는 함수 두 개를 짜라.
+
+  1. `passedIds(wafers, limit)` — `measurement`가 `limit` 이하인 Wafer의 `id`만 모은 배열 (`filter` 다음 `map`)
+  2. `firstHighId(wafers, limit)` — `limit`을 **넘는 첫** Wafer의 `id`. 없으면 `"none"` (`find`는 못 찾으면 `undefined`를 준다)
+starter: |
+  // 여기에 작성하세요
+tests:
+  - name: "합격 ID"
+    append: |
+      const W = [{ id: "W01", measurement: 94.2 }, { id: "W02", measurement: 101.3 }, { id: "W03", measurement: 96.0 }];
+      console.log(passedIds(W, 100.0).join(","));
+    expect: |
+      W01,W03
+  - name: "첫 초과"
+    append: |
+      const W = [{ id: "W01", measurement: 94.2 }, { id: "W02", measurement: 101.3 }, { id: "W03", measurement: 96.0 }];
+      console.log(firstHighId(W, 100.0));
+    expect: |
+      W02
+  - name: "초과 없음과 빈 결과"
+    append: |
+      const W = [{ id: "W01", measurement: 94.2 }];
+      console.log(firstHighId(W, 100.0));
+      console.log(passedIds(W, 50).length);
+    expect: |
+      none
+      0
+    hidden: true
+solution: |
+  function passedIds(wafers, limit) {
+    return wafers.filter((wafer) => wafer.measurement <= limit).map((wafer) => wafer.id);
+  }
+
+  function firstHighId(wafers, limit) {
+    const found = wafers.find((wafer) => wafer.measurement > limit);
+    return found ? found.id : "none";
+  }

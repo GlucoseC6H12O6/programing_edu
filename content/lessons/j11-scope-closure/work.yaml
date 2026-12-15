@@ -1,0 +1,30 @@
+task: |
+  함수 `makeHighChecker(limit)`를 짜라. **함수를 반환**한다. 반환된 함수는 값 하나를 받아 `limit`보다 크면 `true`를 돌려준다.
+
+  기준값을 매번 넘기지 않아도 반환된 함수가 `limit`을 **기억**하게 만드는 것이 목적이다(클로저). 서로 다른 `limit`으로 만든 두 검사기는 서로 영향을 주지 않는다.
+starter: |
+  // 여기에 작성하세요
+tests:
+  - name: "두 기준"
+    append: |
+      const overSpec = makeHighChecker(100.0);
+      const overWarn = makeHighChecker(98.0);
+      for (const value of [94.2, 99.1, 104.3]) {
+        console.log(overWarn(value), overSpec(value));
+      }
+    expect: |
+      false false
+      true false
+      true true
+  - name: "기준값과 같으면 false"
+    append: |
+      console.log(makeHighChecker(5)(5));
+    expect: |
+      false
+    hidden: true
+solution: |
+  function makeHighChecker(limit) {
+    return function isHigh(value) {
+      return value > limit;
+    };
+  }

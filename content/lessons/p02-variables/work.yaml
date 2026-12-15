@@ -1,0 +1,25 @@
+task: |
+  측정값 보정 프로그램을 짜라.
+
+  1. 변수 `raw_value`에 `10.2`, `offset`에 `0.3`을 저장한다.
+  2. 보정값 `corrected_value = raw_value + offset`을 계산해 출력한다.
+  3. 변수 `lot_id`에 `"L12"`를, `review_result`에 **값이 없음**을 뜻하는 `None`을 저장한다.
+  4. `lot_id`와 `review_result`를 한 줄에 출력한다.
+
+  출력은 두 줄이다: `10.5`, `L12 None`
+starter: |
+  # 여기에 작성하세요
+tests:
+  - name: "두 줄"
+    expect: |
+      10.5
+      L12 None
+solution: |
+  raw_value = 10.2
+  offset = 0.3
+  corrected_value = raw_value + offset
+  print(corrected_value)
+
+  lot_id = "L12"
+  review_result = None
+  print(lot_id, review_result)

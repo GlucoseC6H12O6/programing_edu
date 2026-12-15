@@ -1,0 +1,33 @@
+task: |
+  두 함수를 짜라. 둘 다 값을 **반환**한다.
+
+  1. `correct_value(raw_value, offset)` — 보정값(`raw_value + offset`)
+  2. `is_in_range(value, low, high)` — `low <= value <= high`이면 `True`
+starter: |
+  # 여기에 작성하세요
+tests:
+  - name: "보정"
+    append: |
+      print(correct_value(10.2, 0.3))
+    expect: |
+      10.5
+  - name: "범위 안"
+    append: |
+      print(is_in_range(10.2, 9.5, 10.5))
+    expect: |
+      True
+  - name: "범위 밖, 경계"
+    append: |
+      print(is_in_range(10.6, 9.5, 10.5))
+      print(is_in_range(9.5, 9.5, 10.5))
+    expect: |
+      False
+      True
+    hidden: true
+solution: |
+  def correct_value(raw_value, offset):
+      corrected = raw_value + offset
+      return corrected
+
+  def is_in_range(value, low, high):
+      return low <= value <= high

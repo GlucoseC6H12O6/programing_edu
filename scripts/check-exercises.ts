@@ -64,9 +64,10 @@ let checked = 0;
 for (const dir of dirs) {
   const id = dir.name;
   const meta = parseYaml(readFileSync(join(LESSONS_DIR, id, "meta.yaml"), "utf8")) as { track: string };
-  const path = join(LESSONS_DIR, id, "exercise.yaml");
+  for (const file of ["exercise.yaml", "work.yaml"]) {
+  const path = join(LESSONS_DIR, id, file);
   if (!existsSync(path)) {
-    fail(id, "exercise.yaml이 없습니다");
+    fail(id, `${file}이 없습니다`);
     continue;
   }
   const exercise = parseYaml(readFileSync(path, "utf8")) as Exercise;
@@ -95,6 +96,7 @@ for (const dir of dirs) {
   }
   if (starterPasses) fail(id, "시작 코드가 이미 모든 검사를 통과합니다");
   checked += 1;
+  }
 }
 
 console.log(`${checked}/${dirs.length}개 레슨의 문제를 확인했습니다.`);

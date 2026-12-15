@@ -1,0 +1,59 @@
+task: |
+  함수 `summarize(rows, lower = 90.0, upper = 100.0)`를 짜라. 행은 `{ wafer: "W01", measurement: "94.2" }` 모양이고 `measurement`는 문자열·숫자·`null`·빈 문자열일 수 있다.
+
+  1. `measurement`가 `null`, `undefined`, `""`이면 **잘못된 값**이다. 아니면 `Number(...)`로 바꾸고, 유한하지 않으면 잘못된 값이다. (`Number("")`은 `0`이라 먼저 걸러야 한다.)
+  2. 올바른 값 중 `lower` 미만이거나 `upper` 초과인 것이 **검토 대상**이다.
+  3. 다음 키를 **이 순서로** 가진 객체를 반환한다.
+
+  `validCount`, `invalidCount`, `passCount`(올바른 값 중 검토가 아닌 것), `average`(올바른 값의 평균, 올바른 값이 없으면 `null`), `reviewWaferIds`(검토 대상의 `wafer` 배열), `error`(항상 `null`)
+starter: |
+  // 여기에 작성하세요
+tests:
+  - name: "예시"
+    append: |
+      const rows = [
+        { wafer: "W01", measurement: "94.2" },
+        { wafer: "W02", measurement: "N/A" },
+        { wafer: "W03", measurement: 101.3 },
+        { wafer: "W04", measurement: "" },
+      ];
+      console.log(JSON.stringify(summarize(rows)));
+    expect: |
+      {"validCount":2,"invalidCount":2,"passCount":1,"average":97.75,"reviewWaferIds":["W03"],"error":null}
+  - name: "빈 입력"
+    append: |
+      console.log(JSON.stringify(summarize([])));
+    expect: |
+      {"validCount":0,"invalidCount":0,"passCount":0,"average":null,"reviewWaferIds":[],"error":null}
+  - name: "기준을 바꾸면"
+    append: |
+      console.log(JSON.stringify(summarize([{ wafer: "X", measurement: 50 }], 60, 70)));
+    expect: |
+      {"validCount":1,"invalidCount":0,"passCount":0,"average":50,"reviewWaferIds":["X"],"error":null}
+    hidden: true
+solution: |
+  function toMeasurement(raw) {
+    if (raw === null || raw === undefined || raw === "") {
+      return null;
+    }
+    const value = Number(raw);
+    return Number.isFinite(value) ? value : null;
+  }
+
+  function summarize(rows, lower = 90.0, upper = 100.0) {
+    const parsed = rows.map((row) => ({
+      wafer: row.wafer,
+      value: toMeasurement(row.measurement),
+    }));
+    const valid = parsed.filter((row) => row.value !== null);
+    const review = valid.filter((row) => row.value < lower || row.value > upper);
+    const total = valid.reduce((sum, row) => sum + row.value, 0);
+    return {
+      validCount: valid.length,
+      invalidCount: parsed.length - valid.length,
+      passCount: valid.length - review.length,
+      average: valid.length > 0 ? total / valid.length : null,
+      reviewWaferIds: review.map((row) => row.wafer),
+      error: null,
+    };
+  }

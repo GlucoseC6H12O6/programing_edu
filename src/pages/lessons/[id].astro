@@ -68,6 +68,7 @@ const book = lesson.textbook;
 const predictTrace = lesson.traces.find((trace) => trace.id === "predict");
 const predictExpected = predictTrace?.doc.meta.stdout;
 const exercise = lesson.exercise;
+const work = lesson.work;
 const runPath = lesson.traces[0]?.doc.source.path ?? (lesson.track === "javascript" ? "main.js" : "main.py");
 const runLessonId = lesson.traces[0]?.doc.lessonId ?? lesson.id;
 const section = (n: number) => book!.sections[n - 1]!;
@@ -250,9 +251,9 @@ const railGroups = book
               <h2 class="block-title">
                 <span class="block-n">{mark(part.n)}</span>{label(part)}
               </h2>
-              {part.n === 14 && exercise ? (
+              {(part.n === 14 && exercise) || (part.n === 13 && work) ? (
                 <div class="prose">
-                  {exercise.task.trim().split(/\n\s*\n/).map((paragraph) => (
+                  {(part.n === 13 ? work! : exercise!).task.trim().split(/\n\s*\n/).map((paragraph) => (
                     <p><Rich text={paragraph.trim()} /></p>
                   ))}
                 </div>
@@ -266,6 +267,19 @@ const railGroups = book
               )}
               {part.n === 8 && predictExpected !== undefined && (
                 <PredictBox client:visible lessonId={lesson.id} expected={predictExpected} />
+              )}
+              {part.n === 13 && work && (
+                <ExerciseBox
+                  client:visible
+                  lessonId={runLessonId}
+                  language={lesson.track}
+                  path={runPath}
+                  starter={work.starter}
+                  tests={work.tests}
+                  solution={work.solution}
+                  slot="work"
+                  heading="✎ 업무 문제 · 직접 짜기"
+                />
               )}
               {part.n === 14 && exercise && (
                 <ExerciseBox

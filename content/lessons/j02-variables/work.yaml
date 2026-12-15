@@ -1,0 +1,28 @@
+task: |
+  장비 상태를 변수에 담아 출력하라.
+
+  1. 바뀌지 않는 `const equipment = "EQ-01"`
+  2. 줄어드는 `let waferCount = 25`
+  3. 아직 없는 오류 `let lastError = null`
+
+  `waferCount`를 1 줄이고 `lastError`에 `"TILT"`를 넣은 뒤, 다음 두 줄을 출력한다.
+
+  1. 세 값을 한 줄에: `EQ-01 24 TILT`
+  2. 세 값의 `typeof`를 한 줄에: `string number string`
+starter: |
+  // 여기에 작성하세요
+tests:
+  - name: "두 줄"
+    expect: |
+      EQ-01 24 TILT
+      string number string
+solution: |
+  const equipment = "EQ-01";
+  let waferCount = 25;
+  let lastError = null;
+
+  waferCount = waferCount - 1;
+  lastError = "TILT";
+
+  console.log(equipment, waferCount, lastError);
+  console.log(typeof equipment, typeof waferCount, typeof lastError);

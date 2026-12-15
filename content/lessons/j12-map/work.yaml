@@ -1,0 +1,33 @@
+task: |
+  두 함수를 `map`으로 짜라. 둘 다 새 배열을 **반환**하고 원본 `raw`는 바꾸지 않는다.
+
+  1. `toNumbers(raw)` — 각 문자열을 `Number`로 바꾼 배열 (변환 실패는 `NaN`으로 남는다. 거르지 않는다.)
+  2. `toLabels(raw)` — 각 문자열을 `M<인덱스>:<문자열>`로 바꾼 배열. 예: `M0:94.2` (`map` 콜백의 둘째 인자가 인덱스다)
+starter: |
+  // 여기에 작성하세요
+tests:
+  - name: "숫자로"
+    append: |
+      console.log(toNumbers(["94.2", "101.3", "N/A"]).join(","));
+    expect: |
+      94.2,101.3,NaN
+  - name: "라벨"
+    append: |
+      console.log(toLabels(["94.2", "101.3", "N/A"]).join(","));
+    expect: |
+      M0:94.2,M1:101.3,M2:N/A
+  - name: "길이가 같고 원본 보존"
+    append: |
+      const raw = ["94.2", "101.3", "N/A"];
+      console.log(toNumbers(raw).length, toLabels(raw).length, raw[0]);
+    expect: |
+      3 3 94.2
+    hidden: true
+solution: |
+  function toNumbers(raw) {
+    return raw.map((text) => Number(text));
+  }
+
+  function toLabels(raw) {
+    return raw.map((text, index) => `M${index}:${text}`);
+  }

@@ -20,6 +20,9 @@ interface Props {
   starter: string;
   tests: ExerciseTest[];
   solution: string;
+  /** 같은 레슨의 문제가 둘이라 저장 칸을 나눈다 (§13 work, §14 exercise) */
+  slot?: "exercise" | "work";
+  heading?: string;
 }
 
 interface Verdict {
@@ -42,8 +45,8 @@ const UNLOCK_AFTER = 2;
  * §14 직접 해보기. 코드를 주지 않고 문제만 주고, 학습자가 짠 코드를 브라우저에서
  * 돌려 출력을 검사한다. 실행 방식은 실행창과 같아서 같은 코드가 같은 결과를 낸다.
  */
-export function ExerciseBox({ lessonId, language, path, starter, tests, solution }: Props) {
-  const key = `exercise:${lessonId}`;
+export function ExerciseBox({ lessonId, language, path, starter, tests, solution, slot = "exercise", heading = "✎ 직접 짜기" }: Props) {
+  const key = `${slot}:${lessonId}`;
   const [code, setCode] = useState(starter);
   const [verdicts, setVerdicts] = useState<Verdict[] | null>(null);
   const [busy, setBusy] = useState<string | null>(null);
@@ -100,9 +103,9 @@ export function ExerciseBox({ lessonId, language, path, starter, tests, solution
   const passed = verdicts?.filter((v) => v.pass).length ?? 0;
 
   return (
-    <div className="grade-box exercise" data-state={solved ? "pass" : verdicts ? "fail" : "idle"} onPointerEnter={warm} onFocus={warm}>
+    <div className="grade-box exercise" data-slot={slot} data-state={solved ? "pass" : verdicts ? "fail" : "idle"} onPointerEnter={warm} onFocus={warm}>
       <p className="grade-title">
-        <strong>✎ 직접 짜기</strong>
+        <strong>{heading}</strong>
         <span>
           {language === "javascript" ? "JavaScript" : "Python"} · 코드를 쓰고 <b>채점</b>을 누르면 브라우저에서 실행해 검사합니다
           {solved && " · ✅ 통과한 문제"}

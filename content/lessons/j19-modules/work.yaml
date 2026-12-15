@@ -1,0 +1,48 @@
+task: |
+  이 사이트는 파일 하나만 실행하므로 `import`/`export`를 쓸 수 없다. 대신 **한 파일 안에서 "도구 부분"과 "사용 부분"을 나눠** 쓴다.
+
+  도구 부분(`measurement_utils.js`에 해당):
+
+  - 상수 `LIMIT = 100.0`
+  - `parseValue(text)` — 유한한 수면 그 수, 아니면 `null`
+  - `judge(value)` — `LIMIT`보다 크면 `"HIGH"`, 아니면 `"PASS"`. **`LIMIT`을 매개변수로 받지 않고** 도구 부분의 이름을 쓴다.
+
+  사용 부분(`main.js`에 해당)은 아래 검사가 대신한다.
+starter: |
+  // 여기에 작성하세요
+tests:
+  - name: "파싱과 판정"
+    append: |
+      for (const text of ["94.2", "101.3", "N/A"]) {
+        const value = parseValue(text);
+        console.log(text, value === null ? "null" : judge(value));
+      }
+    expect: |
+      94.2 PASS
+      101.3 HIGH
+      N/A null
+  - name: "기준 상수"
+    append: |
+      console.log(LIMIT);
+    expect: |
+      100
+  - name: "경계"
+    append: |
+      console.log(judge(100));
+    expect: |
+      PASS
+    hidden: true
+solution: |
+  // --- 도구 부분
+  const LIMIT = 100.0;
+
+  function parseValue(text) {
+    const value = Number(text);
+    return Number.isFinite(value) ? value : null;
+  }
+
+  function judge(value) {
+    return value > LIMIT ? "HIGH" : "PASS";
+  }
+
+  // --- 사용 부분

@@ -1,0 +1,38 @@
+task: |
+  `reduce`로 두 함수를 짜라. Wafer는 `{ id, measurement, status }` 모양이다.
+
+  1. `averageOf(wafers)` — `measurement`의 평균. 합은 `reduce`로, 나눗셈은 **마지막에 한 번만**.
+  2. `countByStatus(wafers)` — `status`별 개수를 담은 객체 (`{ PASS: 2, FAIL: 1 }`처럼, 처음 나온 순서대로). 누적값이 **객체**다.
+starter: |
+  // 여기에 작성하세요
+tests:
+  - name: "평균"
+    append: |
+      const W = [{ id: "W01", measurement: 94.2, status: "PASS" }, { id: "W02", measurement: 101.3, status: "FAIL" }, { id: "W03", measurement: 96.0, status: "PASS" }];
+      console.log(averageOf(W).toFixed(2));
+    expect: |
+      97.17
+  - name: "상태별 개수"
+    append: |
+      const W = [{ id: "W01", measurement: 94.2, status: "PASS" }, { id: "W02", measurement: 101.3, status: "FAIL" }, { id: "W03", measurement: 96.0, status: "PASS" }];
+      console.log(JSON.stringify(countByStatus(W)));
+    expect: |
+      {"PASS":2,"FAIL":1}
+  - name: "빈 배열의 개수"
+    append: |
+      console.log(JSON.stringify(countByStatus([])));
+    expect: |
+      {}
+    hidden: true
+solution: |
+  function averageOf(wafers) {
+    const total = wafers.reduce((sum, wafer) => sum + wafer.measurement, 0);
+    return total / wafers.length;
+  }
+
+  function countByStatus(wafers) {
+    return wafers.reduce((acc, wafer) => {
+      acc[wafer.status] = (acc[wafer.status] ?? 0) + 1;
+      return acc;
+    }, {});
+  }

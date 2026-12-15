@@ -1,0 +1,24 @@
+task: |
+  Wafer 객체를 다루는 프로그램을 짜라.
+
+  1. `const wafer = { id: "W01", measurement: 94.2, passed: true }`와 `const field = "passed"`
+  2. **변수 `field`에 담긴 이름**의 속성을 `[ ]`로 읽어 출력한다. (`wafer.field`로 쓰면 `undefined`가 된다는 점이 함정이다.)
+  3. `measurement`를 `95.1`로 바꾸고, `retested: true`를 새로 추가한다.
+  4. `JSON.stringify(wafer)`를 출력한다.
+  5. 없는 속성 `wafer.operator`를 출력한다.
+starter: |
+  // 여기에 작성하세요
+tests:
+  - name: "세 줄"
+    expect: |
+      true
+      {"id":"W01","measurement":95.1,"passed":true,"retested":true}
+      undefined
+solution: |
+  const wafer = { id: "W01", measurement: 94.2, passed: true };
+  const field = "passed";
+  console.log(wafer[field]);
+  wafer.measurement = 95.1;
+  wafer.retested = true;
+  console.log(JSON.stringify(wafer));
+  console.log(wafer.operator);

@@ -1,0 +1,34 @@
+task: |
+  함수 `countFinite(values)`를 짜라. 문자열 배열에서 **쓸 수 있는 숫자**의 개수를 반환한다. 함수 안에서 출력하지 않는다.
+
+  쓸 수 있는 숫자: `Number(text)`가 유한한 수이고 `text`가 빈 문자열이 아니다.
+starter: |
+  // 여기에 작성하세요
+tests:
+  - name: "예시"
+    append: |
+      console.log(countFinite(["94.2", "N/A", "", "101.3"]));
+    expect: |
+      2
+  - name: "빈 배열"
+    append: |
+      console.log(countFinite([]));
+    expect: |
+      0
+  - name: "모두 쓸 수 없음"
+    append: |
+      console.log(countFinite(["", "x", "NaN"]));
+    expect: |
+      0
+    hidden: true
+solution: |
+  function countFinite(values) {
+    let count = 0;
+    for (const text of values) {
+      const value = Number(text);
+      if (Number.isFinite(value) && text !== "") {
+        count = count + 1;
+      }
+    }
+    return count;
+  }

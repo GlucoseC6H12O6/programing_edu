@@ -1,0 +1,36 @@
+task: |
+  레코드 목록을 정렬하는 함수 두 개를 짜라. 레코드는 `{"wafer": "W01", "value": 10.1, "status": "PASS"}` 모양이다. 둘 다 **Wafer ID만 모은 목록**을 반환한다.
+
+  1. `highest_first(records)` — `value`가 큰 순서
+  2. `triage(records)` — `status` 우선순위(`FAIL` → `REVIEW` → `PASS`)로 먼저 정하고, 같은 상태끼리는 `wafer` 이름순
+starter: |
+  # 여기에 작성하세요
+tests:
+  - name: "큰 순서"
+    append: |
+      R = [{"wafer": "W01", "value": 10.1, "status": "PASS"}, {"wafer": "W02", "value": 10.8, "status": "FAIL"}, {"wafer": "W03", "value": 9.7, "status": "REVIEW"}]
+      print(highest_first(R))
+    expect: |
+      ['W02', 'W01', 'W03']
+  - name: "상태 우선"
+    append: |
+      R = [{"wafer": "W01", "value": 10.1, "status": "PASS"}, {"wafer": "W02", "value": 10.8, "status": "FAIL"}, {"wafer": "W03", "value": 9.7, "status": "REVIEW"}]
+      print(triage(R))
+    expect: |
+      ['W02', 'W03', 'W01']
+  - name: "같은 상태는 이름순"
+    append: |
+      R = [{"wafer": "W07", "value": 1, "status": "FAIL"}, {"wafer": "W01", "value": 2, "status": "FAIL"}, {"wafer": "W04", "value": 3, "status": "FAIL"}]
+      print(triage(R))
+    expect: |
+      ['W01', 'W04', 'W07']
+    hidden: true
+solution: |
+  def highest_first(records):
+      ordered = sorted(records, key=lambda r: r["value"], reverse=True)
+      return [r["wafer"] for r in ordered]
+
+  def triage(records):
+      priority = {"FAIL": 0, "REVIEW": 1, "PASS": 2}
+      ordered = sorted(records, key=lambda r: (priority[r["status"]], r["wafer"]))
+      return [r["wafer"] for r in ordered]
