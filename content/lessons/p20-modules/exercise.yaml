@@ -24,6 +24,17 @@ tests:
       True
       False
       False
+  - name: "숨은 검사: 가까운 값"
+    append: |
+      print(in_range(9.79))
+      print(in_range(10.21))
+      print(in_range(10))
+    expect: |
+      True
+      False
+      False
+      True
+    hidden: true
 solution: |
   LOW = 9.8
   HIGH = 10.2

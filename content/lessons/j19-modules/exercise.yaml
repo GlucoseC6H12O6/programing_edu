@@ -26,6 +26,16 @@ tests:
     expect: |
       3
       0
+  - name: "숨은 검사: 무한대와 문자열 숫자"
+    append: |
+      console.log(isValid(Infinity));
+      console.log(isValid(0));
+      console.log(sumValid(["1", Infinity, 4, -1]));
+    expect: |
+      false
+      true
+      3
+    hidden: true
 solution: |
   function isValid(value) {
     return typeof value === "number" && Number.isFinite(value);

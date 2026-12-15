@@ -23,6 +23,16 @@ tests:
       nm
       5um
       2.5nm
+  - name: "숨은 검사: describe는 전역 unit을 읽지 않는다"
+    append: |
+      print(describe(1, "mm"))
+      print(describe(0, ""))
+    expect: |
+      um
+      nm
+      1mm
+      0
+    hidden: true
 solution: |
   unit = "nm"
 

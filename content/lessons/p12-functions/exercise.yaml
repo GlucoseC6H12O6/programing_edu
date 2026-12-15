@@ -17,6 +17,16 @@ tests:
       print(format_sample("L11", "W07", 8))
     expect: |
       L11-W07: 8.00 nm
+  - name: "숨은 검사: 정수와 반올림"
+    append: |
+      print(format_sample("L01", "W01", 10))
+      print(format_sample("L09", "W10", 0.005))
+      print(format_sample("L02", "W03", 12.349))
+    expect: |
+      L01-W01: 10.00 nm
+      L09-W10: 0.01 nm
+      L02-W03: 12.35 nm
+    hidden: true
 solution: |
   def format_sample(lot, wafer, value):
       return f"{lot}-{wafer}: {value:.2f} nm"

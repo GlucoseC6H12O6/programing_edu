@@ -24,6 +24,17 @@ tests:
     expect: |
       true
       false
+  - name: "숨은 검사: 기준값 경계와 음수"
+    append: |
+      const c = makeHighChecker(-1);
+      console.log(c(0));
+      console.log(c(-1));
+      console.log(c(-2));
+    expect: |
+      true
+      false
+      false
+    hidden: true
 solution: |
   function makeHighChecker(limit) {
     return (value) => value > limit;

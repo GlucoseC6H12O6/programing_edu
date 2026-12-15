@@ -22,6 +22,16 @@ tests:
       console.log(w.details.note);
     expect: |
       b
+  - name: "숨은 검사: 값이 같아도 새 객체"
+    append: |
+      const w = { id: "W2", measurement: 5, status: "A" };
+      const c = updateWafer(w, 5, "A");
+      console.log(c === w);
+      console.log(JSON.stringify(c));
+    expect: |
+      false
+      {"id":"W2","measurement":5,"status":"A"}
+    hidden: true
 solution: |
   function updateWafer(wafer, measurement, status) {
     return { ...wafer, measurement, status };
