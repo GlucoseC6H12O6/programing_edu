@@ -79,10 +79,10 @@ export function PracticePane({ sources }: { sources: PracticeSource[] }) {
             error = { name: event.name, message: event.message };
           }
         }
-        // 오류가 잡혔다면(try/except) 실패가 아니다. 마지막 던져진 오류만 남기되
-        // 프로그램이 정상 종료했는지는 trace의 끝 상태가 말한다.
-        const ended = doc.events[doc.events.length - 1];
-        const failed = ended?.type === "ERROR_THROW" || ended?.type === "ERROR_PROPAGATE";
+        // 오류가 잡혔다면(try/except) 실패가 아니다. 프로그램이 오류로 끝났는지는
+        // 마지막 PROGRAM_END의 reason이 말한다. (끝 직전 이벤트가 ERROR_THROW다.)
+        const end = doc.events.findLast((event) => event.type === "PROGRAM_END");
+        const failed = end?.type === "PROGRAM_END" && end.reason === "error";
         setResult({
           kind: "done",
           output,
@@ -91,7 +91,9 @@ export function PracticePane({ sources }: { sources: PracticeSource[] }) {
           truncated: Boolean(doc.meta?.truncated),
         });
       } catch (e) {
-        if (mine === ticket.current) setResult({ kind: "failed", message: (e as Error).message });
+        // Python 구문 오류는 Pyodide 내부 트레이스백이 통째로 온다. 마지막 줄이 오류 자체다.
+        const lines = (e as Error).message.trim().split("\n");
+        if (mine === ticket.current) setResult({ kind: "failed", message: lines[lines.length - 1]! });
       }
     },
     [isJavaScript, source],
