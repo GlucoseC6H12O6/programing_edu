@@ -1731,6 +1731,7 @@ textarea { -webkit-user-select: text; user-select: text; }
   right: 8px;
   padding: 3px 9px;
   font: inherit;
+  font-family: var(--sans); /* pre 안에 있어서 inherit만 하면 코드 글꼴(mono)이 된다 */
   font-size: 12px;
   color: var(--accent);
   background: var(--surface);
