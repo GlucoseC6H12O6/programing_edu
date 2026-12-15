@@ -171,7 +171,7 @@ export function PracticePane({ sources }: { sources: PracticeSource[] }) {
             autoCorrect="off"
             onChange={(e) => setCode(e.target.value)}
             onKeyDown={onKey}
-            rows={Math.min(18, Math.max(8, code.split("\n").length + 1))}
+            rows={Math.min(26, Math.max(12, code.split("\n").length + 1))}
           />
         </label>
 
