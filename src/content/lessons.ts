@@ -83,8 +83,6 @@ export interface Lesson {
   summary?: string[];
   /** 직접 짜고 채점받는 §14 문제. 아직 쓰지 않은 레슨은 없다. */
   exercise?: Exercise;
-  /** §13 업무형 문제. `work.yaml`에 둔다. 형식은 exercise와 같다. */
-  work?: Exercise;
 }
 
 export function loadLessons(): Lesson[] {
@@ -112,13 +110,9 @@ export function loadLessons(): Lesson[] {
         ? (parseYaml(readFileSync(exercisePath, "utf8")) as Exercise)
         : undefined;
 
-      const workPath = join(dir, "work.yaml");
-      const work = existsSync(workPath) ? (parseYaml(readFileSync(workPath, "utf8")) as Exercise) : undefined;
-
       return {
         ...meta,
         exercise,
-        work,
         title,
         textbook: chapter,
         time: chapter ? estimate(chapter, traces.map((t) => t.doc)) : undefined,

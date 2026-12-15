@@ -64,7 +64,7 @@ let checked = 0;
 for (const dir of dirs) {
   const id = dir.name;
   const meta = parseYaml(readFileSync(join(LESSONS_DIR, id, "meta.yaml"), "utf8")) as { track: string };
-  for (const file of ["exercise.yaml", "work.yaml"]) {
+  for (const file of ["exercise.yaml"]) {
   const path = join(LESSONS_DIR, id, file);
   if (!existsSync(path)) {
     fail(id, `${file}이 없습니다`);

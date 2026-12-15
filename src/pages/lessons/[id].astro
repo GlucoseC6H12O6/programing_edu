@@ -68,7 +68,6 @@ const book = lesson.textbook;
 const predictTrace = lesson.traces.find((trace) => trace.id === "predict");
 const predictExpected = predictTrace?.doc.meta.stdout;
 const exercise = lesson.exercise;
-const work = lesson.work;
 const runPath = lesson.traces[0]?.doc.source.path ?? (lesson.track === "javascript" ? "main.js" : "main.py");
 const runLessonId = lesson.traces[0]?.doc.lessonId ?? lesson.id;
 const section = (n: number) => book!.sections[n - 1]!;
@@ -251,9 +250,9 @@ const railGroups = book
               <h2 class="block-title">
                 <span class="block-n">{mark(part.n)}</span>{label(part)}
               </h2>
-              {(part.n === 14 && exercise) || (part.n === 13 && work) ? (
+              {part.n === 14 && exercise ? (
                 <div class="prose">
-                  {(part.n === 13 ? work! : exercise!).task.trim().split(/\n\s*\n/).map((paragraph) => (
+                  {exercise.task.trim().split(/\n\s*\n/).map((paragraph) => (
                     <p><Rich text={paragraph.trim()} /></p>
                   ))}
                 </div>
@@ -267,19 +266,6 @@ const railGroups = book
               )}
               {part.n === 8 && predictExpected !== undefined && (
                 <PredictBox client:visible lessonId={lesson.id} expected={predictExpected} />
-              )}
-              {part.n === 13 && work && (
-                <ExerciseBox
-                  client:visible
-                  lessonId={runLessonId}
-                  language={lesson.track}
-                  path={runPath}
-                  starter={work.starter}
-                  tests={work.tests}
-                  solution={work.solution}
-                  slot="work"
-                  heading="✎ 업무 문제 · 직접 짜기"
-                />
               )}
               {part.n === 14 && exercise && (
                 <ExerciseBox
@@ -300,6 +286,14 @@ const railGroups = book
                 <strong>💡 눌러 보는 것보다 한 단계씩 보는 편이 더 많이 남습니다.</strong>
                 위 코드를 <b>▶ 실행</b>으로 돌려 결과만 보지 말고, §8에서 먼저 결과를 예측한 뒤 단계 실행으로 한 사건씩 확인해 보세요.
                 <a href="#s8">↓ §8 예측하러 가기</a>
+              </p>
+            )}
+
+            {/* §13은 읽는 칸이다. 짜 보는 것은 바로 다음 §14에서 한다. */}
+            {part.n === 13 && (
+              <p class="lesson-hint">
+                <strong>💡 먼저 출력을 머릿속으로 예상해 보세요.</strong>
+                코드를 읽고 결과를 떠올린 뒤 주석이나 출력과 맞춰 보고, 이해가 되면 아래 §14에서 직접 짜 봅니다.
               </p>
             )}
 
