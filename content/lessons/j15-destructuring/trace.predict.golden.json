@@ -8,12 +8,12 @@
       "const limits = [90.0, 100.0];",
       "const [lower, upper] = limits;",
       "",
-      "const wafer = { id: \"W01\", measurement: 94.2, note: null };",
-      "const { id: waferId, measurement, status = \"UNKNOWN\", note = \"-\" } = wafer;",
+      "const task = { id: \"T01\", minutes: 94.2, note: null };",
+      "const { id: taskId, minutes, status = \"UNKNOWN\", note = \"-\" } = task;",
       "",
       "console.log(lower, upper);",
-      "console.log(waferId, measurement, status, note);",
-      "console.log(wafer.id, wafer.status);",
+      "console.log(taskId, minutes, status, note);",
+      "console.log(task.id, task.status);",
       ""
     ]
   },
@@ -130,7 +130,7 @@
       "frameId": "global",
       "span": {
         "startCol": 0,
-        "endCol": 59
+        "endCol": 54
       },
       "step": 7
     },
@@ -149,11 +149,11 @@
             "value": {
               "kind": "primitive",
               "type": "str",
-              "repr": "'W01'"
+              "repr": "'T01'"
             }
           },
           {
-            "key": "measurement",
+            "key": "minutes",
             "value": {
               "kind": "primitive",
               "type": "float",
@@ -177,7 +177,7 @@
       "line": 4,
       "detail": "core",
       "frameId": "global",
-      "name": "wafer",
+      "name": "task",
       "value": {
         "kind": "ref",
         "id": "Object@2"
@@ -187,7 +187,7 @@
       },
       "span": {
         "startCol": 0,
-        "endCol": 59
+        "endCol": 54
       },
       "step": 9
     },
@@ -198,7 +198,7 @@
       "frameId": "global",
       "span": {
         "startCol": 0,
-        "endCol": 75
+        "endCol": 69
       },
       "step": 10
     },
@@ -207,18 +207,18 @@
       "line": 5,
       "detail": "core",
       "frameId": "global",
-      "name": "waferId",
+      "name": "taskId",
       "value": {
         "kind": "primitive",
         "type": "str",
-        "repr": "'W01'"
+        "repr": "'T01'"
       },
       "origin": {
         "kind": "expression"
       },
       "span": {
         "startCol": 0,
-        "endCol": 75
+        "endCol": 69
       },
       "step": 11
     },
@@ -227,7 +227,7 @@
       "line": 5,
       "detail": "core",
       "frameId": "global",
-      "name": "measurement",
+      "name": "minutes",
       "value": {
         "kind": "primitive",
         "type": "float",
@@ -238,7 +238,7 @@
       },
       "span": {
         "startCol": 0,
-        "endCol": 75
+        "endCol": 69
       },
       "step": 12
     },
@@ -258,7 +258,7 @@
       },
       "span": {
         "startCol": 0,
-        "endCol": 75
+        "endCol": 69
       },
       "step": 13
     },
@@ -278,7 +278,7 @@
       },
       "span": {
         "startCol": 0,
-        "endCol": 75
+        "endCol": 69
       },
       "step": 14
     },
@@ -309,7 +309,7 @@
       "frameId": "global",
       "span": {
         "startCol": 0,
-        "endCol": 48
+        "endCol": 43
       },
       "step": 17
     },
@@ -319,7 +319,7 @@
       "detail": "core",
       "frameId": "global",
       "stream": "stdout",
-      "text": "W01 94.2 UNKNOWN null",
+      "text": "T01 94.2 UNKNOWN null",
       "step": 18
     },
     {
@@ -329,7 +329,7 @@
       "frameId": "global",
       "span": {
         "startCol": 0,
-        "endCol": 36
+        "endCol": 34
       },
       "step": 19
     },
@@ -343,7 +343,7 @@
       "value": {
         "kind": "primitive",
         "type": "str",
-        "repr": "'W01'"
+        "repr": "'T01'"
       },
       "step": 20
     },
@@ -367,7 +367,7 @@
       "detail": "core",
       "frameId": "global",
       "stream": "stdout",
-      "text": "W01 undefined",
+      "text": "T01 undefined",
       "step": 22
     },
     {
@@ -382,6 +382,6 @@
   "meta": {
     "generator": "javascript-tracer/1",
     "truncated": false,
-    "stdout": "90 100\nW01 94.2 UNKNOWN null\nW01 undefined\n"
+    "stdout": "90 100\nT01 94.2 UNKNOWN null\nT01 undefined\n"
   }
 }

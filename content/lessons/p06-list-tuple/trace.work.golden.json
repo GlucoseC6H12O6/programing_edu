@@ -5,10 +5,10 @@
     "path": "work.py",
     "language": "python",
     "lines": [
-      "measurements = [10.1, 10.2]",
-      "measurements.append(10.4)",
-      "measurements[1] = 10.3",
-      "print(measurements)  # [10.1, 10.3, 10.4]"
+      "durations = [10.1, 10.2]",
+      "durations.append(10.4)",
+      "durations[1] = 10.3",
+      "print(durations)  # [10.1, 10.3, 10.4]"
     ]
   },
   "sources": [],
@@ -22,7 +22,7 @@
       "detail": "expression",
       "span": {
         "startCol": 0,
-        "endCol": 27
+        "endCol": 24
       }
     },
     {
@@ -55,7 +55,7 @@
       "line": 1,
       "frameId": "global",
       "detail": "core",
-      "name": "measurements",
+      "name": "durations",
       "value": {
         "kind": "ref",
         "id": "list@1"
@@ -65,7 +65,7 @@
       },
       "span": {
         "startCol": 0,
-        "endCol": 27
+        "endCol": 24
       }
     },
     {
@@ -76,7 +76,7 @@
       "detail": "expression",
       "span": {
         "startCol": 0,
-        "endCol": 25
+        "endCol": 22
       }
     },
     {
@@ -129,7 +129,7 @@
       "detail": "expression",
       "span": {
         "startCol": 0,
-        "endCol": 22
+        "endCol": 19
       }
     },
     {
@@ -188,7 +188,7 @@
       "detail": "expression",
       "span": {
         "startCol": 0,
-        "endCol": 19
+        "endCol": 16
       }
     },
     {

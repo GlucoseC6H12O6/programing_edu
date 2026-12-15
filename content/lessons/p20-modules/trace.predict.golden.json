@@ -18,6 +18,17 @@
         "print(\"config start\")",
         "LIMIT = 10"
       ]
+    },
+    {
+      "path": "task_utils.py",
+      "language": "python",
+      "lines": [
+        "# task_utils.py",
+        "DEFAULT_MINUTES = 30",
+        "",
+        "def is_short_task(minutes):",
+        "    return minutes <= DEFAULT_MINUTES"
+      ]
     }
   ],
   "initialFiles": {},

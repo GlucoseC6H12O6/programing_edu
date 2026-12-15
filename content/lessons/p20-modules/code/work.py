@@ -1,4 +1,5 @@
 # main.py
-import measurement_utils
+import task_utils
 
-value = measurement_utils.parse_value("10.2")
+short_enough = task_utils.is_short_task(25)
+print(short_enough)  # True

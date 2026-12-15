@@ -1,9 +1,9 @@
-const equipment = "EQ-01";
-let waferCount = 25;
+const calendar = "CAL-01";
+let taskCount = 25;
 let lastError = null;
 
-waferCount = waferCount - 1;
-lastError = "TILT";
+taskCount = taskCount - 1;
+lastError = "TIME_CONFLICT";
 
-console.log(equipment, waferCount, lastError);
-console.log(typeof equipment, typeof waferCount, typeof lastError);
+console.log(calendar, taskCount, lastError);
+console.log(typeof calendar, typeof taskCount, typeof lastError);

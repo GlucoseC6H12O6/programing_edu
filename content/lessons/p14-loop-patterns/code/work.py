@@ -1,9 +1,9 @@
-micrometers = [0.010, 0.012, -0.001]
-nanometers = []
+hours = [0.010, 0.012, -0.001]
+minutes = []
 
-for value in micrometers:
-    converted = value * 1000
+for value in hours:
+    converted = value * 60
     if converted >= 0:
-        nanometers.append(converted)
+        minutes.append(converted)
 
-print(nanometers)  # [10.0, 12.0]
+print(minutes)  # [0.6, 0.72]

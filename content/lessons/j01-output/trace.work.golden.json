@@ -5,9 +5,9 @@
     "path": "work.js",
     "language": "javascript",
     "lines": [
-      "console.log(\"Measurement check\");",
-      "console.log(\"Lot:\", \"L07\");",
-      "console.log(\"Equipment:\", \"EQ-02\");",
+      "console.log(\"Daily task check\");",
+      "console.log(\"Day:\", \"D07\");",
+      "console.log(\"Calendar:\", \"CAL-02\");",
       "console.log(\"Status:\", \"READY\");",
       ""
     ]
@@ -20,7 +20,7 @@
       "frameId": "global",
       "span": {
         "startCol": 0,
-        "endCol": 33
+        "endCol": 32
       },
       "step": 1
     },
@@ -30,7 +30,7 @@
       "detail": "core",
       "frameId": "global",
       "stream": "stdout",
-      "text": "Measurement check",
+      "text": "Daily task check",
       "step": 2
     },
     {
@@ -50,7 +50,7 @@
       "detail": "core",
       "frameId": "global",
       "stream": "stdout",
-      "text": "Lot: L07",
+      "text": "Day: D07",
       "step": 4
     },
     {
@@ -70,7 +70,7 @@
       "detail": "core",
       "frameId": "global",
       "stream": "stdout",
-      "text": "Equipment: EQ-02",
+      "text": "Calendar: CAL-02",
       "step": 6
     },
     {
@@ -105,6 +105,6 @@
   "meta": {
     "generator": "javascript-tracer/1",
     "truncated": false,
-    "stdout": "Measurement check\nLot: L07\nEquipment: EQ-02\nStatus: READY\n"
+    "stdout": "Daily task check\nDay: D07\nCalendar: CAL-02\nStatus: READY\n"
   }
 }

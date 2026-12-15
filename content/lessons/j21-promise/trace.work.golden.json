@@ -5,11 +5,11 @@
     "path": "work.js",
     "language": "javascript",
     "lines": [
-      "function fetchMeasurement(id, ms, value) {",
+      "function fetchTaskDuration(id, ms, value) {",
       "  return new Promise((resolve, reject) => {",
       "    setTimeout(() => {",
       "      if (value === null) {",
-      "        reject(new RangeError(`측정 실패: ${id}`));",
+      "        reject(new RangeError(`기록 실패: ${id}`));",
       "      } else {",
       "        resolve({ id, value });",
       "      }",
@@ -17,7 +17,7 @@
       "  });",
       "}",
       "",
-      "fetchMeasurement(\"W01\", 20, 94.2)",
+      "fetchTaskDuration(\"T01\", 20, 94.2)",
       "  .then((row) => {",
       "    console.log(\"도착:\", row.id, row.value);",
       "    return row.value > 100 ? \"HIGH\" : \"PASS\";",
@@ -29,7 +29,7 @@
       "    console.log(\"실패:\", error.name, error.message);",
       "  });",
       "",
-      "fetchMeasurement(\"W02\", 10, null)",
+      "fetchTaskDuration(\"T02\", 10, null)",
       "  .then((row) => {",
       "    console.log(\"도착:\", row.id);",
       "  })",
@@ -49,8 +49,8 @@
       "frameId": "global",
       "object": {
         "kind": "function",
-        "id": "fn:fetchMeasurement",
-        "name": "fetchMeasurement",
+        "id": "fn:fetchTaskDuration",
+        "name": "fetchTaskDuration",
         "params": [
           {
             "name": "id"
@@ -71,8 +71,8 @@
       "line": 1,
       "detail": "core",
       "frameId": "global",
-      "name": "fetchMeasurement",
-      "heapId": "fn:fetchMeasurement",
+      "name": "fetchTaskDuration",
+      "heapId": "fn:fetchTaskDuration",
       "params": [
         {
           "name": "id"
@@ -106,14 +106,14 @@
       "line": 13,
       "detail": "core",
       "frameId": "global",
-      "callee": "fetchMeasurement",
-      "substituted": "fetchMeasurement('W01', 20, 94.2)",
+      "callee": "fetchTaskDuration",
+      "substituted": "fetchTaskDuration('T01', 20, 94.2)",
       "args": [
         {
           "value": {
             "kind": "primitive",
             "type": "str",
-            "repr": "'W01'"
+            "repr": "'T01'"
           }
         },
         {
@@ -131,10 +131,10 @@
           }
         }
       ],
-      "targetFrameId": "fetchMeasurement#1",
+      "targetFrameId": "fetchTaskDuration#1",
       "span": {
         "startCol": 0,
-        "endCol": 33
+        "endCol": 34
       },
       "step": 4
     },
@@ -142,8 +142,8 @@
       "type": "FUNCTION_ENTER",
       "line": 1,
       "detail": "expression",
-      "frameId": "fetchMeasurement#1",
-      "name": "fetchMeasurement",
+      "frameId": "fetchTaskDuration#1",
+      "name": "fetchTaskDuration",
       "callNumber": 1,
       "parentFrameId": "global",
       "returnLine": 13,
@@ -153,12 +153,12 @@
       "type": "PARAMETER_BIND",
       "line": 1,
       "detail": "expression",
-      "frameId": "fetchMeasurement#1",
+      "frameId": "fetchTaskDuration#1",
       "name": "id",
       "value": {
         "kind": "primitive",
         "type": "str",
-        "repr": "'W01'"
+        "repr": "'T01'"
       },
       "step": 6
     },
@@ -166,7 +166,7 @@
       "type": "PARAMETER_BIND",
       "line": 1,
       "detail": "expression",
-      "frameId": "fetchMeasurement#1",
+      "frameId": "fetchTaskDuration#1",
       "name": "ms",
       "value": {
         "kind": "primitive",
@@ -179,7 +179,7 @@
       "type": "PARAMETER_BIND",
       "line": 1,
       "detail": "core",
-      "frameId": "fetchMeasurement#1",
+      "frameId": "fetchTaskDuration#1",
       "name": "value",
       "value": {
         "kind": "primitive",
@@ -192,7 +192,7 @@
       "type": "LINE_ENTER",
       "line": 2,
       "detail": "expression",
-      "frameId": "fetchMeasurement#1",
+      "frameId": "fetchTaskDuration#1",
       "span": {
         "startCol": 2,
         "endCol": 5
@@ -203,7 +203,7 @@
       "type": "FUNCTION_CALL",
       "line": 2,
       "detail": "core",
-      "frameId": "fetchMeasurement#1",
+      "frameId": "fetchTaskDuration#1",
       "callee": "콜백",
       "substituted": "콜백(<fn:anonymous>, <fn:anonymous>)",
       "args": [
@@ -234,7 +234,7 @@
       "frameId": "콜백#1",
       "name": "콜백",
       "callNumber": 1,
-      "parentFrameId": "fetchMeasurement#1",
+      "parentFrameId": "fetchTaskDuration#1",
       "returnLine": 2,
       "step": 11
     },
@@ -290,7 +290,7 @@
       "type": "FRAME_POP",
       "line": 2,
       "detail": "expression",
-      "frameId": "fetchMeasurement#1",
+      "frameId": "fetchTaskDuration#1",
       "poppedFrameId": "콜백#1",
       "step": 16
     },
@@ -298,7 +298,7 @@
       "type": "TASK_CREATE",
       "line": 2,
       "detail": "core",
-      "frameId": "fetchMeasurement#1",
+      "frameId": "fetchTaskDuration#1",
       "taskId": "task1",
       "label": "new Promise",
       "step": 17
@@ -307,7 +307,7 @@
       "type": "PROMISE_STATE",
       "line": 2,
       "detail": "expression",
-      "frameId": "fetchMeasurement#1",
+      "frameId": "fetchTaskDuration#1",
       "taskId": "task1",
       "state": "pending",
       "step": 18
@@ -316,7 +316,7 @@
       "type": "HEAP_ALLOC",
       "line": 2,
       "detail": "expression",
-      "frameId": "fetchMeasurement#1",
+      "frameId": "fetchTaskDuration#1",
       "object": {
         "kind": "mapping",
         "id": "Promise@1",
@@ -339,7 +339,7 @@
       "type": "FUNCTION_RETURN",
       "line": 2,
       "detail": "expression",
-      "frameId": "fetchMeasurement#1",
+      "frameId": "fetchTaskDuration#1",
       "value": {
         "kind": "ref",
         "id": "Promise@1"
@@ -352,7 +352,7 @@
       "line": 13,
       "detail": "expression",
       "frameId": "global",
-      "poppedFrameId": "fetchMeasurement#1",
+      "poppedFrameId": "fetchTaskDuration#1",
       "step": 21
     },
     {
@@ -371,14 +371,14 @@
       "line": 25,
       "detail": "core",
       "frameId": "global",
-      "callee": "fetchMeasurement",
-      "substituted": "fetchMeasurement('W02', 10, null)",
+      "callee": "fetchTaskDuration",
+      "substituted": "fetchTaskDuration('T02', 10, null)",
       "args": [
         {
           "value": {
             "kind": "primitive",
             "type": "str",
-            "repr": "'W02'"
+            "repr": "'T02'"
           }
         },
         {
@@ -396,10 +396,10 @@
           }
         }
       ],
-      "targetFrameId": "fetchMeasurement#2",
+      "targetFrameId": "fetchTaskDuration#2",
       "span": {
         "startCol": 0,
-        "endCol": 33
+        "endCol": 34
       },
       "step": 23
     },
@@ -407,8 +407,8 @@
       "type": "FUNCTION_ENTER",
       "line": 1,
       "detail": "expression",
-      "frameId": "fetchMeasurement#2",
-      "name": "fetchMeasurement",
+      "frameId": "fetchTaskDuration#2",
+      "name": "fetchTaskDuration",
       "callNumber": 2,
       "parentFrameId": "global",
       "returnLine": 25,
@@ -418,12 +418,12 @@
       "type": "PARAMETER_BIND",
       "line": 1,
       "detail": "expression",
-      "frameId": "fetchMeasurement#2",
+      "frameId": "fetchTaskDuration#2",
       "name": "id",
       "value": {
         "kind": "primitive",
         "type": "str",
-        "repr": "'W02'"
+        "repr": "'T02'"
       },
       "step": 25
     },
@@ -431,7 +431,7 @@
       "type": "PARAMETER_BIND",
       "line": 1,
       "detail": "expression",
-      "frameId": "fetchMeasurement#2",
+      "frameId": "fetchTaskDuration#2",
       "name": "ms",
       "value": {
         "kind": "primitive",
@@ -444,7 +444,7 @@
       "type": "PARAMETER_BIND",
       "line": 1,
       "detail": "core",
-      "frameId": "fetchMeasurement#2",
+      "frameId": "fetchTaskDuration#2",
       "name": "value",
       "value": {
         "kind": "primitive",
@@ -457,7 +457,7 @@
       "type": "LINE_ENTER",
       "line": 2,
       "detail": "expression",
-      "frameId": "fetchMeasurement#2",
+      "frameId": "fetchTaskDuration#2",
       "span": {
         "startCol": 2,
         "endCol": 5
@@ -468,7 +468,7 @@
       "type": "FUNCTION_CALL",
       "line": 2,
       "detail": "core",
-      "frameId": "fetchMeasurement#2",
+      "frameId": "fetchTaskDuration#2",
       "callee": "콜백",
       "substituted": "콜백(<fn:anonymous>, <fn:anonymous>)",
       "args": [
@@ -499,7 +499,7 @@
       "frameId": "콜백#2",
       "name": "콜백",
       "callNumber": 2,
-      "parentFrameId": "fetchMeasurement#2",
+      "parentFrameId": "fetchTaskDuration#2",
       "returnLine": 2,
       "step": 30
     },
@@ -555,7 +555,7 @@
       "type": "FRAME_POP",
       "line": 2,
       "detail": "expression",
-      "frameId": "fetchMeasurement#2",
+      "frameId": "fetchTaskDuration#2",
       "poppedFrameId": "콜백#2",
       "step": 35
     },
@@ -563,7 +563,7 @@
       "type": "TASK_CREATE",
       "line": 2,
       "detail": "core",
-      "frameId": "fetchMeasurement#2",
+      "frameId": "fetchTaskDuration#2",
       "taskId": "task2",
       "label": "new Promise",
       "step": 36
@@ -572,7 +572,7 @@
       "type": "PROMISE_STATE",
       "line": 2,
       "detail": "expression",
-      "frameId": "fetchMeasurement#2",
+      "frameId": "fetchTaskDuration#2",
       "taskId": "task2",
       "state": "pending",
       "step": 37
@@ -581,7 +581,7 @@
       "type": "HEAP_ALLOC",
       "line": 2,
       "detail": "expression",
-      "frameId": "fetchMeasurement#2",
+      "frameId": "fetchTaskDuration#2",
       "object": {
         "kind": "mapping",
         "id": "Promise@2",
@@ -604,7 +604,7 @@
       "type": "FUNCTION_RETURN",
       "line": 2,
       "detail": "expression",
-      "frameId": "fetchMeasurement#2",
+      "frameId": "fetchTaskDuration#2",
       "value": {
         "kind": "ref",
         "id": "Promise@2"
@@ -617,7 +617,7 @@
       "line": 25,
       "detail": "expression",
       "frameId": "global",
-      "poppedFrameId": "fetchMeasurement#2",
+      "poppedFrameId": "fetchTaskDuration#2",
       "step": 40
     },
     {
@@ -866,7 +866,7 @@
       "value": {
         "kind": "primitive",
         "type": "str",
-        "repr": "'측정 실패: W02'"
+        "repr": "'기록 실패: T02'"
       },
       "step": 59
     },
@@ -876,7 +876,7 @@
       "detail": "core",
       "frameId": "catch 콜백#1",
       "stream": "stdout",
-      "text": "실패: RangeError 측정 실패: W02",
+      "text": "실패: RangeError 기록 실패: T02",
       "step": 60
     },
     {
@@ -975,7 +975,7 @@
             "value": {
               "kind": "primitive",
               "type": "str",
-              "repr": "'W01'"
+              "repr": "'T01'"
             }
           },
           {
@@ -1068,7 +1068,7 @@
       "detail": "core",
       "frameId": "global",
       "callee": "then 콜백",
-      "substituted": "then 콜백({id: 'W01', value: 94.2})",
+      "substituted": "then 콜백({id: 'T01', value: 94.2})",
       "args": [
         {
           "value": {
@@ -1128,7 +1128,7 @@
       "value": {
         "kind": "primitive",
         "type": "str",
-        "repr": "'W01'"
+        "repr": "'T01'"
       },
       "step": 78
     },
@@ -1152,7 +1152,7 @@
       "detail": "core",
       "frameId": "then 콜백#1",
       "stream": "stdout",
-      "text": "도착: W01 94.2",
+      "text": "도착: T01 94.2",
       "step": 80
     },
     {
@@ -1319,6 +1319,6 @@
   "meta": {
     "generator": "javascript-tracer/1",
     "truncated": false,
-    "stdout": "요청 두 건을 보냈습니다\n실패: RangeError 측정 실패: W02\n도착: W01 94.2\n판정: PASS\n"
+    "stdout": "요청 두 건을 보냈습니다\n실패: RangeError 기록 실패: T02\n도착: T01 94.2\n판정: PASS\n"
   }
 }

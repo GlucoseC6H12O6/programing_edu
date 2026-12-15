@@ -18,7 +18,7 @@ Python 코드를 처음 보면 완성된 문장처럼 한꺼번에 이해하려 
 - 함수를 호출하면 값이 어느 작업 공간으로 이동하고, `return` 뒤에는 어디로 돌아오는가?
 - 컬렉션과 파일은 실행 전후에 어떻게 달라졌는가?
 
-예제는 현대 Python 3 문법을 사용한다. 제조·반도체 엔지니어에게 익숙할 수 있는 가상의 Lot, Wafer, Equipment, measurement를 사용하지만 특정 회사의 실제 데이터나 시스템은 전혀 가정하지 않는다.
+예제는 현대 Python 3 문법을 사용한다. 이 과정은 특정 직업이나 산업을 대상으로 하지 않으며, 프로그래밍을 처음 배우는 누구나 따라올 수 있도록 구성한다. 일상 데이터와 가상의 업무 데이터를 함께 다루지만, 업무 예제도 특정 산업의 사전 지식을 요구하지 않는다.
 
 ## 권장 사용법: 예측 → Step → 관찰 → 수정 → 재실행
 
@@ -90,7 +90,7 @@ Python 코드를 처음 보면 완성된 문장처럼 한꺼번에 이해하려 
 | 모델링 | P21 Class와 객체 | 같은 구조와 동작을 가진 여러 대상을 어떻게 표현하는가? |
 | 데이터 | P22 CSV와 JSON | 외부 텍스트가 Python 값으로 바뀌는 경계는 어디인가? |
 | 확장 | P23 함수형 도구와 Generator | 지연 평가와 짧은 함수형 도구는 언제 유용한가? |
-| 종합 | P24 Measurement 요약기 | 입력부터 정제·판정·집계·보고까지 어떻게 연결하는가? |
+| 종합 | P24 데이터 요약기 | 입력부터 정제·판정·집계·보고까지 어떻게 연결하는가? |
 
 ## 문서 목차
 
@@ -98,7 +98,7 @@ Python 코드를 처음 보면 완성된 문장처럼 한꺼번에 이해하려 
 - **2부 — 실행 흐름**: P08 조건문 · P09 for, range, 기본 반복 · P10 while, break, continue · P11 중첩 반복문
 - **3부 — 함수와 데이터 처리**: P12 함수, 매개변수, 반환값 · P13 Scope와 이름 탐색 · P14 변환, 필터, 집계 · P15 Comprehension · P16 enumerate, zip, Unpacking · P17 정렬, key, lambda
 - **4부 — 프로그램 경계와 구조**: P18 파일 읽기와 쓰기 · P19 예외 처리 · P20 Module과 Import · P21 Class와 객체 기초 · P22 CSV와 JSON 데이터 · P23 함수형 도구와 Generator 맛보기
-- **5부 — 종합**: P24 가상 Measurement 요약기 종합 실습 · P01~P24 개념 연결 지도 · 이 과정을 끝내면 할 수 있는 것 · JavaScript로 넘어갈 때 재사용되는 개념
+- **5부 — 종합**: P24 가상 데이터 요약기 종합 실습 · P01~P24 개념 연결 지도 · 이 과정을 끝내면 할 수 있는 것 · JavaScript로 넘어갈 때 재사용되는 개념
 
 ---
 
@@ -110,7 +110,7 @@ Python 코드를 처음 보면 완성된 문장처럼 한꺼번에 이해하려 
 
 ## 2. 왜 필요한가 / 현실 상황
 
-프로그램은 머릿속 생각을 보여주지 않는다. 계산이 맞는지, 현재 어떤 Lot을 처리하는지, 어느 단계까지 왔는지 확인하려면 관찰할 통로가 필요하다. 입문 단계에서 가장 단순한 통로가 `print()`다.
+프로그램은 머릿속 생각을 보여주지 않는다. 계산이 맞는지, 현재 어느 날짜를 처리하는지, 어느 단계까지 왔는지 확인하려면 관찰할 통로가 필요하다. 입문 단계에서 가장 단순한 통로가 `print()`다.
 
 주석은 반대로 Python이 실행하지 않는 메모다. 코드가 “무엇을 하는지”를 그대로 번역하기보다, 그 판단의 이유나 단위처럼 코드만으로 놓치기 쉬운 정보를 남긴다.
 
@@ -147,7 +147,7 @@ Python 코드를 처음 보면 완성된 문장처럼 한꺼번에 이해하려 
 
 ```python
 print("Hello, Python!")
-print("Lot", "L01")
+print("날짜", "D01")
 print("count =", 3)
 ```
 
@@ -155,35 +155,52 @@ print("count =", 3)
 
 ```text
 Hello, Python!
-Lot L01
+날짜 D01
 count = 3
 ```
 
 출력 사이 문자를 바꾸려면 `sep`, 줄 끝을 바꾸려면 `end`라는 이름 붙은 인수를 사용한다.
 
 ```python
-print("L01", "W03", sep=" / ")
+print("D01", "T03", sep=" / ")
 print("RUN", end=" -> ")
 print("DONE")
 ```
 
 ```text
-L01 / W03
+D01 / T03
 RUN -> DONE
 ```
 
 주석은 `#`부터 그 줄 끝까지다.
 
 ```python
-# 측정값의 단위는 가상의 nm라고 가정한다.
+# 시간을 분 단위로 기록한다고 가정한다.
 print(12.5)  # 확인용 출력
 ```
 
 문자열 안의 `#`는 주석 시작이 아니다.
 
 ```python
-print("Wafer #3")  # 문자열의 일부인 #은 출력된다.
+print("Task #3")  # 문자열의 일부인 #은 출력된다.
 ```
+
+### 잠깐 실험 — 직접 바꾸고 실행하기
+
+**목표 — 출력과 여러 값 확인.** 출력에 Day와 task의 예상 분을 함께 표시한다. 버튼을 눌러 코드를 불러온 뒤 print에 sep=" / "를 추가해 구분자를 바꾸고 실행 결과를 비교한다.
+
+```python-try
+day_id = "D01"
+task_id = "T01"
+minutes = 25
+print(day_id, task_id, minutes)
+```
+
+<details><summary>힌트와 예시 확인</summary>
+
+기본 출력은 D01 T01 25다. print(day_id, task_id, minutes, sep=" / ")로 바꾸면 D01 / T01 / 25가 된다.
+
+</details>
 
 ## 7. 컴퓨터처럼 코드 읽기
 
@@ -192,13 +209,13 @@ print("Wafer #3")  # 문자열의 일부인 #은 출력된다.
 ```python
 print("LOAD")
 # data check
-print("Lot", "L02")
+print("날짜", "D02")
 print("DONE")
 ```
 
 1. `print("LOAD")`를 만난다. 문자열 값 `"LOAD"`를 준비하고 `print`를 호출한다. 출력에 `LOAD`가 추가된다.
 2. 주석 줄은 실행할 문장이 아니므로 건너간다. “건너간다”는 런타임 사건조차 만들지 않는다는 뜻에 가깝다.
-3. `"Lot"`과 `"L02"`를 왼쪽에서 오른쪽으로 인수로 준비하고 `print`를 호출한다. 두 값 사이에는 기본 공백이 들어간다.
+3. `"날짜"`와 `"D02"`를 왼쪽에서 오른쪽으로 인수로 준비하고 `print`를 호출한다. 두 값 사이에는 기본 공백이 들어간다.
 4. 마지막 `print`를 호출한다.
 5. 파일 끝에 도달하면 프로그램이 끝난다.
 
@@ -303,32 +320,39 @@ print("A")  # print("B")
 
 `#` 뒤의 두 번째 호출은 전부 주석이다. 실행하려면 다음 줄로 옮긴다.
 
-## 13. 업무형/엔지니어형 예제
+## 13. 개념 적용 예제
 
 ```python
-print("Measurement check")
-print("Lot", "L07", sep=": ")
-print("Equipment", "EQ-02", sep=": ")
+print("Daily plan")
+print("Day", "D02", sep=": ")
+print("Task", "T03", sep=": ")
 print("Status", "READY", sep=": ")
 ```
 
 출력:
 
 ```text
-Measurement check
-Lot: L07
-Equipment: EQ-02
+Daily plan
+Day: D02
+Task: T03
 Status: READY
 ```
 
 이 예제는 값을 아직 변수로 저장하지 않았다. 고정 문자열을 차례로 출력했을 뿐이다.
 
-## 14. 직접 해보기
-
-아래 코드에서 `sep`와 `end`만 수정해 정확히 `L03-W02:PASS` 한 줄이 출력되게 하라.
+### 일상 데이터 예제
 
 ```python
-print("L03", "W02", sep="?")
+print("오늘 할 일")
+# print("이 줄은 주석이라 출력되지 않아요")
+```
+
+## 14. 직접 해보기
+
+아래 코드에서 `sep`와 `end`만 수정해 정확히 `D03-T02:PASS` 한 줄이 출력되게 하라.
+
+```python
+print("D03", "T02", sep="?")
 print("PASS")
 ```
 
@@ -356,7 +380,7 @@ print("END")
 직접 해보기 정답 예:
 
 ```python
-print("L03", "W02", sep="-", end=":")
+print("D03", "T02", sep="-", end=":")
 print("PASS")
 ```
 
@@ -381,12 +405,12 @@ P02에서는 고정된 값을 바로 출력하는 데서 나아가, 값을 **이
 
 ## 2. 왜 필요한가 / 현실 상황
 
-같은 Lot ID나 측정값을 여러 계산과 출력에서 반복해 사용하려면 값을 다시 찾을 이름이 필요하다. 값이 바뀔 때 코드 곳곳의 숫자를 직접 수정하는 대신 이름이 가리키는 값을 바꾸면 된다.
+같은 날짜 ID나 소요 시간을 여러 계산과 출력에서 반복해 사용하려면 값을 다시 찾을 이름이 필요하다. 값이 바뀔 때 코드 곳곳의 숫자를 직접 수정하는 대신 이름이 가리키는 값을 바꾸면 된다.
 
 ```python
-lot_id = "L01"
-measurement = 12.5
-print(lot_id, measurement)
+day_id = "D01"
+duration = 12.5
+print(day_id, duration)
 ```
 
 ## 3. 학습 목표
@@ -410,19 +434,19 @@ print(lot_id, measurement)
 Python 변수는 “값이 들어 있는 고정 상자”보다 **객체에 붙인 이름표**로 생각하는 편이 정확하다.
 
 ```text
-measurement ─────→ 12.5 (float 객체)
+duration ─────→ 12.5 (float 객체)
 ```
 
 재할당하면 이름표의 연결이 바뀐다.
 
 ```python
-measurement = 12.5
-measurement = 13.1
+duration = 12.5
+duration = 13.1
 ```
 
 ```text
-Before: measurement ─→ 12.5
-After:  measurement ─→ 13.1
+Before: duration ─→ 12.5
+After:  duration ─→ 13.1
 ```
 
 이 그림은 입문용 모델이다. 실제 메모리 주소나 객체 수명 규칙을 모두 보여주지는 않지만, P06의 alias를 이해하기에 충분히 정확하다.
@@ -454,9 +478,9 @@ x = x + 1
 기본 타입의 예:
 
 ```python
-wafer_count = 25          # int: 정수
+task_count = 25          # int: 정수
 temperature = 23.5       # float: 실수
-equipment_id = "EQ-01"   # str: 문자열
+task_id = "T01"         # str: 문자열
 is_ready = True           # bool: 참/거짓
 last_error = None         # NoneType의 유일한 값 None
 ```
@@ -464,7 +488,7 @@ last_error = None         # NoneType의 유일한 값 None
 타입은 `type()`으로 확인할 수 있다.
 
 ```python
-print(type(wafer_count))   # <class 'int'>
+print(type(task_count))   # <class 'int'>
 print(type(temperature))   # <class 'float'>
 ```
 
@@ -480,10 +504,27 @@ value = "N/A"
 `None`은 빈 문자열 `""`, 숫자 `0`, 문자열 `"None"`과 다르다.
 
 ```python
-measurement = None
-print(measurement)        # None
-print(type(measurement))  # <class 'NoneType'>
+duration = None
+print(duration)        # None
+print(type(duration))  # <class 'NoneType'>
 ```
+
+### 잠깐 실험 — 직접 바꾸고 실행하기
+
+**목표 — 이름과 값 바꾸기.** 작업에 쓸 분을 변수에 저장해 출력한다. 버튼으로 불러온 뒤 minutes 값을 30으로 바꾸어 실행하고, 어떤 이름의 값이 달라졌는지 확인한다.
+
+```python-try
+day_id = "D01"
+task_id = "T02"
+minutes = 20
+print(day_id, task_id, minutes)
+```
+
+<details><summary>힌트와 예시 확인</summary>
+
+minutes = 30으로 수정하면 출력의 마지막 값이 30으로 바뀐다. day_id와 task_id는 그대로다.
+
+</details>
 
 ## 7. 컴퓨터처럼 코드 읽기
 
@@ -615,26 +656,35 @@ print(value == 0)       # False
 
 값이 `None`인지 검사할 때는 관례상 `value is None`을 사용한다.
 
-## 13. 업무형/엔지니어형 예제
+## 13. 개념 적용 예제
 
-### 예제 A — 측정값 보정
+### 예제 A — 시간 기록 조정
 
 ```python
 raw_value = 10.2
 offset = 0.3
-corrected_value = raw_value + offset
-print(corrected_value)  # 10.5
+corrected_duration = raw_value + offset
+print(corrected_duration)  # 10.5
 ```
 
 ### 예제 B — 아직 결과가 없음
 
 ```python
-lot_id = "L12"
+day_id = "D12"
 review_result = None
-print(lot_id, review_result)  # L12 None
+print(day_id, review_result)  # D12 None
 ```
 
 `None`은 “검사에 실패했다”까지 뜻하지 않는다. 단지 지금 이 변수에 결과 값이 없다는 명시적 표현이다. 실패, 미실행, 누락 가운데 무엇인지는 프로그램 규칙으로 따로 정해야 한다.
+
+### 일상 데이터 예제
+
+```python
+lunch = "김밥"
+price = 4500
+is_takeout = True
+print(lunch, price, is_takeout)
+```
 
 ## 14. 직접 해보기
 
@@ -700,7 +750,7 @@ P03에서는 이름에 연결된 숫자들을 이용해 표현식을 만들고, 
 
 ## 2. 왜 필요한가 / 현실 상황
 
-측정값 보정, 평균, 수율, 인덱스 변환에는 숫자 계산이 필요하다. 중요한 것은 연산자 목록을 외우는 데 그치지 않고, Python이 표현식의 어느 부분을 먼저 평가하는지 읽는 것이다.
+시간 기록 조정, 평균, 완료율, 인덱스 변환에는 숫자 계산이 필요하다. 중요한 것은 연산자 목록을 외우는 데 그치지 않고, Python이 표현식의 어느 부분을 먼저 평가하는지 읽는 것이다.
 
 ## 3. 학습 목표
 
@@ -785,18 +835,35 @@ print(0.1 + 0.2)  # 0.30000000000000004
 
 이는 Python의 계산 실수가 아니라 컴퓨터의 일반적인 부동소수점 표현 특성이다. 금액이나 매우 엄격한 정밀도가 필요할 때는 나중에 `decimal.Decimal` 같은 도구를 검토한다.
 
+### 잠깐 실험 — 직접 바꾸고 실행하기
+
+**목표 — 분 단위 합계 계산하기.** 두 작업 시간을 더해 하루의 합계를 계산한다. 버튼을 눌러 불러온 뒤 두 번째 작업 시간을 35로 바꾸고 실행하여 합계 변화를 확인한다.
+
+```python-try
+task1_minutes = 20
+task2_minutes = 25
+total_minutes = task1_minutes + task2_minutes
+print(total_minutes)
+```
+
+<details><summary>힌트와 예시 확인</summary>
+
+처음 합계는 45다. 두 번째 값을 35로 바꾸면 55가 출력된다.
+
+</details>
+
 ## 7. 컴퓨터처럼 코드 읽기
 
 ```python
-wafer_count = 25
+task_count = 25
 excluded = 3
-usable = wafer_count - excluded
-ratio = usable / wafer_count * 100
+usable = task_count - excluded
+ratio = usable / task_count * 100
 ```
 
-1. `wafer_count`를 `25`와 연결한다.
+1. `task_count`를 `25`와 연결한다.
 2. `excluded`를 `3`과 연결한다.
-3. `wafer_count`에서 `25`, `excluded`에서 `3`을 읽고 `25 - 3 → 22`를 계산한다. `usable`과 `22`를 연결한다.
+3. `task_count`에서 `25`, `excluded`에서 `3`을 읽고 `25 - 3 → 22`를 계산한다. `usable`과 `22`를 연결한다.
 4. `/`와 `*`는 같은 우선순위이므로 왼쪽부터 읽는다. `22 / 25 → 0.88`, 이어 `0.88 * 100 → 88.0`을 계산한다.
 5. `ratio`와 `88.0`을 연결한다.
 
@@ -898,7 +965,7 @@ value = 0.1 + 0.2
 print(round(value, 1))  # 0.3
 ```
 
-## 13. 업무형/엔지니어형 예제
+## 13. 개념 적용 예제
 
 ### 예제 A — 평균
 
@@ -910,7 +977,7 @@ average = (m1 + m2 + m3) / 3
 print(average)  # 10.4
 ```
 
-### 예제 B — Wafer 행과 열
+### 예제 B — Task 행과 열
 
 ```python
 position = 17
@@ -921,6 +988,15 @@ print(row, column)  # 3 2
 ```
 
 0부터 세는 위치 17은 한 행에 5개일 때 3행 2열이다.
+
+### 일상 데이터 예제
+
+```python
+apples = 3
+price_per_apple = 800
+total = apples * price_per_apple
+print(total)  # 2400
+```
 
 ## 14. 직접 해보기
 
@@ -972,7 +1048,7 @@ P04에서는 숫자 계산 결과와 설명 텍스트를 한 문장으로 조합
 
 ## 2. 왜 필요한가 / 현실 상황
 
-Lot ID, 장비 이름, 판정 상태는 숫자만으로 표현할 수 없다. 계산 결과도 `10.5`만 출력하면 그것이 평균인지 최대값인지 알기 어렵다. 문자열과 포매팅은 값을 사람에게 의미 있는 보고 문장으로 바꾼다.
+Day ID, 일정 이름, 판정 상태는 숫자만으로 표현할 수 없다. 계산 결과도 `10.5`만 출력하면 그것이 평균인지 최대값인지 알기 어렵다. 문자열과 포매팅은 값을 사람에게 의미 있는 보고 문장으로 바꾼다.
 
 ## 3. 학습 목표
 
@@ -995,9 +1071,9 @@ Lot ID, 장비 이름, 판정 상태는 숫자만으로 표현할 수 없다. �
 문자열은 번호가 붙은 문자 카드의 **불변 열**로 생각할 수 있다.
 
 ```text
-문자열: "L01-A"
+문자열: "D01-A"
 인덱스:   0 1 2 3 4
-문자:     L 0 1 - A
+문자:     D 0 1 - A
 음수:    -5-4-3-2-1
 ```
 
@@ -1008,16 +1084,16 @@ Lot ID, 장비 이름, 판정 상태는 숫자만으로 표현할 수 없다. �
 작은따옴표와 큰따옴표는 모두 문자열을 만든다.
 
 ```python
-lot_id = "L01"
+day_id = "D01"
 status = 'PASS'
 ```
 
 문자열 연결과 반복:
 
 ```python
-label = lot_id + ":" + status
+label = day_id + ":" + status
 line = "-" * 10
-print(label)  # L01:PASS
+print(label)  # D01:PASS
 print(line)   # ----------
 ```
 
@@ -1032,12 +1108,12 @@ text = "count=" + str(count)
 주요 읽기 연산:
 
 ```python
-equipment = "EQ-120"
-print(len(equipment))     # 6
-print(equipment[0])       # E
-print(equipment[-1])      # 0
-print(equipment[0:2])     # EQ
-print(equipment[3:])      # 120
+task_id = "T120"
+print(len(task_id))      # 4
+print(task_id[0])        # T
+print(task_id[-1])       # 0
+print(task_id[0:1])      # T
+print(task_id[1:])       # 120
 ```
 
 슬라이스의 stop도 포함하지 않는다. 범위를 벗어난 단일 인덱스는 `IndexError`지만, 슬라이스는 가능한 범위까지만 안전하게 잘라 준다.
@@ -1056,13 +1132,13 @@ print(status)  # Pass
 f-string은 가장 자주 쓰는 포매팅 방법이다.
 
 ```python
-lot_id = "L03"
+day_id = "D03"
 average = 10.456
-message = f"{lot_id} average = {average:.2f}"
-print(message)  # L03 average = 10.46
+message = f"{day_id} average = {average:.2f}"
+print(message)  # D03 average = 10.46
 ```
 
-`{lot_id}`와 `{average:.2f}`에서 표현식이 평가된다. `.2f`는 실수를 소수점 둘째 자리까지 고정 표기한다.
+`{day_id}`와 `{average:.2f}`에서 표현식이 평가된다. `.2f`는 실수를 소수점 둘째 자리까지 고정 표기한다.
 
 ```python
 count = 7
@@ -1078,19 +1154,36 @@ print("line1\nline2")
 print("status: \"PASS\"")
 ```
 
+### 잠깐 실험 — 직접 바꾸고 실행하기
+
+**목표 — 작업 안내 문장 만들기.** 작업 ID와 시간을 한 문장으로 출력한다. 버튼으로 코드를 불러온 뒤 `걸렸어요.`를 `예상돼요.`로 바꾸어 실행 결과를 확인한다.
+
+```python-try
+task_id = "T03"
+minutes = 15
+message = f"{task_id} 작업은 {minutes}분 걸렸어요."
+print(message)
+```
+
+<details><summary>힌트와 예시 확인</summary>
+
+처음에는 T03 작업은 15분 걸렸어요.가 출력된다. f-string의 문구를 바꾸면 변수 값은 그대로 두고 안내만 바꿀 수 있다.
+
+</details>
+
 ## 7. 컴퓨터처럼 코드 읽기
 
 ```python
-lot = "L05"
+day = "D05"
 passed = 22
 total = 25
-report = f"{lot}: {passed}/{total} ({passed / total:.1%})"
+report = f"{day}: {passed}/{total} ({passed / total:.1%})"
 ```
 
 마지막 줄을 읽는 순서:
 
 1. f-string의 일반 텍스트 조각을 준비한다.
-2. `{lot}`에서 현재 값 `"L05"`를 읽어 문자열 표현으로 넣는다.
+2. `{day}`에서 현재 값 `"D05"`를 읽어 문자열 표현으로 넣는다.
 3. `{passed}`와 `{total}`을 각각 읽어 넣는다.
 4. `{passed / total:.1%}` 안에서 먼저 `22 / 25 → 0.88`을 계산한다.
 5. `.1%`가 `0.88`을 백분율 한 자리 `88.0%`로 표시한다.
@@ -1099,7 +1192,7 @@ report = f"{lot}: {passed}/{total} ({passed / total:.1%})"
 ## 8. 실행 전 예측 문제
 
 ```python
-code = "WAFER"
+code = "TASK"
 number = 7
 label = f"{code[0:2]}-{number:02d}"
 print(label)
@@ -1112,18 +1205,18 @@ print(label)
 **Before**
 
 ```text
-code = "WAFER"
+code = "TASK"
 number = 7
 label은 아직 없음
 ```
 
 **Step 1 — `code[0:2]`**
 
-인덱스 0과 1의 문자 `W`, `A`를 읽는다. stop 2의 문자는 포함하지 않는다.
+인덱스 0과 1의 문자 `T`, `A`를 읽는다. stop 2의 문자는 포함하지 않는다.
 
 ```text
-임시 값: "WA"
-원본 code: "WAFER" (변화 없음)
+임시 값: "TA"
+원본 code: "TASK" (변화 없음)
 ```
 
 **Step 2 — `number:02d`**
@@ -1133,15 +1226,15 @@ label은 아직 없음
 **Step 3 — f-string 조립과 할당**
 
 ```text
-"WA" + "-" + "07" → "WA-07"
-label ─→ "WA-07"
+"TA" + "-" + "07" → "TA-07"
+label ─→ "TA-07"
 ```
 
 **After**
 
 ```text
-Output: WA-07
-Memory: code="WAFER", number=7, label="WA-07"
+Output: TA-07
+Memory: code="TASK", number=7, label="TA-07"
 ```
 
 ## 10. Visual Script
@@ -1194,57 +1287,65 @@ status = status.upper()
 print(f"{{value}} = {3}")  # {value} = 3
 ```
 
-## 13. 업무형/엔지니어형 예제
+## 13. 개념 적용 예제
 
-### 예제 A — 측정 보고 한 줄
+### 예제 A — 시간 요약 보고 한 줄
 
 ```python
-lot = "L08"
-wafer = 3
-measurement = 9.876
-print(f"{lot} W{wafer:02d}: {measurement:.2f} nm")
+day = "D08"
+task = 3
+duration = 9.876
+print(f"{day} T{task:02d}: {duration:.2f} min")
 ```
 
 ```text
-L08 W03: 9.88 nm
+D08 T03: 9.88 min
 ```
 
 ### 예제 B — ID 분리
 
 ```python
-sample_id = "L12-W05"
-lot_part = sample_id[0:3]
-wafer_part = sample_id[4:]
-print(lot_part, wafer_part)  # L12 W05
+sample_id = "D12-T05"
+day_part = sample_id[0:3]
+task_part = sample_id[4:]
+print(day_part, task_part)  # D12 T05
 ```
 
 고정 위치 파싱은 형식이 항상 같을 때만 안전하다. 실제 입력 형식이 다양하면 P22에서 구조화된 데이터를 사용한다.
 
+### 일상 데이터 예제
+
+```python
+book = "파이썬 첫걸음"
+pages = 240
+print(f"{book}: {pages}쪽")
+```
+
 ## 14. 직접 해보기
 
-`equipment="EQ-7"`, `value=12.3456`, `passed=True`를 사용해 다음 한 줄을 f-string으로 출력하라.
+`task_id="T07"`, `value=12.3456`, `passed=True`를 사용해 다음 한 줄을 f-string으로 출력하라.
 
 ```text
-EQ-7 | value=12.35 | passed=True
+T07 | value=12.35 | passed=True
 ```
 
 ## 15. 확인 문제
 
 1. **Concept**: 문자열이 불변이라는 말은 무엇인가?
 2. **Trace**: `text="ABCDE"`일 때 `text[-2]`와 `text[1:4]`는 무엇인가?
-3. **Fix**: 아래 코드가 `L01: 3`을 출력하도록 고쳐라.
+3. **Fix**: 아래 코드가 `D01: 3`을 출력하도록 고쳐라.
 
 ```python
-lot = "L01"
+day = "D01"
 count = 3
-print(lot + ": " + count)
+print(day + ": " + count)
 ```
 
 ## 16. 정답 및 해설
 
 1. 생성된 문자열 객체의 개별 문자를 그 자리에서 바꿀 수 없다는 뜻이다. 변경된 텍스트가 필요하면 새 문자열을 만든다.
 2. `text[-2]`는 `D`, `text[1:4]`는 `BCD`다.
-3. `print(f"{lot}: {count}")` 또는 `print(lot + ": " + str(count))`로 고친다.
+3. `print(f"{day}: {count}")` 또는 `print(day + ": " + str(count))`로 고친다.
 
 ## 17. 핵심 요약
 
@@ -1268,7 +1369,7 @@ P05에서는 문자열과 숫자를 서로 비교해 질문을 만들고, 그 �
 
 ## 2. 왜 필요한가 / 현실 상황
 
-측정값이 허용 범위 안인지, 장비 상태가 준비 상태인지, 필수 ID가 비어 있지 않은지 판단해야 다음 행동을 정할 수 있다. Python에서는 이런 질문도 평가 결과가 있는 표현식이며, 결과는 `True` 또는 `False`다.
+소요 시간이 계획 시간 범위 안인지, 일정 상태가 준비 상태인지, 필수 ID가 비어 있지 않은지 판단해야 다음 행동을 정할 수 있다. Python에서는 이런 질문도 평가 결과가 있는 표현식이며, 결과는 `True` 또는 `False`다.
 
 ## 3. 학습 목표
 
@@ -1290,7 +1391,7 @@ P05에서는 문자열과 숫자를 서로 비교해 질문을 만들고, 그 �
 비교식은 답이 두 장뿐인 질문 카드다.
 
 ```text
-measurement <= 12.0  ──평가──→ True 또는 False
+duration <= 12.0  ──평가──→ True 또는 False
 ```
 
 논리 연산자는 질문 카드를 조합한다.
@@ -1314,7 +1415,7 @@ print(value <= 10.5)  # True
 
 `=`는 할당, `==`는 비교다.
 
-허용 범위의 양 끝을 포함하려면:
+계획 시간 범위의 양 끝을 포함하려면:
 
 ```python
 low = 9.5
@@ -1342,7 +1443,7 @@ print(not is_ready)           # False
 단축 평가는 안전한 조건 작성에도 쓰인다.
 
 ```python
-name = "EQ-01"
+name = "D01"
 valid = name is not None and len(name) > 0
 ```
 
@@ -1365,6 +1466,22 @@ print(value is not None)  # False
 ```
 
 `==`는 값의 동등성을 묻고, `is`는 같은 객체인지를 묻는다. `None`은 하나의 특별한 싱글턴 값이므로 `is None`이 표준적인 표현이다.
+
+### 잠깐 실험 — 직접 바꾸고 실행하기
+
+**목표 — 기준 시간 비교하기.** 작업 시간이 기준 30분을 넘는지 확인한다. 버튼을 눌러 불러온 뒤 minutes를 35로 바꾸고 실행해 비교 결과가 어떻게 바뀌는지 본다.
+
+```python-try
+minutes = 25
+limit = 30
+print(minutes > limit)
+```
+
+<details><summary>힌트와 예시 확인</summary>
+
+25는 30보다 크지 않아 False다. 35로 바꾸면 True가 된다.
+
+</details>
 
 ## 7. 컴퓨터처럼 코드 읽기
 
@@ -1467,32 +1584,41 @@ value = "10.5"
 print(float(value) > 10.0)  # True
 ```
 
-## 13. 업무형/엔지니어형 예제
+## 13. 개념 적용 예제
 
 ### 예제 A — 범위 판정
 
 ```python
-measurement = 9.8
+duration = 9.8
 lower_limit = 9.5
 upper_limit = 10.5
-is_pass = lower_limit <= measurement <= upper_limit
+is_pass = lower_limit <= duration <= upper_limit
 print(is_pass)  # True
 ```
 
 ### 예제 B — 실행 가능 조건
 
 ```python
-equipment_status = "READY"
-recipe_loaded = True
-can_start = equipment_status == "READY" and recipe_loaded
+schedule_status = "READY"
+tasks_planned = True
+can_start = schedule_status == "READY" and tasks_planned
 print(can_start)  # True
 ```
 
-이 코드는 실제 장비 제어가 아닌 조건 결합 예제다.
+이 코드는 실제 일정 제어가 아닌 조건 결합 예제다.
+
+### 일상 데이터 예제
+
+```python
+rain_chance = 80
+has_umbrella = True
+ready_for_rain = rain_chance >= 50 and has_umbrella
+print(ready_for_rain)  # True
+```
 
 ## 14. 직접 해보기
 
-온도 `temperature`가 20 이상 25 미만이고 `is_calibrated`가 참일 때만 `acceptable`이 참이 되게 표현식을 작성하라. 20, 24.9, 25를 차례로 넣어 경계를 확인하라.
+온도 `temperature`가 20 이상 25 미만이고 `has_plan`가 참일 때만 `acceptable`이 참이 되게 표현식을 작성하라. 20, 24.9, 25를 차례로 넣어 경계를 확인하라.
 
 ## 15. 확인 문제
 
@@ -1532,7 +1658,7 @@ P06에서는 하나의 값만 다루던 데서 나아가 여러 값을 순서대
 
 ## 2. 왜 필요한가 / 현실 상황
 
-한 Lot의 여러 measurement, 좌표 목록, 단계 이름을 각각 별도 변수로 만들면 반복 처리하기 어렵다. List와 Tuple은 여러 값을 순서대로 묶는다. 그러나 List는 내부 구성을 바꿀 수 있고 Tuple은 바꿀 수 없으므로, 같은 데이터를 공유할 때 결과가 달라진다.
+한 Day의 여러 duration, 좌표 목록, 단계 이름을 각각 별도 변수로 만들면 반복 처리하기 어렵다. List와 Tuple은 여러 값을 순서대로 묶는다. 그러나 List는 내부 구성을 바꿀 수 있고 Tuple은 바꿀 수 없으므로, 같은 데이터를 공유할 때 결과가 달라진다.
 
 ## 3. 학습 목표
 
@@ -1580,27 +1706,27 @@ Tuple은 슬롯 구성을 그 자리에서 바꿀 수 없는 컬렉션이다.
 List:
 
 ```python
-measurements = [10.1, 10.3, 10.2]
-print(measurements[0])    # 10.1
-print(measurements[-1])   # 10.2
-print(measurements[0:2])  # [10.1, 10.3]
-print(len(measurements))  # 3
+durations = [10.1, 10.3, 10.2]
+print(durations[0])    # 10.1
+print(durations[-1])   # 10.2
+print(durations[0:2])  # [10.1, 10.3]
+print(len(durations))  # 3
 ```
 
 리스트는 가변이다.
 
 ```python
-measurements[1] = 10.4
-measurements.append(9.9)
-removed = measurements.pop()
-print(measurements)  # [10.1, 10.4, 10.2]
+durations[1] = 10.4
+durations.append(9.9)
+removed = durations.pop()
+print(durations)  # [10.1, 10.4, 10.2]
 print(removed)       # 9.9
 ```
 
 `append()`는 리스트 객체를 직접 바꾸며 반환값은 `None`이다.
 
 ```python
-result = measurements.append(11.0)
+result = durations.append(11.0)
 print(result)  # None
 ```
 
@@ -1662,6 +1788,23 @@ grid_copy ─→ Outer B ─┬→ Inner X [1, 0]
 ```
 
 완전히 독립된 중첩 구조가 필요할 때는 표준 라이브러리의 `copy.deepcopy()`를 검토한다. 다만 복사 정책은 객체 의미에 따라 달라지므로 무조건 깊은 복사가 정답은 아니다.
+
+### 잠깐 실험 — 직접 바꾸고 실행하기
+
+**목표 — 작업 시간 목록 바꾸기.** 목록에 작업 시간을 하나 더 추가하고 합계를 출력한다. 버튼으로 불러온 뒤 append의 30을 20으로 바꾸고 실행한다.
+
+```python-try
+minutes_list = [10, 15, 25]
+minutes_list.append(30)
+print(minutes_list)
+print(sum(minutes_list))
+```
+
+<details><summary>힌트와 예시 확인</summary>
+
+추가 후 목록은 [10, 15, 25, 30], 합계는 80이다. append는 기존 목록을 바꾼다.
+
+</details>
 
 ## 7. 컴퓨터처럼 코드 읽기
 
@@ -1761,9 +1904,9 @@ P02의 “이름은 값을 가리킨다”는 모델이 여기서 중요해진�
 Tuple이 불변이라고 해서 내부의 모든 객체까지 깊게 불변인 것은 아니다.
 
 ```python
-record = ([1, 2], "L01")
+record = ([1, 2], "D01")
 record[0].append(3)
-print(record)  # ([1, 2, 3], 'L01')
+print(record)  # ([1, 2, 3], 'D01')
 ```
 
 Tuple의 0번 슬롯이 다른 객체로 교체된 것은 아니다. 그 슬롯이 가리키던 리스트 자체가 변했다. 이것은 불변성이 컨테이너의 **직접 슬롯 연결**에 관한 규칙임을 보여준다.
@@ -1799,26 +1942,35 @@ print(values)  # None
 
 중첩 리스트의 내부 객체는 공유될 수 있다. 변경 격리가 정말 필요한 층이 어디인지 확인해야 한다.
 
-## 13. 업무형/엔지니어형 예제
+## 13. 개념 적용 예제
 
-### 예제 A — 측정값 추가
+### 예제 A — Task 시간 추가
 
 ```python
-measurements = [10.1, 10.2]
-measurements.append(10.4)
-measurements[1] = 10.3
-print(measurements)  # [10.1, 10.3, 10.4]
+durations = [10.1, 10.2]
+durations.append(10.4)
+durations[1] = 10.3
+print(durations)  # [10.1, 10.3, 10.4]
 ```
 
 ### 예제 B — 변경하지 않을 좌표
 
 ```python
-wafer_position = (3, 5)
-row, column = wafer_position
+task_position = (3, 5)
+row, column = task_position
 print(f"row={row}, column={column}")
 ```
 
 좌표처럼 한 묶음의 구성이 고정되어야 한다는 의미를 전달할 때 Tuple이 잘 맞는다.
+
+### 일상 데이터 예제
+
+```python
+chores = ["설거지", "분리수거"]
+chores.append("빨래")
+weekday_and_time = ("토요일", "오전")
+print(chores, weekday_and_time)
+```
 
 ## 14. 직접 해보기
 
@@ -1878,7 +2030,7 @@ P07에서는 위치 번호 대신 의미 있는 키로 값을 찾는 Dictionary�
 
 ## 2. 왜 필요한가 / 현실 상황
 
-측정 레코드에서 `"lot"`, `"wafer"`, `"value"`처럼 필드 이름으로 값을 찾으면 `record[2]`보다 의미가 분명하다. 여러 경고 코드 가운데 중복을 제거하거나 특정 장비 ID가 허용 목록에 있는지 빠르게 검사할 때는 Set이 알맞다.
+Task 기록에서 `"day_id"`, `"task_id"`, `"minutes"`처럼 필드 이름으로 값을 찾으면 `record[2]`보다 의미가 분명하다. 여러 경고 코드 가운데 중복을 제거하거나 특정 일정 ID가 허용 목록에 있는지 빠르게 검사할 때는 Set이 알맞다.
 
 ## 3. 학습 목표
 
@@ -1901,11 +2053,11 @@ Dictionary는 번호가 붙은 서랍보다 **라벨이 붙은 조회표**에 �
 
 ```text
 record
-┌──────────┬────────┐
-│ "lot"    │ "L01"  │
-│ "wafer"  │ 3      │
-│ "value"  │ 10.2   │
-└──────────┴────────┘
+┌────────────┬────────┐
+│ "day_id"   │ "D01"  │
+│ "task_id"  │ "T03"  │
+│ "minutes"  │ 10.2   │
+└────────────┴────────┘
 ```
 
 Set은 출입 명단처럼 생각한다. 같은 이름을 여러 번 추가해도 소속은 한 번뿐이다. Set에는 “몇 번째”라는 안정된 위치 개념을 두지 않는다.
@@ -1916,13 +2068,13 @@ Dictionary 생성과 조회:
 
 ```python
 record = {
-    "lot": "L01",
-    "wafer": 3,
-    "value": 10.2,
+    "day_id": "D01",
+    "task_id": "T03",
+    "minutes": 10.2,
 }
 
-print(record["lot"])       # L01
-print(record.get("value")) # 10.2
+print(record["day_id"])    # D01
+print(record.get("minutes")) # 10.2
 ```
 
 없는 키를 `[]`로 읽으면 `KeyError`가 난다. `get()`은 기본적으로 `None`, 또는 지정한 기본값을 반환한다.
@@ -1942,9 +2094,9 @@ record["status"] = "PASS"   # 새 키-값 추가
 소속 검사는 기본적으로 **키**를 검사한다.
 
 ```python
-print("lot" in record)          # True
-print("L01" in record)          # False
-print("L01" in record.values()) # True
+print("day" in record)          # True
+print("D01" in record)          # False
+print("D01" in record.values()) # True
 ```
 
 반복에 쓰는 보기 객체:
@@ -1976,20 +2128,35 @@ empty_dict = {}
 집합 연산:
 
 ```python
-a = {"EQ-01", "EQ-02"}
-b = {"EQ-02", "EQ-03"}
+a = {"D01", "D02"}
+b = {"D02", "D03"}
 
 print(a | b)  # 합집합
-print(a & b)  # 교집합: {'EQ-02'}
-print(a - b)  # 차집합: {'EQ-01'}
+print(a & b)  # 교집합: {'D02'}
+print(a - b)  # 차집합: {'D01'}
 ```
 
 Set도 가변이라 `add`, `remove`, `discard`를 지원한다. `remove`는 원소가 없으면 `KeyError`, `discard`는 없어도 조용히 끝난다.
 
+### 잠깐 실험 — 직접 바꾸고 실행하기
+
+**목표 — 작업별 시간 찾기.** 작업 ID를 키로 시간을 저장하고 T02의 시간을 출력한다. 버튼으로 불러온 뒤 T02의 값을 40으로 바꾸고 실행한다.
+
+```python-try
+minutes_by_task = {"T01": 20, "T02": 30}
+print(minutes_by_task["T02"])
+```
+
+<details><summary>힌트와 예시 확인</summary>
+
+처음에는 30이 출력된다. 딕셔너리에서 T02에 연결된 값을 40으로 바꾸면 40이 나온다.
+
+</details>
+
 ## 7. 컴퓨터처럼 코드 읽기
 
 ```python
-record = {"lot": "L01", "value": 10.2}
+record = {"day": "D01", "value": 10.2}
 record["status"] = "PASS"
 value = record.get("value", 0.0)
 has_error = "error" in record
@@ -2072,11 +2239,11 @@ Dictionary 키와 Set 원소는 안정적으로 해시 가능한 값이어야 �
 ### 오해 1: `in dict`는 값도 검사한다
 
 ```python
-record = {"lot": "L01"}
-print("L01" in record)  # False
+record = {"day": "D01"}
+print("D01" in record)  # False
 ```
 
-값을 검사하려면 `"L01" in record.values()`를 쓴다.
+값을 검사하려면 `"D01" in record.values()`를 쓴다.
 
 ### 오해 2: `get()`이 기본값을 dict에 저장한다
 
@@ -2092,31 +2259,40 @@ print(data)                   # {}
 
 Set은 인덱스 순서 컬렉션이 아니다. 정렬된 보고가 필요하면 `sorted(my_set)`으로 새 리스트를 얻는다.
 
-## 13. 업무형/엔지니어형 예제
+## 13. 개념 적용 예제
 
 ### 예제 A — 레코드 보강
 
 ```python
-measurement = {"lot": "L04", "wafer": 2, "value": 10.7}
-measurement["status"] = "REVIEW"
-print(f"{measurement['lot']} {measurement['status']}")
+task_record = {"day_id": "D04", "task_id": "T02", "minutes": 10.7}
+task_record["status"] = "REVIEW"
+print(f"{task_record['task_id']} {task_record['status']}")
 ```
 
-### 예제 B — 처리한 장비의 고유 개수
+### 예제 B — 처리한 일정의 고유 개수
 
 ```python
-equipment_ids = ["EQ-01", "EQ-02", "EQ-01", "EQ-03"]
-unique_ids = set(equipment_ids)
+day_ids = ["D01", "D02", "D01", "D03"]
+unique_ids = set(day_ids)
 print(len(unique_ids))  # 3
-print(sorted(unique_ids))  # ['EQ-01', 'EQ-02', 'EQ-03']
+print(sorted(unique_ids))  # ['D01', 'D02', 'D03']
+```
+
+### 일상 데이터 예제
+
+```python
+lunch = {"menu": "비빔밥", "price": 9000}
+lunch["drink"] = "물"
+visited = set(["도서관", "시장", "도서관"])
+print(lunch["menu"], len(visited))
 ```
 
 ## 14. 직접 해보기
 
-다음 레코드에 `"unit": "nm"`을 추가하고, `"operator"` 키가 없으면 `"UNKNOWN"`을 출력하라. 그 뒤 keys, values, items 가운데 어떤 보기가 보고서 생성에 가장 읽기 좋은지 실행해 비교하라.
+다음 레코드에 `"unit": "min"`을 추가하고, `"operator"` 키가 없으면 `"UNKNOWN"`을 출력하라. 그 뒤 keys, values, items 가운데 어떤 보기가 보고서 생성에 가장 읽기 좋은지 실행해 비교하라.
 
 ```python
-record = {"lot": "L09", "value": 11.2}
+record = {"day_id": "D09", "task_id": "T01", "minutes": 11.2}
 ```
 
 ## 15. 확인 문제
@@ -2165,7 +2341,7 @@ P08에서는 지금까지 만든 비교 결과와 데이터 조회를 이용해,
 
 ## 2. 왜 필요한가 / 현실 상황
 
-측정값이 정상 범위면 통과, 약간 벗어나면 검토, 크게 벗어나면 실패로 분류할 수 있다. 같은 입력에 세 경로를 모두 실행해서는 안 된다. 조건문은 현재 데이터에 맞는 실행 경로를 선택한다.
+소요 시간이 정상 범위면 통과, 약간 벗어나면 검토, 크게 벗어나면 실패로 분류할 수 있다. 같은 입력에 세 경로를 모두 실행해서는 안 된다. 조건문은 현재 데이터에 맞는 실행 경로를 선택한다.
 
 ## 3. 학습 목표
 
@@ -2242,14 +2418,32 @@ elif value > 5:
 조건식에 불리언이 아닌 값도 쓸 수 있다. Python은 빈 문자열, 빈 컬렉션, 숫자 0, `None` 등을 거짓으로 취급하고 그 외 많은 값을 참으로 취급한다.
 
 ```python
-measurements = []
-if measurements:
+durations = []
+if durations:
     print("data exists")
 else:
     print("no data")
 ```
 
-처음에는 `if len(measurements) > 0`과 같은 명시형과 함께 비교해 본 뒤, Python에서 흔한 truthy/falsy 표현에 익숙해지면 된다.
+처음에는 `if len(durations) > 0`과 같은 명시형과 함께 비교해 본 뒤, Python에서 흔한 truthy/falsy 표현에 익숙해지면 된다.
+
+### 잠깐 실험 — 직접 바꾸고 실행하기
+
+**목표 — 검토가 필요한 시간 표시하기.** 30분을 넘는 작업이면 검토 메시지를 출력한다. 버튼으로 불러온 뒤 시간을 35로 바꾸고 실행해 조건에 따라 출력이 달라지는지 확인한다.
+
+```python-try
+minutes = 25
+if minutes > 30:
+    print("검토 필요")
+else:
+    print("기준 안")
+```
+
+<details><summary>힌트와 예시 확인</summary>
+
+25일 때는 기준 안, 35일 때는 검토 필요가 출력된다.
+
+</details>
 
 ## 7. 컴퓨터처럼 코드 읽기
 
@@ -2375,7 +2569,7 @@ print("checked")
 
 `9.5 < value < 10.5`는 9.5와 10.5를 모두 제외한다. 요구가 “9.5 이상 10.5 이하”라면 `9.5 <= value <= 10.5`다.
 
-## 13. 업무형/엔지니어형 예제
+## 13. 개념 적용 예제
 
 ### 예제 A — 3단계 판정
 
@@ -2395,13 +2589,24 @@ print(status)  # FAIL
 ### 예제 B — 데이터 존재 여부
 
 ```python
-record = {"lot": "L01", "value": None}
+record = {"day": "D01", "value": None}
 value = record.get("value")
 
 if value is None:
-    message = "measurement missing"
+    message = "duration missing"
 else:
-    message = f"measurement={value}"
+    message = f"duration={value}"
+```
+
+### 일상 데이터 예제
+
+```python
+rain_chance = 80
+if rain_chance >= 50:
+    plan = "우산 챙기기"
+else:
+    plan = "가볍게 외출"
+print(plan)
 ```
 
 ## 14. 직접 해보기
@@ -2469,7 +2674,7 @@ P09에서는 한 경로를 한 번 선택하는 데서 나아가, 여러 값에 
 
 ## 2. 왜 필요한가 / 현실 상황
 
-25개의 Wafer ID나 수백 개의 측정값에 같은 코드를 적용할 때 문장을 복사해 붙여 넣을 수는 없다. `for`는 iterable에서 다음 값을 하나씩 꺼내 같은 블록을 반복한다.
+25개의 Task ID나 수백 개의 소요 시간에 같은 코드를 적용할 때 문장을 복사해 붙여 넣을 수는 없다. `for`는 iterable에서 다음 값을 하나씩 꺼내 같은 블록을 반복한다.
 
 ## 3. 학습 목표
 
@@ -2491,12 +2696,12 @@ P09에서는 한 경로를 한 번 선택하는 데서 나아가, 여러 값에 
 `for item in items:`는 컨베이어에서 다음 원소를 하나씩 꺼내 `item` 이름표를 다시 붙이는 과정이다.
 
 ```text
-대기: ["W01", "W02", "W03"]
+대기: ["T01", "T02", "T03"]
             │ 다음 값
             ▼
-item ─→ "W01" → 본문 실행 → 반복문 처음으로 이동
-item ─→ "W02" → 본문 실행 → 반복문 처음으로 이동
-item ─→ "W03" → 본문 실행 → 다음 값 없음 → 반복 종료
+item ─→ "T01" → 본문 실행 → 반복문 처음으로 이동
+item ─→ "T02" → 본문 실행 → 반복문 처음으로 이동
+item ─→ "T03" → 본문 실행 → 다음 값 없음 → 반복 종료
 ```
 
 반복 변수는 별도 복사 컬렉션이 아니라 이번 차례의 현재 값을 가리키는 이름이다.
@@ -2506,9 +2711,9 @@ item ─→ "W03" → 본문 실행 → 다음 값 없음 → 반복 종료
 원소 순회:
 
 ```python
-measurements = [10.1, 10.4, 9.9]
+durations = [10.1, 10.4, 9.9]
 
-for value in measurements:
+for value in durations:
     print(value)
 ```
 
@@ -2535,26 +2740,42 @@ print(list(range(0, 5, -1))) # []
 원소가 필요하면 원소를 직접 순회한다.
 
 ```python
-for value in measurements:
+for value in durations:
     print(value)
 ```
 
 정말 위치가 필요하면 P16의 `enumerate`가 보통 더 명확하다. 다음 방식도 동작하지만 인덱스 오류 가능성과 장황함이 있다.
 
 ```python
-for index in range(len(measurements)):
-    print(index, measurements[index])
+for index in range(len(durations)):
+    print(index, durations[index])
 ```
 
 누적 계산:
 
 ```python
 total = 0.0
-for value in measurements:
+for value in durations:
     total += value
 ```
 
 `total`은 반복 전에 한 번 준비하고, 본문에서 매번 이전 값을 읽어 새 합계로 재할당한다.
+
+### 잠깐 실험 — 직접 바꾸고 실행하기
+
+**목표 — 모든 작업 시간 출력하기.** 리스트의 각 시간을 순서대로 출력한다. 버튼으로 불러온 뒤 목록에 40을 추가해 다시 실행하고 반복 횟수를 비교한다.
+
+```python-try
+minutes_list = [10, 20, 30]
+for minutes in minutes_list:
+    print(minutes)
+```
+
+<details><summary>힌트와 예시 확인</summary>
+
+처음에는 세 줄이 출력된다. 40을 목록에 추가하면 네 번째 반복에서 40이 출력된다.
+
+</details>
 
 ## 7. 컴퓨터처럼 코드 읽기
 
@@ -2678,7 +2899,7 @@ for value in values:
 
 이 방식이 더 직접적이다. 위치도 필요할 때 P16의 `enumerate`를 사용한다.
 
-## 13. 업무형/엔지니어형 예제
+## 13. 개념 적용 예제
 
 ### 예제 A — 범위 밖 개수 세기
 
@@ -2693,18 +2914,25 @@ for value in values:
 print(out_count)  # 2
 ```
 
-### 예제 B — Wafer ID 생성
+### 예제 B — Task ID 생성
 
 ```python
 for number in range(1, 4):
-    wafer_id = f"W{number:02d}"
-    print(wafer_id)
+    task_id = f"T{number:02d}"
+    print(task_id)
 ```
 
 ```text
-W01
-W02
-W03
+T01
+T02
+T03
+```
+
+### 일상 데이터 예제
+
+```python
+for hour in range(7, 10):
+    print(f"{hour}시에 물 마시기")
 ```
 
 ## 14. 직접 해보기
@@ -2838,6 +3066,28 @@ else:
 
 유용하지만 초반에는 의미를 모르는 사람이 많으므로 팀 코드에서는 의도를 분명하게 쓴다.
 
+### 잠깐 실험 — 직접 바꾸고 실행하기
+
+**목표 — 목표 시간에 도달하면 멈추기.** 작업 시간을 하나씩 누적하다가 목표에 도달하면 멈춘다. 버튼으로 불러온 뒤 조건의 30을 50으로 바꾸고 실행하여 누적 횟수를 확인한다.
+
+```python-try
+minutes_list = [10, 15, 20, 25]
+total = 0
+index = 0
+while index < len(minutes_list):
+    total += minutes_list[index]
+    print(total)
+    if total >= 30:
+        break
+    index += 1
+```
+
+<details><summary>힌트와 예시 확인</summary>
+
+처음에는 누적값 10, 25, 45에서 멈춘다. 조건을 50으로 바꾸면 한 번 더 반복해 70에서 멈춘다.
+
+</details>
+
 ## 7. 컴퓨터처럼 코드 읽기
 
 ```python
@@ -2958,7 +3208,7 @@ while n < 3:
 
 n이 0일 때 갱신에 영원히 도달하지 못한다. 갱신을 점프 전에 두거나 구조를 다시 설계한다.
 
-## 13. 업무형/엔지니어형 예제
+## 13. 개념 적용 예제
 
 ### 예제 A — 제한된 재시도 시뮬레이션
 
@@ -2991,6 +3241,17 @@ while index < len(values):
     if value < 0:
         continue
     print(value)
+```
+
+### 일상 데이터 예제
+
+```python
+cups = 0
+while cups < 3:
+    cups += 1
+    if cups == 2:
+        continue
+    print(f"물 {cups}잔째")
 ```
 
 ## 14. 직접 해보기
@@ -3037,7 +3298,7 @@ P11에서는 반복문 안에 반복문을 넣고, 바깥 한 회가 끝나기 �
 
 ## 2. 왜 필요한가 / 현실 상황
 
-Lot마다 여러 Wafer를 확인하거나, 표의 행과 열 모든 조합을 처리하거나, 9×9 곱셈표를 만들 때 두 차원의 반복이 필요하다. 초보자는 흔히 바깥 변수와 안쪽 변수가 함께 증가한다고 예상하지만 실제로는 그렇지 않다. **바깥 반복 한 회마다 안쪽 반복 전체가 처음부터 끝까지 실행된다.**
+Day마다 여러 Task를 확인하거나, 표의 행과 열 모든 조합을 처리하거나, 9×9 곱셈표를 만들 때 두 차원의 반복이 필요하다. 초보자는 흔히 바깥 변수와 안쪽 변수가 함께 증가한다고 예상하지만 실제로는 그렇지 않다. **바깥 반복 한 회마다 안쪽 반복 전체가 처음부터 끝까지 실행된다.**
 
 ## 3. 학습 목표
 
@@ -3116,26 +3377,26 @@ for i in range(3):
 두 실제 컬렉션의 모든 조합:
 
 ```python
-lots = ["L01", "L02"]
-wafers = ["W01", "W02", "W03"]
+days = ["D01", "D02"]
+tasks = ["T01", "T02", "T03"]
 
-for lot in lots:
-    for wafer in wafers:
-        print(lot, wafer)
+for day in days:
+    for task in tasks:
+        print(day, task)
 ```
 
-본문 실행 횟수는 `len(lots) * len(wafers)`, 즉 2×3=6회다. 한쪽이 비어 있으면 안쪽 본문은 0회다.
+본문 실행 횟수는 `len(days) * len(tasks)`, 즉 2×3=6회다. 한쪽이 비어 있으면 안쪽 본문은 0회다.
 
 안쪽 반복 뒤의 코드:
 
 ```python
-for lot in lots:
-    for wafer in wafers:
-        print("check", lot, wafer)
-    print("lot complete", lot)
+for day in days:
+    for task in tasks:
+        print("check", day, task)
+    print("day complete", day)
 ```
 
-`lot complete`는 안쪽 `for`와 같은 들여쓰기 수준이므로 각 Lot의 모든 Wafer가 끝난 뒤 한 번 실행된다.
+`day complete`는 안쪽 `for`와 같은 들여쓰기 수준이므로 각 Day의 모든 Task가 끝난 뒤 한 번 실행된다.
 
 `break`의 범위:
 
@@ -3148,6 +3409,24 @@ for i in range(3):
 ```
 
 `break`는 안쪽 반복만 끝낸다. 바깥 반복은 다음 i로 계속된다. 출력은 `(0,0)`, `(1,0)`, `(2,0)`이다.
+
+### 잠깐 실험 — 직접 바꾸고 실행하기
+
+**목표 — 날짜와 작업의 짝 살펴보기.** 두 날짜에 있는 각 작업 조합을 출력한다. 버튼으로 코드를 불러온 뒤 작업 목록에 T03을 추가하고 실행해 조합 수가 어떻게 달라지는지 확인한다.
+
+```python-try
+days = ["D01", "D02"]
+tasks = ["T01", "T02"]
+for day_id in days:
+    for task_id in tasks:
+        print(day_id, task_id)
+```
+
+<details><summary>힌트와 예시 확인</summary>
+
+처음에는 2×2인 네 조합이 출력된다. 작업을 하나 더 추가하면 2×3인 여섯 조합이 된다.
+
+</details>
 
 ## 7. 컴퓨터처럼 코드 읽기
 
@@ -3386,24 +3665,24 @@ for row in range(3):
 
 함수는 인수로 전달받은 값을 매개변수 이름에 연결한다. `mul(a, b)` 내부에서는 i, k가 아니라 a, b를 쓰며 새 함수 프레임이 생긴다. 자세한 규칙은 P12~P13에서 배운다.
 
-## 13. 업무형/엔지니어형 예제
+## 13. 개념 적용 예제
 
-### 예제 A — Lot별 Wafer 조합
+### 예제 A — Day별 Task 조합
 
 ```python
-lots = ["L01", "L02"]
-wafers = ["W01", "W02", "W03"]
+days = ["D01", "D02"]
+tasks = ["T01", "T02", "T03"]
 
-for lot in lots:
-    print(f"[{lot} start]")
-    for wafer in wafers:
-        print(f"check {lot}-{wafer}")
-    print(f"[{lot} complete]")
+for day in days:
+    print(f"[{day} start]")
+    for task in tasks:
+        print(f"check {day}-{task}")
+    print(f"[{day} complete]")
 ```
 
-한 Lot의 start와 complete 사이에 그 Lot의 모든 Wafer가 출력된다.
+한 Day의 start와 complete 사이에 그 Day의 모든 Task가 출력된다.
 
-### 예제 B — 2×3 measurement 격자 합계
+### 예제 B — 2×3 duration 격자 합계
 
 ```python
 grid = [
@@ -3424,6 +3703,14 @@ print(round(average, 2))  # 10.1
 ```
 
 바깥 반복 변수 `row` 자체가 안쪽에서 순회할 리스트가 된다.
+
+### 일상 데이터 예제
+
+```python
+for day in ["토", "일"]:
+    for meal in ["점심", "저녁"]:
+        print(day, meal, "메뉴 정하기")
+```
 
 ## 14. 직접 해보기
 
@@ -3547,14 +3834,14 @@ Python이 `def`를 실행할 때 본문 `a * b`를 곧바로 계산하지 않는
 위치 인수와 키워드 인수:
 
 ```python
-def format_measurement(value, unit="nm"):
+def format_duration(value, unit="min"):
     return f"{value:.2f} {unit}"
 
-print(format_measurement(10.456))
-print(format_measurement(value=10.456, unit="um"))
+print(format_duration(10.456))
+print(format_duration(value=10.456, unit="hour"))
 ```
 
-`unit="nm"`은 기본값 매개변수다. 호출에서 unit을 주지 않았을 때 사용한다. 기본값 표현식은 함수 정의 시점에 한 번 평가된다는 규칙이 있어, 가변 기본값은 주의한다.
+`unit="min"`은 기본값 매개변수다. 호출에서 unit을 주지 않았을 때 사용한다. 기본값 표현식은 함수 정의 시점에 한 번 평가된다는 규칙이 있어, 가변 기본값은 주의한다.
 
 ```python
 # 피해야 할 전형적 패턴
@@ -3603,6 +3890,23 @@ y = add_and_return(2, 3)  # 화면 출력 없음, y는 5
 ```
 
 명시적 `return` 없이 함수 끝에 도달하거나 `return`만 쓰면 `None`을 반환한다.
+
+### 잠깐 실험 — 직접 바꾸고 실행하기
+
+**목표 — 작업 시간 계산을 함수로 묶기.** 분과 횟수를 받아 총 소요 시간을 돌려주는 함수를 완성해 사용한다. 버튼으로 불러온 뒤 호출 인자 중 횟수를 3으로 바꾸고 실행한다.
+
+```python-try
+def total_minutes(minutes, count):
+    return minutes * count
+
+print(total_minutes(15, 2))
+```
+
+<details><summary>힌트와 예시 확인</summary>
+
+처음 결과는 30분이다. total_minutes(15, 3)으로 바꾸면 45분이 된다.
+
+</details>
 
 ## 7. 컴퓨터처럼 코드 읽기
 
@@ -3750,7 +4054,7 @@ result = double(value)
 
 기본값 객체는 정의 시 만들어져 여러 호출에서 공유될 수 있다. `None` 패턴으로 호출별 리스트를 만든다.
 
-## 13. 업무형/엔지니어형 예제
+## 13. 개념 적용 예제
 
 ### 예제 A — 보정 함수
 
@@ -3759,8 +4063,8 @@ def correct_value(raw_value, offset):
     corrected = raw_value + offset
     return corrected
 
-measurement = correct_value(10.2, 0.3)
-print(measurement)  # 10.5
+duration = correct_value(10.2, 0.3)
+print(duration)  # 10.5
 ```
 
 ### 예제 B — 범위 판정 함수
@@ -3775,9 +4079,18 @@ print(status)  # True
 
 함수 이름을 질문처럼 만들면 반환값이 불리언임을 읽기 쉽다.
 
+### 일상 데이터 예제
+
+```python
+def trip_cost(ticket, snack):
+    return ticket + snack
+
+print(trip_cost(1500, 2500))  # 4000
+```
+
 ## 14. 직접 해보기
 
-`format_sample(lot, wafer, value)` 함수를 작성해 `L03-W02: 10.46 nm`을 반환하게 하라. 함수 안에서는 출력하지 말고 호출 결과를 바깥에서 출력하라. 서로 다른 두 입력으로 두 번 호출해 프레임이 독립적인지 확인하라.
+`format_sample(day, task, value)` 함수를 작성해 `D03-T02: 10.46 min`을 반환하게 하라. 함수 안에서는 출력하지 말고 호출 결과를 바깥에서 출력하라. 서로 다른 두 입력으로 두 번 호출해 프레임이 독립적인지 확인하라.
 
 ## 15. 확인 문제
 
@@ -3939,6 +4252,25 @@ def make_counter():
 
 중첩 함수가 바깥 함수 scope의 이름을 재할당할 때 `nonlocal`을 쓴다. 입문 단계에서는 LEGB 지도에서 위치를 알아두고, 필요할 때 다시 학습하면 충분하다.
 
+### 잠깐 실험 — 직접 바꾸고 실행하기
+
+**목표 — 함수의 기준값 바꾸기.** 함수 안에서 작업 시간을 판정한다. 버튼으로 불러온 뒤 minutes 인자를 35로 바꾸고 실행하여 바깥 기준값을 사용하는지 확인한다.
+
+```python-try
+limit = 30
+
+def needs_review(minutes):
+    return minutes > limit
+
+print(needs_review(25))
+```
+
+<details><summary>힌트와 예시 확인</summary>
+
+처음에는 False다. needs_review(35)는 바깥 이름 limit을 읽어 True를 돌려준다.
+
+</details>
+
 ## 7. 컴퓨터처럼 코드 읽기
 
 ```python
@@ -4063,7 +4395,7 @@ def f():
 
 문법적으로 가능하다는 것과 설계상 좋은 선택은 다르다. 공유 상태가 꼭 필요한 좁은 경우가 아니면 입력→반환 구조를 선호한다.
 
-## 13. 업무형/엔지니어형 예제
+## 13. 개념 적용 예제
 
 ### 예제 A — 명시적 한계 전달
 
@@ -4091,9 +4423,21 @@ result = correct(10.234, 0.1)
 
 `adjusted`, `rounded`는 함수 구현 세부사항이며 호출 후 local scope와 함께 사라진다.
 
+### 일상 데이터 예제
+
+```python
+reminder = "산책"
+
+def make_message():
+    reminder = "장보기"
+    return reminder
+
+print(make_message(), reminder)  # 장보기 산책
+```
+
 ## 14. 직접 해보기
 
-global `unit="nm"`과 함수 안 local `unit="um"`을 만들고 각 위치에서 출력해 보라. 그 뒤 함수가 unit을 parameter로 받도록 리팩터링하고 어느 방식이 호출부에서 의도를 더 잘 드러내는지 설명하라.
+global `unit="min"`과 함수 안 local `unit="hour"`을 만들고 각 위치에서 출력해 보라. 그 뒤 함수가 unit을 parameter로 받도록 리팩터링하고 어느 방식이 호출부에서 의도를 더 잘 드러내는지 설명하라.
 
 ## 15. 확인 문제
 
@@ -4156,7 +4500,7 @@ P14에서는 함수와 반복문을 조합해 데이터 처리 작업을 변환,
 
 ## 2. 왜 필요한가 / 현실 상황
 
-실제 데이터 작업은 단순 출력 반복보다 복합적이다. 문자열 측정값을 숫자로 바꾸고, 유효한 값만 남기고, 합계와 개수를 계산한다. 코드를 개별 문법 줄로만 보면 복잡하지만 변환·필터·집계라는 패턴으로 보면 목적과 상태 변화가 보인다.
+실제 데이터 작업은 단순 출력 반복보다 복합적이다. 문자열 소요 시간을 숫자로 바꾸고, 유효한 값만 남기고, 합계와 개수를 계산한다. 코드를 개별 문법 줄로만 보면 복잡하지만 변환·필터·집계라는 패턴으로 보면 목적과 상태 변화가 보인다.
 
 ## 3. 학습 목표
 
@@ -4255,6 +4599,25 @@ average = total / count if count else None
 ```
 
 `sum`, `len`, `min`, `max`는 흔한 집계를 이미 제공한다. 단, 빈 컬렉션에서 `min`/`max`가 오류인 점과 평균 0으로 나누기를 처리해야 한다.
+
+### 잠깐 실험 — 직접 바꾸고 실행하기
+
+**목표 — 유효한 시간만 합산하기.** 문자열로 된 시간 중 숫자로 바꿀 수 있는 항목만 합산한다. 버튼으로 불러온 뒤 "15"를 "bad"로 바꾸고 실행 결과를 비교한다.
+
+```python-try
+raw_minutes = ["10", "15", "N/A"]
+total = 0
+for raw in raw_minutes:
+    if raw.isdigit():
+        total += int(raw)
+print(total)
+```
+
+<details><summary>힌트와 예시 확인</summary>
+
+처음 합계는 25다. "15"를 "bad"로 바꾸면 숫자 문자열이 하나만 남아 합계는 10이 된다.
+
+</details>
 
 ## 7. 컴퓨터처럼 코드 읽기
 
@@ -4373,20 +4736,20 @@ for value in values:
 
 빈 입력은 0으로 나누게 된다. “유효값 없음”을 `None`으로 할지, 오류로 할지 정책을 정한다.
 
-## 13. 업무형/엔지니어형 예제
+## 13. 개념 적용 예제
 
 ### 예제 A — 단위 변환 후 필터
 
 ```python
-micrometers = [0.010, 0.012, -0.001]
-nanometers = []
+hours = [0.010, 0.012, -0.001]
+minutes = []
 
-for value in micrometers:
-    converted = value * 1000
+for value in hours:
+    converted = value * 60
     if converted >= 0:
-        nanometers.append(converted)
+        minutes.append(converted)
 
-print(nanometers)  # [10.0, 12.0]
+print(minutes)  # [0.6, 0.72]
 ```
 
 ### 예제 B — 상태별 개수
@@ -4402,6 +4765,20 @@ print(counts)
 ```
 
 Dictionary가 상태별 accumulator를 보관한다.
+
+### 일상 데이터 예제
+
+```python
+prices = [1200, 2500, 800]
+with_tax = []
+total = 0
+for price in prices:
+    taxed = price * 1.1
+    if taxed >= 1000:
+        with_tax.append(taxed)
+    total += price
+print(with_tax, total)
+```
 
 ## 14. 직접 해보기
 
@@ -4509,8 +4886,8 @@ labels = ["EVEN" if n % 2 == 0 else "ODD" for n in range(4)]
 Dictionary comprehension:
 
 ```python
-ids = ["L01", "L02", "L03"]
-length_by_id = {lot_id: len(lot_id) for lot_id in ids}
+ids = ["D01", "D02", "D03"]
+length_by_id = {day_id: len(day_id) for day_id in ids}
 ```
 
 Set comprehension:
@@ -4532,6 +4909,22 @@ pairs = [(i, k) for i in range(2) for k in range(3)]
 ```
 
 두 겹을 넘어가거나 조건이 복잡하면 일반 루프가 더 좋은 설명서가 되는 경우가 많다.
+
+### 잠깐 실험 — 직접 바꾸고 실행하기
+
+**목표 — 조건을 만족하는 시간 목록 만들기.** 20분 이상인 작업 시간만 새 목록으로 만든다. 버튼으로 불러온 뒤 조건의 20을 25로 바꾸고 실행하여 결과를 비교한다.
+
+```python-try
+minutes_list = [10, 20, 25, 30]
+long_tasks = [minutes for minutes in minutes_list if minutes >= 20]
+print(long_tasks)
+```
+
+<details><summary>힌트와 예시 확인</summary>
+
+처음 결과는 [20, 25, 30]이다. 조건을 25로 바꾸면 [25, 30]이 된다.
+
+</details>
 
 ## 7. 컴퓨터처럼 코드 읽기
 
@@ -4622,13 +5015,13 @@ Comprehension은 단순한 반복 실행 결과가 아니라 **새 컬렉션을 
 
 함수 호출 여러 개, 중첩 조건, 부수 효과를 넣어 한 줄이 해독 문제가 되면 일반 루프로 되돌린다. Comprehension은 새 컬렉션을 만드는 단순한 변환·필터에 가장 잘 맞는다.
 
-## 13. 업무형/엔지니어형 예제
+## 13. 개념 적용 예제
 
 ### 예제 A — ID 포매팅
 
 ```python
-wafer_ids = [f"W{number:02d}" for number in range(1, 4)]
-# ['W01', 'W02', 'W03']
+task_ids = [f"T{number:02d}" for number in range(1, 4)]
+# ['T01', 'T02', 'T03']
 ```
 
 ### 예제 B — 유효 레코드의 값
@@ -4641,6 +5034,14 @@ records = [
 ]
 values = [record["value"] for record in records if record["valid"]]
 # [10.1, 10.3]
+```
+
+### 일상 데이터 예제
+
+```python
+minutes = [12, 25, 8, 40]
+long_tasks = [minute for minute in minutes if minute >= 20]
+print(long_tasks)  # [25, 40]
 ```
 
 ## 14. 직접 해보기
@@ -4685,7 +5086,7 @@ P16에서는 반복할 때 값뿐 아니라 위치를 함께 받고, 두 iterabl
 
 ## 2. 왜 필요한가 / 현실 상황
 
-검토 대상의 원래 위치를 보고해야 하거나, Wafer ID와 측정값을 나란히 처리하거나, 좌표 `(row, column)`을 두 이름으로 나눠 써야 한다. 직접 인덱스를 만들고 증가시키는 대신 `enumerate`, `zip`, unpacking을 쓰면 데이터의 대응 관계가 코드에 드러난다.
+검토 대상의 원래 위치를 보고해야 하거나, Task ID와 소요 시간을 나란히 처리하거나, 좌표 `(row, column)`을 두 이름으로 나눠 써야 한다. 직접 인덱스를 만들고 증가시키는 대신 `enumerate`, `zip`, unpacking을 쓰면 데이터의 대응 관계가 코드에 드러난다.
 
 ## 3. 학습 목표
 
@@ -4741,8 +5142,8 @@ for index, value in enumerate(values):
 시작 번호를 바꿀 수 있다.
 
 ```python
-for wafer_number, value in enumerate(values, start=1):
-    print(f"W{wafer_number:02d}: {value}")
+for task_number, value in enumerate(values, start=1):
+    print(f"T{task_number:02d}: {value}")
 ```
 
 `start=1`은 원본 List 인덱스를 바꾸지 않는다. enumerate가 내보내는 첫 숫자만 1이다.
@@ -4750,18 +5151,18 @@ for wafer_number, value in enumerate(values, start=1):
 `zip`:
 
 ```python
-wafer_ids = ["W01", "W02", "W03"]
+task_ids = ["T01", "T02", "T03"]
 values = [10.1, 10.3, 9.9]
 
-for wafer_id, value in zip(wafer_ids, values):
-    print(wafer_id, value)
+for task_id, value in zip(task_ids, values):
+    print(task_id, value)
 ```
 
 기본 `zip`은 가장 짧은 iterable에서 멈춘다. Python 3.10+에서 길이가 같아야 한다는 요구라면 `strict=True`로 불일치를 오류로 드러낼 수 있다.
 
 ```python
-for wafer_id, value in zip(wafer_ids, values, strict=True):
-    print(wafer_id, value)
+for task_id, value in zip(task_ids, values, strict=True):
+    print(task_id, value)
 ```
 
 기본 unpacking:
@@ -4792,21 +5193,38 @@ a, b = b, a
 
 오른쪽에서 먼저 `(2, 1)`에 해당하는 값들을 준비한 뒤 a와 b에 각각 연결하므로 임시 변수가 없어도 된다.
 
+### 잠깐 실험 — 직접 바꾸고 실행하기
+
+**목표 — 위치와 날짜를 함께 출력하기.** 날짜별 작업 시간을 zip으로 묶어 출력한다. 버튼을 눌러 불러온 뒤 두 목록에 같은 위치의 항목을 하나씩 더해 실행한다.
+
+```python-try
+days = ["D01", "D02"]
+minutes_list = [20, 35]
+for day_id, minutes in zip(days, minutes_list):
+    print(day_id, minutes)
+```
+
+<details><summary>힌트와 예시 확인</summary>
+
+처음에는 D01/20, D02/35가 출력된다. 두 목록에 같은 위치의 항목을 추가하면 그 쌍도 한 줄 출력된다.
+
+</details>
+
 ## 7. 컴퓨터처럼 코드 읽기
 
 ```python
-ids = ["W01", "W02"]
+ids = ["T01", "T02"]
 values = [10.2, 10.8]
 
-for position, (wafer_id, value) in enumerate(zip(ids, values), start=1):
-    print(position, wafer_id, value)
+for position, (task_id, value) in enumerate(zip(ids, values), start=1):
+    print(position, task_id, value)
 ```
 
-1. `zip`이 첫 쌍 `("W01", 10.2)`를 제공한다.
-2. `enumerate`가 시작 번호 1과 그 쌍을 다시 묶어 `(1, ("W01", 10.2))`를 제공한다.
+1. `zip`이 첫 쌍 `("T01", 10.2)`를 제공한다.
+2. `enumerate`가 시작 번호 1과 그 쌍을 다시 묶어 `(1, ("T01", 10.2))`를 제공한다.
 3. 바깥 unpacking이 position=1과 내부 Tuple을 나눈다.
-4. 내부 unpacking이 wafer_id와 value를 나눈다.
-5. 본문을 실행한 뒤 다음 회차에 같은 구조로 position=2, wafer_id=W02, value=10.8을 연결한다.
+4. 내부 unpacking이 task_id와 value를 나눈다.
+5. 본문을 실행한 뒤 다음 회차에 같은 구조로 position=2, task_id=T02, value=10.8을 연결한다.
 
 ## 8. 실행 전 예측 문제
 
@@ -4893,7 +5311,7 @@ a, b = [1, 2, 3]  # ValueError
 
 남는 부분을 의도적으로 받으려면 `a, *rest = [1, 2, 3]`을 쓴다.
 
-## 13. 업무형/엔지니어형 예제
+## 13. 개념 적용 예제
 
 ### 예제 A — 검토 인덱스 보존
 
@@ -4911,17 +5329,26 @@ print(review_indices)  # [1, 2]
 ### 예제 B — ID와 값 병렬 검증
 
 ```python
-wafer_ids = ["W01", "W02"]
+task_ids = ["T01", "T02"]
 values = [10.2, 9.4]
 
-for wafer_id, value in zip(wafer_ids, values, strict=True):
+for task_id, value in zip(task_ids, values, strict=True):
     status = "PASS" if 9.5 <= value <= 10.5 else "REVIEW"
-    print(wafer_id, status)
+    print(task_id, status)
+```
+
+### 일상 데이터 예제
+
+```python
+books = ["모험", "요리"]
+ratings = [5, 4]
+for number, (book, rating) in enumerate(zip(books, ratings), start=1):
+    print(number, book, rating)
 ```
 
 ## 14. 직접 해보기
 
-Lot ID 세 개와 값 세 개를 `zip(..., strict=True)`로 묶고, `enumerate(..., start=1)`로 보고서 행 번호를 붙여 출력하라. 값 리스트에서 마지막 원소를 지웠을 때 어떤 시점에 오류가 나는지도 관찰하라.
+Task ID 세 개와 minutes 값 세 개를 `zip(..., strict=True)`로 묶고, `enumerate(..., start=1)`로 보고서 행 번호를 붙여 출력하라. 값 리스트에서 마지막 원소를 지웠을 때 어떤 시점에 오류가 나는지도 관찰하라.
 
 ## 15. 확인 문제
 
@@ -4964,7 +5391,7 @@ P17에서는 여러 레코드를 정렬하면서, Python이 각 객체에서 어
 
 ## 2. 왜 필요한가 / 현실 상황
 
-측정 레코드를 값이 큰 순서, Lot ID 순서, 상태 우선순위로 보고해야 한다. Dictionary끼리는 그대로 크기를 비교할 수 없으므로 각 레코드에서 정렬 기준을 추출해야 한다. `key`가 그 역할을 한다.
+Task 기록를 값이 큰 순서, Day ID 순서, 상태 우선순위로 보고해야 한다. Dictionary끼리는 그대로 크기를 비교할 수 없으므로 각 레코드에서 정렬 기준을 추출해야 한다. `key`가 그 역할을 한다.
 
 ## 3. 학습 목표
 
@@ -4986,12 +5413,12 @@ P17에서는 여러 레코드를 정렬하면서, Python이 각 객체에서 어
 정렬할 때 레코드 전체가 서로 계속 싸우는 그림보다, 먼저 각 레코드에 **정렬표(key tag)**를 붙인 뒤 그 표를 기준으로 이동한다고 생각하자.
 
 ```text
-{"id":"W01","value":10.4} ─key→ 10.4
-{"id":"W02","value": 9.8} ─key→  9.8
-{"id":"W03","value":10.1} ─key→ 10.1
+{"id":"T01","value":10.4} ─key→ 10.4
+{"id":"T02","value": 9.8} ─key→  9.8
+{"id":"T03","value":10.1} ─key→ 10.1
 
 key 순서 9.8 < 10.1 < 10.4
-원본 객체 순서: W02, W03, W01
+원본 객체 순서: T02, T03, T01
 ```
 
 Python의 정렬 구현은 key 함수를 각 원소마다 한 번 호출해 기준을 준비하는 방식으로 이해해도 좋다.
@@ -5023,17 +5450,17 @@ sorted(values, reverse=True)
 문자열 길이를 기준으로:
 
 ```python
-ids = ["W100", "W2", "W03"]
-print(sorted(ids, key=len))  # ['W2', 'W03', 'W100']
+ids = ["T100", "T2", "T03"]
+print(sorted(ids, key=len))  # ['T2', 'T03', 'T100']
 ```
 
 Dictionary 레코드:
 
 ```python
 records = [
-    {"id": "W01", "value": 10.4},
-    {"id": "W02", "value": 9.8},
-    {"id": "W03", "value": 10.1},
+    {"id": "T01", "value": 10.4},
+    {"id": "T02", "value": 9.8},
+    {"id": "T03", "value": 10.1},
 ]
 
 ordered = sorted(records, key=lambda record: record["value"])
@@ -5064,23 +5491,39 @@ priority = {"FAIL": 0, "REVIEW": 1, "PASS": 2}
 ordered = sorted(records, key=lambda r: priority[r["status"]])
 ```
 
+### 잠깐 실험 — 직접 바꾸고 실행하기
+
+**목표 — 작업을 시간순으로 정렬하기.** 작업 쌍을 분 기준 오름차순으로 정렬한다. 버튼으로 불러온 뒤 정렬 기준을 -item[1]로 바꾸고 실행해 순서가 어떻게 달라지는지 확인한다.
+
+```python-try
+tasks = [("T01", 35), ("T02", 20), ("T03", 25)]
+ordered = sorted(tasks, key=lambda item: item[1])
+print(ordered)
+```
+
+<details><summary>힌트와 예시 확인</summary>
+
+기본은 20, 25, 35 순서다. key=lambda item: -item[1]로 바꾸면 35, 25, 20 순서가 된다.
+
+</details>
+
 ## 7. 컴퓨터처럼 코드 읽기
 
 ```python
 records = [
-    {"id": "W02", "value": 10.0},
-    {"id": "W01", "value": 10.0},
-    {"id": "W03", "value": 9.8},
+    {"id": "T02", "value": 10.0},
+    {"id": "T01", "value": 10.0},
+    {"id": "T03", "value": 9.8},
 ]
 
 ordered = sorted(records, key=lambda r: (r["value"], r["id"]))
 ```
 
 1. records의 각 원소를 key 함수에 한 번씩 전달한다.
-2. W02는 `(10.0, "W02")`, W01은 `(10.0, "W01")`, W03은 `(9.8, "W03")` key를 얻는다.
-3. Tuple 첫 항목 value를 비교해 W03이 먼저 온다.
-4. W02와 W01은 value가 같으므로 둘째 항목 id를 비교해 W01이 먼저 온다.
-5. 새 List `[W03 레코드, W01 레코드, W02 레코드]`를 만들고 ordered와 연결한다.
+2. T02는 `(10.0, "T02")`, T01은 `(10.0, "T01")`, T03은 `(9.8, "T03")` key를 얻는다.
+3. Tuple 첫 항목 value를 비교해 T03이 먼저 온다.
+4. T02와 T01은 value가 같으므로 둘째 항목 id를 비교해 T01이 먼저 온다.
+5. 새 List `[T03 레코드, T01 레코드, T02 레코드]`를 만들고 ordered와 연결한다.
 6. 원본 records 순서는 변하지 않는다.
 
 ## 8. 실행 전 예측 문제
@@ -5176,32 +5619,40 @@ print(sorted(["2", "10", "3"], key=int))  # ['2', '3', '10']
 
 문자열 순서와 수치 순서를 구분한다.
 
-## 13. 업무형/엔지니어형 예제
+## 13. 개념 적용 예제
 
-### 예제 A — 측정값 큰 순서
+### 예제 A — 소요 시간 큰 순서
 
 ```python
 records = [
-    {"wafer": "W01", "value": 10.1},
-    {"wafer": "W02", "value": 10.8},
-    {"wafer": "W03", "value": 9.7},
+    {"task": "T01", "value": 10.1},
+    {"task": "T02", "value": 10.8},
+    {"task": "T03", "value": 9.7},
 ]
 highest_first = sorted(records, key=lambda r: r["value"], reverse=True)
 ```
 
-### 예제 B — 상태 우선, 그 안에서 Wafer 순
+### 예제 B — 상태 우선, 그 안에서 Task 순
 
 ```python
 priority = {"FAIL": 0, "REVIEW": 1, "PASS": 2}
 ordered = sorted(
     records,
-    key=lambda r: (priority[r["status"]], r["wafer"]),
+    key=lambda r: (priority[r["status"]], r["task"]),
 )
+```
+
+### 일상 데이터 예제
+
+```python
+books = [{"title": "바다", "pages": 180}, {"title": "정원", "pages": 90}]
+short_first = sorted(books, key=lambda book: book["pages"])
+print(short_first[0]["title"])  # 정원
 ```
 
 ## 14. 직접 해보기
 
-`[("W03", 10.2), ("W01", 9.8), ("W02", 10.2)]`를 값 오름차순, 값이 같으면 ID 오름차순으로 정렬하라. lambda key가 반환하는 Tuple을 각 원소 옆에 적어라.
+`[("T03", 10.2), ("T01", 9.8), ("T02", 10.2)]`를 값 오름차순, 값이 같으면 ID 오름차순으로 정렬하라. lambda key가 반환하는 Tuple을 각 원소 옆에 적어라.
 
 ## 15. 확인 문제
 
@@ -5280,7 +5731,7 @@ P18에서는 메모리 안 데이터에서 벗어나 파일이라는 외부 자�
 전체 읽기:
 
 ```python
-with open("measurements.txt", "r", encoding="utf-8") as file:
+with open("durations.txt", "r", encoding="utf-8") as file:
     text = file.read()
 
 print(text)
@@ -5291,7 +5742,7 @@ print(text)
 줄 단위 반복:
 
 ```python
-with open("measurements.txt", "r", encoding="utf-8") as file:
+with open("durations.txt", "r", encoding="utf-8") as file:
     for line in file:
         cleaned = line.strip()
         print(cleaned)
@@ -5323,11 +5774,31 @@ with open("events.log", "a", encoding="utf-8") as file:
 ```python
 from pathlib import Path
 
-path = Path("data") / "measurements.txt"
+path = Path("data") / "durations.txt"
 text = path.read_text(encoding="utf-8")
 ```
 
 학습용으로는 두 방식을 모두 알아두되, 큰 파일은 전체 `read_text` 대신 줄 단위 처리처럼 메모리 사용을 고려한다.
+
+### 잠깐 실험 — 직접 바꾸고 실행하기
+
+**목표 — 파일에 쓰고 다시 읽기.** 가상 파일에 일일 작업 시간을 기록한 뒤 줄별로 읽어 출력한다. 버튼을 눌러 코드를 불러오고, 쓰기 부분에 40분을 한 줄 더 추가해 실행 결과에서 새 줄을 확인한다.
+
+```python-try
+with open("durations.txt", "w", encoding="utf-8") as file:
+    file.write("20\n")
+    file.write("30\n")
+
+with open("durations.txt", "r", encoding="utf-8") as file:
+    for line in file:
+        print(line.strip())
+```
+
+<details><summary>힌트와 예시 확인</summary>
+
+두 줄을 쓰면 20과 30이 차례로 출력된다. file.write("40\n")를 추가하면 마지막에 40도 나온다.
+
+</details>
 
 ## 7. 컴퓨터처럼 코드 읽기
 
@@ -5461,13 +5932,13 @@ file.write("B")
 
 상대 경로는 보통 프로세스의 현재 작업 디렉터리를 기준으로 해석된다. 실행 환경에 따라 달라질 수 있어 경로를 출력하거나 `Path`로 기준을 명확히 한다.
 
-## 13. 업무형/엔지니어형 예제
+## 13. 개념 적용 예제
 
-### 예제 A — 측정값 줄 파일 읽기
+### 예제 A — 소요 시간 줄 파일 읽기
 
 ```python
 values = []
-with open("measurements.txt", encoding="utf-8") as file:
+with open("durations.txt", encoding="utf-8") as file:
     for line in file:
         text = line.strip()
         if text:
@@ -5482,6 +5953,16 @@ summary = {"count": 3, "average": 10.2}
 with open("summary.txt", "w", encoding="utf-8") as file:
     file.write(f"count={summary['count']}\n")
     file.write(f"average={summary['average']:.2f}\n")
+```
+
+### 일상 데이터 예제
+
+```python
+with open("shopping_list.txt", "w", encoding="utf-8") as file:
+    file.write("우유\n달걀\n")
+
+with open("shopping_list.txt", encoding="utf-8") as file:
+    print(file.read())
 ```
 
 ## 14. 직접 해보기
@@ -5629,10 +6110,29 @@ def parse_value(text):
     try:
         return float(text)
     except ValueError as error:
-        raise ValueError(f"invalid measurement: {text!r}") from error
+        raise ValueError(f"invalid duration: {text!r}") from error
 ```
 
 새 문맥을 주면서 원래 원인을 보존한다.
+
+### 잠깐 실험 — 직접 바꾸고 실행하기
+
+**목표 — 잘못된 시간 입력 안전하게 다루기.** 숫자 문자열은 분으로 바꾸고, 바꿀 수 없는 값은 안내한다. 버튼으로 불러온 뒤 N/A를 20으로 바꾸고 실행 결과를 비교한다.
+
+```python-try
+raw = "N/A"
+try:
+    minutes = int(raw)
+    print(minutes)
+except ValueError:
+    print("시간을 숫자로 입력하세요")
+```
+
+<details><summary>힌트와 예시 확인</summary>
+
+처음에는 안내 문구가 나온다. raw = "20"으로 바꾸면 20이 출력된다.
+
+</details>
 
 ## 7. 컴퓨터처럼 코드 읽기
 
@@ -5754,12 +6254,12 @@ else는 try가 **성공했을 때만** 실행된다. 처리 후 공통 동작은
 
 잘못된 상태를 조기에 명확히 알리는 것은 올바른 계약일 수 있다. 중요한 것은 적절한 타입과 문맥이다.
 
-## 13. 업무형/엔지니어형 예제
+## 13. 개념 적용 예제
 
 ### 예제 A — 한 입력 파싱
 
 ```python
-def parse_measurement(raw):
+def parse_duration(raw):
     if raw is None or raw == "N/A":
         return None
     try:
@@ -5774,13 +6274,23 @@ None과 명시적 N/A는 정책상 결측으로 처리하고, 나머지 변환 �
 
 ```python
 try:
-    with open("measurements.txt", encoding="utf-8") as file:
+    with open("durations.txt", encoding="utf-8") as file:
         text = file.read()
 except FileNotFoundError:
     print("input file not found")
 ```
 
 숫자 변환 오류와 파일 경로 오류는 복구 방법이 다르므로 따로 처리한다.
+
+### 일상 데이터 예제
+
+```python
+try:
+    people = int("세 명")
+except ValueError:
+    people = 0
+print(people)
+```
 
 ## 14. 직접 해보기
 
@@ -5850,50 +6360,49 @@ P20에서는 코드가 커질 때 여러 Python 파일로 나누고, import가 �
 두 파일을 나란히 둔다.
 
 ```text
-measurement_utils.py                 main.py
-┌─────────────────────────┐          ┌────────────────────────────┐
-│ def parse_value(...):   │          │ import measurement_utils   │
-│ def in_range(...):      │  ─────→  │                            │
-│ DEFAULT_LIMIT = 10.5    │          │ measurement_utils.in_range │
-└─────────────────────────┘          └────────────────────────────┘
+task_utils.py                    main.py
+┌────────────────────────────┐          ┌─────────────────────────────┐
+│ def is_short_task(...):    │          │ import task_utils    │
+│ DEFAULT_MINUTES = 30       │  ─────→  │                             │
+│                            │          │ task_utils.is_short_task    │
+└────────────────────────────┘          └─────────────────────────────┘
        module namespace                       main namespace
 ```
 
-`import measurement_utils`는 함수 내용을 main에 복사하는 것이 아니다. module 객체를 만들거나 재사용하고 main의 `measurement_utils` 이름이 그 객체를 가리키게 한다. 점 `.`은 그 module namespace 안의 이름을 찾는다.
+`import task_utils`는 함수 내용을 main에 복사하는 것이 아니다. module 객체를 만들거나 재사용하고 main의 `task_utils` 이름이 그 객체를 가리키게 한다. 점 `.`은 그 module namespace 안의 이름을 찾는다.
 
 ## 6. 핵심 문법 상세 해설
 
-`measurement_utils.py`:
+`task_utils.py`:
 
 ```python
-DEFAULT_LOW = 9.5
-DEFAULT_HIGH = 10.5
+DEFAULT_MINUTES = 30
 
-def in_range(value, low=DEFAULT_LOW, high=DEFAULT_HIGH):
-    return low <= value <= high
+def is_short_task(minutes, limit=DEFAULT_MINUTES):
+    return minutes <= limit
 ```
 
 `main.py`:
 
 ```python
-import measurement_utils
+import task_utils
 
-result = measurement_utils.in_range(10.2)
+result = task_utils.is_short_task(25)
 print(result)
 ```
 
 module 이름을 줄일 수 있다.
 
 ```python
-import measurement_utils as mu
-print(mu.in_range(10.2))
+import task_utils as tu
+print(tu.is_short_task(25))
 ```
 
 특정 이름만 현재 namespace에 연결:
 
 ```python
-from measurement_utils import in_range
-print(in_range(10.2))
+from task_utils import is_short_task
+print(is_short_task(25))
 ```
 
 짧지만 어느 module에서 온 이름인지 문맥이 사라질 수 있고 동명 충돌 가능성이 있다. `from module import *`는 현재 namespace를 예측하기 어렵게 하므로 피한다.
@@ -5930,6 +6439,23 @@ import some_module        : 현재 Python 프로세스에서 모듈을 찾아 �
 ```
 
 배포 패키지 이름과 import module 이름이 다를 수도 있다. 설치했어도 다른 가상환경의 Python을 실행하면 찾지 못할 수 있다. 표준 라이브러리 `json`, `csv`, `pathlib`는 보통 pip 설치 없이 import한다.
+
+### 잠깐 실험 — 직접 바꾸고 실행하기
+
+**목표 — 모듈에서 이름 사용하기.** 작업 모듈을 가져와 함수에 접근한다. 버튼으로 코드를 불러온 뒤 25분을 35분으로 바꾸고 결과가 True에서 False로 달라지는지 확인한다.
+
+```python-try
+import task_utils
+
+minutes = 25
+print(task_utils.is_short_task(minutes))
+```
+
+<details><summary>힌트와 예시 확인</summary>
+
+처음에는 True가 출력된다. `minutes`를 35로 바꾸면 기준 30분을 넘으므로 False가 출력된다. `import task_utils`는 module 이름을 현재 파일에 연결하고, 점 표기로 그 안의 함수를 찾는다.
+
+</details>
 
 ## 7. 컴퓨터처럼 코드 읽기
 
@@ -6025,7 +6551,7 @@ config start
 
 ## 11. 왜 이렇게 동작하는가
 
-모듈마다 namespace가 분리되므로 서로 같은 `limit` 이름을 가져도 충돌을 줄일 수 있다. module 이름을 붙여 `quality.limit`, `process.limit`처럼 쓰면 출처도 드러난다. Import 때 최상위 코드를 실행해야 함수 정의와 상수 할당이 module namespace에 실제로 생긴다.
+모듈마다 namespace가 분리되므로 서로 같은 `limit` 이름을 가져도 충돌을 줄일 수 있다. module 이름을 붙여 `study.limit`, `chores.limit`처럼 쓰면 출처도 드러난다. Import 때 최상위 코드를 실행해야 함수 정의와 상수 할당이 module namespace에 실제로 생긴다.
 
 ## 12. 자주 하는 오해/실수
 
@@ -6045,23 +6571,24 @@ pip는 실행 환경에 배포 파일을 설치하고, import는 현재 프로�
 
 어떤 이름이 어디서 왔는지와 충돌 여부가 불분명해진다. module import 또는 필요한 이름만 명시한다.
 
-## 13. 업무형/엔지니어형 예제
+## 13. 개념 적용 예제
 
-### 예제 A — 파싱 모듈 분리
+### 예제 A — Task 함수 모듈 분리
 
 ```python
-# measurement_utils.py
-def parse_value(raw):
-    if raw is None or raw == "N/A":
-        return None
-    return float(raw)
+# task_utils.py
+DEFAULT_MINUTES = 30
+
+def is_short_task(minutes):
+    return minutes <= DEFAULT_MINUTES
 ```
 
 ```python
 # main.py
-import measurement_utils
+import task_utils
 
-value = measurement_utils.parse_value("10.2")
+short_enough = task_utils.is_short_task(25)
+print(short_enough)  # True
 ```
 
 ### 예제 B — 표준 라이브러리 사용
@@ -6069,15 +6596,24 @@ value = measurement_utils.parse_value("10.2")
 ```python
 from pathlib import Path
 
-input_path = Path("data") / "measurements.txt"
-print(input_path.name)  # measurements.txt
+input_path = Path("data") / "durations.txt"
+print(input_path.name)  # durations.txt
 ```
 
 `pathlib`는 표준 라이브러리이므로 별도 pip 설치가 보통 필요하지 않다.
 
+### 일상 데이터 예제
+
+```python
+import statistics
+
+daily_steps = [1200, 2400, 1800]
+print(statistics.mean(daily_steps))  # 1800
+```
+
 ## 14. 직접 해보기
 
-`limits.py`에 LOW, HIGH 상수와 `in_range` 함수를 두고 `main.py`에서 module 이름을 통해 호출하라. `limits.py` 아래에 직접 테스트 출력이 있다면 `if __name__ == "__main__":`로 감싸 import 시 실행되지 않게 하라.
+`task_utils.py`에 `DEFAULT_MINUTES = 30`과 `is_short_task(minutes)` 함수를 두고, `main.py`에서 `import task_utils` 후 `task_utils.is_short_task(25)`를 호출하라. 이어 `from task_utils import is_short_task` 방식도 시도해 두 import가 main namespace에 어떤 이름을 만드는지 비교하라. `task_utils.py` 아래에 직접 실행 코드를 둔다면 `if __name__ == "__main__":`로 감싸 import 시 실행되지 않게 하라.
 
 ## 15. 확인 문제
 
@@ -6086,15 +6622,15 @@ print(input_path.name)  # measurements.txt
 3. **Fix**: 출처와 충돌이 불명확한 import를 고쳐라.
 
 ```python
-from measurement_utils import *
-result = parse_value("10.2")
+from task_utils import *
+result = is_short_task(25)
 ```
 
 ## 16. 정답 및 해설
 
 1. module은 자기 이름-객체 연결을 가진 별도 namespace이며, `import module`은 현재 namespace에 module 객체를 가리키는 module 이름을 만든다.
 2. 최초 로드 때 한 번이다. 이후 단순 import는 보통 캐시된 객체를 재사용한다.
-3. `import measurement_utils` 후 `measurement_utils.parse_value("10.2")`처럼 쓰거나 필요한 이름만 명시적으로 import한다.
+3. `import task_utils` 후 `task_utils.is_short_task(25)`처럼 쓰거나 필요한 이름만 명시적으로 import한다.
 
 ## 17. 핵심 요약
 
@@ -6118,7 +6654,7 @@ P21에서는 Dictionary로 표현하던 구조와 동작을 Class 정의에 묶�
 
 ## 2. 왜 필요한가 / 현실 상황
 
-장비나 측정 레코드를 Dictionary로 표현할 수 있다. 하지만 같은 필드와 판정 동작을 가진 객체가 많아지고 관련 규칙을 함께 두고 싶다면 Class가 유용하다. Class는 실제 한 대의 장비가 아니라 “어떤 상태와 동작을 가진 객체를 만들 것인가”를 정의한다.
+Task 기록을 Dictionary로 표현할 수 있다. 하지만 같은 필드와 판정 동작을 가진 객체가 많아지고 관련 규칙을 함께 두고 싶다면 Class가 유용하다. Class는 실제 일정 한 건이 아니라 “어떤 상태와 동작을 가진 객체를 만들 것인가”를 정의한다.
 
 ## 3. 학습 목표
 
@@ -6141,74 +6677,74 @@ P21에서는 Dictionary로 표현하던 구조와 동작을 Class 정의에 묶�
 Class는 설계도, instance는 설계도로 만든 실물이라는 비유가 유용하다. 다만 Python에서 Class 자체도 이름으로 가리키는 객체이며, `__init__`이 instance를 “반환해 만드는” 함수라고 이해하면 정확하지 않다. Class 호출 과정이 먼저 새 instance를 준비하고, `__init__`은 그 객체의 초기 상태를 설정한다.
 
 ```text
-Equipment class
-  ├─ shared method: set_status(...)
-  └─ initial state rule: id, status
+Task class
+  ├─ shared method: mark_done(...)
+  └─ initial state rule: task_id, minutes, done
 
-eq1 ─→ Instance A {id:"EQ-01", status:"READY"}
-eq2 ─→ Instance B {id:"EQ-02", status:"IDLE"}
+task_a ─→ Instance A {task_id:"T01", minutes:25, done:False}
+task_b ─→ Instance B {task_id:"T02", minutes:40, done:False}
 ```
 
 ## 6. 핵심 문법 상세 해설
 
 ```python
-class Equipment:
-    def __init__(self, equipment_id, status="IDLE"):
-        self.equipment_id = equipment_id
-        self.status = status
+class Task:
+    def __init__(self, task_id, minutes, done=False):
+        self.task_id = task_id
+        self.minutes = minutes
+        self.done = done
 
-    def set_status(self, new_status):
-        self.status = new_status
+    def mark_done(self):
+        self.done = True
 
-    def is_ready(self):
-        return self.status == "READY"
+    def is_done(self):
+        return self.done
 ```
 
 Instance 생성과 사용:
 
 ```python
-eq1 = Equipment("EQ-01", "READY")
-eq2 = Equipment("EQ-02")
+task_a = Task("T01", 25)
+task_b = Task("T02", 40)
 
-print(eq1.status)      # READY
-print(eq2.status)      # IDLE
-print(eq1.is_ready())  # True
-
-eq2.set_status("READY")
-print(eq2.status)      # READY
+task_a.mark_done()
+print(task_a.task_id, task_a.is_done())  # T01 True
+print(task_b.task_id, task_b.is_done())  # T02 False
 ```
 
-`self.equipment_id = equipment_id`에는 이름이 두 개 있다.
+`self.task_id = task_id`에는 이름이 두 개 있다.
 
-- 오른쪽 `equipment_id`: `__init__` frame의 parameter다.
-- 왼쪽 `self.equipment_id`: 현재 instance의 attribute다.
+- 오른쪽 `task_id`: `__init__` frame의 parameter다.
+- 왼쪽 `self.task_id`: 현재 instance의 attribute다.
 
 오른쪽을 먼저 읽고 그 값을 instance attribute에 연결한다.
 
-`eq1.is_ready()`는 개념적으로 `Equipment.is_ready(eq1)`처럼 현재 instance를 첫 인수로 전달한다. 호출할 때 self를 직접 적지 않는 이유다.
+`task_a.is_done()`은 개념적으로 `Task.is_done(task_a)`처럼 현재 instance를 첫 인수로 전달한다. 호출할 때 self를 직접 적지 않는 이유다.
 
 Class attribute와 instance attribute:
 
 ```python
-class Measurement:
-    unit = "nm"  # class attribute
+class TaskRecord:
+    unit = "min"  # class attribute
 
-    def __init__(self, value):
-        self.value = value  # instance attribute
+    def __init__(self, task_id, minutes):
+        self.task_id = task_id  # instance attribute
+        self.minutes = minutes  # instance attribute
 ```
 
-`unit`은 class에 있고, value는 각 instance에 있다. instance에 같은 이름을 할당하면 class attribute를 바꾸는 대신 그 instance에 동명 attribute를 만들어 가릴 수 있다. 초반에는 공유 상수와 instance 상태를 명확히 구분한다.
+`unit`은 class에 있고, `task_id`와 `minutes`는 각 instance에 있다. instance에 같은 이름을 할당하면 class attribute를 바꾸는 대신 그 instance에 동명 attribute를 만들어 가릴 수 있다. 초반에는 공유 상수와 instance 상태를 명확히 구분한다.
 
 읽기 좋은 표현:
 
 ```python
-class Measurement:
-    def __init__(self, value, unit="nm"):
-        self.value = value
+class TaskRecord:
+    def __init__(self, task_id, minutes, unit="min"):
+        self.task_id = task_id
+        self.minutes = minutes
         self.unit = unit
 
     def __repr__(self):
-        return f"Measurement(value={self.value!r}, unit={self.unit!r})"
+        return f"TaskRecord(task_id={self.task_id!r}, minutes={self.minutes!r}, unit={self.unit!r})"
 ```
 
 Python의 `dataclasses.dataclass`는 주로 데이터를 담는 Class의 반복 코드를 줄여 준다.
@@ -6217,12 +6753,36 @@ Python의 `dataclasses.dataclass`는 주로 데이터를 담는 Class의 반복 
 from dataclasses import dataclass
 
 @dataclass
-class Measurement:
-    value: float
-    unit: str = "nm"
+class TaskRecord:
+    task_id: str
+    minutes: float
+    unit: str = "min"
 ```
 
 타입 힌트는 자동 타입 강제가 아니라 사람과 도구를 위한 기대 정보다.
+
+### 잠깐 실험 — 직접 바꾸고 실행하기
+
+**목표 — 작업 객체의 분 값 바꾸기.** 작업 객체에 ID와 분을 담고 안내를 출력한다. 버튼으로 불러온 뒤 `Task("T01", 25)`의 분 인자를 40으로 바꾸고 실행한다.
+
+```python-try
+class Task:
+    def __init__(self, task_id, minutes):
+        self.task_id = task_id
+        self.minutes = minutes
+
+    def describe(self):
+        print(self.task_id, self.minutes)
+
+task = Task("T01", 25)
+task.describe()
+```
+
+<details><summary>힌트와 예시 확인</summary>
+
+task.minutes = 40을 추가한 뒤 describe()를 호출하면 T01과 40이 출력된다.
+
+</details>
 
 ## 7. 컴퓨터처럼 코드 읽기
 
@@ -6252,7 +6812,7 @@ result = a.increment()
 ## 8. 실행 전 예측 문제
 
 ```python
-class Device:
+class TaskCounter:
     def __init__(self, name):
         self.name = name
         self.count = 0
@@ -6260,12 +6820,12 @@ class Device:
     def run(self):
         self.count += 1
 
-a = Device("A")
-b = Device("B")
-a.run()
-a.run()
-b.run()
-print(a.count, b.count)
+task_a = TaskCounter("T01")
+task_b = TaskCounter("T02")
+task_a.run()
+task_a.run()
+task_b.run()
+print(task_a.count, task_b.count)
 ```
 
 두 count를 예측하고 왜 서로 독립적인지 설명하라.
@@ -6275,37 +6835,37 @@ print(a.count, b.count)
 **Before**
 
 ```text
-Device class → __init__, run methods
+TaskCounter class → __init__, run methods
 instance 없음
 ```
 
 **Step 1 — a 생성**
 
 ```text
-Instance A: name="A", count=0
-a ─→ A
+Instance A: name="T01", count=0
+task_a ─→ A
 ```
 
 **Step 2 — b 생성**
 
 ```text
-Instance B: name="B", count=0
-b ─→ B
+Instance B: name="T02", count=0
+task_b ─→ B
 ```
 
-**Step 3~4 — a.run 두 번**
+**Step 3~4 — task_a.run 두 번**
 
 각 호출에서 self는 A다. A.count가 `0→1→2`로 바뀐다. B 카드에는 변경 표시가 없다.
 
-**Step 5 — b.run**
+**Step 5 — task_b.run**
 
 self가 B인 새 method frame이 생긴다. B.count만 `0→1`로 바뀐다.
 
 **After**
 
 ```text
-a.count=2
-b.count=1
+task_a.count=2
+task_b.count=1
 Output: 2 1
 ```
 
@@ -6314,7 +6874,7 @@ Output: 2 1
 1. Class Card에는 attribute 초기화 규칙과 method 함수들을, Heap에는 instance 카드를 따로 둔다.
 2. Class 호출 시 빈 instance 카드를 만든 뒤 `__init__` frame을 Call Stack에 push한다.
 3. self 연결선이 현재 instance를 가리키고 parameter→instance attribute 할당을 구분해 보여준다.
-4. method 호출 `a.run()`은 점 왼쪽 a를 먼저 평가해 instance를 찾고 그 객체를 self로 전달한다.
+4. method 호출 `task_a.run()`은 점 왼쪽의 `task_a`를 먼저 평가해 instance를 찾고 그 객체를 self로 전달한다.
 5. attribute 변경은 현재 self가 가리키는 instance 카드에만 표시한다.
 6. 두 instance를 나란히 두어 독립 상태와 공유 method 출처를 동시에 보여준다.
 
@@ -6332,7 +6892,7 @@ Method가 self를 통해 현재 instance를 받기 때문에 하나의 함수 �
 
 ### 오해 2: method를 호출할 때 self를 직접 넣는다
 
-`eq.set_status("READY")`처럼 instance를 점 왼쪽에 쓰면 Python이 그 객체를 self로 전달한다. `eq.set_status(eq, "READY")`는 인수가 하나 많다.
+`task_a.mark_done()`처럼 instance를 점 왼쪽에 쓰면 Python이 그 객체를 self로 전달한다. `Task.mark_done(task_a)`처럼 직접 전달할 수도 있다.
 
 ### 오해 3: 가변 Class attribute가 instance별로 독립이다
 
@@ -6347,34 +6907,49 @@ items는 class에 하나 있어 instance들이 공유한다. instance별 리스�
 
 행동 없는 단순 JSON 유사 데이터, 필드가 동적인 데이터에는 dict가 더 자연스러울 수 있다. 상태와 규칙을 함께 캡슐화할 필요를 기준으로 선택한다.
 
-## 13. 업무형/엔지니어형 예제
+## 13. 개념 적용 예제
 
-### 예제 A — Measurement 객체
+### 예제 A — TaskRecord 객체
 
 ```python
-class Measurement:
-    def __init__(self, wafer_id, value):
-        self.wafer_id = wafer_id
-        self.value = value
+class TaskRecord:
+    def __init__(self, task_id, minutes):
+        self.task_id = task_id
+        self.minutes = minutes
 
     def is_in_range(self, low, high):
-        return low <= self.value <= high
+        return low <= self.minutes <= high
 
-m = Measurement("W03", 10.2)
+m = TaskRecord("T03", 10.2)
 print(m.is_in_range(9.5, 10.5))  # True
 ```
 
 ### 예제 B — dict가 더 단순한 경우
 
 ```python
-row = {"wafer_id": "W03", "value": "10.2"}
+row = {"task_id": "T03", "minutes": "10.2"}
 ```
 
 CSV에서 방금 읽은 원시 행처럼 아직 타입 변환·검증 전인 데이터는 dict로 두고 처리하는 것이 자연스러울 수 있다.
 
+### 일상 데이터 예제
+
+```python
+class Plant:
+    def __init__(self, name, water_days):
+        self.name = name
+        self.water_days = water_days
+
+    def needs_water(self):
+        return self.water_days >= 3
+
+plant = Plant("바질", 4)
+print(plant.name, plant.needs_water())
+```
+
 ## 14. 직접 해보기
 
-`LotSummary` Class를 만들고 `lot_id`, `pass_count`, `review_count`를 instance attribute로 두어라. `add_status(status)` method가 각 count를 바꾸게 하고 두 Lot instance의 상태가 독립적인지 확인하라.
+`DaySummary` Class를 만들고 `day_id`, `pass_count`, `review_count`를 instance attribute로 두어라. `add_status(status)` method가 각 count를 바꾸게 하고 두 Day instance의 상태가 독립적인지 확인하라.
 
 ## 15. 확인 문제
 
@@ -6427,7 +7002,7 @@ P22에서는 파일 속 CSV·JSON 텍스트를 Python의 row dict, List, Diction
 
 ## 2. 왜 필요한가 / 현실 상황
 
-CSV와 JSON은 데이터를 저장하고 교환하는 흔한 텍스트 형식이다. 화면에 `10.2`라고 보여도 CSV에서 읽은 값은 문자열일 수 있다. 파싱이 구조를 만들었다고 해서 업무 타입 변환과 검증까지 자동 완료된 것은 아니다.
+CSV와 JSON은 데이터를 저장하고 교환하는 흔한 텍스트 형식이다. 화면에 `25`라고 보여도 CSV에서 읽은 값은 문자열일 수 있다. 파싱이 구조를 만들었다고 해서 업무 타입 변환과 검증까지 자동 완료된 것은 아니다.
 
 ## 3. 학습 목표
 
@@ -6451,19 +7026,19 @@ CSV 파이프라인:
 
 ```text
 파일 텍스트 한 줄
-"L01,W03,10.2"
+"D01,T03,25"
       │ csv.DictReader: 구조 해석
       ▼
-{"lot":"L01", "wafer":"W03", "value":"10.2"}
+{"day_id":"D01", "task_id":"T03", "minutes":"25"}
       │ 우리 코드: type conversion
       ▼
-{"lot":"L01", "wafer":"W03", "value":10.2}
+{"day_id":"D01", "task_id":"T03", "minutes":25.0}
       │ validation/classification
       ▼
 검증된 업무 레코드
 ```
 
-CSV reader는 쉼표와 따옴표 규칙을 해석하지만 `"10.2"`를 자동으로 float로 바꾸지 않는다.
+CSV reader는 쉼표와 따옴표 규칙을 해석하지만 `"25"`를 자동으로 float로 바꾸지 않는다.
 
 JSON 파이프라인:
 
@@ -6474,12 +7049,12 @@ Python object ─dumps/dump→ JSON text
 
 ## 6. 핵심 문법 상세 해설
 
-가상 `measurements.csv`:
+가상 `tasks.csv`:
 
 ```csv
-lot,wafer,value
-L01,W01,10.2
-L01,W02,N/A
+day_id,task_id,minutes
+D01,T01,25
+D01,T02,N/A
 ```
 
 읽기:
@@ -6488,7 +7063,7 @@ L01,W02,N/A
 import csv
 
 records = []
-with open("measurements.csv", newline="", encoding="utf-8") as file:
+with open("tasks.csv", newline="", encoding="utf-8") as file:
     reader = csv.DictReader(file)
     for row in reader:
         records.append(row)
@@ -6497,7 +7072,7 @@ with open("measurements.csv", newline="", encoding="utf-8") as file:
 첫 row는 대략 다음 dict다.
 
 ```python
-{"lot": "L01", "wafer": "W01", "value": "10.2"}
+{"day_id": "D01", "task_id": "T01", "minutes": "25"}
 ```
 
 CSV module 문서 권장대로 파일을 `newline=""`으로 열면 module이 줄바꿈 규칙을 올바르게 다룬다.
@@ -6505,19 +7080,19 @@ CSV module 문서 권장대로 파일을 `newline=""`으로 열면 module이 줄
 타입 변환:
 
 ```python
-def parse_value(text):
+def parse_minutes(text):
     if text == "N/A" or text == "":
         return None
     return float(text)
 
 for row in records:
-    row["value"] = parse_value(row["value"])
+    row["minutes"] = parse_minutes(row["minutes"])
 ```
 
 CSV 쓰기:
 
 ```python
-fieldnames = ["lot", "wafer", "value"]
+fieldnames = ["day_id", "task_id", "minutes"]
 with open("output.csv", "w", newline="", encoding="utf-8") as file:
     writer = csv.DictWriter(file, fieldnames=fieldnames)
     writer.writeheader()
@@ -6529,11 +7104,11 @@ JSON 문자열 파싱:
 ```python
 import json
 
-text = '{"lot": "L01", "values": [10.2, null], "ready": true}'
+text = '{"day_id": "D01", "tasks": [{"task_id": "T01", "minutes": 25}, {"task_id": "T02", "minutes": null}]}'
 data = json.loads(text)
 
-print(data["values"][1] is None)  # True
-print(data["ready"])              # True
+print(data["tasks"][1]["minutes"] is None)  # True
+print(data["day_id"])              # D01
 ```
 
 대응 관계:
@@ -6550,7 +7125,7 @@ print(data["ready"])              # True
 Python 객체를 JSON 문자열로:
 
 ```python
-summary = {"lot": "L01", "average": 10.2, "valid": True}
+summary = {"day_id": "D01", "average_minutes": 25.0, "valid": True}
 json_text = json.dumps(summary, ensure_ascii=False, indent=2)
 ```
 
@@ -6558,21 +7133,37 @@ json_text = json.dumps(summary, ensure_ascii=False, indent=2)
 
 모든 Python 객체가 바로 JSON이 되는 것은 아니다. Set, 임의 Class instance, datetime 등은 기본 JSON 타입에 맞게 변환 정책이 필요하다.
 
+### 잠깐 실험 — 직접 바꾸고 실행하기
+
+**목표 — 텍스트형 분을 숫자로 바꾸기.** 외부에서 읽은 것처럼 보이는 문자열 시간을 정수로 바꾸어 합산한다. 버튼으로 불러온 뒤 둘째 값을 35로 바꾸고 실행한다.
+
+```python-try
+rows = ["20", "30"]
+minutes_list = [int(value) for value in rows]
+print(sum(minutes_list))
+```
+
+<details><summary>힌트와 예시 확인</summary>
+
+처음 합계는 50이다. 둘째 값을 35로 바꾸면 55가 된다. CSV에서 읽은 텍스트도 먼저 알맞은 타입으로 바꾸어 처리할 수 있다.
+
+</details>
+
 ## 7. 컴퓨터처럼 코드 읽기
 
 ```python
 import json
 
-text = '{"value": "10.2", "valid": true}'
+text = '{"task_id": "T01", "minutes": "25", "valid": true}'
 record = json.loads(text)
-record["value"] = float(record["value"])
+record["minutes"] = float(record["minutes"])
 output = json.dumps(record)
 ```
 
 1. `json.loads`가 JSON 문법을 읽어 dict 객체를 만든다.
-2. JSON 문자열 `"10.2"`는 Python str `"10.2"`; JSON true는 Python bool True가 된다.
-3. `record["value"]`를 읽어 float 변환으로 10.2를 만든다.
-4. 같은 dict의 value 엔트리를 str에서 float로 교체한다.
+2. JSON 문자열 `"25"`는 Python str `"25"`; JSON true는 Python bool True가 된다.
+3. `record["minutes"]`를 읽어 float 변환으로 25.0을 만든다.
+4. 같은 dict의 minutes 엔트리를 str에서 float로 교체한다.
 5. `json.dumps`가 현재 dict를 JSON 문자열로 직렬화한다. Python True는 JSON `true`, float는 JSON number가 된다.
 6. output은 파일이 아니라 메모리의 str이다.
 
@@ -6581,11 +7172,11 @@ output = json.dumps(record)
 ```python
 import json
 
-text = '[{"id": "W01", "value": 10.2}, {"id": "W02", "value": null}]'
+text = '[{"task_id": "T01", "minutes": 25}, {"task_id": "T02", "minutes": null}]'
 data = json.loads(text)
 print(type(data).__name__)
 print(type(data[0]).__name__)
-print(data[1]["value"] is None)
+print(data[1]["minutes"] is None)
 ```
 
 세 줄의 출력을 예측하라.
@@ -6605,7 +7196,7 @@ text: 하나의 str 객체
 
 **Step 2 — 첫 object**
 
-`{"id": ..., "value": ...}`를 dict로 만들고 id str, value float를 연결해 List 0번에 추가한다.
+`{"task_id": ..., "minutes": ...}`를 dict로 만들고 ID str, minutes int를 연결해 List 0번에 추가한다.
 
 **Step 3 — 둘째 object**
 
@@ -6627,7 +7218,7 @@ True
 
 1. CSV에서는 Raw Text Grid와 Python Row Dict를 나란히 둔다.
 2. 헤더 문자열이 각 열의 key가 되고 현재 행 필드가 value 문자열로 연결되는 과정을 보인다.
-3. Type Conversion Gate에서 `"10.2"` str 카드가 10.2 float 카드로 교체되며 원시/정제 레코드를 구분한다.
+3. Type Conversion Gate에서 `"25"` str 카드가 25.0 float 카드로 교체되며 원시/정제 레코드를 구분한다.
 4. JSON에서는 괄호 토큰을 읽는 순서에 따라 List/Dict 컨테이너 카드를 중첩 생성한다.
 5. `null→None`, `true→True`처럼 정확한 타입 매핑 라벨을 표시한다.
 6. dumps는 Python 객체 트리에서 JSON text 한 줄/여러 줄로 이동시키되 메모리 문자열인지 디스크 파일인지 아이콘을 구분한다.
@@ -6635,7 +7226,7 @@ True
 
 ## 11. 왜 이렇게 동작하는가
 
-텍스트 형식은 저장과 교환을 위한 표현이고 Python 객체는 실행 중 계산을 위한 구조다. Parsing은 문법 구조를 복원하지만 “value는 반드시 0 이상이어야 한다” 같은 업무 규칙을 알지 못한다. 따라서 parse → type conversion → validation을 별도 단계로 보는 것이 안전하다.
+텍스트 형식은 저장과 교환을 위한 표현이고 Python 객체는 실행 중 계산을 위한 구조다. Parsing은 문법 구조를 복원하지만 “minutes는 0 이상이어야 한다” 같은 업무 규칙을 알지 못한다. 따라서 parse → type conversion → validation을 별도 단계로 보는 것이 안전하다.
 
 CSV는 모든 필드가 기본적으로 텍스트여서 타입 정보가 약하다. JSON은 숫자와 불리언, null을 표현하지만 날짜나 튜플 같은 Python 고유 타입을 그대로 보존하지 않는다. 형식이 표현할 수 있는 범위를 이해해야 왕복 결과를 예측할 수 있다.
 
@@ -6643,7 +7234,7 @@ CSV는 모든 필드가 기본적으로 텍스트여서 타입 정보가 약하�
 
 ### 오해 1: CSV 숫자 열은 자동 float다
 
-DictReader의 필드는 기본적으로 문자열이다. `float(row["value"])` 같은 명시적 변환이 필요하다.
+DictReader의 필드는 기본적으로 문자열이다. `float(row["minutes"])` 같은 명시적 변환이 필요하다.
 
 ### 오해 2: `json.loads()`에 파일 경로를 넣는다
 
@@ -6655,20 +7246,20 @@ JSON은 `true`, `false`, `null`이고 Python은 `True`, `False`, `None`이다. J
 
 ### 오해 4: 파싱에 성공하면 데이터가 유효하다
 
-`{"value": -999}`는 JSON 문법으로 유효해도 업무상 유효한 measurement는 아닐 수 있다. 별도 validation이 필요하다.
+`{"minutes": -999}`는 JSON 문법으로 유효해도 업무상 유효한 소요 시간으로 적절하지 않을 수 있다. 별도 validation이 필요하다.
 
-## 13. 업무형/엔지니어형 예제
+## 13. 개념 적용 예제
 
 ### 예제 A — CSV 행 정제
 
 ```python
 def clean_row(row):
-    raw_value = row["value"].strip()
-    value = None if raw_value in {"", "N/A"} else float(raw_value)
+    raw_minutes = row["minutes"].strip()
+    minutes = None if raw_minutes in {"", "N/A"} else float(raw_minutes)
     return {
-        "lot": row["lot"].strip(),
-        "wafer": row["wafer"].strip(),
-        "value": value,
+        "day_id": row["day_id"].strip(),
+        "task_id": row["task_id"].strip(),
+        "minutes": minutes,
     }
 ```
 
@@ -6676,14 +7267,24 @@ def clean_row(row):
 
 ```python
 summary = {
-    "lot": "L01",
+    "day_id": "D01",
     "valid_count": 2,
     "invalid_count": 1,
-    "average": 10.2,
+    "average_minutes": 25.0,
 }
 
 with open("summary.json", "w", encoding="utf-8") as file:
     json.dump(summary, file, ensure_ascii=False, indent=2)
+```
+
+### 일상 데이터 예제
+
+```python
+import csv
+import json
+
+rows = list(csv.DictReader(["item,count", "사과,3"]))
+print(json.dumps(rows, ensure_ascii=False))
 ```
 
 ## 14. 직접 해보기
@@ -6693,18 +7294,18 @@ CSV 문자열을 직접 split하지 말고 `csv.DictReader`로 세 행을 읽는
 ## 15. 확인 문제
 
 1. **Concept**: parsing, type conversion, validation은 각각 무엇을 보장하는가?
-2. **Trace**: JSON `{"ok": false, "value": null}`은 어떤 Python 값 타입들로 바뀌는가?
+2. **Trace**: JSON `{"task_id": "T01", "minutes": null}`은 어떤 Python 값 타입들로 바뀌는가?
 3. **Fix**: JSON 문자열을 Python 객체로 읽도록 고쳐라.
 
 ```python
-data = json.load('{"x": 1}')
+data = json.load('{"task_id": "T01", "minutes": 25}')
 ```
 
 ## 16. 정답 및 해설
 
 1. Parsing은 형식 문법을 구조로 바꾸고, type conversion은 필드를 계산 가능한 타입으로 바꾸며, validation은 값과 필드가 업무 규칙을 만족하는지 검사한다.
-2. 최상위 dict, ok는 bool False, value는 None이다.
-3. `data = json.loads('{"x": 1}')`을 쓴다. `load`는 열린 파일 객체용이다.
+2. 최상위 dict, task_id는 str, minutes는 None이다.
+3. `data = json.loads('{"task_id": "T01", "minutes": 25}')`을 쓴다. `load`는 열린 파일 객체용이다.
 
 ## 17. 핵심 요약
 
@@ -6830,6 +7431,22 @@ print(next(generator))  # 2
 
 첫 next에서 함수 frame과 유사한 실행 상태가 시작되고 `yield 1`에서 값 1을 밖으로 내보낸 뒤 정지한다. 다음 next는 yield 다음 위치에서 재개한다.
 
+### 잠깐 실험 — 직접 바꾸고 실행하기
+
+**목표 — 조건을 만족하는 시간이 있는지 확인하기.** 하루 작업 가운데 40분을 넘는 시간이 있는지 검사한다. 버튼으로 불러온 뒤 마지막 값을 45로 바꾸고 실행해 결과를 비교한다.
+
+```python-try
+minutes_list = [20, 35, 30]
+has_long_task = any(minutes > 40 for minutes in minutes_list)
+print(has_long_task)
+```
+
+<details><summary>힌트와 예시 확인</summary>
+
+처음에는 False다. 45를 넣으면 조건을 만족하는 항목이 있어 True가 된다.
+
+</details>
+
 ## 7. 컴퓨터처럼 코드 읽기
 
 ```python
@@ -6936,7 +7553,7 @@ print(list(it))  # []
 
 가독성과 lazy 필요성으로 선택한다. lambda가 복잡해지면 comprehension 또는 이름 있는 generator 함수가 더 나을 수 있다.
 
-## 13. 업무형/엔지니어형 예제
+## 13. 개념 적용 예제
 
 ### 예제 A — 하나라도 검토 대상인가
 
@@ -6946,7 +7563,7 @@ needs_review = any(value < 9.5 or value > 10.5 for value in values)
 print(needs_review)  # True
 ```
 
-### 예제 B — 유효 measurement 지연 생성
+### 예제 B — 유효 duration 지연 생성
 
 ```python
 def parsed_values(raw_values):
@@ -6960,6 +7577,18 @@ def parsed_values(raw_values):
 
 for value in parsed_values(["10.2", "N/A", 9.8]):
     print(value)
+```
+
+### 일상 데이터 예제
+
+```python
+def nonempty_lines(lines):
+    for line in lines:
+        if line.strip():
+            yield line.strip()
+
+for item in nonempty_lines(["우유", "", "빵"]):
+    print(item)
 ```
 
 ## 14. 직접 해보기
@@ -6994,11 +7623,11 @@ print(list(numbers))
 
 ## 18. 다음 레슨 연결
 
-P24에서는 지금까지의 문법을 가상 measurement 입력의 파싱, 검증, 범위 판정, 집계, 요약이라는 하나의 완성된 파이프라인으로 연결한다.
+P24에서는 지금까지의 문법을 하루 할 일별 분 단위 소요 시간 입력의 파싱, 검증, 범위 판정, 집계, 요약이라는 하나의 완성된 파이프라인으로 연결한다.
 
 ---
 
-# P24. 가상 Measurement 요약기 종합 실습
+# P24. 가상 데이터 요약기 종합 실습
 
 ## 1. 레슨 한 줄 질문
 
@@ -7006,9 +7635,9 @@ P24에서는 지금까지의 문법을 가상 measurement 입력의 파싱, 검�
 
 ## 2. 왜 필요한가 / 현실 상황
 
-입문 문법은 실제로 연결될 때 의미가 생긴다. 외부에서 받은 measurement 목록은 타입과 품질이 일정하지 않을 수 있다. 숫자만 가정해 평균을 내면 첫 잘못된 값에서 중단되고, 오류를 전부 무시하면 몇 개가 빠졌는지 알 수 없다.
+입문 문법은 실제로 연결될 때 의미가 생긴다. 외부에서 받은 duration 목록은 타입과 품질이 일정하지 않을 수 있다. 숫자만 가정해 평균을 내면 첫 잘못된 값에서 중단되고, 오류를 전부 무시하면 몇 개가 빠졌는지 알 수 없다.
 
-이번 실습은 가상의 한 Lot measurement를 다음 파이프라인으로 처리한다.
+이번 실습은 가상의 근무일 `D01`에 등록된 Task들의 소요 시간을 다음 파이프라인으로 처리한다. 입력 순서는 Task ID `T01`~`T07`에 대응하며, Task 시간 레코드는 `{"task_id": "T01", "minutes": 10.2}`처럼 표현할 수 있다. 이번 핵심 추적에서는 같은 순서를 유지한 `minutes` 값 List를 사용해 파싱과 집계 흐름에 집중한다.
 
 ```text
 혼합 입력
@@ -7019,7 +7648,7 @@ P24에서는 지금까지의 문법을 가상 measurement 입력의 파싱, 검�
   → 요약(report)
 ```
 
-한 함수가 모든 책임을 떠안지 않도록 `parse_value`, `classify_value`, `summarize`로 나눈다. 실제 사내 시스템이나 실제 기준값을 가정하지 않으며 9.5~10.5는 학습용 가상 범위다.
+한 함수가 모든 책임을 떠안지 않도록 `parse_value`, `classify_value`, `summarize`로 나눈다. 특정 회사의 일정 정책을 가정하지 않으며 9.5~10.5분은 학습용 가상 소요 시간 범위다.
 
 ## 3. 학습 목표
 
@@ -7063,21 +7692,21 @@ valid_count +1, pass_count +1, total +9.8
 raw="N/A" → parse 결과 None → invalid_count +1 → 다음 입력
 ```
 
-여기서 `None`은 파싱 함수의 **유효 숫자를 만들지 못했다는 공통 결과**로 사용한다. 원래 이유를 더 자세히 보존해야 한다면 후속 확장에서 `(value, reason)`이나 별도 결과 객체로 발전시킬 수 있다.
+여기서 `None`은 파싱 함수가 **유효한 분 단위 소요 시간을 만들지 못했다는 공통 결과**로 사용한다. 원래 이유를 더 자세히 보존해야 한다면 후속 확장에서 `(value, reason)`이나 별도 결과 객체로 발전시킬 수 있다.
 
 ## 6. 핵심 문법 상세 해설
 
 ### 6.1 입력과 기대 정책
 
 ```python
-raw_measurements = [
-    10.2,     # 이미 숫자
-    "9.8",    # 숫자로 바꿀 수 있는 문자열
-    "N/A",    # 명시적 결측
-    None,     # 값 없음
-    "bad",    # 변환할 수 없는 문자열
-    10.7,     # 숫자지만 가상 범위 밖
-    "10.0",   # 범위 안 숫자 문자열
+raw_durations = [
+    10.2,     # T01: 이미 숫자인 분 단위 소요 시간
+    "9.8",    # T02: 숫자로 바꿀 수 있는 문자열
+    "N/A",    # T03: 명시적 결측
+    None,     # T04: 값 없음
+    "bad",    # T05: 변환할 수 없는 문자열
+    10.7,     # T06: 숫자지만 가상 범위 밖
+    "10.0",   # T07: 범위 안 숫자 문자열
 ]
 ```
 
@@ -7093,7 +7722,7 @@ raw_measurements = [
 | bool | `True` | `None` | invalid 집계 |
 | NaN/무한대 | `"nan"`, `float("inf")` | `None` | invalid 집계 |
 
-bool을 따로 거부하는 이유는 Python에서 `bool`이 `int`의 하위 타입이라 `float(True)`가 `1.0`이 되기 때문이다. Measurement 정책에서는 이것을 숫자로 받아들이지 않기로 한다.
+bool을 따로 거부하는 이유는 Python에서 `bool`이 `int`의 하위 타입이라 `float(True)`가 `1.0`이 되기 때문이다. 이 Task 시간 기록 정책에서는 bool을 숫자로 받아들이지 않기로 한다.
 
 ### 6.2 파싱 함수
 
@@ -7210,7 +7839,7 @@ def summarize(
 ### 6.5 실행과 보고
 
 ```python
-summary = summarize(raw_measurements)
+summary = summarize(raw_durations)
 
 print(f"valid_count={summary['valid_count']}")
 print(f"invalid_count={summary['invalid_count']}")
@@ -7244,14 +7873,36 @@ review_indices=[5]
 
 `average`의 실제 값은 `10.175`이고 `.2f` 표시에서 `10.18`로 보인다. 포매팅은 summary 내부 float를 바꾸지 않는다.
 
+### 잠깐 실험 — 직접 바꾸고 실행하기
+
+**목표 — 작업 시간 요약하기.** 작업 시간 중 기준 범위 안에 있는 항목 수와 검토 수를 센다. 버튼으로 불러온 뒤 35를 25로 바꾸고 실행해 분류 결과를 비교한다.
+
+```python-try
+minutes_list = [20, 35, 25]
+pass_count = 0
+review_count = 0
+for minutes in minutes_list:
+    if 20 <= minutes <= 30:
+        pass_count += 1
+    else:
+        review_count += 1
+print(pass_count, review_count)
+```
+
+<details><summary>힌트와 예시 확인</summary>
+
+처음에는 PASS 2개, REVIEW 1개다. 35를 25로 바꾸면 PASS 3개, REVIEW 0개가 된다.
+
+</details>
+
 ## 7. 컴퓨터처럼 코드 읽기
 
 전체 프로그램의 큰 순서를 먼저 읽는다.
 
 1. `math` module을 import한다.
 2. 세 `def` 문을 실행해 함수 객체를 등록한다. 본문은 아직 실행하지 않는다.
-3. raw_measurements List를 만든다.
-4. 할당 오른쪽 `summarize(raw_measurements)`를 호출한다.
+3. raw_durations List를 만든다.
+4. 할당 오른쪽 `summarize(raw_durations)`를 호출한다.
 5. summarize frame이 생기고 raw_values가 같은 입력 List를 가리킨다. 기본 low=9.5, high=10.5가 연결된다.
 6. 범위 계약을 검사하고 accumulator들을 초기화한다.
 7. enumerate가 입력을 index와 raw로 하나씩 제공한다.
@@ -7294,7 +7945,7 @@ result = summarize(test_values, low=5.0, high=7.0)
 
 ## 9. 단계 실행 Walkthrough
 
-기본 `raw_measurements` 일곱 원소를 전부 추적한다.
+기본 `raw_durations` 일곱 원소를 전부 추적한다.
 
 ### Before — summarize 진입
 
@@ -7411,7 +8062,7 @@ maximum = 10.7
 Module frame:
 
 ```text
-raw_measurements ─→ Raw List A
+raw_durations ─→ Raw List A
 summary ─→ {
   valid_count: 4,
   invalid_count: 3,
@@ -7498,7 +8149,7 @@ for raw in [None, "N/A", "bad", "nan"]:
 
 ### 오해 2: invalid 값도 평균의 분모에 포함해야 입력 수가 맞다
 
-평균 대상이 “유효 measurement”라면 분모는 valid_count다. 전체 입력 수가 필요하면 별도 `input_count`를 보고한다. 의미가 다른 count를 하나로 섞지 않는다.
+평균 대상이 “유효 duration”라면 분모는 valid_count다. 전체 입력 수가 필요하면 별도 `input_count`를 보고한다. 의미가 다른 count를 하나로 섞지 않는다.
 
 ### 오해 3: review index는 유효값 리스트의 위치다
 
@@ -7516,45 +8167,64 @@ valid_values에 invalid가 빠지므로 그 위치는 원본과 달라진다. ra
 
 `.2f`는 문자열 표시를 반올림한다. summary의 average는 여전히 10.175다. 계산용 값과 보고용 문자열을 구분한다.
 
-## 13. 업무형/엔지니어형 예제
+## 13. 개념 적용 예제
 
-### 예제 A — Wafer ID와 함께 검토 목록 만들기
+### 예제 A — Task ID와 함께 검토 목록 만들기
 
 ```python
 records = [
-    {"wafer": "W01", "value": 10.2},
-    {"wafer": "W02", "value": "N/A"},
-    {"wafer": "W03", "value": 10.8},
+    {"task_id": "T01", "minutes": 10.2},
+    {"task_id": "T02", "minutes": "N/A"},
+    {"task_id": "T03", "minutes": 10.8},
 ]
 
-review_wafer_ids = []
-invalid_wafer_ids = []
+review_task_ids = []
+invalid_task_ids = []
 
 for record in records:
-    value = parse_value(record["value"])
+    value = parse_value(record["minutes"])
     if value is None:
-        invalid_wafer_ids.append(record["wafer"])
+        invalid_task_ids.append(record["task_id"])
         continue
     if classify_value(value, 9.5, 10.5) == "REVIEW":
-        review_wafer_ids.append(record["wafer"])
+        review_task_ids.append(record["task_id"])
 ```
 
 원래 index보다 명시적 ID가 안정적인 데이터도 있다.
 
-### 예제 B — Lot별 요약
+### 예제 B — Day별 요약
 
 ```python
-lots = {
-    "L01": [10.2, "N/A", 10.7],
-    "L02": [9.9, "10.1", None],
+days = {
+    "D01": [10.2, "N/A", 10.7],
+    "D02": [9.9, "10.1", None],
 }
 
 summaries = {}
-for lot_id, raw_values in lots.items():
-    summaries[lot_id] = summarize(raw_values)
+for day_id, raw_values in days.items():
+    summaries[day_id] = summarize(raw_values)
 ```
 
-바깥 반복은 Lot, summarize 내부 반복은 해당 Lot의 measurement를 처리한다. P11의 중첩 실행 관점이 함수 호출 경계로 구조화된 형태다.
+바깥 반복은 Day, summarize 내부 반복은 해당 Day의 duration를 처리한다. P11의 중첩 실행 관점이 함수 호출 경계로 구조화된 형태다.
+
+### 일상 데이터 예제
+
+```python
+def summarize_meals(items):
+    total = 0
+    count = 0
+    for item in items:
+        if item["eaten"]:
+            total += item["price"]
+            count += 1
+    return {"count": count, "total": total}
+
+items = [
+    {"name": "국수", "price": 7000, "eaten": True},
+    {"name": "주스", "price": 2000, "eaten": False},
+]
+print(summarize_meals(items))  # {'count': 1, 'total': 7000}
+```
 
 ## 14. 직접 해보기
 
@@ -7562,7 +8232,7 @@ for lot_id, raw_values in lots.items():
 
 1. 위 전체 코드를 직접 입력하고 예상 출력과 비교한다.
 2. low=9.8, high=10.2로 바꾸기 전에 PASS/REVIEW 수를 예측한다.
-3. 입력에 `True`, `" nan "`, `float("inf")`, `0`을 추가해 정책대로 invalid 처리되는지 확인한다.
+3. 입력에 `True`, `" nan "`, `float("inf")`, `0`을 추가해 정책대로 처리되는지 확인한다. `0`은 파싱 가능한 유효 숫자이므로 invalid가 아니라 범위 밖 REVIEW로 집계되어야 한다.
 
 ### 확장 A — invalid 이유 보존
 
@@ -7590,11 +8260,39 @@ invalid index도 별도로 수집해 원래 입력으로 돌아갈 수 있게 �
 
 ### 확장 C — CSV 입력, JSON 출력
 
-P22의 CSV DictReader로 `wafer,value` 행을 읽고 parse_value를 적용한다. 요약 dict를 JSON으로 저장한다. 경로 오류는 P19의 `FileNotFoundError`로 사용자에게 명확히 알린다.
+P22의 CSV DictReader로 `day_id,task_id,minutes` 행을 읽고 parse_value를 적용한다. 요약 dict를 JSON으로 저장한다. 경로 오류는 P19의 `FileNotFoundError`로 사용자에게 명확히 알린다.
 
 ### 확장 D — Generator 파이프라인
 
 매우 큰 입력을 가정하고 유효값을 yield하는 generator를 만든다. 단, 평균·최소·최대와 원래 review index를 모두 얻으려면 어떤 상태를 한 번의 순회에서 유지해야 하는지 먼저 설계한다.
+
+### 선택 제작 과제 — 하루 생활비 요약기
+
+지출 기록을 읽어 잘못된 입력은 따로 세고, 쓸 수 있는 지출만 분류해 하루 보고서를 만드는 프로그램을 작성하라. 레슨 실행기의 Code 패널에서 **코드 고치기 → 고친 코드로 실행**을 눌러 직접 시험할 수 있다.
+
+```python
+entries = [
+    {"item": "아메리카노", "category": "음료", "amount": "4500"},
+    {"item": "차", "category": "음료", "amount": "2800"},
+    {"item": "버스", "category": "교통", "amount": "1500"},
+    {"item": "점심", "category": "식사", "amount": "7800"},
+    {"item": "영화", "category": "여가", "amount": "N/A"},
+]
+```
+
+다음을 직접 설계한다.
+
+1. `amount`를 숫자로 바꾸고, 변환할 수 없는 입력을 `invalid_count`에 기록한다.
+2. 유효한 금액만 전체 합계와 카테고리별 합계에 더한다.
+3. 유효한 지출 수와 평균을 계산한다. 유효한 지출이 없으면 평균은 `None`으로 둔다.
+4. 가장 비싼 항목을 찾는다. 입력이 없으면 항목도 `None`으로 둔다.
+5. 결과를 한눈에 읽을 수 있도록 출력한다.
+
+**기본 입력의 확인값:** 유효 4건, 잘못된 입력 1건, 합계 16,600원, 평균 4,150원, 음료 7,300원, 교통 1,500원, 식사 7,800원, 가장 비싼 항목은 점심 7,800원이다. 카테고리 순서는 달라도 된다.
+
+**스스로 시험하기:** 영화 금액을 `9000`으로 바꾸면 유효 5건·잘못된 입력 0건·합계 25,600원·평균 5,120원이고, 가장 비싼 항목은 영화다. `entries = []`와 금액 `"0"`도 시험해 평균과 0원 처리가 요구와 맞는지 확인한다.
+
+**더 해보기:** 날짜가 여러 개인 기록을 추가하고 날짜별 합계 또는 하루 예산 초과 여부를 보고한다.
 
 ## 15. 확인 문제
 
@@ -7691,7 +8389,7 @@ P18 파일 경계 ─→ P19 예외 경로 ─→ P20 module 분리
                                            ↓
 P21 객체 모델 ─→ P22 CSV/JSON 경계 ─→ P23 lazy stream
                                            ↓
-                               P24 Measurement 파이프라인
+                               P24 TaskRecord 파이프라인
 ```
 
 ## 앞 개념이 뒤에서 어떻게 재사용되는가
@@ -7708,7 +8406,7 @@ P21 객체 모델 ─→ P22 CSV/JSON 경계 ─→ P23 lazy stream
 | P08 첫 True 분기 | 파싱 조기 반환, 판정 체인, 예외 없는 정상 경로 |
 | P09 iterable 순회 | 파일 행, CSV row, zip/map/filter/generator 소비 |
 | P10 continue/break | invalid 건너뛰기, 검색 종료, 단축 흐름 |
-| P11 포함된 실행 | Lot×Wafer, 중첩 comprehension, 호출이 포함된 격자 처리 |
+| P11 포함된 실행 | Day×Task, 중첩 comprehension, 호출이 포함된 격자 처리 |
 | P12 frame과 return | 작은 책임 함수, generator frame의 변형, class method |
 | P13 scope | module namespace, self/local 구분, callback 함수 이름 탐색 |
 | P14 세 처리 패턴 | comprehension, map/filter, P24 전체 파이프라인 |
@@ -7720,7 +8418,7 @@ P21 객체 모델 ─→ P22 CSV/JSON 경계 ─→ P23 lazy stream
 | P20 namespace 분리 | 요약기를 여러 파일/패키지로 성장시키기 |
 | P21 상태+동작 | 복잡한 결과/레코드를 dataclass로 모델링하기 |
 | P22 역직렬화 경계 | 실제 파일 입력을 P24 파이프라인에 공급하기 |
-| P23 lazy 요청 | 대용량 measurement를 한 번에 보관하지 않고 처리하기 |
+| P23 lazy 요청 | 대용량 duration를 한 번에 보관하지 않고 처리하기 |
 
 # 이 과정을 끝내면 할 수 있는 것
 

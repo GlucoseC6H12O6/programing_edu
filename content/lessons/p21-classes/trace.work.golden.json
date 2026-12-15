@@ -5,15 +5,15 @@
     "path": "work.py",
     "language": "python",
     "lines": [
-      "class Measurement:",
-      "    def __init__(self, wafer_id, value):",
-      "        self.wafer_id = wafer_id",
-      "        self.value = value",
+      "class TaskRecord:",
+      "    def __init__(self, task_id, minutes):",
+      "        self.task_id = task_id",
+      "        self.minutes = minutes",
       "",
       "    def is_in_range(self, low, high):",
-      "        return low <= self.value <= high",
+      "        return low <= self.minutes <= high",
       "",
-      "m = Measurement(\"W03\", 10.2)",
+      "m = TaskRecord(\"T03\", 10.2)",
       "print(m.is_in_range(9.5, 10.5))  # True"
     ]
   },
@@ -28,7 +28,7 @@
       "detail": "expression",
       "span": {
         "startCol": 0,
-        "endCol": 40
+        "endCol": 42
       }
     },
     {
@@ -39,15 +39,15 @@
       "detail": "expression",
       "object": {
         "kind": "class",
-        "id": "class:Measurement",
-        "name": "Measurement",
+        "id": "class:TaskRecord",
+        "name": "TaskRecord",
         "methods": [
           {
             "name": "__init__",
             "params": [
               "self",
-              "wafer_id",
-              "value"
+              "task_id",
+              "minutes"
             ]
           },
           {
@@ -61,8 +61,8 @@
         ],
         "attributes": [],
         "initRule": [
-          "wafer_id",
-          "value"
+          "task_id",
+          "minutes"
         ]
       }
     },
@@ -72,15 +72,15 @@
       "line": 1,
       "frameId": "global",
       "detail": "core",
-      "name": "Measurement",
-      "heapId": "class:Measurement",
+      "name": "TaskRecord",
+      "heapId": "class:TaskRecord",
       "methods": [
         "__init__",
         "is_in_range"
       ],
       "span": {
         "startCol": 0,
-        "endCol": 40
+        "endCol": 42
       }
     },
     {
@@ -91,7 +91,7 @@
       "detail": "expression",
       "span": {
         "startCol": 0,
-        "endCol": 28
+        "endCol": 27
       }
     },
     {
@@ -100,14 +100,14 @@
       "line": 9,
       "frameId": "global",
       "detail": "core",
-      "callee": "Measurement",
-      "substituted": "Measurement('W03', 10.2)",
+      "callee": "TaskRecord",
+      "substituted": "TaskRecord('T03', 10.2)",
       "args": [
         {
           "value": {
             "kind": "primitive",
             "type": "str",
-            "repr": "'W03'"
+            "repr": "'T03'"
           }
         },
         {
@@ -118,10 +118,10 @@
           }
         }
       ],
-      "targetFrameId": "Measurement.__init__#1",
+      "targetFrameId": "TaskRecord.__init__#1",
       "span": {
         "startCol": 4,
-        "endCol": 28
+        "endCol": 27
       }
     },
     {
@@ -132,9 +132,9 @@
       "detail": "expression",
       "object": {
         "kind": "mapping",
-        "id": "Measurement@1",
+        "id": "TaskRecord@1",
         "label": "instance",
-        "className": "Measurement",
+        "className": "TaskRecord",
         "entries": []
       }
     },
@@ -144,21 +144,21 @@
       "line": 9,
       "frameId": "global",
       "detail": "core",
-      "heapId": "Measurement@1",
-      "className": "Measurement",
-      "classHeapId": "class:Measurement",
+      "heapId": "TaskRecord@1",
+      "className": "TaskRecord",
+      "classHeapId": "class:TaskRecord",
       "span": {
         "startCol": 4,
-        "endCol": 28
+        "endCol": 27
       }
     },
     {
       "type": "FUNCTION_ENTER",
       "step": 8,
       "line": 2,
-      "frameId": "Measurement.__init__#1",
+      "frameId": "TaskRecord.__init__#1",
       "detail": "expression",
-      "name": "Measurement.__init__",
+      "name": "TaskRecord.__init__",
       "callNumber": 1,
       "parentFrameId": "global",
       "returnLine": 9
@@ -167,34 +167,34 @@
       "type": "PARAMETER_BIND",
       "step": 9,
       "line": 2,
-      "frameId": "Measurement.__init__#1",
+      "frameId": "TaskRecord.__init__#1",
       "detail": "expression",
       "name": "self",
       "value": {
         "kind": "ref",
-        "id": "Measurement@1"
+        "id": "TaskRecord@1"
       }
     },
     {
       "type": "PARAMETER_BIND",
       "step": 10,
       "line": 2,
-      "frameId": "Measurement.__init__#1",
+      "frameId": "TaskRecord.__init__#1",
       "detail": "expression",
-      "name": "wafer_id",
+      "name": "task_id",
       "value": {
         "kind": "primitive",
         "type": "str",
-        "repr": "'W03'"
+        "repr": "'T03'"
       }
     },
     {
       "type": "PARAMETER_BIND",
       "step": 11,
       "line": 2,
-      "frameId": "Measurement.__init__#1",
+      "frameId": "TaskRecord.__init__#1",
       "detail": "core",
-      "name": "value",
+      "name": "minutes",
       "value": {
         "kind": "primitive",
         "type": "float",
@@ -205,31 +205,31 @@
       "type": "LINE_ENTER",
       "step": 12,
       "line": 3,
-      "frameId": "Measurement.__init__#1",
+      "frameId": "TaskRecord.__init__#1",
       "detail": "expression",
       "span": {
         "startCol": 8,
-        "endCol": 32
+        "endCol": 30
       }
     },
     {
       "type": "HEAP_ALLOC",
       "step": 13,
       "line": 3,
-      "frameId": "Measurement.__init__#1",
+      "frameId": "TaskRecord.__init__#1",
       "detail": "expression",
       "object": {
         "kind": "mapping",
-        "id": "Measurement@1",
+        "id": "TaskRecord@1",
         "label": "instance",
-        "className": "Measurement",
+        "className": "TaskRecord",
         "entries": [
           {
-            "key": "wafer_id",
+            "key": "task_id",
             "value": {
               "kind": "primitive",
               "type": "str",
-              "repr": "'W03'"
+              "repr": "'T03'"
             }
           }
         ]
@@ -239,53 +239,53 @@
       "type": "ATTR_WRITE",
       "step": 14,
       "line": 3,
-      "frameId": "Measurement.__init__#1",
+      "frameId": "TaskRecord.__init__#1",
       "detail": "core",
-      "target": "Measurement@1",
-      "attr": "wafer_id",
+      "target": "TaskRecord@1",
+      "attr": "task_id",
       "after": {
         "kind": "primitive",
         "type": "str",
-        "repr": "'W03'"
+        "repr": "'T03'"
       },
       "span": {
         "startCol": 8,
-        "endCol": 32
+        "endCol": 30
       }
     },
     {
       "type": "LINE_ENTER",
       "step": 15,
       "line": 4,
-      "frameId": "Measurement.__init__#1",
+      "frameId": "TaskRecord.__init__#1",
       "detail": "expression",
       "span": {
         "startCol": 8,
-        "endCol": 26
+        "endCol": 30
       }
     },
     {
       "type": "HEAP_ALLOC",
       "step": 16,
       "line": 4,
-      "frameId": "Measurement.__init__#1",
+      "frameId": "TaskRecord.__init__#1",
       "detail": "expression",
       "object": {
         "kind": "mapping",
-        "id": "Measurement@1",
+        "id": "TaskRecord@1",
         "label": "instance",
-        "className": "Measurement",
+        "className": "TaskRecord",
         "entries": [
           {
-            "key": "wafer_id",
+            "key": "task_id",
             "value": {
               "kind": "primitive",
               "type": "str",
-              "repr": "'W03'"
+              "repr": "'T03'"
             }
           },
           {
-            "key": "value",
+            "key": "minutes",
             "value": {
               "kind": "primitive",
               "type": "float",
@@ -299,10 +299,10 @@
       "type": "ATTR_WRITE",
       "step": 17,
       "line": 4,
-      "frameId": "Measurement.__init__#1",
+      "frameId": "TaskRecord.__init__#1",
       "detail": "core",
-      "target": "Measurement@1",
-      "attr": "value",
+      "target": "TaskRecord@1",
+      "attr": "minutes",
       "after": {
         "kind": "primitive",
         "type": "float",
@@ -310,14 +310,14 @@
       },
       "span": {
         "startCol": 8,
-        "endCol": 26
+        "endCol": 30
       }
     },
     {
       "type": "FUNCTION_RETURN",
       "step": 18,
       "line": 4,
-      "frameId": "Measurement.__init__#1",
+      "frameId": "TaskRecord.__init__#1",
       "detail": "expression",
       "value": {
         "kind": "primitive",
@@ -332,7 +332,7 @@
       "line": 9,
       "frameId": "global",
       "detail": "expression",
-      "poppedFrameId": "Measurement.__init__#1"
+      "poppedFrameId": "TaskRecord.__init__#1"
     },
     {
       "type": "VARIABLE_CREATE",
@@ -343,14 +343,14 @@
       "name": "m",
       "value": {
         "kind": "ref",
-        "id": "Measurement@1"
+        "id": "TaskRecord@1"
       },
       "origin": {
         "kind": "expression"
       },
       "span": {
         "startCol": 0,
-        "endCol": 28
+        "endCol": 27
       }
     },
     {
@@ -388,10 +388,10 @@
           }
         }
       ],
-      "targetFrameId": "Measurement.is_in_range#1",
+      "targetFrameId": "TaskRecord.is_in_range#1",
       "receiver": {
         "kind": "ref",
-        "id": "Measurement@1"
+        "id": "TaskRecord@1"
       },
       "span": {
         "startCol": 6,
@@ -402,9 +402,9 @@
       "type": "FUNCTION_ENTER",
       "step": 23,
       "line": 6,
-      "frameId": "Measurement.is_in_range#1",
+      "frameId": "TaskRecord.is_in_range#1",
       "detail": "expression",
-      "name": "Measurement.is_in_range",
+      "name": "TaskRecord.is_in_range",
       "callNumber": 1,
       "parentFrameId": "global",
       "returnLine": 10
@@ -413,19 +413,19 @@
       "type": "PARAMETER_BIND",
       "step": 24,
       "line": 6,
-      "frameId": "Measurement.is_in_range#1",
+      "frameId": "TaskRecord.is_in_range#1",
       "detail": "expression",
       "name": "self",
       "value": {
         "kind": "ref",
-        "id": "Measurement@1"
+        "id": "TaskRecord@1"
       }
     },
     {
       "type": "PARAMETER_BIND",
       "step": 25,
       "line": 6,
-      "frameId": "Measurement.is_in_range#1",
+      "frameId": "TaskRecord.is_in_range#1",
       "detail": "expression",
       "name": "low",
       "value": {
@@ -438,7 +438,7 @@
       "type": "PARAMETER_BIND",
       "step": 26,
       "line": 6,
-      "frameId": "Measurement.is_in_range#1",
+      "frameId": "TaskRecord.is_in_range#1",
       "detail": "core",
       "name": "high",
       "value": {
@@ -451,21 +451,21 @@
       "type": "LINE_ENTER",
       "step": 27,
       "line": 7,
-      "frameId": "Measurement.is_in_range#1",
+      "frameId": "TaskRecord.is_in_range#1",
       "detail": "expression",
       "span": {
         "startCol": 8,
-        "endCol": 40
+        "endCol": 42
       }
     },
     {
       "type": "ATTR_READ",
       "step": 28,
       "line": 7,
-      "frameId": "Measurement.is_in_range#1",
+      "frameId": "TaskRecord.is_in_range#1",
       "detail": "expression",
-      "target": "Measurement@1",
-      "attr": "value",
+      "target": "TaskRecord@1",
+      "attr": "minutes",
       "value": {
         "kind": "primitive",
         "type": "float",
@@ -474,14 +474,14 @@
       "owner": "instance",
       "span": {
         "startCol": 22,
-        "endCol": 32
+        "endCol": 34
       }
     },
     {
       "type": "FUNCTION_RETURN",
       "step": 29,
       "line": 7,
-      "frameId": "Measurement.is_in_range#1",
+      "frameId": "TaskRecord.is_in_range#1",
       "detail": "expression",
       "value": {
         "kind": "primitive",
@@ -496,7 +496,7 @@
       "line": 10,
       "frameId": "global",
       "detail": "expression",
-      "poppedFrameId": "Measurement.is_in_range#1"
+      "poppedFrameId": "TaskRecord.is_in_range#1"
     },
     {
       "type": "OUTPUT_APPEND",

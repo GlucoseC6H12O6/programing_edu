@@ -5,14 +5,14 @@
     "path": "work.js",
     "language": "javascript",
     "lines": [
-      "const measurements = [93.1, 95.4, 104.2, 99.8];",
+      "const durations = [93.1, 95.4, 104.2, 99.8];",
       "const limit = 100.0;",
       "",
       "let index = 0;",
       "let firstOver = -1;",
       "",
-      "while (index < measurements.length) {",
-      "  if (measurements[index] > limit) {",
+      "while (index < durations.length) {",
+      "  if (durations[index] > limit) {",
       "    firstOver = index;",
       "    break;",
       "  }",
@@ -21,7 +21,7 @@
       "",
       "console.log(\"첫 초과 위치:\", firstOver);",
       "",
-      "for (const value of measurements) {",
+      "for (const value of durations) {",
       "  console.log(value, value > limit ? \"OVER\" : \"ok\");",
       "}",
       ""
@@ -35,7 +35,7 @@
       "frameId": "global",
       "span": {
         "startCol": 0,
-        "endCol": 47
+        "endCol": 44
       },
       "step": 1
     },
@@ -78,7 +78,7 @@
       "line": 1,
       "detail": "core",
       "frameId": "global",
-      "name": "measurements",
+      "name": "durations",
       "value": {
         "kind": "ref",
         "id": "Array@1"
@@ -88,7 +88,7 @@
       },
       "span": {
         "startCol": 0,
-        "endCol": 47
+        "endCol": 44
       },
       "step": 3
     },
@@ -218,7 +218,7 @@
       "line": 7,
       "detail": "expression",
       "frameId": "global",
-      "expression": "index < measurements.length",
+      "expression": "index < durations.length",
       "substituted": "0 < 4",
       "result": true,
       "step": 12
@@ -251,7 +251,7 @@
       "line": 8,
       "detail": "core",
       "frameId": "global",
-      "expression": "measurements[index] > limit",
+      "expression": "durations[index] > limit",
       "substituted": "93.1 > 100",
       "result": false,
       "span": {
@@ -319,7 +319,7 @@
       "line": 7,
       "detail": "expression",
       "frameId": "global",
-      "expression": "index < measurements.length",
+      "expression": "index < durations.length",
       "substituted": "1 < 4",
       "result": true,
       "step": 19
@@ -352,7 +352,7 @@
       "line": 8,
       "detail": "core",
       "frameId": "global",
-      "expression": "measurements[index] > limit",
+      "expression": "durations[index] > limit",
       "substituted": "95.4 > 100",
       "result": false,
       "span": {
@@ -420,7 +420,7 @@
       "line": 7,
       "detail": "expression",
       "frameId": "global",
-      "expression": "index < measurements.length",
+      "expression": "index < durations.length",
       "substituted": "2 < 4",
       "result": true,
       "step": 26
@@ -453,7 +453,7 @@
       "line": 8,
       "detail": "core",
       "frameId": "global",
-      "expression": "measurements[index] > limit",
+      "expression": "durations[index] > limit",
       "substituted": "104.2 > 100",
       "result": true,
       "span": {
@@ -570,7 +570,7 @@
       },
       "origin": {
         "kind": "iteration",
-        "label": "measurements"
+        "label": "durations"
       },
       "step": 37
     },
@@ -639,7 +639,7 @@
       },
       "origin": {
         "kind": "iteration",
-        "label": "measurements"
+        "label": "durations"
       },
       "step": 42
     },
@@ -708,7 +708,7 @@
       },
       "origin": {
         "kind": "iteration",
-        "label": "measurements"
+        "label": "durations"
       },
       "step": 47
     },
@@ -777,7 +777,7 @@
       },
       "origin": {
         "kind": "iteration",
-        "label": "measurements"
+        "label": "durations"
       },
       "step": 52
     },

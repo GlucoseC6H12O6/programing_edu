@@ -5,7 +5,7 @@
     "path": "predict.py",
     "language": "python",
     "lines": [
-      "code = \"WAFER\"",
+      "code = \"TASK\"",
       "number = 7",
       "label = f\"{code[0:2]}-{number:02d}\"",
       "print(label)"
@@ -22,7 +22,7 @@
       "detail": "expression",
       "span": {
         "startCol": 0,
-        "endCol": 14
+        "endCol": 13
       }
     },
     {
@@ -35,14 +35,14 @@
       "value": {
         "kind": "primitive",
         "type": "str",
-        "repr": "'WAFER'"
+        "repr": "'TASK'"
       },
       "origin": {
         "kind": "literal"
       },
       "span": {
         "startCol": 0,
-        "endCol": 14
+        "endCol": 13
       }
     },
     {
@@ -97,7 +97,7 @@
       "value": {
         "kind": "primitive",
         "type": "str",
-        "repr": "'WA-07'"
+        "repr": "'TA-07'"
       },
       "origin": {
         "kind": "expression"
@@ -125,7 +125,7 @@
       "frameId": "global",
       "detail": "core",
       "stream": "stdout",
-      "text": "WA-07"
+      "text": "TA-07"
     },
     {
       "type": "PROGRAM_END",
@@ -139,6 +139,6 @@
   "meta": {
     "generator": "python-tracer/1",
     "truncated": false,
-    "stdout": "WA-07\n"
+    "stdout": "TA-07\n"
   }
 }

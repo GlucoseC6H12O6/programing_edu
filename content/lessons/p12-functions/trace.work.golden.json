@@ -9,8 +9,8 @@
       "    corrected = raw_value + offset",
       "    return corrected",
       "",
-      "measurement = correct_value(10.2, 0.3)",
-      "print(measurement)  # 10.5"
+      "duration = correct_value(10.2, 0.3)",
+      "print(duration)  # 10.5"
     ]
   },
   "sources": [],
@@ -45,7 +45,7 @@
       "detail": "expression",
       "span": {
         "startCol": 0,
-        "endCol": 38
+        "endCol": 35
       }
     },
     {
@@ -74,8 +74,8 @@
       ],
       "targetFrameId": "correct_value#1",
       "span": {
-        "startCol": 14,
-        "endCol": 38
+        "startCol": 11,
+        "endCol": 35
       }
     },
     {
@@ -202,7 +202,7 @@
       "line": 5,
       "frameId": "global",
       "detail": "core",
-      "name": "measurement",
+      "name": "duration",
       "value": {
         "kind": "primitive",
         "type": "float",
@@ -214,7 +214,7 @@
       },
       "span": {
         "startCol": 0,
-        "endCol": 38
+        "endCol": 35
       }
     },
     {
@@ -225,7 +225,7 @@
       "detail": "expression",
       "span": {
         "startCol": 0,
-        "endCol": 18
+        "endCol": 15
       }
     },
     {

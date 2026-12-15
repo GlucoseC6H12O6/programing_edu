@@ -6,9 +6,9 @@
     "language": "python",
     "lines": [
       "records = [",
-      "    {\"wafer\": \"W01\", \"value\": 10.1},",
-      "    {\"wafer\": \"W02\", \"value\": 10.8},",
-      "    {\"wafer\": \"W03\", \"value\": 9.7},",
+      "    {\"task\": \"T01\", \"value\": 10.1},",
+      "    {\"task\": \"T02\", \"value\": 10.8},",
+      "    {\"task\": \"T03\", \"value\": 9.7},",
       "]",
       "highest_first = sorted(records, key=lambda r: r[\"value\"], reverse=True)"
     ]
@@ -39,11 +39,11 @@
         "label": "dict",
         "entries": [
           {
-            "key": "wafer",
+            "key": "task",
             "value": {
               "kind": "primitive",
               "type": "str",
-              "repr": "'W01'"
+              "repr": "'T01'"
             }
           },
           {
@@ -69,11 +69,11 @@
         "label": "dict",
         "entries": [
           {
-            "key": "wafer",
+            "key": "task",
             "value": {
               "kind": "primitive",
               "type": "str",
-              "repr": "'W02'"
+              "repr": "'T02'"
             }
           },
           {
@@ -99,11 +99,11 @@
         "label": "dict",
         "entries": [
           {
-            "key": "wafer",
+            "key": "task",
             "value": {
               "kind": "primitive",
               "type": "str",
-              "repr": "'W03'"
+              "repr": "'T03'"
             }
           },
           {
@@ -180,7 +180,7 @@
       "frameId": "global",
       "detail": "core",
       "callee": "lambda",
-      "substituted": "lambda({wafer: 'W01', value: 10.1})",
+      "substituted": "lambda({task: 'T01', value: 10.1})",
       "args": [
         {
           "value": {
@@ -260,7 +260,7 @@
       "frameId": "global",
       "detail": "core",
       "callee": "lambda",
-      "substituted": "lambda({wafer: 'W02', value: 10.8})",
+      "substituted": "lambda({task: 'T02', value: 10.8})",
       "args": [
         {
           "value": {
@@ -340,7 +340,7 @@
       "frameId": "global",
       "detail": "core",
       "callee": "lambda",
-      "substituted": "lambda({wafer: 'W03', value: 9.7})",
+      "substituted": "lambda({task: 'T03', value: 9.7})",
       "args": [
         {
           "value": {

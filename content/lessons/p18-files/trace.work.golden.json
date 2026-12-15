@@ -6,7 +6,7 @@
     "language": "python",
     "lines": [
       "values = []",
-      "with open(\"measurements.txt\", encoding=\"utf-8\") as file:",
+      "with open(\"durations.txt\", encoding=\"utf-8\") as file:",
       "    for line in file:",
       "        text = line.strip()",
       "        if text:",
@@ -15,7 +15,7 @@
   },
   "sources": [],
   "initialFiles": {
-    "measurements.txt": "10.1\n10.3\n\n9.8\n"
+    "durations.txt": "12\n25\n\n8\n"
   },
   "events": [
     {
@@ -78,11 +78,11 @@
       "line": 2,
       "frameId": "global",
       "detail": "core",
-      "path": "measurements.txt",
+      "path": "durations.txt",
       "mode": "r",
       "encoding": "utf-8",
       "cursor": 0,
-      "content": "10.1\n10.3\n\n9.8\n"
+      "content": "12\n25\n\n8\n"
     },
     {
       "type": "VARIABLE_CREATE",
@@ -94,7 +94,7 @@
       "value": {
         "kind": "primitive",
         "type": "file",
-        "repr": "<measurements.txt 통로, r 모드>"
+        "repr": "<durations.txt 통로, r 모드>"
       },
       "origin": {
         "kind": "expression"
@@ -115,10 +115,10 @@
         "line"
       ],
       "track": [
-        "'10.1\\n'",
-        "'10.3\\n'",
+        "'12\\n'",
+        "'25\\n'",
         "'\\n'",
-        "'9.8\\n'"
+        "'8\\n'"
       ],
       "span": {
         "startCol": 4,
@@ -131,9 +131,9 @@
       "line": 3,
       "frameId": "global",
       "detail": "core",
-      "path": "measurements.txt",
-      "text": "10.1\n",
-      "cursor": 5
+      "path": "durations.txt",
+      "text": "12\n",
+      "cursor": 3
     },
     {
       "type": "VARIABLE_CREATE",
@@ -145,7 +145,7 @@
       "value": {
         "kind": "primitive",
         "type": "str",
-        "repr": "'10.1\\n'"
+        "repr": "'12\\n'"
       },
       "origin": {
         "kind": "iteration",
@@ -182,7 +182,7 @@
       "value": {
         "kind": "primitive",
         "type": "str",
-        "repr": "'10.1'"
+        "repr": "'12'"
       },
       "origin": {
         "kind": "expression"
@@ -235,7 +235,7 @@
       "value": {
         "kind": "primitive",
         "type": "float",
-        "repr": "10.1"
+        "repr": "12.0"
       }
     },
     {
@@ -252,7 +252,7 @@
           {
             "kind": "primitive",
             "type": "float",
-            "repr": "10.1"
+            "repr": "12.0"
           }
         ]
       }
@@ -263,9 +263,9 @@
       "line": 3,
       "frameId": "global",
       "detail": "core",
-      "path": "measurements.txt",
-      "text": "10.3\n",
-      "cursor": 10
+      "path": "durations.txt",
+      "text": "25\n",
+      "cursor": 6
     },
     {
       "type": "VARIABLE_UPDATE",
@@ -277,12 +277,12 @@
       "before": {
         "kind": "primitive",
         "type": "str",
-        "repr": "'10.1\\n'"
+        "repr": "'12\\n'"
       },
       "after": {
         "kind": "primitive",
         "type": "str",
-        "repr": "'10.3\\n'"
+        "repr": "'25\\n'"
       },
       "origin": {
         "kind": "iteration",
@@ -319,12 +319,12 @@
       "before": {
         "kind": "primitive",
         "type": "str",
-        "repr": "'10.1'"
+        "repr": "'12'"
       },
       "after": {
         "kind": "primitive",
         "type": "str",
-        "repr": "'10.3'"
+        "repr": "'25'"
       },
       "origin": {
         "kind": "expression"
@@ -377,7 +377,7 @@
       "value": {
         "kind": "primitive",
         "type": "float",
-        "repr": "10.3"
+        "repr": "25.0"
       }
     },
     {
@@ -394,12 +394,12 @@
           {
             "kind": "primitive",
             "type": "float",
-            "repr": "10.1"
+            "repr": "12.0"
           },
           {
             "kind": "primitive",
             "type": "float",
-            "repr": "10.3"
+            "repr": "25.0"
           }
         ]
       }
@@ -410,9 +410,9 @@
       "line": 3,
       "frameId": "global",
       "detail": "core",
-      "path": "measurements.txt",
+      "path": "durations.txt",
       "text": "\n",
-      "cursor": 11
+      "cursor": 7
     },
     {
       "type": "VARIABLE_UPDATE",
@@ -424,7 +424,7 @@
       "before": {
         "kind": "primitive",
         "type": "str",
-        "repr": "'10.3\\n'"
+        "repr": "'25\\n'"
       },
       "after": {
         "kind": "primitive",
@@ -466,7 +466,7 @@
       "before": {
         "kind": "primitive",
         "type": "str",
-        "repr": "'10.3'"
+        "repr": "'25'"
       },
       "after": {
         "kind": "primitive",
@@ -500,9 +500,9 @@
       "line": 3,
       "frameId": "global",
       "detail": "core",
-      "path": "measurements.txt",
-      "text": "9.8\n",
-      "cursor": 15
+      "path": "durations.txt",
+      "text": "8\n",
+      "cursor": 9
     },
     {
       "type": "VARIABLE_UPDATE",
@@ -519,7 +519,7 @@
       "after": {
         "kind": "primitive",
         "type": "str",
-        "repr": "'9.8\\n'"
+        "repr": "'8\\n'"
       },
       "origin": {
         "kind": "iteration",
@@ -561,7 +561,7 @@
       "after": {
         "kind": "primitive",
         "type": "str",
-        "repr": "'9.8'"
+        "repr": "'8'"
       },
       "origin": {
         "kind": "expression"
@@ -614,7 +614,7 @@
       "value": {
         "kind": "primitive",
         "type": "float",
-        "repr": "9.8"
+        "repr": "8.0"
       }
     },
     {
@@ -631,17 +631,17 @@
           {
             "kind": "primitive",
             "type": "float",
-            "repr": "10.1"
+            "repr": "12.0"
           },
           {
             "kind": "primitive",
             "type": "float",
-            "repr": "10.3"
+            "repr": "25.0"
           },
           {
             "kind": "primitive",
             "type": "float",
-            "repr": "9.8"
+            "repr": "8.0"
           }
         ]
       }
@@ -661,8 +661,8 @@
       "line": 3,
       "frameId": "global",
       "detail": "core",
-      "path": "measurements.txt",
-      "content": "10.1\n10.3\n\n9.8\n"
+      "path": "durations.txt",
+      "content": "12\n25\n\n8\n"
     },
     {
       "type": "PROGRAM_END",

@@ -1,9 +1,9 @@
-const raw = '[{"id":"W01","measurement":"94.2"},{"id":"W02","measurement":"N/A"}]';
+const raw = '[{"id":"T01","minutes":"94.2"},{"id":"T02","minutes":"N/A"}]';
 const rows = JSON.parse(raw);
 
 const parsed = rows.map((row) => ({
   id: row.id,
-  value: Number(row.measurement),
+  value: Number(row.minutes),
 }));
 
 const usable = parsed.filter((row) => Number.isFinite(row.value));

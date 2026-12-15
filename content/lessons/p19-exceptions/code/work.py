@@ -1,4 +1,4 @@
-def parse_measurement(raw):
+def parse_duration(raw):
     if raw is None or raw == "N/A":
         return None
     try:

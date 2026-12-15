@@ -5,14 +5,14 @@
     "path": "work.py",
     "language": "python",
     "lines": [
-      "lots = [\"L01\", \"L02\"]",
-      "wafers = [\"W01\", \"W02\", \"W03\"]",
+      "days = [\"D01\", \"D02\"]",
+      "tasks = [\"T01\", \"T02\", \"T03\"]",
       "",
-      "for lot in lots:",
-      "    print(f\"[{lot} start]\")",
-      "    for wafer in wafers:",
-      "        print(f\"check {lot}-{wafer}\")",
-      "    print(f\"[{lot} complete]\")"
+      "for day in days:",
+      "    print(f\"[{day} start]\")",
+      "    for task in tasks:",
+      "        print(f\"check {day}-{task}\")",
+      "    print(f\"[{day} complete]\")"
     ]
   },
   "sources": [],
@@ -43,12 +43,12 @@
           {
             "kind": "primitive",
             "type": "str",
-            "repr": "'L01'"
+            "repr": "'D01'"
           },
           {
             "kind": "primitive",
             "type": "str",
-            "repr": "'L02'"
+            "repr": "'D02'"
           }
         ]
       }
@@ -59,7 +59,7 @@
       "line": 1,
       "frameId": "global",
       "detail": "core",
-      "name": "lots",
+      "name": "days",
       "value": {
         "kind": "ref",
         "id": "list@1"
@@ -80,7 +80,7 @@
       "detail": "expression",
       "span": {
         "startCol": 0,
-        "endCol": 30
+        "endCol": 29
       }
     },
     {
@@ -97,17 +97,17 @@
           {
             "kind": "primitive",
             "type": "str",
-            "repr": "'W01'"
+            "repr": "'T01'"
           },
           {
             "kind": "primitive",
             "type": "str",
-            "repr": "'W02'"
+            "repr": "'T02'"
           },
           {
             "kind": "primitive",
             "type": "str",
-            "repr": "'W03'"
+            "repr": "'T03'"
           }
         ]
       }
@@ -118,7 +118,7 @@
       "line": 2,
       "frameId": "global",
       "detail": "core",
-      "name": "wafers",
+      "name": "tasks",
       "value": {
         "kind": "ref",
         "id": "list@2"
@@ -128,7 +128,7 @@
       },
       "span": {
         "startCol": 0,
-        "endCol": 30
+        "endCol": 29
       }
     },
     {
@@ -137,13 +137,13 @@
       "line": 4,
       "frameId": "global",
       "detail": "core",
-      "loopId": "loop:lot@4",
+      "loopId": "loop:day@4",
       "varNames": [
-        "lot"
+        "day"
       ],
       "track": [
-        "'L01'",
-        "'L02'"
+        "'D01'",
+        "'D02'"
       ],
       "span": {
         "startCol": 0,
@@ -156,15 +156,15 @@
       "line": 4,
       "frameId": "global",
       "detail": "expression",
-      "name": "lot",
+      "name": "day",
       "value": {
         "kind": "primitive",
         "type": "str",
-        "repr": "'L01'"
+        "repr": "'D01'"
       },
       "origin": {
         "kind": "iteration",
-        "label": "lots"
+        "label": "days"
       }
     },
     {
@@ -173,7 +173,7 @@
       "line": 4,
       "frameId": "global",
       "detail": "core",
-      "loopId": "loop:lot@4",
+      "loopId": "loop:day@4",
       "index": 0
     },
     {
@@ -194,7 +194,7 @@
       "frameId": "global",
       "detail": "core",
       "stream": "stdout",
-      "text": "[L01 start]"
+      "text": "[D01 start]"
     },
     {
       "type": "LOOP_START",
@@ -202,19 +202,19 @@
       "line": 6,
       "frameId": "global",
       "detail": "core",
-      "loopId": "loop:wafer@6",
+      "loopId": "loop:task@6",
       "varNames": [
-        "wafer"
+        "task"
       ],
       "track": [
-        "'W01'",
-        "'W02'",
-        "'W03'"
+        "'T01'",
+        "'T02'",
+        "'T03'"
       ],
-      "parentLoopId": "loop:lot@4",
+      "parentLoopId": "loop:day@4",
       "span": {
         "startCol": 4,
-        "endCol": 37
+        "endCol": 36
       }
     },
     {
@@ -223,15 +223,15 @@
       "line": 6,
       "frameId": "global",
       "detail": "expression",
-      "name": "wafer",
+      "name": "task",
       "value": {
         "kind": "primitive",
         "type": "str",
-        "repr": "'W01'"
+        "repr": "'T01'"
       },
       "origin": {
         "kind": "iteration",
-        "label": "wafers"
+        "label": "tasks"
       }
     },
     {
@@ -240,7 +240,7 @@
       "line": 6,
       "frameId": "global",
       "detail": "core",
-      "loopId": "loop:wafer@6",
+      "loopId": "loop:task@6",
       "index": 0
     },
     {
@@ -251,7 +251,7 @@
       "detail": "expression",
       "span": {
         "startCol": 8,
-        "endCol": 37
+        "endCol": 36
       }
     },
     {
@@ -261,7 +261,7 @@
       "frameId": "global",
       "detail": "core",
       "stream": "stdout",
-      "text": "check L01-W01"
+      "text": "check D01-T01"
     },
     {
       "type": "VARIABLE_UPDATE",
@@ -269,20 +269,20 @@
       "line": 6,
       "frameId": "global",
       "detail": "expression",
-      "name": "wafer",
+      "name": "task",
       "before": {
         "kind": "primitive",
         "type": "str",
-        "repr": "'W01'"
+        "repr": "'T01'"
       },
       "after": {
         "kind": "primitive",
         "type": "str",
-        "repr": "'W02'"
+        "repr": "'T02'"
       },
       "origin": {
         "kind": "iteration",
-        "label": "wafers"
+        "label": "tasks"
       }
     },
     {
@@ -291,7 +291,7 @@
       "line": 6,
       "frameId": "global",
       "detail": "core",
-      "loopId": "loop:wafer@6",
+      "loopId": "loop:task@6",
       "index": 1
     },
     {
@@ -302,7 +302,7 @@
       "detail": "expression",
       "span": {
         "startCol": 8,
-        "endCol": 37
+        "endCol": 36
       }
     },
     {
@@ -312,7 +312,7 @@
       "frameId": "global",
       "detail": "core",
       "stream": "stdout",
-      "text": "check L01-W02"
+      "text": "check D01-T02"
     },
     {
       "type": "VARIABLE_UPDATE",
@@ -320,20 +320,20 @@
       "line": 6,
       "frameId": "global",
       "detail": "expression",
-      "name": "wafer",
+      "name": "task",
       "before": {
         "kind": "primitive",
         "type": "str",
-        "repr": "'W02'"
+        "repr": "'T02'"
       },
       "after": {
         "kind": "primitive",
         "type": "str",
-        "repr": "'W03'"
+        "repr": "'T03'"
       },
       "origin": {
         "kind": "iteration",
-        "label": "wafers"
+        "label": "tasks"
       }
     },
     {
@@ -342,7 +342,7 @@
       "line": 6,
       "frameId": "global",
       "detail": "core",
-      "loopId": "loop:wafer@6",
+      "loopId": "loop:task@6",
       "index": 2
     },
     {
@@ -353,7 +353,7 @@
       "detail": "expression",
       "span": {
         "startCol": 8,
-        "endCol": 37
+        "endCol": 36
       }
     },
     {
@@ -363,7 +363,7 @@
       "frameId": "global",
       "detail": "core",
       "stream": "stdout",
-      "text": "check L01-W03"
+      "text": "check D01-T03"
     },
     {
       "type": "LOOP_END",
@@ -371,7 +371,7 @@
       "line": 6,
       "frameId": "global",
       "detail": "core",
-      "loopId": "loop:wafer@6",
+      "loopId": "loop:task@6",
       "reason": "exhausted"
     },
     {
@@ -392,7 +392,7 @@
       "frameId": "global",
       "detail": "core",
       "stream": "stdout",
-      "text": "[L01 complete]"
+      "text": "[D01 complete]"
     },
     {
       "type": "VARIABLE_UPDATE",
@@ -400,20 +400,20 @@
       "line": 4,
       "frameId": "global",
       "detail": "expression",
-      "name": "lot",
+      "name": "day",
       "before": {
         "kind": "primitive",
         "type": "str",
-        "repr": "'L01'"
+        "repr": "'D01'"
       },
       "after": {
         "kind": "primitive",
         "type": "str",
-        "repr": "'L02'"
+        "repr": "'D02'"
       },
       "origin": {
         "kind": "iteration",
-        "label": "lots"
+        "label": "days"
       }
     },
     {
@@ -422,7 +422,7 @@
       "line": 4,
       "frameId": "global",
       "detail": "core",
-      "loopId": "loop:lot@4",
+      "loopId": "loop:day@4",
       "index": 1
     },
     {
@@ -443,7 +443,7 @@
       "frameId": "global",
       "detail": "core",
       "stream": "stdout",
-      "text": "[L02 start]"
+      "text": "[D02 start]"
     },
     {
       "type": "LOOP_START",
@@ -451,19 +451,19 @@
       "line": 6,
       "frameId": "global",
       "detail": "core",
-      "loopId": "loop:wafer@6",
+      "loopId": "loop:task@6",
       "varNames": [
-        "wafer"
+        "task"
       ],
       "track": [
-        "'W01'",
-        "'W02'",
-        "'W03'"
+        "'T01'",
+        "'T02'",
+        "'T03'"
       ],
-      "parentLoopId": "loop:lot@4",
+      "parentLoopId": "loop:day@4",
       "span": {
         "startCol": 4,
-        "endCol": 37
+        "endCol": 36
       }
     },
     {
@@ -472,20 +472,20 @@
       "line": 6,
       "frameId": "global",
       "detail": "expression",
-      "name": "wafer",
+      "name": "task",
       "before": {
         "kind": "primitive",
         "type": "str",
-        "repr": "'W03'"
+        "repr": "'T03'"
       },
       "after": {
         "kind": "primitive",
         "type": "str",
-        "repr": "'W01'"
+        "repr": "'T01'"
       },
       "origin": {
         "kind": "iteration",
-        "label": "wafers"
+        "label": "tasks"
       }
     },
     {
@@ -494,7 +494,7 @@
       "line": 6,
       "frameId": "global",
       "detail": "core",
-      "loopId": "loop:wafer@6",
+      "loopId": "loop:task@6",
       "index": 0
     },
     {
@@ -505,7 +505,7 @@
       "detail": "expression",
       "span": {
         "startCol": 8,
-        "endCol": 37
+        "endCol": 36
       }
     },
     {
@@ -515,7 +515,7 @@
       "frameId": "global",
       "detail": "core",
       "stream": "stdout",
-      "text": "check L02-W01"
+      "text": "check D02-T01"
     },
     {
       "type": "VARIABLE_UPDATE",
@@ -523,20 +523,20 @@
       "line": 6,
       "frameId": "global",
       "detail": "expression",
-      "name": "wafer",
+      "name": "task",
       "before": {
         "kind": "primitive",
         "type": "str",
-        "repr": "'W01'"
+        "repr": "'T01'"
       },
       "after": {
         "kind": "primitive",
         "type": "str",
-        "repr": "'W02'"
+        "repr": "'T02'"
       },
       "origin": {
         "kind": "iteration",
-        "label": "wafers"
+        "label": "tasks"
       }
     },
     {
@@ -545,7 +545,7 @@
       "line": 6,
       "frameId": "global",
       "detail": "core",
-      "loopId": "loop:wafer@6",
+      "loopId": "loop:task@6",
       "index": 1
     },
     {
@@ -556,7 +556,7 @@
       "detail": "expression",
       "span": {
         "startCol": 8,
-        "endCol": 37
+        "endCol": 36
       }
     },
     {
@@ -566,7 +566,7 @@
       "frameId": "global",
       "detail": "core",
       "stream": "stdout",
-      "text": "check L02-W02"
+      "text": "check D02-T02"
     },
     {
       "type": "VARIABLE_UPDATE",
@@ -574,20 +574,20 @@
       "line": 6,
       "frameId": "global",
       "detail": "expression",
-      "name": "wafer",
+      "name": "task",
       "before": {
         "kind": "primitive",
         "type": "str",
-        "repr": "'W02'"
+        "repr": "'T02'"
       },
       "after": {
         "kind": "primitive",
         "type": "str",
-        "repr": "'W03'"
+        "repr": "'T03'"
       },
       "origin": {
         "kind": "iteration",
-        "label": "wafers"
+        "label": "tasks"
       }
     },
     {
@@ -596,7 +596,7 @@
       "line": 6,
       "frameId": "global",
       "detail": "core",
-      "loopId": "loop:wafer@6",
+      "loopId": "loop:task@6",
       "index": 2
     },
     {
@@ -607,7 +607,7 @@
       "detail": "expression",
       "span": {
         "startCol": 8,
-        "endCol": 37
+        "endCol": 36
       }
     },
     {
@@ -617,7 +617,7 @@
       "frameId": "global",
       "detail": "core",
       "stream": "stdout",
-      "text": "check L02-W03"
+      "text": "check D02-T03"
     },
     {
       "type": "LOOP_END",
@@ -625,7 +625,7 @@
       "line": 6,
       "frameId": "global",
       "detail": "core",
-      "loopId": "loop:wafer@6",
+      "loopId": "loop:task@6",
       "reason": "exhausted"
     },
     {
@@ -646,7 +646,7 @@
       "frameId": "global",
       "detail": "core",
       "stream": "stdout",
-      "text": "[L02 complete]"
+      "text": "[D02 complete]"
     },
     {
       "type": "LOOP_END",
@@ -654,7 +654,7 @@
       "line": 4,
       "frameId": "global",
       "detail": "core",
-      "loopId": "loop:lot@4",
+      "loopId": "loop:day@4",
       "reason": "exhausted"
     },
     {
@@ -669,6 +669,6 @@
   "meta": {
     "generator": "python-tracer/1",
     "truncated": false,
-    "stdout": "[L01 start]\ncheck L01-W01\ncheck L01-W02\ncheck L01-W03\n[L01 complete]\n[L02 start]\ncheck L02-W01\ncheck L02-W02\ncheck L02-W03\n[L02 complete]\n"
+    "stdout": "[D01 start]\ncheck D01-T01\ncheck D01-T02\ncheck D01-T03\n[D01 complete]\n[D02 start]\ncheck D02-T01\ncheck D02-T02\ncheck D02-T03\n[D02 complete]\n"
   }
 }

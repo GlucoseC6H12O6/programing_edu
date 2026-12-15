@@ -24,7 +24,7 @@ const EXTENSION = { python: "py", javascript: "js" } as const;
 /** §8 = 예측 문제의 코드, §13 = 업무형 예제. 둘 다 자족적인 프로그램이다. */
 const FILES: { section: number; stem: string; label: string }[] = [
   { section: 8, stem: "code/predict", label: "§8 실행 전 예측 문제" },
-  { section: 13, stem: "code/work", label: "§13 업무형 예제" },
+  { section: 13, stem: "code/work", label: "§13 개념 적용 예제" },
 ];
 
 /**
@@ -51,14 +51,14 @@ interface Override {
 const OVERRIDES: Record<string, Record<number, Override>> = {
   P20: {
     8: { files: ["code/config.py", "code/predict.py"] },
-    13: { files: ["code/measurement_utils.py", "code/work.py"] },
+    13: { files: ["code/task_utils.py", "code/work.py"] },
   },
   P24: { 8: { from: 6, join: true } },
   // J19도 module 레슨이라 P20과 같은 이유로 두 파일이다. §5가 "두 파일을
   // 나란히 둔다"고 그린 그림 자체이므로 한 파일로 합치면 레슨이 성립하지 않는다.
   J19: {
     8: { files: ["code/config.js", "code/predict.js"] },
-    13: { files: ["code/measurement_utils.js", "code/work.js"] },
+    13: { files: ["code/task_utils.js", "code/work.js"] },
   },
   J23: { 8: { from: 6, join: true } },
 };

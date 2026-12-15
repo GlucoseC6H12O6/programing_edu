@@ -1,11 +1,11 @@
-const wafer = { id: "W01", measurement: 94.2, passed: true };
+const task = { id: "T01", minutes: 94.2, passed: true };
 const field = "passed";
 
-console.log(wafer.field);
-console.log(wafer[field]);
+console.log(task.field);
+console.log(task[field]);
 
-wafer.measurement = 95.1;
-wafer.retested = true;
+task.minutes = 95.1;
+task.retested = true;
 
-console.log(wafer);
-console.log(wafer.operator);
+console.log(task);
+console.log(task.note);

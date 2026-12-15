@@ -5,19 +5,19 @@
     "path": "work.js",
     "language": "javascript",
     "lines": [
-      "const measurement = 104.3;",
+      "const minutes = 104.3;",
       "let status;",
       "",
-      "if (measurement < 90.0) {",
+      "if (minutes < 90.0) {",
       "  status = \"LOW\";",
-      "} else if (measurement <= 100.0) {",
+      "} else if (minutes <= 100.0) {",
       "  status = \"PASS\";",
       "} else {",
       "  status = \"HIGH\";",
       "}",
       "",
       "const label = status === \"PASS\" ? \"OK\" : \"REVIEW\";",
-      "console.log(measurement, status, label);",
+      "console.log(minutes, status, label);",
       ""
     ]
   },
@@ -29,7 +29,7 @@
       "frameId": "global",
       "span": {
         "startCol": 0,
-        "endCol": 26
+        "endCol": 22
       },
       "step": 1
     },
@@ -38,7 +38,7 @@
       "line": 1,
       "detail": "core",
       "frameId": "global",
-      "name": "measurement",
+      "name": "minutes",
       "value": {
         "kind": "primitive",
         "type": "float",
@@ -49,7 +49,7 @@
       },
       "span": {
         "startCol": 0,
-        "endCol": 26
+        "endCol": 22
       },
       "step": 2
     },
@@ -89,7 +89,7 @@
       "line": 4,
       "detail": "core",
       "frameId": "global",
-      "expression": "measurement < 90.0",
+      "expression": "minutes < 90.0",
       "substituted": "104.3 < 90",
       "result": false,
       "span": {
@@ -112,7 +112,7 @@
       "line": 6,
       "detail": "core",
       "frameId": "global",
-      "expression": "measurement <= 100.0",
+      "expression": "minutes <= 100.0",
       "substituted": "104.3 <= 100",
       "result": false,
       "span": {
@@ -222,7 +222,7 @@
       "frameId": "global",
       "span": {
         "startCol": 0,
-        "endCol": 40
+        "endCol": 36
       },
       "step": 14
     },

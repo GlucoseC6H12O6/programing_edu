@@ -1,14 +1,14 @@
-const wafers = [
-  { id: "W01", measurement: 94.2, status: "PASS" },
-  { id: "W02", measurement: 101.3, status: "FAIL" },
-  { id: "W03", measurement: 96.0, status: "PASS" },
+const tasks = [
+  { id: "T01", minutes: 94.2, status: "PASS" },
+  { id: "T02", minutes: 101.3, status: "FAIL" },
+  { id: "T03", minutes: 96.0, status: "PASS" },
 ];
 
-const total = wafers.reduce((sum, wafer) => sum + wafer.measurement, 0);
-const average = total / wafers.length;
+const total = tasks.reduce((sum, task) => sum + task.minutes, 0);
+const average = total / tasks.length;
 
-const counts = wafers.reduce((acc, wafer) => {
-  acc[wafer.status] = (acc[wafer.status] ?? 0) + 1;
+const counts = tasks.reduce((acc, task) => {
+  acc[task.status] = (acc[task.status] ?? 0) + 1;
   return acc;
 }, {});
 

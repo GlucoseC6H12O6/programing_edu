@@ -24,6 +24,23 @@
         "console.log(\"config 최상위가 실행되었습니다\");",
         ""
       ]
+    },
+    {
+      "path": "task_utils.js",
+      "language": "javascript",
+      "lines": [
+        "export const LIMIT = 100.0;",
+        "",
+        "export function parseValue(text) {",
+        "  const value = Number(text);",
+        "  return Number.isFinite(value) ? value : null;",
+        "}",
+        "",
+        "export function judge(value) {",
+        "  return value > LIMIT ? \"HIGH\" : \"PASS\";",
+        "}",
+        ""
+      ]
     }
   ],
   "events": [

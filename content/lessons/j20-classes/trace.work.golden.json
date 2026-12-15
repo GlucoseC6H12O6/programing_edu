@@ -5,28 +5,28 @@
     "path": "work.js",
     "language": "javascript",
     "lines": [
-      "class Lot {",
+      "class Day {",
       "  constructor(id) {",
       "    this.id = id;",
-      "    this.wafers = [];",
+      "    this.tasks = [];",
       "  }",
       "",
-      "  record(waferId, measurement) {",
-      "    this.wafers.push({ id: waferId, measurement });",
-      "    return this.wafers.length;",
+      "  record(taskId, minutes) {",
+      "    this.tasks.push({ id: taskId, minutes });",
+      "    return this.tasks.length;",
       "  }",
       "",
       "  summary(limit) {",
-      "    const high = this.wafers.filter((wafer) => wafer.measurement > limit);",
-      "    return `${this.id}: ${this.wafers.length}장 중 초과 ${high.length}장`;",
+      "    const high = this.tasks.filter((task) => task.minutes > limit);",
+      "    return `${this.id}: 할 일 ${this.tasks.length}개 중 초과 ${high.length}개`;",
       "  }",
       "}",
       "",
-      "const lot = new Lot(\"L01\");",
-      "console.log(lot.record(\"W01\", 94.2));",
-      "console.log(lot.record(\"W02\", 101.3));",
-      "console.log(lot.record(\"W03\", 96.0));",
-      "console.log(lot.summary(100.0));",
+      "const day = new Day(\"D01\");",
+      "console.log(day.record(\"T01\", 94.2));",
+      "console.log(day.record(\"T02\", 101.3));",
+      "console.log(day.record(\"T03\", 96.0));",
+      "console.log(day.summary(100.0));",
       ""
     ]
   },
@@ -38,14 +38,14 @@
       "frameId": "global",
       "object": {
         "kind": "class",
-        "id": "class:Lot",
-        "name": "Lot",
+        "id": "class:Day",
+        "name": "Day",
         "methods": [
           {
             "name": "record",
             "params": [
-              "waferId",
-              "measurement"
+              "taskId",
+              "minutes"
             ]
           },
           {
@@ -58,7 +58,7 @@
         "attributes": [],
         "initRule": [
           "id",
-          "wafers"
+          "tasks"
         ]
       },
       "step": 1
@@ -68,8 +68,8 @@
       "line": 1,
       "detail": "core",
       "frameId": "global",
-      "name": "Lot",
-      "heapId": "class:Lot",
+      "name": "Day",
+      "heapId": "class:Day",
       "methods": [
         "record",
         "summary"
@@ -96,18 +96,18 @@
       "line": 18,
       "detail": "core",
       "frameId": "global",
-      "callee": "new Lot",
-      "substituted": "new Lot('L01')",
+      "callee": "new Day",
+      "substituted": "new Day('D01')",
       "args": [
         {
           "value": {
             "kind": "primitive",
             "type": "str",
-            "repr": "'L01'"
+            "repr": "'D01'"
           }
         }
       ],
-      "targetFrameId": "Lot#1",
+      "targetFrameId": "Day#1",
       "span": {
         "startCol": 12,
         "endCol": 26
@@ -118,8 +118,8 @@
       "type": "FUNCTION_ENTER",
       "line": 2,
       "detail": "expression",
-      "frameId": "Lot#1",
-      "name": "Lot.constructor",
+      "frameId": "Day#1",
+      "name": "Day.constructor",
       "callNumber": 1,
       "parentFrameId": "global",
       "returnLine": 18,
@@ -129,12 +129,12 @@
       "type": "PARAMETER_BIND",
       "line": 2,
       "detail": "core",
-      "frameId": "Lot#1",
+      "frameId": "Day#1",
       "name": "id",
       "value": {
         "kind": "primitive",
         "type": "str",
-        "repr": "'L01'"
+        "repr": "'D01'"
       },
       "step": 6
     },
@@ -142,7 +142,7 @@
       "type": "LINE_ENTER",
       "line": 3,
       "detail": "expression",
-      "frameId": "Lot#1",
+      "frameId": "Day#1",
       "span": {
         "startCol": 4,
         "endCol": 17
@@ -153,12 +153,12 @@
       "type": "HEAP_ALLOC",
       "line": 3,
       "detail": "expression",
-      "frameId": "Lot#1",
+      "frameId": "Day#1",
       "object": {
         "kind": "mapping",
-        "id": "Lot@1",
+        "id": "Day@1",
         "label": "instance",
-        "className": "Lot",
+        "className": "Day",
         "entries": []
       },
       "step": 8
@@ -167,13 +167,13 @@
       "type": "ITEM_WRITE",
       "line": 3,
       "detail": "core",
-      "frameId": "Lot#1",
-      "target": "Lot@1",
+      "frameId": "Day#1",
+      "target": "Day@1",
       "key": "id",
       "after": {
         "kind": "primitive",
         "type": "str",
-        "repr": "'L01'"
+        "repr": "'D01'"
       },
       "step": 9
     },
@@ -181,19 +181,19 @@
       "type": "HEAP_ALLOC",
       "line": 3,
       "detail": "expression",
-      "frameId": "Lot#1",
+      "frameId": "Day#1",
       "object": {
         "kind": "mapping",
-        "id": "Lot@1",
+        "id": "Day@1",
         "label": "instance",
-        "className": "Lot",
+        "className": "Day",
         "entries": [
           {
             "key": "id",
             "value": {
               "kind": "primitive",
               "type": "str",
-              "repr": "'L01'"
+              "repr": "'D01'"
             }
           }
         ]
@@ -204,10 +204,10 @@
       "type": "LINE_ENTER",
       "line": 4,
       "detail": "expression",
-      "frameId": "Lot#1",
+      "frameId": "Day#1",
       "span": {
         "startCol": 4,
-        "endCol": 21
+        "endCol": 20
       },
       "step": 11
     },
@@ -215,7 +215,7 @@
       "type": "HEAP_ALLOC",
       "line": 4,
       "detail": "expression",
-      "frameId": "Lot#1",
+      "frameId": "Day#1",
       "object": {
         "kind": "sequence",
         "id": "Array@2",
@@ -228,9 +228,9 @@
       "type": "ITEM_WRITE",
       "line": 4,
       "detail": "core",
-      "frameId": "Lot#1",
-      "target": "Lot@1",
-      "key": "wafers",
+      "frameId": "Day#1",
+      "target": "Day@1",
+      "key": "tasks",
       "after": {
         "kind": "ref",
         "id": "Array@2"
@@ -241,23 +241,23 @@
       "type": "HEAP_ALLOC",
       "line": 4,
       "detail": "expression",
-      "frameId": "Lot#1",
+      "frameId": "Day#1",
       "object": {
         "kind": "mapping",
-        "id": "Lot@1",
+        "id": "Day@1",
         "label": "instance",
-        "className": "Lot",
+        "className": "Day",
         "entries": [
           {
             "key": "id",
             "value": {
               "kind": "primitive",
               "type": "str",
-              "repr": "'L01'"
+              "repr": "'D01'"
             }
           },
           {
-            "key": "wafers",
+            "key": "tasks",
             "value": {
               "kind": "ref",
               "id": "Array@2"
@@ -271,10 +271,10 @@
       "type": "FUNCTION_RETURN",
       "line": 4,
       "detail": "expression",
-      "frameId": "Lot#1",
+      "frameId": "Day#1",
       "value": {
         "kind": "ref",
-        "id": "Lot@1"
+        "id": "Day@1"
       },
       "toLine": 18,
       "step": 15
@@ -284,7 +284,7 @@
       "line": 18,
       "detail": "expression",
       "frameId": "global",
-      "poppedFrameId": "Lot#1",
+      "poppedFrameId": "Day#1",
       "step": 16
     },
     {
@@ -292,9 +292,9 @@
       "line": 18,
       "detail": "expression",
       "frameId": "global",
-      "heapId": "Lot@1",
-      "className": "Lot",
-      "classHeapId": "class:Lot",
+      "heapId": "Day@1",
+      "className": "Day",
+      "classHeapId": "class:Day",
       "step": 17
     },
     {
@@ -302,10 +302,10 @@
       "line": 18,
       "detail": "core",
       "frameId": "global",
-      "name": "lot",
+      "name": "day",
       "value": {
         "kind": "ref",
-        "id": "Lot@1"
+        "id": "Day@1"
       },
       "origin": {
         "kind": "expression"
@@ -332,14 +332,14 @@
       "line": 19,
       "detail": "core",
       "frameId": "global",
-      "callee": "Lot.record",
-      "substituted": "Lot.record('W01', 94.2)",
+      "callee": "Day.record",
+      "substituted": "Day.record('T01', 94.2)",
       "args": [
         {
           "value": {
             "kind": "primitive",
             "type": "str",
-            "repr": "'W01'"
+            "repr": "'T01'"
           }
         },
         {
@@ -350,7 +350,7 @@
           }
         }
       ],
-      "targetFrameId": "Lot.record#1",
+      "targetFrameId": "Day.record#1",
       "span": {
         "startCol": 8,
         "endCol": 3
@@ -361,8 +361,8 @@
       "type": "FUNCTION_ENTER",
       "line": 7,
       "detail": "expression",
-      "frameId": "Lot.record#1",
-      "name": "Lot.record",
+      "frameId": "Day.record#1",
+      "name": "Day.record",
       "callNumber": 1,
       "parentFrameId": "global",
       "returnLine": 19,
@@ -372,12 +372,12 @@
       "type": "PARAMETER_BIND",
       "line": 7,
       "detail": "expression",
-      "frameId": "Lot.record#1",
-      "name": "waferId",
+      "frameId": "Day.record#1",
+      "name": "taskId",
       "value": {
         "kind": "primitive",
         "type": "str",
-        "repr": "'W01'"
+        "repr": "'T01'"
       },
       "step": 22
     },
@@ -385,8 +385,8 @@
       "type": "PARAMETER_BIND",
       "line": 7,
       "detail": "core",
-      "frameId": "Lot.record#1",
-      "name": "measurement",
+      "frameId": "Day.record#1",
+      "name": "minutes",
       "value": {
         "kind": "primitive",
         "type": "float",
@@ -398,10 +398,10 @@
       "type": "LINE_ENTER",
       "line": 8,
       "detail": "expression",
-      "frameId": "Lot.record#1",
+      "frameId": "Day.record#1",
       "span": {
         "startCol": 4,
-        "endCol": 51
+        "endCol": 45
       },
       "step": 24
     },
@@ -409,9 +409,9 @@
       "type": "ITEM_READ",
       "line": 8,
       "detail": "expression",
-      "frameId": "Lot.record#1",
-      "target": "Lot@1",
-      "key": "wafers",
+      "frameId": "Day.record#1",
+      "target": "Day@1",
+      "key": "tasks",
       "value": {
         "kind": "ref",
         "id": "Array@2"
@@ -422,7 +422,7 @@
       "type": "HEAP_ALLOC",
       "line": 8,
       "detail": "expression",
-      "frameId": "Lot.record#1",
+      "frameId": "Day.record#1",
       "object": {
         "kind": "mapping",
         "id": "Object@3",
@@ -433,11 +433,11 @@
             "value": {
               "kind": "primitive",
               "type": "str",
-              "repr": "'W01'"
+              "repr": "'T01'"
             }
           },
           {
-            "key": "measurement",
+            "key": "minutes",
             "value": {
               "kind": "primitive",
               "type": "float",
@@ -452,7 +452,7 @@
       "type": "ITEM_APPEND",
       "line": 8,
       "detail": "core",
-      "frameId": "Lot.record#1",
+      "frameId": "Day.record#1",
       "target": "Array@2",
       "value": {
         "kind": "ref",
@@ -464,7 +464,7 @@
       "type": "HEAP_ALLOC",
       "line": 8,
       "detail": "expression",
-      "frameId": "Lot.record#1",
+      "frameId": "Day.record#1",
       "object": {
         "kind": "sequence",
         "id": "Array@2",
@@ -482,10 +482,10 @@
       "type": "LINE_ENTER",
       "line": 9,
       "detail": "expression",
-      "frameId": "Lot.record#1",
+      "frameId": "Day.record#1",
       "span": {
         "startCol": 4,
-        "endCol": 30
+        "endCol": 29
       },
       "step": 29
     },
@@ -493,9 +493,9 @@
       "type": "ITEM_READ",
       "line": 9,
       "detail": "expression",
-      "frameId": "Lot.record#1",
-      "target": "Lot@1",
-      "key": "wafers",
+      "frameId": "Day.record#1",
+      "target": "Day@1",
+      "key": "tasks",
       "value": {
         "kind": "ref",
         "id": "Array@2"
@@ -506,7 +506,7 @@
       "type": "FUNCTION_RETURN",
       "line": 9,
       "detail": "expression",
-      "frameId": "Lot.record#1",
+      "frameId": "Day.record#1",
       "value": {
         "kind": "primitive",
         "type": "int",
@@ -520,7 +520,7 @@
       "line": 19,
       "detail": "expression",
       "frameId": "global",
-      "poppedFrameId": "Lot.record#1",
+      "poppedFrameId": "Day.record#1",
       "step": 32
     },
     {
@@ -548,14 +548,14 @@
       "line": 20,
       "detail": "core",
       "frameId": "global",
-      "callee": "Lot.record",
-      "substituted": "Lot.record('W02', 101.3)",
+      "callee": "Day.record",
+      "substituted": "Day.record('T02', 101.3)",
       "args": [
         {
           "value": {
             "kind": "primitive",
             "type": "str",
-            "repr": "'W02'"
+            "repr": "'T02'"
           }
         },
         {
@@ -566,7 +566,7 @@
           }
         }
       ],
-      "targetFrameId": "Lot.record#2",
+      "targetFrameId": "Day.record#2",
       "span": {
         "startCol": 8,
         "endCol": 3
@@ -577,8 +577,8 @@
       "type": "FUNCTION_ENTER",
       "line": 7,
       "detail": "expression",
-      "frameId": "Lot.record#2",
-      "name": "Lot.record",
+      "frameId": "Day.record#2",
+      "name": "Day.record",
       "callNumber": 2,
       "parentFrameId": "global",
       "returnLine": 20,
@@ -588,12 +588,12 @@
       "type": "PARAMETER_BIND",
       "line": 7,
       "detail": "expression",
-      "frameId": "Lot.record#2",
-      "name": "waferId",
+      "frameId": "Day.record#2",
+      "name": "taskId",
       "value": {
         "kind": "primitive",
         "type": "str",
-        "repr": "'W02'"
+        "repr": "'T02'"
       },
       "step": 37
     },
@@ -601,8 +601,8 @@
       "type": "PARAMETER_BIND",
       "line": 7,
       "detail": "core",
-      "frameId": "Lot.record#2",
-      "name": "measurement",
+      "frameId": "Day.record#2",
+      "name": "minutes",
       "value": {
         "kind": "primitive",
         "type": "float",
@@ -614,10 +614,10 @@
       "type": "LINE_ENTER",
       "line": 8,
       "detail": "expression",
-      "frameId": "Lot.record#2",
+      "frameId": "Day.record#2",
       "span": {
         "startCol": 4,
-        "endCol": 51
+        "endCol": 45
       },
       "step": 39
     },
@@ -625,9 +625,9 @@
       "type": "ITEM_READ",
       "line": 8,
       "detail": "expression",
-      "frameId": "Lot.record#2",
-      "target": "Lot@1",
-      "key": "wafers",
+      "frameId": "Day.record#2",
+      "target": "Day@1",
+      "key": "tasks",
       "value": {
         "kind": "ref",
         "id": "Array@2"
@@ -638,7 +638,7 @@
       "type": "HEAP_ALLOC",
       "line": 8,
       "detail": "expression",
-      "frameId": "Lot.record#2",
+      "frameId": "Day.record#2",
       "object": {
         "kind": "mapping",
         "id": "Object@4",
@@ -649,11 +649,11 @@
             "value": {
               "kind": "primitive",
               "type": "str",
-              "repr": "'W02'"
+              "repr": "'T02'"
             }
           },
           {
-            "key": "measurement",
+            "key": "minutes",
             "value": {
               "kind": "primitive",
               "type": "float",
@@ -668,7 +668,7 @@
       "type": "ITEM_APPEND",
       "line": 8,
       "detail": "core",
-      "frameId": "Lot.record#2",
+      "frameId": "Day.record#2",
       "target": "Array@2",
       "value": {
         "kind": "ref",
@@ -680,7 +680,7 @@
       "type": "HEAP_ALLOC",
       "line": 8,
       "detail": "expression",
-      "frameId": "Lot.record#2",
+      "frameId": "Day.record#2",
       "object": {
         "kind": "sequence",
         "id": "Array@2",
@@ -702,10 +702,10 @@
       "type": "LINE_ENTER",
       "line": 9,
       "detail": "expression",
-      "frameId": "Lot.record#2",
+      "frameId": "Day.record#2",
       "span": {
         "startCol": 4,
-        "endCol": 30
+        "endCol": 29
       },
       "step": 44
     },
@@ -713,9 +713,9 @@
       "type": "ITEM_READ",
       "line": 9,
       "detail": "expression",
-      "frameId": "Lot.record#2",
-      "target": "Lot@1",
-      "key": "wafers",
+      "frameId": "Day.record#2",
+      "target": "Day@1",
+      "key": "tasks",
       "value": {
         "kind": "ref",
         "id": "Array@2"
@@ -726,7 +726,7 @@
       "type": "FUNCTION_RETURN",
       "line": 9,
       "detail": "expression",
-      "frameId": "Lot.record#2",
+      "frameId": "Day.record#2",
       "value": {
         "kind": "primitive",
         "type": "int",
@@ -740,7 +740,7 @@
       "line": 20,
       "detail": "expression",
       "frameId": "global",
-      "poppedFrameId": "Lot.record#2",
+      "poppedFrameId": "Day.record#2",
       "step": 47
     },
     {
@@ -768,14 +768,14 @@
       "line": 21,
       "detail": "core",
       "frameId": "global",
-      "callee": "Lot.record",
-      "substituted": "Lot.record('W03', 96)",
+      "callee": "Day.record",
+      "substituted": "Day.record('T03', 96)",
       "args": [
         {
           "value": {
             "kind": "primitive",
             "type": "str",
-            "repr": "'W03'"
+            "repr": "'T03'"
           }
         },
         {
@@ -786,7 +786,7 @@
           }
         }
       ],
-      "targetFrameId": "Lot.record#3",
+      "targetFrameId": "Day.record#3",
       "span": {
         "startCol": 8,
         "endCol": 3
@@ -797,8 +797,8 @@
       "type": "FUNCTION_ENTER",
       "line": 7,
       "detail": "expression",
-      "frameId": "Lot.record#3",
-      "name": "Lot.record",
+      "frameId": "Day.record#3",
+      "name": "Day.record",
       "callNumber": 3,
       "parentFrameId": "global",
       "returnLine": 21,
@@ -808,12 +808,12 @@
       "type": "PARAMETER_BIND",
       "line": 7,
       "detail": "expression",
-      "frameId": "Lot.record#3",
-      "name": "waferId",
+      "frameId": "Day.record#3",
+      "name": "taskId",
       "value": {
         "kind": "primitive",
         "type": "str",
-        "repr": "'W03'"
+        "repr": "'T03'"
       },
       "step": 52
     },
@@ -821,8 +821,8 @@
       "type": "PARAMETER_BIND",
       "line": 7,
       "detail": "core",
-      "frameId": "Lot.record#3",
-      "name": "measurement",
+      "frameId": "Day.record#3",
+      "name": "minutes",
       "value": {
         "kind": "primitive",
         "type": "int",
@@ -834,10 +834,10 @@
       "type": "LINE_ENTER",
       "line": 8,
       "detail": "expression",
-      "frameId": "Lot.record#3",
+      "frameId": "Day.record#3",
       "span": {
         "startCol": 4,
-        "endCol": 51
+        "endCol": 45
       },
       "step": 54
     },
@@ -845,9 +845,9 @@
       "type": "ITEM_READ",
       "line": 8,
       "detail": "expression",
-      "frameId": "Lot.record#3",
-      "target": "Lot@1",
-      "key": "wafers",
+      "frameId": "Day.record#3",
+      "target": "Day@1",
+      "key": "tasks",
       "value": {
         "kind": "ref",
         "id": "Array@2"
@@ -858,7 +858,7 @@
       "type": "HEAP_ALLOC",
       "line": 8,
       "detail": "expression",
-      "frameId": "Lot.record#3",
+      "frameId": "Day.record#3",
       "object": {
         "kind": "mapping",
         "id": "Object@5",
@@ -869,11 +869,11 @@
             "value": {
               "kind": "primitive",
               "type": "str",
-              "repr": "'W03'"
+              "repr": "'T03'"
             }
           },
           {
-            "key": "measurement",
+            "key": "minutes",
             "value": {
               "kind": "primitive",
               "type": "int",
@@ -888,7 +888,7 @@
       "type": "ITEM_APPEND",
       "line": 8,
       "detail": "core",
-      "frameId": "Lot.record#3",
+      "frameId": "Day.record#3",
       "target": "Array@2",
       "value": {
         "kind": "ref",
@@ -900,7 +900,7 @@
       "type": "HEAP_ALLOC",
       "line": 8,
       "detail": "expression",
-      "frameId": "Lot.record#3",
+      "frameId": "Day.record#3",
       "object": {
         "kind": "sequence",
         "id": "Array@2",
@@ -926,10 +926,10 @@
       "type": "LINE_ENTER",
       "line": 9,
       "detail": "expression",
-      "frameId": "Lot.record#3",
+      "frameId": "Day.record#3",
       "span": {
         "startCol": 4,
-        "endCol": 30
+        "endCol": 29
       },
       "step": 59
     },
@@ -937,9 +937,9 @@
       "type": "ITEM_READ",
       "line": 9,
       "detail": "expression",
-      "frameId": "Lot.record#3",
-      "target": "Lot@1",
-      "key": "wafers",
+      "frameId": "Day.record#3",
+      "target": "Day@1",
+      "key": "tasks",
       "value": {
         "kind": "ref",
         "id": "Array@2"
@@ -950,7 +950,7 @@
       "type": "FUNCTION_RETURN",
       "line": 9,
       "detail": "expression",
-      "frameId": "Lot.record#3",
+      "frameId": "Day.record#3",
       "value": {
         "kind": "primitive",
         "type": "int",
@@ -964,7 +964,7 @@
       "line": 21,
       "detail": "expression",
       "frameId": "global",
-      "poppedFrameId": "Lot.record#3",
+      "poppedFrameId": "Day.record#3",
       "step": 62
     },
     {
@@ -992,8 +992,8 @@
       "line": 22,
       "detail": "core",
       "frameId": "global",
-      "callee": "Lot.summary",
-      "substituted": "Lot.summary(100)",
+      "callee": "Day.summary",
+      "substituted": "Day.summary(100)",
       "args": [
         {
           "value": {
@@ -1003,7 +1003,7 @@
           }
         }
       ],
-      "targetFrameId": "Lot.summary#1",
+      "targetFrameId": "Day.summary#1",
       "span": {
         "startCol": 9,
         "endCol": 3
@@ -1014,8 +1014,8 @@
       "type": "FUNCTION_ENTER",
       "line": 12,
       "detail": "expression",
-      "frameId": "Lot.summary#1",
-      "name": "Lot.summary",
+      "frameId": "Day.summary#1",
+      "name": "Day.summary",
       "callNumber": 1,
       "parentFrameId": "global",
       "returnLine": 22,
@@ -1025,7 +1025,7 @@
       "type": "PARAMETER_BIND",
       "line": 12,
       "detail": "core",
-      "frameId": "Lot.summary#1",
+      "frameId": "Day.summary#1",
       "name": "limit",
       "value": {
         "kind": "primitive",
@@ -1038,10 +1038,10 @@
       "type": "LINE_ENTER",
       "line": 13,
       "detail": "expression",
-      "frameId": "Lot.summary#1",
+      "frameId": "Day.summary#1",
       "span": {
         "startCol": 4,
-        "endCol": 74
+        "endCol": 67
       },
       "step": 68
     },
@@ -1049,9 +1049,9 @@
       "type": "ITEM_READ",
       "line": 13,
       "detail": "expression",
-      "frameId": "Lot.summary#1",
-      "target": "Lot@1",
-      "key": "wafers",
+      "frameId": "Day.summary#1",
+      "target": "Day@1",
+      "key": "tasks",
       "value": {
         "kind": "ref",
         "id": "Array@2"
@@ -1062,9 +1062,9 @@
       "type": "FUNCTION_CALL",
       "line": 13,
       "detail": "core",
-      "frameId": "Lot.summary#1",
+      "frameId": "Day.summary#1",
       "callee": "filter 콜백",
-      "substituted": "filter 콜백({id: 'W01', measurement: 94.2})",
+      "substituted": "filter 콜백({id: 'T01', minutes: 94.2})",
       "args": [
         {
           "value": {
@@ -1075,8 +1075,8 @@
       ],
       "targetFrameId": "filter 콜백#1",
       "span": {
-        "startCol": 36,
-        "endCol": 72
+        "startCol": 35,
+        "endCol": 65
       },
       "step": 70
     },
@@ -1087,7 +1087,7 @@
       "frameId": "filter 콜백#1",
       "name": "filter 콜백",
       "callNumber": 1,
-      "parentFrameId": "Lot.summary#1",
+      "parentFrameId": "Day.summary#1",
       "returnLine": 13,
       "step": 71
     },
@@ -1096,7 +1096,7 @@
       "line": 13,
       "detail": "core",
       "frameId": "filter 콜백#1",
-      "name": "wafer",
+      "name": "task",
       "value": {
         "kind": "ref",
         "id": "Object@3"
@@ -1109,7 +1109,7 @@
       "detail": "expression",
       "frameId": "filter 콜백#1",
       "target": "Object@3",
-      "key": "measurement",
+      "key": "minutes",
       "value": {
         "kind": "primitive",
         "type": "float",
@@ -1122,7 +1122,7 @@
       "line": 13,
       "detail": "core",
       "frameId": "filter 콜백#1",
-      "expression": "wafer.measurement > limit",
+      "expression": "task.minutes > limit",
       "substituted": "94.2 > 100",
       "result": {
         "kind": "primitive",
@@ -1130,8 +1130,8 @@
         "repr": "false"
       },
       "span": {
-        "startCol": 47,
-        "endCol": 72
+        "startCol": 45,
+        "endCol": 65
       },
       "step": 74
     },
@@ -1152,7 +1152,7 @@
       "type": "FRAME_POP",
       "line": 13,
       "detail": "expression",
-      "frameId": "Lot.summary#1",
+      "frameId": "Day.summary#1",
       "poppedFrameId": "filter 콜백#1",
       "step": 76
     },
@@ -1160,9 +1160,9 @@
       "type": "FUNCTION_CALL",
       "line": 13,
       "detail": "core",
-      "frameId": "Lot.summary#1",
+      "frameId": "Day.summary#1",
       "callee": "filter 콜백",
-      "substituted": "filter 콜백({id: 'W02', measurement: 101.3})",
+      "substituted": "filter 콜백({id: 'T02', minutes: 101.3})",
       "args": [
         {
           "value": {
@@ -1173,8 +1173,8 @@
       ],
       "targetFrameId": "filter 콜백#2",
       "span": {
-        "startCol": 36,
-        "endCol": 72
+        "startCol": 35,
+        "endCol": 65
       },
       "step": 77
     },
@@ -1185,7 +1185,7 @@
       "frameId": "filter 콜백#2",
       "name": "filter 콜백",
       "callNumber": 2,
-      "parentFrameId": "Lot.summary#1",
+      "parentFrameId": "Day.summary#1",
       "returnLine": 13,
       "step": 78
     },
@@ -1194,7 +1194,7 @@
       "line": 13,
       "detail": "core",
       "frameId": "filter 콜백#2",
-      "name": "wafer",
+      "name": "task",
       "value": {
         "kind": "ref",
         "id": "Object@4"
@@ -1207,7 +1207,7 @@
       "detail": "expression",
       "frameId": "filter 콜백#2",
       "target": "Object@4",
-      "key": "measurement",
+      "key": "minutes",
       "value": {
         "kind": "primitive",
         "type": "float",
@@ -1220,7 +1220,7 @@
       "line": 13,
       "detail": "core",
       "frameId": "filter 콜백#2",
-      "expression": "wafer.measurement > limit",
+      "expression": "task.minutes > limit",
       "substituted": "101.3 > 100",
       "result": {
         "kind": "primitive",
@@ -1228,8 +1228,8 @@
         "repr": "true"
       },
       "span": {
-        "startCol": 47,
-        "endCol": 72
+        "startCol": 45,
+        "endCol": 65
       },
       "step": 81
     },
@@ -1250,7 +1250,7 @@
       "type": "FRAME_POP",
       "line": 13,
       "detail": "expression",
-      "frameId": "Lot.summary#1",
+      "frameId": "Day.summary#1",
       "poppedFrameId": "filter 콜백#2",
       "step": 83
     },
@@ -1258,9 +1258,9 @@
       "type": "FUNCTION_CALL",
       "line": 13,
       "detail": "core",
-      "frameId": "Lot.summary#1",
+      "frameId": "Day.summary#1",
       "callee": "filter 콜백",
-      "substituted": "filter 콜백({id: 'W03', measurement: 96})",
+      "substituted": "filter 콜백({id: 'T03', minutes: 96})",
       "args": [
         {
           "value": {
@@ -1271,8 +1271,8 @@
       ],
       "targetFrameId": "filter 콜백#3",
       "span": {
-        "startCol": 36,
-        "endCol": 72
+        "startCol": 35,
+        "endCol": 65
       },
       "step": 84
     },
@@ -1283,7 +1283,7 @@
       "frameId": "filter 콜백#3",
       "name": "filter 콜백",
       "callNumber": 3,
-      "parentFrameId": "Lot.summary#1",
+      "parentFrameId": "Day.summary#1",
       "returnLine": 13,
       "step": 85
     },
@@ -1292,7 +1292,7 @@
       "line": 13,
       "detail": "core",
       "frameId": "filter 콜백#3",
-      "name": "wafer",
+      "name": "task",
       "value": {
         "kind": "ref",
         "id": "Object@5"
@@ -1305,7 +1305,7 @@
       "detail": "expression",
       "frameId": "filter 콜백#3",
       "target": "Object@5",
-      "key": "measurement",
+      "key": "minutes",
       "value": {
         "kind": "primitive",
         "type": "int",
@@ -1318,7 +1318,7 @@
       "line": 13,
       "detail": "core",
       "frameId": "filter 콜백#3",
-      "expression": "wafer.measurement > limit",
+      "expression": "task.minutes > limit",
       "substituted": "96 > 100",
       "result": {
         "kind": "primitive",
@@ -1326,8 +1326,8 @@
         "repr": "false"
       },
       "span": {
-        "startCol": 47,
-        "endCol": 72
+        "startCol": 45,
+        "endCol": 65
       },
       "step": 88
     },
@@ -1348,7 +1348,7 @@
       "type": "FRAME_POP",
       "line": 13,
       "detail": "expression",
-      "frameId": "Lot.summary#1",
+      "frameId": "Day.summary#1",
       "poppedFrameId": "filter 콜백#3",
       "step": 90
     },
@@ -1356,7 +1356,7 @@
       "type": "HEAP_ALLOC",
       "line": 13,
       "detail": "expression",
-      "frameId": "Lot.summary#1",
+      "frameId": "Day.summary#1",
       "object": {
         "kind": "sequence",
         "id": "Array@6",
@@ -1374,7 +1374,7 @@
       "type": "VARIABLE_CREATE",
       "line": 13,
       "detail": "core",
-      "frameId": "Lot.summary#1",
+      "frameId": "Day.summary#1",
       "name": "high",
       "value": {
         "kind": "ref",
@@ -1385,7 +1385,7 @@
       },
       "span": {
         "startCol": 4,
-        "endCol": 74
+        "endCol": 67
       },
       "step": 92
     },
@@ -1393,10 +1393,10 @@
       "type": "LINE_ENTER",
       "line": 14,
       "detail": "expression",
-      "frameId": "Lot.summary#1",
+      "frameId": "Day.summary#1",
       "span": {
         "startCol": 4,
-        "endCol": 69
+        "endCol": 72
       },
       "step": 93
     },
@@ -1404,13 +1404,13 @@
       "type": "ITEM_READ",
       "line": 14,
       "detail": "expression",
-      "frameId": "Lot.summary#1",
-      "target": "Lot@1",
+      "frameId": "Day.summary#1",
+      "target": "Day@1",
       "key": "id",
       "value": {
         "kind": "primitive",
         "type": "str",
-        "repr": "'L01'"
+        "repr": "'D01'"
       },
       "step": 94
     },
@@ -1418,9 +1418,9 @@
       "type": "ITEM_READ",
       "line": 14,
       "detail": "expression",
-      "frameId": "Lot.summary#1",
-      "target": "Lot@1",
-      "key": "wafers",
+      "frameId": "Day.summary#1",
+      "target": "Day@1",
+      "key": "tasks",
       "value": {
         "kind": "ref",
         "id": "Array@2"
@@ -1431,11 +1431,11 @@
       "type": "FUNCTION_RETURN",
       "line": 14,
       "detail": "expression",
-      "frameId": "Lot.summary#1",
+      "frameId": "Day.summary#1",
       "value": {
         "kind": "primitive",
         "type": "str",
-        "repr": "'L01: 3장 중 초과 1장'"
+        "repr": "'D01: 할 일 3개 중 초과 1개'"
       },
       "toLine": 22,
       "step": 96
@@ -1445,7 +1445,7 @@
       "line": 22,
       "detail": "expression",
       "frameId": "global",
-      "poppedFrameId": "Lot.summary#1",
+      "poppedFrameId": "Day.summary#1",
       "step": 97
     },
     {
@@ -1454,7 +1454,7 @@
       "detail": "core",
       "frameId": "global",
       "stream": "stdout",
-      "text": "L01: 3장 중 초과 1장",
+      "text": "D01: 할 일 3개 중 초과 1개",
       "step": 98
     },
     {
@@ -1469,6 +1469,6 @@
   "meta": {
     "generator": "javascript-tracer/1",
     "truncated": false,
-    "stdout": "1\n2\n3\nL01: 3장 중 초과 1장\n"
+    "stdout": "1\n2\n3\nD01: 할 일 3개 중 초과 1개\n"
   }
 }

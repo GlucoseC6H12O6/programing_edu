@@ -5,7 +5,7 @@
     "path": "work.js",
     "language": "javascript",
     "lines": [
-      "function toMeasurement(raw) {",
+      "function toMinutes(raw) {",
       "  if (raw === null || raw === undefined || raw === \"\") {",
       "    return null;",
       "  }",
@@ -15,8 +15,8 @@
       "",
       "function summarize(rows, lower = 90.0, upper = 100.0) {",
       "  const parsed = rows.map((row) => ({",
-      "    wafer: row.wafer,",
-      "    value: toMeasurement(row.measurement),",
+      "    task: row.task,",
+      "    value: toMinutes(row.minutes),",
       "  }));",
       "",
       "  const valid = parsed.filter((row) => row.value !== null);",
@@ -28,22 +28,22 @@
       "    invalidCount: parsed.length - valid.length,",
       "    passCount: valid.length - review.length,",
       "    average: valid.length > 0 ? total / valid.length : null,",
-      "    reviewWaferIds: review.map((row) => row.wafer),",
+      "    reviewTaskIds: review.map((row) => row.task),",
       "    error: null,",
       "  };",
       "}",
       "",
       "const rows = [",
-      "  { wafer: \"W01\", measurement: \"94.2\" },",
-      "  { wafer: \"W02\", measurement: \"N/A\" },",
-      "  { wafer: \"W03\", measurement: 101.3 },",
-      "  { wafer: \"W04\", measurement: \"\" },",
+      "  { task: \"T01\", minutes: \"94.2\" },",
+      "  { task: \"T02\", minutes: \"N/A\" },",
+      "  { task: \"T03\", minutes: 101.3 },",
+      "  { task: \"T04\", minutes: \"\" },",
       "];",
       "",
       "const summary = summarize(rows);",
       "console.log(summary.validCount, summary.invalidCount, summary.passCount);",
       "console.log(summary.average.toFixed(2));",
-      "console.log(summary.reviewWaferIds);",
+      "console.log(summary.reviewTaskIds);",
       "console.log(JSON.stringify(summary));",
       ""
     ]
@@ -56,8 +56,8 @@
       "frameId": "global",
       "object": {
         "kind": "function",
-        "id": "fn:toMeasurement",
-        "name": "toMeasurement",
+        "id": "fn:toMinutes",
+        "name": "toMinutes",
         "params": [
           {
             "name": "raw"
@@ -72,8 +72,8 @@
       "line": 1,
       "detail": "core",
       "frameId": "global",
-      "name": "toMeasurement",
-      "heapId": "fn:toMeasurement",
+      "name": "toMinutes",
+      "heapId": "fn:toMinutes",
       "params": [
         {
           "name": "raw"
@@ -155,15 +155,15 @@
         "label": "object",
         "entries": [
           {
-            "key": "wafer",
+            "key": "task",
             "value": {
               "kind": "primitive",
               "type": "str",
-              "repr": "'W01'"
+              "repr": "'T01'"
             }
           },
           {
-            "key": "measurement",
+            "key": "minutes",
             "value": {
               "kind": "primitive",
               "type": "str",
@@ -185,15 +185,15 @@
         "label": "object",
         "entries": [
           {
-            "key": "wafer",
+            "key": "task",
             "value": {
               "kind": "primitive",
               "type": "str",
-              "repr": "'W02'"
+              "repr": "'T02'"
             }
           },
           {
-            "key": "measurement",
+            "key": "minutes",
             "value": {
               "kind": "primitive",
               "type": "str",
@@ -215,15 +215,15 @@
         "label": "object",
         "entries": [
           {
-            "key": "wafer",
+            "key": "task",
             "value": {
               "kind": "primitive",
               "type": "str",
-              "repr": "'W03'"
+              "repr": "'T03'"
             }
           },
           {
-            "key": "measurement",
+            "key": "minutes",
             "value": {
               "kind": "primitive",
               "type": "float",
@@ -245,15 +245,15 @@
         "label": "object",
         "entries": [
           {
-            "key": "wafer",
+            "key": "task",
             "value": {
               "kind": "primitive",
               "type": "str",
-              "repr": "'W04'"
+              "repr": "'T04'"
             }
           },
           {
-            "key": "measurement",
+            "key": "minutes",
             "value": {
               "kind": "primitive",
               "type": "str",
@@ -430,7 +430,7 @@
       "detail": "core",
       "frameId": "summarize#1",
       "callee": "map 콜백",
-      "substituted": "map 콜백({wafer: 'W01', measurement: '94.2'})",
+      "substituted": "map 콜백({task: 'T01', minutes: '94.2'})",
       "args": [
         {
           "value": {
@@ -475,11 +475,11 @@
       "detail": "expression",
       "frameId": "map 콜백#1",
       "target": "Object@2",
-      "key": "wafer",
+      "key": "task",
       "value": {
         "kind": "primitive",
         "type": "str",
-        "repr": "'W01'"
+        "repr": "'T01'"
       },
       "step": 23
     },
@@ -489,7 +489,7 @@
       "detail": "expression",
       "frameId": "map 콜백#1",
       "target": "Object@2",
-      "key": "measurement",
+      "key": "minutes",
       "value": {
         "kind": "primitive",
         "type": "str",
@@ -502,15 +502,15 @@
       "line": 12,
       "detail": "expression",
       "frameId": "map 콜백#1",
-      "expression": "row.measurement",
+      "expression": "row.minutes",
       "result": {
         "kind": "primitive",
         "type": "str",
         "repr": "'94.2'"
       },
       "span": {
-        "startCol": 25,
-        "endCol": 40
+        "startCol": 21,
+        "endCol": 32
       },
       "step": 25
     },
@@ -519,8 +519,8 @@
       "line": 12,
       "detail": "core",
       "frameId": "map 콜백#1",
-      "callee": "toMeasurement",
-      "substituted": "toMeasurement('94.2')",
+      "callee": "toMinutes",
+      "substituted": "toMinutes('94.2')",
       "args": [
         {
           "value": {
@@ -530,10 +530,10 @@
           }
         }
       ],
-      "targetFrameId": "toMeasurement#1",
+      "targetFrameId": "toMinutes#1",
       "span": {
         "startCol": 11,
-        "endCol": 41
+        "endCol": 33
       },
       "step": 26
     },
@@ -541,8 +541,8 @@
       "type": "FUNCTION_ENTER",
       "line": 1,
       "detail": "expression",
-      "frameId": "toMeasurement#1",
-      "name": "toMeasurement",
+      "frameId": "toMinutes#1",
+      "name": "toMinutes",
       "callNumber": 1,
       "parentFrameId": "map 콜백#1",
       "returnLine": 12,
@@ -552,7 +552,7 @@
       "type": "PARAMETER_BIND",
       "line": 1,
       "detail": "core",
-      "frameId": "toMeasurement#1",
+      "frameId": "toMinutes#1",
       "name": "raw",
       "value": {
         "kind": "primitive",
@@ -565,7 +565,7 @@
       "type": "EXPRESSION_EVAL",
       "line": 2,
       "detail": "expression",
-      "frameId": "toMeasurement#1",
+      "frameId": "toMinutes#1",
       "expression": "raw === null",
       "substituted": "'94.2' === null",
       "result": {
@@ -583,7 +583,7 @@
       "type": "EXPRESSION_EVAL",
       "line": 2,
       "detail": "expression",
-      "frameId": "toMeasurement#1",
+      "frameId": "toMinutes#1",
       "expression": "raw === undefined",
       "substituted": "'94.2' === undefined",
       "result": {
@@ -601,7 +601,7 @@
       "type": "EXPRESSION_EVAL",
       "line": 2,
       "detail": "expression",
-      "frameId": "toMeasurement#1",
+      "frameId": "toMinutes#1",
       "expression": "raw === \"\"",
       "substituted": "'94.2' === ''",
       "result": {
@@ -619,7 +619,7 @@
       "type": "EXPRESSION_EVAL",
       "line": 2,
       "detail": "expression",
-      "frameId": "toMeasurement#1",
+      "frameId": "toMinutes#1",
       "expression": "raw === null || raw === undefined || raw === \"\"",
       "substituted": "raw === null || raw === undefined || raw === \"\"",
       "result": {
@@ -633,7 +633,7 @@
       "type": "BRANCH_TEST",
       "line": 2,
       "detail": "core",
-      "frameId": "toMeasurement#1",
+      "frameId": "toMinutes#1",
       "expression": "raw === null || raw === undefined || raw === \"\"",
       "result": false,
       "span": {
@@ -646,7 +646,7 @@
       "type": "LINE_ENTER",
       "line": 5,
       "detail": "expression",
-      "frameId": "toMeasurement#1",
+      "frameId": "toMinutes#1",
       "span": {
         "startCol": 2,
         "endCol": 28
@@ -657,7 +657,7 @@
       "type": "VARIABLE_CREATE",
       "line": 5,
       "detail": "core",
-      "frameId": "toMeasurement#1",
+      "frameId": "toMinutes#1",
       "name": "value",
       "value": {
         "kind": "primitive",
@@ -677,7 +677,7 @@
       "type": "LINE_ENTER",
       "line": 6,
       "detail": "expression",
-      "frameId": "toMeasurement#1",
+      "frameId": "toMinutes#1",
       "span": {
         "startCol": 2,
         "endCol": 47
@@ -688,7 +688,7 @@
       "type": "FUNCTION_RETURN",
       "line": 6,
       "detail": "expression",
-      "frameId": "toMeasurement#1",
+      "frameId": "toMinutes#1",
       "value": {
         "kind": "primitive",
         "type": "float",
@@ -702,7 +702,7 @@
       "line": 12,
       "detail": "expression",
       "frameId": "map 콜백#1",
-      "poppedFrameId": "toMeasurement#1",
+      "poppedFrameId": "toMinutes#1",
       "step": 38
     },
     {
@@ -716,11 +716,11 @@
         "label": "object",
         "entries": [
           {
-            "key": "wafer",
+            "key": "task",
             "value": {
               "kind": "primitive",
               "type": "str",
-              "repr": "'W01'"
+              "repr": "'T01'"
             }
           },
           {
@@ -761,7 +761,7 @@
       "detail": "core",
       "frameId": "summarize#1",
       "callee": "map 콜백",
-      "substituted": "map 콜백({wafer: 'W02', measurement: 'N/A'})",
+      "substituted": "map 콜백({task: 'T02', minutes: 'N/A'})",
       "args": [
         {
           "value": {
@@ -806,11 +806,11 @@
       "detail": "expression",
       "frameId": "map 콜백#2",
       "target": "Object@3",
-      "key": "wafer",
+      "key": "task",
       "value": {
         "kind": "primitive",
         "type": "str",
-        "repr": "'W02'"
+        "repr": "'T02'"
       },
       "step": 45
     },
@@ -820,7 +820,7 @@
       "detail": "expression",
       "frameId": "map 콜백#2",
       "target": "Object@3",
-      "key": "measurement",
+      "key": "minutes",
       "value": {
         "kind": "primitive",
         "type": "str",
@@ -833,15 +833,15 @@
       "line": 12,
       "detail": "expression",
       "frameId": "map 콜백#2",
-      "expression": "row.measurement",
+      "expression": "row.minutes",
       "result": {
         "kind": "primitive",
         "type": "str",
         "repr": "'N/A'"
       },
       "span": {
-        "startCol": 25,
-        "endCol": 40
+        "startCol": 21,
+        "endCol": 32
       },
       "step": 47
     },
@@ -850,8 +850,8 @@
       "line": 12,
       "detail": "core",
       "frameId": "map 콜백#2",
-      "callee": "toMeasurement",
-      "substituted": "toMeasurement('N/A')",
+      "callee": "toMinutes",
+      "substituted": "toMinutes('N/A')",
       "args": [
         {
           "value": {
@@ -861,10 +861,10 @@
           }
         }
       ],
-      "targetFrameId": "toMeasurement#2",
+      "targetFrameId": "toMinutes#2",
       "span": {
         "startCol": 11,
-        "endCol": 41
+        "endCol": 33
       },
       "step": 48
     },
@@ -872,8 +872,8 @@
       "type": "FUNCTION_ENTER",
       "line": 1,
       "detail": "expression",
-      "frameId": "toMeasurement#2",
-      "name": "toMeasurement",
+      "frameId": "toMinutes#2",
+      "name": "toMinutes",
       "callNumber": 2,
       "parentFrameId": "map 콜백#2",
       "returnLine": 12,
@@ -883,7 +883,7 @@
       "type": "PARAMETER_BIND",
       "line": 1,
       "detail": "core",
-      "frameId": "toMeasurement#2",
+      "frameId": "toMinutes#2",
       "name": "raw",
       "value": {
         "kind": "primitive",
@@ -896,7 +896,7 @@
       "type": "EXPRESSION_EVAL",
       "line": 2,
       "detail": "expression",
-      "frameId": "toMeasurement#2",
+      "frameId": "toMinutes#2",
       "expression": "raw === null",
       "substituted": "'N/A' === null",
       "result": {
@@ -914,7 +914,7 @@
       "type": "EXPRESSION_EVAL",
       "line": 2,
       "detail": "expression",
-      "frameId": "toMeasurement#2",
+      "frameId": "toMinutes#2",
       "expression": "raw === undefined",
       "substituted": "'N/A' === undefined",
       "result": {
@@ -932,7 +932,7 @@
       "type": "EXPRESSION_EVAL",
       "line": 2,
       "detail": "expression",
-      "frameId": "toMeasurement#2",
+      "frameId": "toMinutes#2",
       "expression": "raw === \"\"",
       "substituted": "'N/A' === ''",
       "result": {
@@ -950,7 +950,7 @@
       "type": "EXPRESSION_EVAL",
       "line": 2,
       "detail": "expression",
-      "frameId": "toMeasurement#2",
+      "frameId": "toMinutes#2",
       "expression": "raw === null || raw === undefined || raw === \"\"",
       "substituted": "raw === null || raw === undefined || raw === \"\"",
       "result": {
@@ -964,7 +964,7 @@
       "type": "BRANCH_TEST",
       "line": 2,
       "detail": "core",
-      "frameId": "toMeasurement#2",
+      "frameId": "toMinutes#2",
       "expression": "raw === null || raw === undefined || raw === \"\"",
       "result": false,
       "span": {
@@ -977,7 +977,7 @@
       "type": "LINE_ENTER",
       "line": 5,
       "detail": "expression",
-      "frameId": "toMeasurement#2",
+      "frameId": "toMinutes#2",
       "span": {
         "startCol": 2,
         "endCol": 28
@@ -988,7 +988,7 @@
       "type": "VARIABLE_CREATE",
       "line": 5,
       "detail": "core",
-      "frameId": "toMeasurement#2",
+      "frameId": "toMinutes#2",
       "name": "value",
       "value": {
         "kind": "primitive",
@@ -1008,7 +1008,7 @@
       "type": "LINE_ENTER",
       "line": 6,
       "detail": "expression",
-      "frameId": "toMeasurement#2",
+      "frameId": "toMinutes#2",
       "span": {
         "startCol": 2,
         "endCol": 47
@@ -1019,7 +1019,7 @@
       "type": "FUNCTION_RETURN",
       "line": 6,
       "detail": "expression",
-      "frameId": "toMeasurement#2",
+      "frameId": "toMinutes#2",
       "value": {
         "kind": "primitive",
         "type": "null",
@@ -1033,7 +1033,7 @@
       "line": 12,
       "detail": "expression",
       "frameId": "map 콜백#2",
-      "poppedFrameId": "toMeasurement#2",
+      "poppedFrameId": "toMinutes#2",
       "step": 60
     },
     {
@@ -1047,11 +1047,11 @@
         "label": "object",
         "entries": [
           {
-            "key": "wafer",
+            "key": "task",
             "value": {
               "kind": "primitive",
               "type": "str",
-              "repr": "'W02'"
+              "repr": "'T02'"
             }
           },
           {
@@ -1092,7 +1092,7 @@
       "detail": "core",
       "frameId": "summarize#1",
       "callee": "map 콜백",
-      "substituted": "map 콜백({wafer: 'W03', measurement: 101.3})",
+      "substituted": "map 콜백({task: 'T03', minutes: 101.3})",
       "args": [
         {
           "value": {
@@ -1137,11 +1137,11 @@
       "detail": "expression",
       "frameId": "map 콜백#3",
       "target": "Object@4",
-      "key": "wafer",
+      "key": "task",
       "value": {
         "kind": "primitive",
         "type": "str",
-        "repr": "'W03'"
+        "repr": "'T03'"
       },
       "step": 67
     },
@@ -1151,7 +1151,7 @@
       "detail": "expression",
       "frameId": "map 콜백#3",
       "target": "Object@4",
-      "key": "measurement",
+      "key": "minutes",
       "value": {
         "kind": "primitive",
         "type": "float",
@@ -1164,15 +1164,15 @@
       "line": 12,
       "detail": "expression",
       "frameId": "map 콜백#3",
-      "expression": "row.measurement",
+      "expression": "row.minutes",
       "result": {
         "kind": "primitive",
         "type": "float",
         "repr": "101.3"
       },
       "span": {
-        "startCol": 25,
-        "endCol": 40
+        "startCol": 21,
+        "endCol": 32
       },
       "step": 69
     },
@@ -1181,8 +1181,8 @@
       "line": 12,
       "detail": "core",
       "frameId": "map 콜백#3",
-      "callee": "toMeasurement",
-      "substituted": "toMeasurement(101.3)",
+      "callee": "toMinutes",
+      "substituted": "toMinutes(101.3)",
       "args": [
         {
           "value": {
@@ -1192,10 +1192,10 @@
           }
         }
       ],
-      "targetFrameId": "toMeasurement#3",
+      "targetFrameId": "toMinutes#3",
       "span": {
         "startCol": 11,
-        "endCol": 41
+        "endCol": 33
       },
       "step": 70
     },
@@ -1203,8 +1203,8 @@
       "type": "FUNCTION_ENTER",
       "line": 1,
       "detail": "expression",
-      "frameId": "toMeasurement#3",
-      "name": "toMeasurement",
+      "frameId": "toMinutes#3",
+      "name": "toMinutes",
       "callNumber": 3,
       "parentFrameId": "map 콜백#3",
       "returnLine": 12,
@@ -1214,7 +1214,7 @@
       "type": "PARAMETER_BIND",
       "line": 1,
       "detail": "core",
-      "frameId": "toMeasurement#3",
+      "frameId": "toMinutes#3",
       "name": "raw",
       "value": {
         "kind": "primitive",
@@ -1227,7 +1227,7 @@
       "type": "EXPRESSION_EVAL",
       "line": 2,
       "detail": "expression",
-      "frameId": "toMeasurement#3",
+      "frameId": "toMinutes#3",
       "expression": "raw === null",
       "substituted": "101.3 === null",
       "result": {
@@ -1245,7 +1245,7 @@
       "type": "EXPRESSION_EVAL",
       "line": 2,
       "detail": "expression",
-      "frameId": "toMeasurement#3",
+      "frameId": "toMinutes#3",
       "expression": "raw === undefined",
       "substituted": "101.3 === undefined",
       "result": {
@@ -1263,7 +1263,7 @@
       "type": "EXPRESSION_EVAL",
       "line": 2,
       "detail": "expression",
-      "frameId": "toMeasurement#3",
+      "frameId": "toMinutes#3",
       "expression": "raw === \"\"",
       "substituted": "101.3 === ''",
       "result": {
@@ -1281,7 +1281,7 @@
       "type": "EXPRESSION_EVAL",
       "line": 2,
       "detail": "expression",
-      "frameId": "toMeasurement#3",
+      "frameId": "toMinutes#3",
       "expression": "raw === null || raw === undefined || raw === \"\"",
       "substituted": "raw === null || raw === undefined || raw === \"\"",
       "result": {
@@ -1295,7 +1295,7 @@
       "type": "BRANCH_TEST",
       "line": 2,
       "detail": "core",
-      "frameId": "toMeasurement#3",
+      "frameId": "toMinutes#3",
       "expression": "raw === null || raw === undefined || raw === \"\"",
       "result": false,
       "span": {
@@ -1308,7 +1308,7 @@
       "type": "LINE_ENTER",
       "line": 5,
       "detail": "expression",
-      "frameId": "toMeasurement#3",
+      "frameId": "toMinutes#3",
       "span": {
         "startCol": 2,
         "endCol": 28
@@ -1319,7 +1319,7 @@
       "type": "VARIABLE_CREATE",
       "line": 5,
       "detail": "core",
-      "frameId": "toMeasurement#3",
+      "frameId": "toMinutes#3",
       "name": "value",
       "value": {
         "kind": "primitive",
@@ -1339,7 +1339,7 @@
       "type": "LINE_ENTER",
       "line": 6,
       "detail": "expression",
-      "frameId": "toMeasurement#3",
+      "frameId": "toMinutes#3",
       "span": {
         "startCol": 2,
         "endCol": 47
@@ -1350,7 +1350,7 @@
       "type": "FUNCTION_RETURN",
       "line": 6,
       "detail": "expression",
-      "frameId": "toMeasurement#3",
+      "frameId": "toMinutes#3",
       "value": {
         "kind": "primitive",
         "type": "float",
@@ -1364,7 +1364,7 @@
       "line": 12,
       "detail": "expression",
       "frameId": "map 콜백#3",
-      "poppedFrameId": "toMeasurement#3",
+      "poppedFrameId": "toMinutes#3",
       "step": 82
     },
     {
@@ -1378,11 +1378,11 @@
         "label": "object",
         "entries": [
           {
-            "key": "wafer",
+            "key": "task",
             "value": {
               "kind": "primitive",
               "type": "str",
-              "repr": "'W03'"
+              "repr": "'T03'"
             }
           },
           {
@@ -1423,7 +1423,7 @@
       "detail": "core",
       "frameId": "summarize#1",
       "callee": "map 콜백",
-      "substituted": "map 콜백({wafer: 'W04', measurement: ''})",
+      "substituted": "map 콜백({task: 'T04', minutes: ''})",
       "args": [
         {
           "value": {
@@ -1468,11 +1468,11 @@
       "detail": "expression",
       "frameId": "map 콜백#4",
       "target": "Object@5",
-      "key": "wafer",
+      "key": "task",
       "value": {
         "kind": "primitive",
         "type": "str",
-        "repr": "'W04'"
+        "repr": "'T04'"
       },
       "step": 89
     },
@@ -1482,7 +1482,7 @@
       "detail": "expression",
       "frameId": "map 콜백#4",
       "target": "Object@5",
-      "key": "measurement",
+      "key": "minutes",
       "value": {
         "kind": "primitive",
         "type": "str",
@@ -1495,15 +1495,15 @@
       "line": 12,
       "detail": "expression",
       "frameId": "map 콜백#4",
-      "expression": "row.measurement",
+      "expression": "row.minutes",
       "result": {
         "kind": "primitive",
         "type": "str",
         "repr": "''"
       },
       "span": {
-        "startCol": 25,
-        "endCol": 40
+        "startCol": 21,
+        "endCol": 32
       },
       "step": 91
     },
@@ -1512,8 +1512,8 @@
       "line": 12,
       "detail": "core",
       "frameId": "map 콜백#4",
-      "callee": "toMeasurement",
-      "substituted": "toMeasurement('')",
+      "callee": "toMinutes",
+      "substituted": "toMinutes('')",
       "args": [
         {
           "value": {
@@ -1523,10 +1523,10 @@
           }
         }
       ],
-      "targetFrameId": "toMeasurement#4",
+      "targetFrameId": "toMinutes#4",
       "span": {
         "startCol": 11,
-        "endCol": 41
+        "endCol": 33
       },
       "step": 92
     },
@@ -1534,8 +1534,8 @@
       "type": "FUNCTION_ENTER",
       "line": 1,
       "detail": "expression",
-      "frameId": "toMeasurement#4",
-      "name": "toMeasurement",
+      "frameId": "toMinutes#4",
+      "name": "toMinutes",
       "callNumber": 4,
       "parentFrameId": "map 콜백#4",
       "returnLine": 12,
@@ -1545,7 +1545,7 @@
       "type": "PARAMETER_BIND",
       "line": 1,
       "detail": "core",
-      "frameId": "toMeasurement#4",
+      "frameId": "toMinutes#4",
       "name": "raw",
       "value": {
         "kind": "primitive",
@@ -1558,7 +1558,7 @@
       "type": "EXPRESSION_EVAL",
       "line": 2,
       "detail": "expression",
-      "frameId": "toMeasurement#4",
+      "frameId": "toMinutes#4",
       "expression": "raw === null",
       "substituted": "'' === null",
       "result": {
@@ -1576,7 +1576,7 @@
       "type": "EXPRESSION_EVAL",
       "line": 2,
       "detail": "expression",
-      "frameId": "toMeasurement#4",
+      "frameId": "toMinutes#4",
       "expression": "raw === undefined",
       "substituted": "'' === undefined",
       "result": {
@@ -1594,7 +1594,7 @@
       "type": "EXPRESSION_EVAL",
       "line": 2,
       "detail": "expression",
-      "frameId": "toMeasurement#4",
+      "frameId": "toMinutes#4",
       "expression": "raw === \"\"",
       "substituted": "'' === ''",
       "result": {
@@ -1612,7 +1612,7 @@
       "type": "EXPRESSION_EVAL",
       "line": 2,
       "detail": "expression",
-      "frameId": "toMeasurement#4",
+      "frameId": "toMinutes#4",
       "expression": "raw === null || raw === undefined || raw === \"\"",
       "substituted": "raw === null || raw === undefined || raw === \"\"",
       "result": {
@@ -1626,7 +1626,7 @@
       "type": "BRANCH_TEST",
       "line": 2,
       "detail": "core",
-      "frameId": "toMeasurement#4",
+      "frameId": "toMinutes#4",
       "expression": "raw === null || raw === undefined || raw === \"\"",
       "result": true,
       "span": {
@@ -1639,7 +1639,7 @@
       "type": "BRANCH_TAKEN",
       "line": 2,
       "detail": "expression",
-      "frameId": "toMeasurement#4",
+      "frameId": "toMinutes#4",
       "label": "if",
       "targetLine": 3,
       "step": 100
@@ -1648,7 +1648,7 @@
       "type": "LINE_ENTER",
       "line": 3,
       "detail": "expression",
-      "frameId": "toMeasurement#4",
+      "frameId": "toMinutes#4",
       "span": {
         "startCol": 4,
         "endCol": 16
@@ -1659,7 +1659,7 @@
       "type": "FUNCTION_RETURN",
       "line": 3,
       "detail": "expression",
-      "frameId": "toMeasurement#4",
+      "frameId": "toMinutes#4",
       "value": {
         "kind": "primitive",
         "type": "null",
@@ -1673,7 +1673,7 @@
       "line": 12,
       "detail": "expression",
       "frameId": "map 콜백#4",
-      "poppedFrameId": "toMeasurement#4",
+      "poppedFrameId": "toMinutes#4",
       "step": 103
     },
     {
@@ -1687,11 +1687,11 @@
         "label": "object",
         "entries": [
           {
-            "key": "wafer",
+            "key": "task",
             "value": {
               "kind": "primitive",
               "type": "str",
-              "repr": "'W04'"
+              "repr": "'T04'"
             }
           },
           {
@@ -1792,7 +1792,7 @@
       "detail": "core",
       "frameId": "summarize#1",
       "callee": "filter 콜백",
-      "substituted": "filter 콜백({wafer: 'W01', value: 94.2})",
+      "substituted": "filter 콜백({task: 'T01', value: 94.2})",
       "args": [
         {
           "value": {
@@ -1890,7 +1890,7 @@
       "detail": "core",
       "frameId": "summarize#1",
       "callee": "filter 콜백",
-      "substituted": "filter 콜백({wafer: 'W02', value: null})",
+      "substituted": "filter 콜백({task: 'T02', value: null})",
       "args": [
         {
           "value": {
@@ -1988,7 +1988,7 @@
       "detail": "core",
       "frameId": "summarize#1",
       "callee": "filter 콜백",
-      "substituted": "filter 콜백({wafer: 'W03', value: 101.3})",
+      "substituted": "filter 콜백({task: 'T03', value: 101.3})",
       "args": [
         {
           "value": {
@@ -2086,7 +2086,7 @@
       "detail": "core",
       "frameId": "summarize#1",
       "callee": "filter 콜백",
-      "substituted": "filter 콜백({wafer: 'W04', value: null})",
+      "substituted": "filter 콜백({task: 'T04', value: null})",
       "args": [
         {
           "value": {
@@ -2236,7 +2236,7 @@
       "detail": "core",
       "frameId": "summarize#1",
       "callee": "filter 콜백",
-      "substituted": "filter 콜백({wafer: 'W01', value: 94.2})",
+      "substituted": "filter 콜백({task: 'T01', value: 94.2})",
       "args": [
         {
           "value": {
@@ -2380,7 +2380,7 @@
       "detail": "core",
       "frameId": "summarize#1",
       "callee": "filter 콜백",
-      "substituted": "filter 콜백({wafer: 'W03', value: 101.3})",
+      "substituted": "filter 콜백({task: 'T03', value: 101.3})",
       "args": [
         {
           "value": {
@@ -2572,7 +2572,7 @@
       "detail": "core",
       "frameId": "summarize#1",
       "callee": "reduce 콜백",
-      "substituted": "reduce 콜백(0, {wafer: 'W01', value: 94.2})",
+      "substituted": "reduce 콜백(0, {task: 'T01', value: 94.2})",
       "args": [
         {
           "value": {
@@ -2690,7 +2690,7 @@
       "detail": "core",
       "frameId": "summarize#1",
       "callee": "reduce 콜백",
-      "substituted": "reduce 콜백(94.2, {wafer: 'W03', value: 101.3})",
+      "substituted": "reduce 콜백(94.2, {task: 'T03', value: 101.3})",
       "args": [
         {
           "value": {
@@ -2911,7 +2911,7 @@
       "detail": "core",
       "frameId": "summarize#1",
       "callee": "map 콜백",
-      "substituted": "map 콜백({wafer: 'W03', value: 101.3})",
+      "substituted": "map 콜백({task: 'T03', value: 101.3})",
       "args": [
         {
           "value": {
@@ -2922,8 +2922,8 @@
       ],
       "targetFrameId": "map 콜백#5",
       "span": {
-        "startCol": 31,
-        "endCol": 49
+        "startCol": 30,
+        "endCol": 47
       },
       "step": 186
     },
@@ -2956,11 +2956,11 @@
       "detail": "expression",
       "frameId": "map 콜백#5",
       "target": "Object@8",
-      "key": "wafer",
+      "key": "task",
       "value": {
         "kind": "primitive",
         "type": "str",
-        "repr": "'W03'"
+        "repr": "'T03'"
       },
       "step": 189
     },
@@ -2972,7 +2972,7 @@
       "value": {
         "kind": "primitive",
         "type": "str",
-        "repr": "'W03'"
+        "repr": "'T03'"
       },
       "toLine": 19,
       "step": 190
@@ -2998,7 +2998,7 @@
           {
             "kind": "primitive",
             "type": "str",
-            "repr": "'W03'"
+            "repr": "'T03'"
           }
         ]
       },
@@ -3047,7 +3047,7 @@
             }
           },
           {
-            "key": "reviewWaferIds",
+            "key": "reviewTaskIds",
             "value": {
               "kind": "ref",
               "id": "Array@14"
@@ -3208,7 +3208,7 @@
       "frameId": "global",
       "span": {
         "startCol": 0,
-        "endCol": 36
+        "endCol": 35
       },
       "step": 205
     },
@@ -3218,7 +3218,7 @@
       "detail": "expression",
       "frameId": "global",
       "target": "Object@13",
-      "key": "reviewWaferIds",
+      "key": "reviewTaskIds",
       "value": {
         "kind": "ref",
         "id": "Array@14"
@@ -3231,7 +3231,7 @@
       "detail": "core",
       "frameId": "global",
       "stream": "stdout",
-      "text": "[ 'W03' ]",
+      "text": "[ 'T03' ]",
       "step": 207
     },
     {
@@ -3251,7 +3251,7 @@
       "detail": "core",
       "frameId": "global",
       "stream": "stdout",
-      "text": "{\"validCount\":2,\"invalidCount\":2,\"passCount\":1,\"average\":97.75,\"reviewWaferIds\":[\"W03\"],\"error\":null}",
+      "text": "{\"validCount\":2,\"invalidCount\":2,\"passCount\":1,\"average\":97.75,\"reviewTaskIds\":[\"T03\"],\"error\":null}",
       "step": 209
     },
     {
@@ -3266,6 +3266,6 @@
   "meta": {
     "generator": "javascript-tracer/1",
     "truncated": false,
-    "stdout": "2 2 1\n97.75\n[ 'W03' ]\n{\"validCount\":2,\"invalidCount\":2,\"passCount\":1,\"average\":97.75,\"reviewWaferIds\":[\"W03\"],\"error\":null}\n"
+    "stdout": "2 2 1\n97.75\n[ 'T03' ]\n{\"validCount\":2,\"invalidCount\":2,\"passCount\":1,\"average\":97.75,\"reviewTaskIds\":[\"T03\"],\"error\":null}\n"
   }
 }

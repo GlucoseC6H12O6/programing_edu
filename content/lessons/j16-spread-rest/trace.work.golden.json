@@ -16,9 +16,9 @@
       "console.log(average(94.2, 101.3, 96.0).toFixed(2));",
       "console.log(average());",
       "",
-      "const source = { id: \"W01\", details: { status: \"PASS\" } };",
+      "const source = { id: \"T01\", details: { status: \"PASS\" } };",
       "const copy = { ...source };",
-      "copy.id = \"W02\";",
+      "copy.id = \"T02\";",
       "copy.details.status = \"REVIEW\";",
       "",
       "console.log(source.id, copy.id);",
@@ -759,7 +759,7 @@
             "value": {
               "kind": "primitive",
               "type": "str",
-              "repr": "'W01'"
+              "repr": "'T01'"
             }
           },
           {
@@ -818,7 +818,7 @@
             "value": {
               "kind": "primitive",
               "type": "str",
-              "repr": "'W01'"
+              "repr": "'T01'"
             }
           },
           {
@@ -872,12 +872,12 @@
       "before": {
         "kind": "primitive",
         "type": "str",
-        "repr": "'W01'"
+        "repr": "'T01'"
       },
       "after": {
         "kind": "primitive",
         "type": "str",
-        "repr": "'W02'"
+        "repr": "'T02'"
       },
       "step": 56
     },
@@ -896,7 +896,7 @@
             "value": {
               "kind": "primitive",
               "type": "str",
-              "repr": "'W02'"
+              "repr": "'T02'"
             }
           },
           {
@@ -996,7 +996,7 @@
       "value": {
         "kind": "primitive",
         "type": "str",
-        "repr": "'W01'"
+        "repr": "'T01'"
       },
       "step": 63
     },
@@ -1010,7 +1010,7 @@
       "value": {
         "kind": "primitive",
         "type": "str",
-        "repr": "'W02'"
+        "repr": "'T02'"
       },
       "step": 64
     },
@@ -1020,7 +1020,7 @@
       "detail": "core",
       "frameId": "global",
       "stream": "stdout",
-      "text": "W01 W02",
+      "text": "T01 T02",
       "step": 65
     },
     {
@@ -1109,6 +1109,6 @@
   "meta": {
     "generator": "javascript-tracer/1",
     "truncated": false,
-    "stdout": "97.17\n0\nW01 W02\nREVIEW REVIEW\n"
+    "stdout": "97.17\n0\nT01 T02\nREVIEW REVIEW\n"
   }
 }

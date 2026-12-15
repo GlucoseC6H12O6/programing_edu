@@ -34,7 +34,7 @@ const SECONDS_PER_CODE_LINE = 9;
 const SECONDS_PER_STEP = 6;
 /** 이보다 많은 단계는 규칙을 알아채고 건너뛴다. §16이 9×9에 대해 말하는 그것. */
 const STEPS_COUNTED = 60;
-/** §8 예측 문제와 §13 업무형 예제. 그 뒤의 변형(3×3·9×9)은 선택이다. */
+/** §8 예측 문제와 §13 개념 적용 예제. 그 뒤의 변형(3×3·9×9)은 선택이다. */
 const TRACES_COUNTED = 2;
 /** 실행 전에 결과를 적어 보는 시간 */
 const MINUTES_PREDICTING = 1;

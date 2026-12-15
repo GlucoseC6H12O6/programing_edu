@@ -5,10 +5,10 @@
     "path": "work.py",
     "language": "python",
     "lines": [
-      "lot = \"L08\"",
-      "wafer = 3",
-      "measurement = 9.876",
-      "print(f\"{lot} W{wafer:02d}: {measurement:.2f} nm\")"
+      "day = \"D08\"",
+      "task = 3",
+      "duration = 9.876",
+      "print(f\"{day} T{task:02d}: {duration:.2f} min\")"
     ]
   },
   "sources": [],
@@ -31,11 +31,11 @@
       "line": 1,
       "frameId": "global",
       "detail": "core",
-      "name": "lot",
+      "name": "day",
       "value": {
         "kind": "primitive",
         "type": "str",
-        "repr": "'L08'"
+        "repr": "'D08'"
       },
       "origin": {
         "kind": "literal"
@@ -53,7 +53,7 @@
       "detail": "expression",
       "span": {
         "startCol": 0,
-        "endCol": 9
+        "endCol": 8
       }
     },
     {
@@ -62,7 +62,7 @@
       "line": 2,
       "frameId": "global",
       "detail": "core",
-      "name": "wafer",
+      "name": "task",
       "value": {
         "kind": "primitive",
         "type": "int",
@@ -73,7 +73,7 @@
       },
       "span": {
         "startCol": 0,
-        "endCol": 9
+        "endCol": 8
       }
     },
     {
@@ -84,7 +84,7 @@
       "detail": "expression",
       "span": {
         "startCol": 0,
-        "endCol": 19
+        "endCol": 16
       }
     },
     {
@@ -93,7 +93,7 @@
       "line": 3,
       "frameId": "global",
       "detail": "core",
-      "name": "measurement",
+      "name": "duration",
       "value": {
         "kind": "primitive",
         "type": "float",
@@ -104,7 +104,7 @@
       },
       "span": {
         "startCol": 0,
-        "endCol": 19
+        "endCol": 16
       }
     },
     {
@@ -115,7 +115,7 @@
       "detail": "expression",
       "span": {
         "startCol": 0,
-        "endCol": 50
+        "endCol": 47
       }
     },
     {
@@ -125,7 +125,7 @@
       "frameId": "global",
       "detail": "core",
       "stream": "stdout",
-      "text": "L08 W03: 9.88 nm"
+      "text": "D08 T03: 9.88 min"
     },
     {
       "type": "PROGRAM_END",
@@ -139,6 +139,6 @@
   "meta": {
     "generator": "python-tracer/1",
     "truncated": false,
-    "stdout": "L08 W03: 9.88 nm\n"
+    "stdout": "D08 T03: 9.88 min\n"
   }
 }

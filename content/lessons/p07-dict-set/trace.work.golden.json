@@ -5,9 +5,9 @@
     "path": "work.py",
     "language": "python",
     "lines": [
-      "measurement = {\"lot\": \"L04\", \"wafer\": 2, \"value\": 10.7}",
-      "measurement[\"status\"] = \"REVIEW\"",
-      "print(f\"{measurement['lot']} {measurement['status']}\")"
+      "task_record = {\"day_id\": \"D04\", \"task_id\": \"T02\", \"minutes\": 10.7}",
+      "task_record[\"status\"] = \"REVIEW\"",
+      "print(f\"{task_record['task_id']} {task_record['status']}\")"
     ]
   },
   "sources": [],
@@ -21,7 +21,7 @@
       "detail": "expression",
       "span": {
         "startCol": 0,
-        "endCol": 55
+        "endCol": 66
       }
     },
     {
@@ -36,23 +36,23 @@
         "label": "dict",
         "entries": [
           {
-            "key": "lot",
+            "key": "day_id",
             "value": {
               "kind": "primitive",
               "type": "str",
-              "repr": "'L04'"
+              "repr": "'D04'"
             }
           },
           {
-            "key": "wafer",
+            "key": "task_id",
             "value": {
               "kind": "primitive",
-              "type": "int",
-              "repr": "2"
+              "type": "str",
+              "repr": "'T02'"
             }
           },
           {
-            "key": "value",
+            "key": "minutes",
             "value": {
               "kind": "primitive",
               "type": "float",
@@ -68,7 +68,7 @@
       "line": 1,
       "frameId": "global",
       "detail": "core",
-      "name": "measurement",
+      "name": "task_record",
       "value": {
         "kind": "ref",
         "id": "dict@1"
@@ -78,7 +78,7 @@
       },
       "span": {
         "startCol": 0,
-        "endCol": 55
+        "endCol": 66
       }
     },
     {
@@ -118,23 +118,23 @@
         "label": "dict",
         "entries": [
           {
-            "key": "lot",
+            "key": "day_id",
             "value": {
               "kind": "primitive",
               "type": "str",
-              "repr": "'L04'"
+              "repr": "'D04'"
             }
           },
           {
-            "key": "wafer",
+            "key": "task_id",
             "value": {
               "kind": "primitive",
-              "type": "int",
-              "repr": "2"
+              "type": "str",
+              "repr": "'T02'"
             }
           },
           {
-            "key": "value",
+            "key": "minutes",
             "value": {
               "kind": "primitive",
               "type": "float",
@@ -160,7 +160,7 @@
       "detail": "expression",
       "span": {
         "startCol": 0,
-        "endCol": 54
+        "endCol": 58
       }
     },
     {
@@ -170,11 +170,11 @@
       "frameId": "global",
       "detail": "expression",
       "target": "dict@1",
-      "key": "lot",
+      "key": "task_id",
       "value": {
         "kind": "primitive",
         "type": "str",
-        "repr": "'L04'"
+        "repr": "'T02'"
       }
     },
     {
@@ -198,7 +198,7 @@
       "frameId": "global",
       "detail": "core",
       "stream": "stdout",
-      "text": "L04 REVIEW"
+      "text": "T02 REVIEW"
     },
     {
       "type": "PROGRAM_END",
@@ -212,6 +212,6 @@
   "meta": {
     "generator": "python-tracer/1",
     "truncated": false,
-    "stdout": "L04 REVIEW\n"
+    "stdout": "T02 REVIEW\n"
   }
 }

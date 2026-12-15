@@ -1,19 +1,19 @@
-const wafers = [
-  { id: "W01", measurement: 94.2 },
-  { id: "W02", measurement: 101.3 },
-  { id: "W03", measurement: 96.0 },
+const tasks = [
+  { id: "T01", minutes: 94.2 },
+  { id: "T02", minutes: 101.3 },
+  { id: "T03", minutes: 96.0 },
 ];
 
-const passed = wafers.filter((wafer) => wafer.measurement <= 100.0);
-const firstHigh = wafers.find((wafer) => wafer.measurement > 100.0);
+const passed = tasks.filter((task) => task.minutes <= 100.0);
+const firstHigh = tasks.find((task) => task.minutes > 100.0);
 
-console.log("합격:", passed.length, "장");
-for (const wafer of passed) {
-  console.log(" ", wafer.id, wafer.measurement);
+console.log("기준 이내:", passed.length, "개");
+for (const task of passed) {
+  console.log(" ", task.id, task.minutes);
 }
 
 if (firstHigh) {
-  console.log("첫 초과:", firstHigh.id, firstHigh.measurement);
+  console.log("첫 초과:", firstHigh.id, firstHigh.minutes);
 } else {
   console.log("초과 없음");
 }

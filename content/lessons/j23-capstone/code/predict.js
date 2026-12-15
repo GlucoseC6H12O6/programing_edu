@@ -10,7 +10,7 @@ function loadVirtualData(ms, text) {
   });
 }
 
-function toMeasurement(raw) {
+function toMinutes(raw) {
   if (raw === null || raw === undefined || raw === "") {
     return null;
   }
@@ -20,7 +20,7 @@ function toMeasurement(raw) {
 
 function summarize(rows, lower = 90.0, upper = 100.0) {
   const values = rows
-    .map((row) => toMeasurement(row.measurement))
+    .map((row) => toMinutes(row.minutes))
     .filter((value) => value !== null);
 
   const passed = values.filter((value) => value >= lower && value <= upper);
@@ -45,9 +45,9 @@ async function loadAndSummarize(ms, text) {
 }
 
 const GOOD =
-  '[{"wafer":"W01","measurement":"94.2"},' +
-  '{"wafer":"W02","measurement":"N/A"},' +
-  '{"wafer":"W03","measurement":101.3}]';
+  '[{"task":"T01","minutes":"94.2"},' +
+  '{"task":"T02","minutes":"N/A"},' +
+  '{"task":"T03","minutes":101.3}]';
 
 async function main() {
   const ok = await loadAndSummarize(10, GOOD);

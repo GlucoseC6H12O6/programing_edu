@@ -1,11 +1,11 @@
-raw_measurements = [
-    10.2,     # 이미 숫자
-    "9.8",    # 숫자로 바꿀 수 있는 문자열
-    "N/A",    # 명시적 결측
-    None,     # 값 없음
-    "bad",    # 변환할 수 없는 문자열
-    10.7,     # 숫자지만 가상 범위 밖
-    "10.0",   # 범위 안 숫자 문자열
+raw_durations = [
+    10.2,     # T01: 이미 숫자인 분 단위 소요 시간
+    "9.8",    # T02: 숫자로 바꿀 수 있는 문자열
+    "N/A",    # T03: 명시적 결측
+    None,     # T04: 값 없음
+    "bad",    # T05: 변환할 수 없는 문자열
+    10.7,     # T06: 숫자지만 가상 범위 밖
+    "10.0",   # T07: 범위 안 숫자 문자열
 ]
 
 import math
@@ -91,7 +91,7 @@ def summarize(
         "review_indices": review_indices,
     }
 
-summary = summarize(raw_measurements)
+summary = summarize(raw_durations)
 
 print(f"valid_count={summary['valid_count']}")
 print(f"invalid_count={summary['invalid_count']}")

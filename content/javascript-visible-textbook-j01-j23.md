@@ -19,7 +19,7 @@ JavaScript는 배우기 전에 이미 써 본 언어인 경우가 많다. 예제
 - 함수를 **값으로** 넘기면 그 함수는 누가, 언제, 몇 번 부르는가?
 - 지금 이 코드는 지금 도는가, 나중에 도는가?
 
-예제는 현대 JavaScript(ES2015 이후)를 사용한다. 제조·반도체 엔지니어에게 익숙할 수 있는 가상의 Lot, Wafer, Equipment, measurement를 사용하지만 특정 회사의 실제 데이터나 시스템은 전혀 가정하지 않는다.
+예제는 현대 JavaScript(ES2015 이후)를 사용한다. 이 과정은 특정 직업이나 산업 배경을 가정하지 않는다. 할 일, 일정, 책 대여, 장보기처럼 일상에서 만나는 자료로 문법과 실행 흐름을 익힌다.
 
 ## 권장 사용법: 예측 → Step → 관찰 → 수정 → 재실행
 
@@ -62,7 +62,7 @@ JavaScript는 배우기 전에 이미 써 본 언어인 경우가 많다. 예제
 | 대기 표식 | Promise가 아직 결과를 정하지 못했거나, `await`에서 실행을 잠시 내려놓은 상태다. |
 
 > **정확한 비유 사용법**
-> 초반에는 변수를 “상자”라고 부르면 편할 때가 있다. 그러나 JavaScript에서는 이름과 값의 연결로 생각하는 편이 더 오래 정확하다. `const a = wafer`는 데이터를 복사해 `a`라는 상자에 넣는다는 뜻이 아니라, 지금 만들어진 객체를 `a`라는 이름으로 가리키게 한다는 뜻이다. `const`가 고정하는 것은 **그 연결**이지 객체의 내용이 아니다. J02에서 기초를 만들고 J06에서 두 이름이 같은 객체를 가리키는 경우까지 확장한다.
+> 초반에는 변수를 “상자”라고 부르면 편할 때가 있다. 그러나 JavaScript에서는 이름과 값의 연결로 생각하는 편이 더 오래 정확하다. `const a = task`는 데이터를 복사해 `a`라는 상자에 넣는다는 뜻이 아니라, 지금 만들어진 객체를 `a`라는 이름으로 가리키게 한다는 뜻이다. `const`가 고정하는 것은 **그 연결**이지 객체의 내용이 아니다. J02에서 기초를 만들고 J06에서 두 이름이 같은 객체를 가리키는 경우까지 확장한다.
 
 ## JavaScript 전체 학습 지도
 
@@ -90,7 +90,7 @@ JavaScript는 배우기 전에 이미 써 본 언어인 경우가 많다. 예제
 | 모델링 | J20 Class | 같은 구조와 동작을 가진 여러 대상을 어떻게 표현하는가? |
 | 비동기 | J21 Promise | 아직 없는 결과를 값처럼 다루는 방법은? |
 | 비동기 | J22 async / await | 기다리는 코드는 왜 멈춰 있지 않은가? |
-| 종합 | J23 비동기 Measurement 요약기 | 수집·정제·판정·집계·보고를 어떻게 연결하는가? |
+| 종합 | J23 비동기 데이터 요약기 | 수집·정제·판정·집계·보고를 어떻게 연결하는가? |
 
 ## 문서 목차
 
@@ -98,7 +98,7 @@ JavaScript는 배우기 전에 이미 써 본 언어인 경우가 많다. 예제
 - **2부 — 실행 흐름**: J07 조건문과 조건 표현식 · J08 for, while, for...of
 - **3부 — 함수와 데이터 처리**: J09 함수, 매개변수, 반환값 · J10 Arrow Function · J11 Scope, Shadowing, Closure · J12 map · J13 filter와 find · J14 reduce · J15 구조 분해 할당 · J16 Spread와 Rest
 - **4부 — 프로그램 경계와 구조**: J17 JSON · J18 오류와 try...catch...finally · J19 Module · J20 Class와 객체 메서드 · J21 Promise · J22 async / await
-- **5부 — 종합**: J23 비동기 Measurement 요약기 · J01~J23 개념 연결 지도 · Python 트랙과 나란히 읽기
+- **5부 — 종합**: J23 비동기 데이터 요약기 · J01~J23 개념 연결 지도 · Python 트랙과 나란히 읽기
 
 ---
 
@@ -156,7 +156,7 @@ console ─── .log ───→ 콘솔에 한 줄 추가
 
 ```javascript
 console.log("Hello, JavaScript!");
-console.log("Lot", "L01");
+console.log("날짜", "D01");
 console.log("count =", 3);
 ```
 
@@ -164,20 +164,20 @@ console.log("count =", 3);
 
 ```text
 Hello, JavaScript!
-Lot L01
+날짜 D01
 count = 3
 ```
 
 출력에서 문자열의 따옴표는 보이지 않는다. 값을 **그대로 보여 주는 것**이 아니라 사람이 읽을 형태로 보여 주기 때문이다. 다만 Array나 Object 안에 든 문자열은 구분을 위해 따옴표를 붙여 보여 준다.
 
 ```javascript
-console.log("W01");
-console.log(["W01", "W02"]);
+console.log("T01");
+console.log(["T01", "T02"]);
 ```
 
 ```text
-W01
-[ 'W01', 'W02' ]
+T01
+[ 'T01', 'T02' ]
 ```
 
 주석은 두 가지다.
@@ -187,7 +187,7 @@ W01
 console.log(12.5); // 확인용 출력
 
 /* 여러 줄에 걸친 설명을 적을 수 있다.
-   측정값의 단위는 가상의 nm라고 가정한다. */
+   기록 시간의 단위는 분이라고 가정한다. */
 ```
 
 문자열 안의 `//`는 주석 시작이 아니다.
@@ -198,6 +198,23 @@ console.log("https://example.test"); // 문자열의 일부인 //는 출력된�
 
 세미콜론은 문장의 끝을 표시한다. JavaScript가 대부분 자동으로 보완해 주지만, 이 과정에서는 일관되게 붙인다. 세미콜론 자체보다 값과 실행 순서를 이해하는 것이 훨씬 중요하다.
 
+### 잠깐 실험 — 직접 바꾸고 실행하기
+
+**목표 — 출력과 주석 확인.** 날짜와 작업 시간을 한 줄로 출력한다. 버튼을 눌러 불러온 뒤 D01을 D02로 바꾸고 실행해 어느 출력 부분이 달라지는지 확인한다.
+
+```javascript-try
+const dayId = "D01";
+const taskId = "T01";
+const minutes = 25;
+console.log(dayId, taskId, minutes);
+```
+
+<details><summary>힌트와 예시 확인</summary>
+
+처음에는 D01 T01 25가 출력된다. dayId를 D02로 바꾸면 첫 값만 바뀐다.
+
+</details>
+
 ## 7. 컴퓨터처럼 코드 읽기
 
 다음 코드를 한 줄씩 읽어 보자.
@@ -205,13 +222,13 @@ console.log("https://example.test"); // 문자열의 일부인 //는 출력된�
 ```javascript
 console.log("LOAD");
 // data check
-console.log("Lot", "L02");
+console.log("날짜", "D02");
 console.log("DONE");
 ```
 
 1. `console.log("LOAD")`를 만난다. 먼저 `console`이라는 이름을 찾고, 그 안에서 `log`를 찾는다. 문자열 값 `"LOAD"`를 준비해 호출한다. 출력에 `LOAD`가 추가된다.
 2. 주석 줄은 실행할 문장이 아니므로 건너간다. “건너간다”는 런타임 사건조차 만들지 않는다는 뜻에 가깝다.
-3. `"Lot"`과 `"L02"`를 왼쪽에서 오른쪽으로 인수로 준비하고 호출한다. 두 값 사이에는 공백이 들어간다.
+3. `"날짜"`와 `"D02"`를 왼쪽에서 오른쪽으로 인수로 준비하고 호출한다. 두 값 사이에는 공백이 들어간다.
 4. 마지막 호출을 실행한다.
 5. 파일 끝에 도달하면 프로그램이 끝난다.
 
@@ -220,14 +237,14 @@ console.log("DONE");
 다음 코드의 출력은 몇 줄이며 정확히 무엇일까?
 
 ```javascript
-const waferId = "W01";
+const taskId = "T01";
 const value = 94.2;
 // console.log("이 줄은 실행될까?");
-console.log(waferId, value, "nm");
-console.log("Lot:", "L01");
+console.log(taskId, value, "분");
+console.log("Day:", "D01");
 ```
 
-`waferId`라는 **이름**이 출력에 보이는지, 값만 보이는지도 함께 적는다. 먼저 답을 적은 뒤 다음 절로 이동한다.
+`taskId`라는 **이름**이 출력에 보이는지, 값만 보이는지도 함께 적는다. 먼저 답을 적은 뒤 다음 절로 이동한다.
 
 ## 9. 단계 실행 Walkthrough
 
@@ -241,8 +258,8 @@ Memory: (이름 없음)
 
 **Step 1 — 1행 실행**
 
-- 오른쪽 `"W01"`을 값으로 만든다.
-- `waferId`라는 이름을 만들고 그 값과 연결한다.
+- 오른쪽 `"T01"`을 값으로 만든다.
+- `taskId`라는 이름을 만들고 그 값과 연결한다.
 - 출력은 없다. 값을 보관했을 뿐이다.
 
 **Step 2 — 2행 실행**
@@ -255,11 +272,11 @@ Memory: (이름 없음)
 
 **Step 4 — 4행 실행**
 
-- `waferId`를 읽어 `"W01"`, `value`를 읽어 `94.2`를 얻는다. 세 번째 인수는 리터럴 `"nm"`이다.
+- `taskId`를 읽어 `"T01"`, `value`를 읽어 `94.2`를 얻는다. 세 번째 인수는 리터럴 `"분"`이다.
 - 세 값을 공백으로 이어 출력한다. 이름은 출력되지 않는다.
 
 ```text
-Output: W01 94.2 nm
+Output: T01 94.2 분
 ```
 
 **Step 5 — 5행 실행**
@@ -269,17 +286,17 @@ Output: W01 94.2 nm
 **After**
 
 ```text
-W01 94.2 nm
-Lot: L01
+T01 94.2 분
+Day: D01
 ```
 
-Memory에는 `waferId`와 `value` 두 이름이 남아 있다. 출력은 그 이름들의 **사본**이 아니라 그때 읽은 값의 흔적이다.
+Memory에는 `taskId`와 `value` 두 이름이 남아 있다. 출력은 그 이름들의 **사본**이 아니라 그때 읽은 값의 흔적이다.
 
 ## 10. Visual Script
 
 1. 코드 패널에서 1행을 현재 줄로 표시한다.
 2. 오른쪽 문자열이 값으로 만들어지고 왼쪽 이름으로 화살표가 향한다.
-3. Memory에 `waferId` 카드가 생긴다. Output은 그대로다.
+3. Memory에 `taskId` 카드가 생긴다. Output은 그대로다.
 4. 주석 줄은 흐리게 유지하며 실행 책갈피가 4행으로 직접 이동한다.
 5. 4행에서 두 이름 카드가 각각 읽히는 표시가 켜지고, 세 값이 하나의 출력 줄로 합쳐지는 화살표가 Output 패널로 향한다.
 6. 이 레슨에서는 “읽었다고 사라지지 않는다”를 강조한다: 읽기 표시가 꺼진 뒤에도 Memory 카드는 그대로다.
@@ -329,32 +346,42 @@ console.log("A"); // console.log("B");
 
 `//` 뒤는 줄 끝까지 전부 주석이다. 실행하려면 다음 줄로 옮긴다.
 
-## 13. 업무형/엔지니어형 예제
+## 13. 개념 적용 예제
 
 ```javascript
-console.log("Measurement check");
-console.log("Lot:", "L07");
-console.log("Equipment:", "EQ-02");
+console.log("Daily task check");
+console.log("Day:", "D07");
+console.log("Calendar:", "CAL-02");
 console.log("Status:", "READY");
 ```
 
 출력:
 
 ```text
-Measurement check
-Lot: L07
-Equipment: EQ-02
+Daily task check
+Day: D07
+Calendar: CAL-02
 Status: READY
 ```
 
 이 예제는 값을 아직 이름에 담지 않았다. 고정 문자열을 차례로 출력했을 뿐이다. 같은 문자열이 네 번 반복되기 시작하면 그때가 J02에서 이름을 만들 시점이다.
 
-## 14. 직접 해보기
-
-아래 코드가 정확히 두 줄을 출력하도록 고쳐라. 첫 줄은 `L03 W02`, 둘째 줄은 `PASS`여야 한다.
+### 일상 데이터 예제 — 오늘 할 일 알림
 
 ```javascript
-console.log("L03" "W02");
+console.log('아침: 물 마시기');
+// 이 줄은 실행 결과에 나타나지 않는다
+console.log('저녁: 책 읽기');
+```
+
+문자열 여러 개를 출력하고 주석은 실행 결과에 나타나지 않는다는 점을 확인한다.
+
+## 14. 직접 해보기
+
+아래 코드가 정확히 두 줄을 출력하도록 고쳐라. 첫 줄은 `D03 T02`, 둘째 줄은 `PASS`여야 한다.
+
+```javascript
+console.log("D03" "T02");
 // console.log("PASS");
 ```
 
@@ -382,7 +409,7 @@ console.log("END");
 직접 해보기 정답 예:
 
 ```javascript
-console.log("L03", "W02");
+console.log("D03", "T02");
 console.log("PASS");
 ```
 
@@ -409,7 +436,7 @@ J02에서는 고정된 값을 바로 출력하는 데서 나아가, 값을 **이
 
 ## 2. 왜 필요한가 / 현실 상황
 
-장비 ID처럼 한 번 정하면 바꾸지 않을 이름과, 처리 개수처럼 계속 변하는 이름은 의도가 다르다. JavaScript는 선언할 때 `const`와 `let`으로 그 차이를 코드에 적어 둔다. 읽는 사람은 선언만 보고도 “이 이름은 나중에 바뀐다”를 안다.
+일정표 ID처럼 한 번 정하면 바꾸지 않을 이름과, 처리 개수처럼 계속 변하는 이름은 의도가 다르다. JavaScript는 선언할 때 `const`와 `let`으로 그 차이를 코드에 적어 둔다. 읽는 사람은 선언만 보고도 “이 이름은 나중에 바뀐다”를 안다.
 
 여기서 거의 모든 입문자가 한 번은 걸린다. `const`로 만든 Array에 값을 넣을 수 있기 때문이다. 이 레슨은 그 장면을 화면에서 직접 본다.
 
@@ -433,7 +460,7 @@ J02에서는 고정된 값을 바로 출력하는 데서 나아가, 값을 **이
 이름은 값을 담는 상자가 아니라 값을 가리키는 **꼬리표**다. `const`는 그 꼬리표를 다른 값에 옮겨 붙이지 못하게 못을 박는 것이지, 가리키는 대상 자체를 얼리는 것이 아니다.
 
 ```text
-let  count ──▶ 25          const equipment ──▶ "EQ-01"
+let  count ──▶ 25          const calendar ──▶ "CAL-01"
      count ──▶ 24                  ✗ 다른 값으로 옮길 수 없음
      (꼬리표를 옮겼다)
 ```
@@ -441,36 +468,36 @@ let  count ──▶ 25          const equipment ──▶ "EQ-01"
 값이 객체이면 그림이 한 겹 더 생긴다.
 
 ```text
-const wafers ══▶ ┌────────────────────┐
+const tasks ══▶ ┌────────────────────┐
        ✗         │ Array              │
-   (못 박힘)      │  0 │ "W01"         │
-                 │  1 │ "W02"  ← push로 늘어남
+   (못 박힘)      │  0 │ "T01"         │
+                 │  1 │ "T02"  ← push로 늘어남
                  └────────────────────┘
                         ↑
               못은 화살표에 박혀 있지 상자 안에 박혀 있지 않다
 ```
 
-`wafers.push("W02")`는 화살표를 건드리지 않고 화살표 **끝의 내용**을 바꾼다. `wafers = []`는 화살표 자체를 다른 곳으로 옮기려는 시도이고, 그것이 못에 막힌다.
+`tasks.push("T02")`는 화살표를 건드리지 않고 화살표 **끝의 내용**을 바꾼다. `tasks = []`는 화살표 자체를 다른 곳으로 옮기려는 시도이고, 그것이 못에 막힌다.
 
 ## 6. 핵심 문법 상세 해설
 
 ```javascript
-const equipment = "EQ-01";
-let waferCount = 25;
+const calendar = "CAL-01";
+let taskCount = 25;
 
-waferCount = 24;
-console.log(equipment, waferCount);
+taskCount = 24;
+console.log(calendar, taskCount);
 ```
 
 ```text
-EQ-01 24
+CAL-01 24
 ```
 
 `const`로 선언한 이름을 재할당하면 실행 자체가 실패한다.
 
 ```javascript
-const equipment = "EQ-01";
-equipment = "EQ-02"; // TypeError: Assignment to constant variable.
+const calendar = "CAL-01";
+calendar = "CAL-02"; // TypeError: Assignment to constant variable.
 ```
 
 기본적으로 `const`를 쓰고, 실제로 재할당이 필요할 때만 `let`을 쓴다. 그러면 `let`이라는 글자가 “이 이름은 변한다”는 표시가 된다.
@@ -480,16 +507,16 @@ equipment = "EQ-02"; // TypeError: Assignment to constant variable.
 | 값 | `typeof` 결과 | 설명 |
 |---|---|---|
 | `25`, `23.5` | `"number"` | 정수와 실수를 모두 Number 하나로 표현한다 |
-| `"EQ-01"` | `"string"` | 문자열 |
+| `"CAL-01"` | `"string"` | 문자열 |
 | `true`, `false` | `"boolean"` | 참·거짓 |
 | `undefined` | `"undefined"` | 아직 값을 넣지 않음 |
 | `null` | `"object"` | 값이 없음을 **의도적으로** 표시. 결과가 `"object"`인 것은 언어 초기의 오래된 특성이다 |
 
 ```javascript
-let operatorNote;
-let lastMeasurement = null;
-console.log(operatorNote, lastMeasurement);
-console.log(typeof operatorNote, typeof lastMeasurement);
+let taskNote;
+let lastTaskDuration = null;
+console.log(taskNote, lastTaskDuration);
+console.log(typeof taskNote, typeof lastTaskDuration);
 ```
 
 ```text
@@ -500,6 +527,23 @@ undefined object
 `undefined`는 “아직 아무도 넣지 않았다”, `null`은 “없다고 내가 적었다”이다. 둘을 구분해 쓰면 나중에 “값이 비었다”의 원인을 좁힐 수 있다.
 
 Python을 먼저 배웠다면 철자에 주의한다. JavaScript는 소문자 `true`, `false`, `null`이다.
+
+### 잠깐 실험 — 직접 바꾸고 실행하기
+
+**목표 — let과 const 구분하기.** 작업 수를 바꾸어 출력한다. 버튼으로 불러온 뒤 두 번째 대입의 28을 30으로 바꾸고 실행한다.
+
+```javascript-try
+const dayId = "D01";
+let taskCount = 25;
+taskCount = 28;
+console.log(dayId, taskCount);
+```
+
+<details><summary>힌트와 예시 확인</summary>
+
+taskCount는 let으로 선언했으므로 28로 다시 할당할 수 있다. const인 dayId는 다시 할당하지 않는다.
+
+</details>
 
 ## 7. 컴퓨터처럼 코드 읽기
 
@@ -597,9 +641,9 @@ Array도 Object의 한 종류라서 `typeof`는 `"object"`다. Array인지 확�
 ### 오해 1: `const` Array에는 아무것도 넣을 수 없다
 
 ```javascript
-const wafers = [];
-wafers.push("W01"); // 가능
-wafers = ["W01"];   // TypeError
+const tasks = [];
+tasks.push("T01"); // 가능
+tasks = ["T01"];   // TypeError
 ```
 
 가능한 쪽과 불가능한 쪽이 무엇을 건드리는지 보면 규칙이 하나로 정리된다. 위는 상자를, 아래는 화살표를 건드린다.
@@ -615,7 +659,7 @@ console.log(typeof "true");  // string
 
 ### 오해 3: `null`과 `undefined`는 같은 것이다
 
-둘 다 “값이 없음”을 나타낼 수 있지만 생기는 경로가 다르다. `undefined`는 아무도 넣지 않아 생기고, `null`은 사람이 적어 넣는다. 그래서 “이 측정은 아직 하지 않았다”를 표시할 때는 `null`을 쓴다.
+둘 다 “값이 없음”을 나타낼 수 있지만 생기는 경로가 다르다. `undefined`는 아무도 넣지 않아 생기고, `null`은 사람이 적어 넣는다. 그래서 “이 기록은 아직 하지 않았다”를 표시할 때는 `null`을 쓴다.
 
 ### 오해 4: 선언 없이 이름을 쓸 수 있다
 
@@ -625,32 +669,43 @@ value = 3; // 선언 없이 이름을 만들어 버린다 (엄격 모드에서�
 
 이 과정에서는 언제나 `const`나 `let`으로 선언한다. 선언 없는 이름은 어디서 만들어졌는지 추적할 수 없다.
 
-## 13. 업무형/엔지니어형 예제
+## 13. 개념 적용 예제
 
 ```javascript
-const equipment = "EQ-01";
-let waferCount = 25;
+const calendar = "CAL-01";
+let taskCount = 25;
 let lastError = null;
 
-waferCount = waferCount - 1;
-lastError = "TILT";
+taskCount = taskCount - 1;
+lastError = "TIME_CONFLICT";
 
-console.log(equipment, waferCount, lastError);
-console.log(typeof equipment, typeof waferCount, typeof lastError);
+console.log(calendar, taskCount, lastError);
+console.log(typeof calendar, typeof taskCount, typeof lastError);
 ```
 
 출력:
 
 ```text
-EQ-01 24 TILT
+CAL-01 24 TIME_CONFLICT
 string number string
 ```
 
-세 이름의 선언이 각각 그 이름의 수명을 설명한다. `equipment`는 이 프로그램이 도는 동안 바뀌지 않고, `waferCount`는 처리할 때마다 줄고, `lastError`는 처음에는 없다가 생긴다.
+세 이름의 선언이 각각 그 이름의 수명을 설명한다. `calendar`는 이 프로그램이 도는 동안 바뀌지 않고, `taskCount`는 처리할 때마다 줄고, `lastError`는 처음에는 없다가 생긴다.
+
+### 일상 데이터 예제 — 하루 걷기 목표
+
+```javascript
+const goalMinutes = 30;
+let walkedMinutes = 10;
+walkedMinutes += 15;
+console.log(walkedMinutes, '/', goalMinutes);
+```
+
+목표는 그대로 두고 실제 기록만 다시 할당한다.
 
 ## 14. 직접 해보기
 
-고정된 Lot ID, 변하는 처리 개수, 아직 없는 오류 메시지를 선언하라. 각각 `const`, `let`, `null` 가운데 무엇을 골랐는지와 그 이유를 한 문장으로 적는다. 그다음 처리 개수를 두 번 줄이고 매번 출력해 변경 전후가 화면에서 어떻게 보이는지 확인한다.
+고정된 날짜 ID, 변하는 처리 개수, 아직 없는 오류 메시지를 선언하라. 각각 `const`, `let`, `null` 가운데 무엇을 골랐는지와 그 이유를 한 문장으로 적는다. 그다음 처리 개수를 두 번 줄이고 매번 출력해 변경 전후가 화면에서 어떻게 보이는지 확인한다.
 
 ## 15. 확인 문제
 
@@ -800,11 +855,11 @@ false
 `NaN`은 특별하다.
 
 ```javascript
-const measurement = Number("N/A");
-console.log(measurement);
-console.log(measurement === NaN);
-console.log(Number.isNaN(measurement));
-console.log(Number.isFinite(measurement));
+const minutes = Number("N/A");
+console.log(minutes);
+console.log(minutes === NaN);
+console.log(Number.isNaN(minutes));
+console.log(Number.isFinite(minutes));
 ```
 
 ```text
@@ -815,6 +870,22 @@ false
 ```
 
 `NaN`은 자기 자신과도 같지 않다. 그래서 `=== NaN` 비교는 언제나 `false`다. 정상적인 유한 숫자인지 확인할 때는 `Number.isFinite()`를 쓴다. 이 함수는 `NaN`뿐 아니라 `Infinity`도 걸러 준다.
+
+### 잠깐 실험 — 직접 바꾸고 실행하기
+
+**목표 — 문자와 숫자의 비교 확인.** 입력한 작업 시간이 숫자인지 문자열인지 비교한다. 버튼으로 불러온 뒤 minutes의 숫자값 25를 문자열 "25"로 바꾸고 실행 결과를 비교한다.
+
+```javascript-try
+let minutes = 25;
+console.log(minutes === 25);
+console.log(minutes === "25");
+```
+
+<details><summary>힌트와 예시 확인</summary>
+
+처음 결과는 true, false다. 선언부를 let minutes = "25"로 바꾸면 false, true가 된다. ===는 타입까지 비교한다.
+
+</details>
 
 ## 7. 컴퓨터처럼 코드 읽기
 
@@ -927,8 +998,8 @@ false false
 ```javascript
 console.log(Number("94.2"));
 console.log(parseInt("94.2"));
-console.log(Number("94.2nm"));
-console.log(parseInt("94.2nm"));
+console.log(Number("94.2min"));
+console.log(parseInt("94.2min"));
 ```
 
 ```text
@@ -978,7 +1049,7 @@ false
 
 편한 것이 아니라 규칙이 많은 것이다. 규칙이 많으면 예측이 어렵고, 예측이 어려우면 버그가 조용해진다.
 
-## 13. 업무형/엔지니어형 예제
+## 13. 개념 적용 예제
 
 ```javascript
 const rawValues = ["94.2", "N/A", "", "0"];
@@ -1001,9 +1072,20 @@ N/A NaN false
 
 둘째 줄은 변환이 실패한 경우, 셋째 줄은 **변환은 성공했지만 써서는 안 되는** 경우다. 빈 문자열이 `0`이 되기 때문에 `Number.isFinite`만으로는 걸러지지 않는다. 그래서 조건이 두 개다. 데이터 정제 코드가 지저분해 보이는 이유가 대개 이런 “성공했지만 틀린” 경우 때문이다.
 
+### 일상 데이터 예제 — 장바구니 가격
+
+```javascript
+const priceText = '3';
+const count = 2;
+console.log(priceText + count); // '32'
+console.log(Number(priceText) + count); // 5
+```
+
+입력된 숫자 문자열을 계산에 쓰려면 숫자로 변환해야 한다.
+
 ## 14. 직접 해보기
 
-`["94.2", "N/A", "", "0", "94.2nm"]`의 각 값을 `Number()`와 `parseInt()`로 각각 변환하고, `Number.isFinite()` 결과와 함께 한 줄씩 출력하라. 다섯 값 중 실제 측정값으로 쓸 수 있는 것이 무엇인지 판단하고, 그 판단을 코드의 조건식으로 옮겨 적는다.
+`["94.2", "N/A", "", "0", "94.2min"]`의 각 값을 `Number()`와 `parseInt()`로 각각 변환하고, `Number.isFinite()` 결과와 함께 한 줄씩 출력하라. 다섯 값 중 실제 기록 시간으로 쓸 수 있는 것이 무엇인지 판단하고, 그 판단을 코드의 조건식으로 옮겨 적는다.
 
 ## 15. 확인 문제
 
@@ -1021,7 +1103,7 @@ if (value !== NaN) {
 ## 16. 정답 및 해설
 
 1. 문자열 `"105"`다. `+`의 한쪽이 문자열이라 연결로 동작한다.
-2. `0`이다. “값이 비었다”가 “측정값이 0이다”와 구분되지 않으므로, 빈 값은 변환 전에 따로 검사해야 한다.
+2. `0`이다. “값이 비었다”가 “기록 시간이 0이다”와 구분되지 않으므로, 빈 값은 변환 전에 따로 검사해야 한다.
 3.
 
 ```javascript
@@ -1057,7 +1139,7 @@ J04에서는 숫자를 **사람이 읽을 문장으로 만드는** 방법을 본
 
 ## 2. 왜 필요한가 / 현실 상황
 
-측정 결과를 사람이 읽을 한 줄로 만드는 일은 거의 모든 프로그램의 마지막 단계다. `"WAFER-07"`에서 번호만 떼어 내고, `94.234`를 소수점 한 자리로 줄이고, 그 둘을 한 문장에 넣는다. 이 과정에서 원본이 바뀌는지 아닌지를 잘못 알면 바로 다음 계산이 틀어진다.
+시간 기록를 사람이 읽을 한 줄로 만드는 일은 거의 모든 프로그램의 마지막 단계다. `"TASKS-07"`에서 번호만 떼어 내고, `94.234`를 소수점 한 자리로 줄이고, 그 둘을 한 문장에 넣는다. 이 과정에서 원본이 바뀌는지 아닌지를 잘못 알면 바로 다음 계산이 틀어진다.
 
 ## 3. 학습 목표
 
@@ -1078,22 +1160,22 @@ J04에서는 숫자를 **사람이 읽을 문장으로 만드는** 방법을 본
 문자열은 글자가 순서대로 놓인 자리표다. 자리 번호는 0부터 센다.
 
 ```text
-문자열:  W  A  F  E  R  -  0  7
+문자열:  T  A  S  K  S  -  0  7
 인덱스:  0  1  2  3  4  5  6  7
                                 8  ← 길이(length)는 8, 마지막 인덱스는 7
 
-slice(0, 5)  →  [0, 5)  →  "WAFER"
+slice(0, 5)  →  [0, 5)  →  "TASKS"
 slice(-2)    →  뒤에서 2칸  →  "07"
 ```
 
 그리고 문자열은 **바뀌지 않는다**. 메서드는 원본을 고치는 것이 아니라 새 문자열을 만들어 돌려준다.
 
 ```text
-raw ──▶ "  eq-01  "        (그대로 남는다)
+raw ──▶ "  CAL-01  "        (그대로 남는다)
              │
              │ .trim()
              ▼
-         "eq-01"  ──▶ 새 문자열. 어디에도 연결되지 않으면 사라진다
+         "CAL-01"  ──▶ 새 문자열. 어디에도 연결되지 않으면 사라진다
 ```
 
 받아서 이름에 연결하지 않으면 그 결과는 없는 것과 같다. 이것이 문자열 메서드에서 가장 자주 나오는 실수의 원인이다.
@@ -1101,17 +1183,17 @@ raw ──▶ "  eq-01  "        (그대로 남는다)
 ## 6. 핵심 문법 상세 해설
 
 ```javascript
-const waferId = "WAFER-07";
-console.log(waferId[0]);
-console.log(waferId.length);
-console.log(waferId.slice(0, 5));
-console.log(waferId.slice(-2));
+const taskId = "TASKS-07";
+console.log(taskId[0]);
+console.log(taskId.length);
+console.log(taskId.slice(0, 5));
+console.log(taskId.slice(-2));
 ```
 
 ```text
-W
+T
 8
-WAFER
+TASKS
 07
 ```
 
@@ -1120,31 +1202,31 @@ WAFER
 Template Literal은 backtick으로 감싼다.
 
 ```javascript
-const measurement = 94.234;
-const message = `${waferId}: measurement=${measurement.toFixed(1)}`;
+const minutes = 94.234;
+const message = `${taskId}: minutes=${minutes.toFixed(1)}`;
 console.log(message);
 ```
 
 ```text
-WAFER-07: measurement=94.2
+TASKS-07: minutes=94.2
 ```
 
 `${}` 안에는 이름만이 아니라 표현식을 넣을 수 있다. 일반 따옴표 안에서는 `${}`가 계산되지 않고 글자 그대로 남는다.
 
 ```javascript
-console.log("value=${measurement}");
-console.log(`value=${measurement}`);
+console.log("value=${minutes}");
+console.log(`value=${minutes}`);
 ```
 
 ```text
-value=${measurement}
+value=${minutes}
 value=94.234
 ```
 
 `toFixed(1)`은 소수점 한 자리로 반올림한 **문자열** `"94.2"`를 돌려준다. 화면 표시에는 편하지만 이후 계산이 필요하면 다시 `Number()`로 바꿔야 한다.
 
 ```javascript
-const shown = measurement.toFixed(1);
+const shown = minutes.toFixed(1);
 console.log(typeof shown);
 console.log(shown + 1);
 console.log(Number(shown) + 1);
@@ -1162,16 +1244,33 @@ J03에서 본 `+`의 두 얼굴이 여기서 그대로 다시 나온다.
 
 | 코드 | 결과 |
 |---|---|
-| `"  eq-01  ".trim()` | `"eq-01"` |
-| `"eq-01".toUpperCase()` | `"EQ-01"` |
-| `"eq-01".replace("-", "_")` | `"eq_01"` |
-| `"EQ-01".includes("EQ")` | `true` |
+| `"  CAL-01  ".trim()` | `"CAL-01"` |
+| `"cal-01".toUpperCase()` | `"CAL-01"` |
+| `"CAL-01".replace("-", "_")` | `"CAL_01"` |
+| `"CAL-01".includes("CAL")` | `true` |
 | `"a,b,c".split(",")` | `["a", "b", "c"]` |
+
+### 잠깐 실험 — 직접 바꾸고 실행하기
+
+**목표 — 작업 안내 문장 고치기.** 작업 ID와 시간을 합쳐 안내 문장을 만든다. 버튼으로 불러온 뒤 분 값을 40으로 바꾸고 실행 결과를 확인한다.
+
+```javascript-try
+const taskId = "T03";
+const minutes = 15;
+const message = taskId + " 작업은 " + minutes + "분 걸립니다.";
+console.log(message);
+```
+
+<details><summary>힌트와 예시 확인</summary>
+
+처음에는 T03 작업은 15분 걸립니다.가 나온다. minutes를 40으로 바꾸면 문장 안의 시간도 40분으로 바뀐다.
+
+</details>
 
 ## 7. 컴퓨터처럼 코드 읽기
 
 ```javascript
-const raw = "  eq-01  ";
+const raw = "  CAL-01  ";
 raw.trim();
 console.log(raw);
 
@@ -1180,7 +1279,7 @@ console.log(clean);
 ```
 
 1. `raw`는 앞뒤에 공백이 있는 문자열이다.
-2. `raw.trim()`이 실행된다. 새 문자열 `"eq-01"`이 만들어진다. **그런데 아무 이름에도 연결하지 않았다.** 만들어지자마자 버려진다.
+2. `raw.trim()`이 실행된다. 새 문자열 `"CAL-01"`이 만들어진다. **그런데 아무 이름에도 연결하지 않았다.** 만들어지자마자 버려진다.
 3. `raw`를 출력하면 여전히 공백이 있다.
 4. 이번에는 결과를 `clean`과 연결한다.
 5. `clean`을 출력하면 공백이 없다.
@@ -1190,13 +1289,13 @@ console.log(clean);
 ## 8. 실행 전 예측 문제
 
 ```javascript
-const waferId = "WAFER-07";
-console.log(waferId.slice(1, 4));
-console.log(waferId.slice(-2));
-const measurement = 94.234;
-const shown = measurement.toFixed(1);
+const taskId = "TASKS-07";
+console.log(taskId.slice(1, 4));
+console.log(taskId.slice(-2));
+const minutes = 94.234;
+const shown = minutes.toFixed(1);
 console.log(shown, typeof shown);
-console.log(`${waferId} → ${shown}`);
+console.log(`${taskId} → ${shown}`);
 ```
 
 네 줄의 출력과, `shown`의 타입을 적는다. 특히 `slice(1, 4)`의 결과 길이가 몇인지 먼저 계산해 본다.
@@ -1212,15 +1311,15 @@ Output: (비어 있음)
 
 **Step 1 — 1행**
 
-- 문자열 `"WAFER-07"`을 만들고 `waferId`와 연결한다.
+- 문자열 `"TASKS-07"`을 만들고 `taskId`와 연결한다.
 
 **Step 2 — 2행: `slice(1, 4)`**
 
 - 인덱스 1부터 4 직전까지. 즉 1, 2, 3번 자리.
-- `"AFE"`라는 **새 문자열**이 만들어진다. `waferId`는 그대로다.
+- `"ASK"`라는 **새 문자열**이 만들어진다. `taskId`는 그대로다.
 
 ```text
-Output: AFE
+Output: ASK
 ```
 
 길이는 `4 - 1 = 3`이다. 끝을 제외하는 규칙 덕분에 길이를 뺄셈으로 바로 알 수 있다.
@@ -1232,7 +1331,7 @@ Output: AFE
 
 **Step 4 — 4행**
 
-- `94.234`를 `measurement`와 연결한다.
+- `94.234`를 `minutes`와 연결한다.
 
 **Step 5 — 5행: `toFixed(1)`**
 
@@ -1249,17 +1348,17 @@ Output: 94.2 string
 
 **Step 7 — 7행: Template Literal**
 
-- backtick 안에서 `${waferId}`와 `${shown}`이 각각 값으로 바뀌고 나머지 글자와 이어 붙는다.
+- backtick 안에서 `${taskId}`와 `${shown}`이 각각 값으로 바뀌고 나머지 글자와 이어 붙는다.
 
 ```text
-Output: WAFER-07 → 94.2
+Output: TASKS-07 → 94.2
 ```
 
 **After**
 
 ```text
-waferId  = "WAFER-07"   (한 번도 바뀌지 않았다)
-measurement = 94.234    (바뀌지 않았다)
+taskId  = "TASKS-07"   (한 번도 바뀌지 않았다)
+minutes = 94.234    (바뀌지 않았다)
 shown    = "94.2"       (새로 만들어진 문자열)
 ```
 
@@ -1274,7 +1373,7 @@ shown    = "94.2"       (새로 만들어진 문자열)
 
 ## 11. 왜 이렇게 동작하는가
 
-JavaScript의 문자열은 **불변**이다. 한 번 만들어진 문자열의 내용은 바꿀 수 없다. `waferId[0] = "X"`는 오류를 내지도 않고 아무 일도 하지 않는다. 그래서 모든 문자열 메서드는 새 문자열을 만들어 돌려주는 방식으로 설계되었다.
+JavaScript의 문자열은 **불변**이다. 한 번 만들어진 문자열의 내용은 바꿀 수 없다. `taskId[0] = "X"`는 오류를 내지도 않고 아무 일도 하지 않는다. 그래서 모든 문자열 메서드는 새 문자열을 만들어 돌려주는 방식으로 설계되었다.
 
 불변이라는 성질은 불편해 보이지만 이득이 크다. 어떤 이름이 가리키는 문자열은 다른 코드가 몰래 바꿀 수 없다. J06에서 볼 Object·Array의 참조 공유 문제가 문자열에는 아예 생기지 않는 이유가 이것이다.
 
@@ -1285,12 +1384,12 @@ JavaScript의 문자열은 **불변**이다. 한 번 만들어진 문자열의 �
 ### 오해 1: 메서드를 부르면 원본이 바뀐다
 
 ```javascript
-let text = "eq-01";
+let text = "cal-01";
 text.toUpperCase();
-console.log(text); // eq-01
+console.log(text); // cal-01
 
 text = text.toUpperCase();
-console.log(text); // EQ-01
+console.log(text); // CAL-01
 ```
 
 반환값을 다시 연결해야 한다. 이것이 문자열 처리에서 가장 흔한 버그다.
@@ -1325,43 +1424,53 @@ console.log(Number(a) + Number(b));
 
 문자열끼리의 `+`는 연결이다. 계산이 필요하면 `Number()`로 되돌린다.
 
-## 13. 업무형/엔지니어형 예제
+## 13. 개념 적용 예제
 
 ```javascript
-const raw = "  eq-01  ";
+const raw = "  cal-01  ";
 const name = raw.trim().toUpperCase().replace("-", "_");
-const measurement = 94.234;
-const report = `${name} measurement=${measurement.toFixed(2)}`;
+const minutes = 94.234;
+const report = `${name} minutes=${minutes.toFixed(2)}`;
 
 console.log(report);
-console.log(raw);
+console.log("raw=[" + raw + "]");
 console.log(name.length, raw.length);
 ```
 
 출력:
 
 ```text
-EQ_01 measurement=94.23
-  eq-01  
-5 9
+CAL_01 minutes=94.23
+raw=[  cal-01  ]
+6 10
 ```
 
 메서드를 점으로 이어 붙이면 **왼쪽부터 차례로** 실행된다. `trim()`의 결과에 `toUpperCase()`를 부르고, 그 결과에 `replace()`를 부른다. 중간 결과 세 개가 만들어졌다 사라지고 마지막 것만 `name`에 남는다.
 
-마지막 줄이 이 예제의 요점이다. `raw`는 처음 그대로 9글자다. 네 번의 처리 중 어느 것도 원본을 건드리지 않았다.
+마지막 줄이 이 예제의 요점이다. `raw`는 처음 그대로 10글자다. 네 번의 처리 중 어느 것도 원본을 건드리지 않았다.
+
+### 일상 데이터 예제 — 영화 관람 안내
+
+```javascript
+const title = '바다의 하루';
+const time = '19:30';
+console.log(`${title} · ${time} 상영`);
+```
+
+문자열 값을 템플릿에 넣어 안내 문장을 만든다.
 
 ## 14. 직접 해보기
 
-`"  eq-01  "`을 `"EQ_01"`로 바꾸는 코드를 두 가지로 써 보라. ① 메서드를 점으로 이어 붙인 한 줄, ② 중간 결과마다 이름을 붙인 여러 줄. 두 번째 방식에서 각 이름이 가리키는 문자열을 전부 출력해, 원본이 몇 번 바뀌었는지 확인한다. (답은 0번이다.)
+`"  cal-01  "`을 `"CAL_01"`로 바꾸는 코드를 두 가지로 써 보라. ① 메서드를 점으로 이어 붙인 한 줄, ② 중간 결과마다 이름을 붙인 여러 줄. 두 번째 방식에서 각 이름이 가리키는 문자열을 전부 출력해, 원본이 몇 번 바뀌었는지 확인한다. (답은 0번이다.)
 
 ## 15. 확인 문제
 
 1. **Concept**: `slice(0, 3)`은 인덱스 3의 글자를 포함하는가?
 2. **Trace**: `(9.5).toFixed(2)`의 값과 타입은 무엇인가?
-3. **Fix**: 다음 코드가 `EQ-01`을 출력하도록 고쳐라.
+3. **Fix**: 다음 코드가 `CAL-01`을 출력하도록 고쳐라.
 
 ```javascript
-let name = "eq-01";
+let name = "cal-01";
 name.toUpperCase();
 console.log(name);
 ```
@@ -1373,12 +1482,12 @@ console.log(name);
 3.
 
 ```javascript
-let name = "eq-01";
+let name = "cal-01";
 name = name.toUpperCase();
 console.log(name);
 ```
 
-예측 문제 정답: `"AFE"`, `"07"`, `94.2 string`, `WAFER-07 → 94.2`.
+예측 문제 정답: `"ASK"`, `"07"`, `94.2 string`, `TASKS-07 → 94.2`.
 
 ## 17. 핵심 요약
 
@@ -1401,7 +1510,7 @@ J05에서는 값 하나가 아니라 **여러 값을 순서대로 묶는** Array
 
 ## 2. 왜 필요한가 / 현실 상황
 
-측정값 하나가 아니라 한 Lot의 25장을 다루기 시작하면 이름을 스물다섯 개 만들 수는 없다. 여러 값을 순서대로 묶은 것이 Array다.
+기록 시간 하나가 아니라 하루 할 일 25개를 다루기 시작하면 이름을 스물다섯 개 만들 수는 없다. 여러 값을 순서대로 묶은 것이 Array다.
 
 그런데 Array는 문자열과 달리 **바뀐다**. 그래서 “이 메서드는 원본을 고치는가, 새 Array를 돌려주는가”를 매번 알아야 한다. 이름이 비슷한 `slice`와 `splice`가 정확히 반대편에 있어서, 이 구분을 못 하면 원본을 잃는다.
 
@@ -1424,14 +1533,14 @@ J05에서는 값 하나가 아니라 **여러 값을 순서대로 묶는** Array
 Array는 번호가 붙은 칸의 줄이다.
 
 ```text
-const wafers = ["W01", "W02", "W03"];
+const tasks = ["T01", "T02", "T03"];
 
 인덱스:   0       1       2          3
         ┌──────┬───────┬───────┐
-        │ W01  │ W02   │ W03   │     length = 3
+        │ T01  │ T02   │ T03   │     length = 3
         └──────┴───────┴───────┘
                                  ↑
-                        wafers[3] 은 칸이 없다 → undefined
+                        tasks[3] 은 칸이 없다 → undefined
                         마지막 유효 인덱스는 length - 1 = 2
 ```
 
@@ -1452,17 +1561,17 @@ pop   ┌───┬───┐                               └───┴�
 ## 6. 핵심 문법 상세 해설
 
 ```javascript
-const wafers = ["W01", "W02", "W03"];
-wafers.push("W04");
-wafers[1] = "W02-R";
-console.log(wafers);
+const tasks = ["T01", "T02", "T03"];
+tasks.push("T04");
+tasks[1] = "T02-R";
+console.log(tasks);
 ```
 
 ```text
-[ 'W01', 'W02-R', 'W03', 'W04' ]
+[ 'T01', 'T02-R', 'T03', 'T04' ]
 ```
 
-`const`는 `wafers`가 **다른 Array**를 가리키지 못하게 막을 뿐, 지금 가리키는 Array의 칸을 바꾸는 일은 막지 않는다(J02의 그림).
+`const`는 `tasks`가 **다른 Array**를 가리키지 못하게 막을 뿐, 지금 가리키는 Array의 칸을 바꾸는 일은 막지 않는다(J02의 그림).
 
 메서드의 성격은 두 가지를 함께 봐야 한다. 원본을 바꾸는가, 그리고 무엇을 돌려주는가.
 
@@ -1507,6 +1616,23 @@ undefined
 ```
 
 `values[values.length]`가 오류가 아니라 `undefined`라는 점을 기억한다. 조용히 통과하므로 다음 계산에서야 이상해진다.
+
+### 잠깐 실험 — 직접 바꾸고 실행하기
+
+**목표 — Array에 작업 추가하기.** 작업 목록에 새 ID를 추가한다. 버튼을 눌러 불러온 뒤 push의 인자 T03을 T04로 바꾸어 실행한다.
+
+```javascript-try
+const tasks = ["T01", "T02"];
+tasks.push("T03");
+console.log(tasks);
+console.log(tasks.length);
+```
+
+<details><summary>힌트와 예시 확인</summary>
+
+처음에는 ["T01", "T02", "T03"]가 되고 길이는 3이다. push 인자를 T04로 바꾸면 마지막 원소만 달라지고 길이는 그대로 3이다.
+
+</details>
 
 ## 7. 컴퓨터처럼 코드 읽기
 
@@ -1668,35 +1794,45 @@ true
 
 J02의 그림을 다시 본다. 못은 화살표에 박혀 있다.
 
-## 13. 업무형/엔지니어형 예제
+## 13. 개념 적용 예제
 
 ```javascript
-const wafers = ["W01", "W02", "W03"];
+const tasks = ["T01", "T02", "T03"];
 
-wafers.push("W04");
-wafers[1] = "W02-R";
-console.log(wafers);
-console.log(wafers.length, wafers[wafers.length - 1]);
+tasks.push("T04");
+tasks[1] = "T02-R";
+console.log(tasks);
+console.log(tasks.length, tasks[tasks.length - 1]);
 
-const firstTwo = wafers.slice(0, 2);
+const firstTwo = tasks.slice(0, 2);
 console.log(firstTwo);
-console.log(wafers);
+console.log(tasks);
 ```
 
 출력:
 
 ```text
-[ 'W01', 'W02-R', 'W03', 'W04' ]
-4 W04
-[ 'W01', 'W02-R' ]
-[ 'W01', 'W02-R', 'W03', 'W04' ]
+[ 'T01', 'T02-R', 'T03', 'T04' ]
+4 T04
+[ 'T01', 'T02-R' ]
+[ 'T01', 'T02-R', 'T03', 'T04' ]
 ```
 
-마지막 두 줄이 요점이다. `firstTwo`를 만든 뒤에도 `wafers`는 네 칸 그대로다. 보고용으로 앞의 두 장만 뽑아 보여 주더라도 원본 목록은 손대지 않았다는 뜻이다.
+마지막 두 줄이 요점이다. `firstTwo`를 만든 뒤에도 `tasks`는 네 칸 그대로다. 보고용으로 앞의 두 항목만 뽑아 보여 주더라도 원본 목록은 손대지 않았다는 뜻이다.
+
+### 일상 데이터 예제 — 장보기 목록
+
+```javascript
+const groceries = ['우유', '빵'];
+groceries.push('사과');
+console.log(groceries[0], groceries.length);
+```
+
+Array의 첫 항목과 추가 후 길이를 확인한다.
 
 ## 14. 직접 해보기
 
-`["W01", "W02", "W03"]`에서 첫 두 원소를 얻는 코드를 두 가지로 써 보라. 하나는 `slice`, 하나는 `splice`다. **각각 실행 전과 실행 후에 원본을 출력**해서 무엇이 달라졌는지 확인한다. 그다음 “보고서에 앞 두 장만 싣는다”와 “처리 대기열에서 앞 두 장을 꺼낸다” 중 어느 요구에 어느 메서드가 맞는지 한 문장으로 적는다.
+`["T01", "T02", "T03"]`에서 첫 두 원소를 얻는 코드를 두 가지로 써 보라. 하나는 `slice`, 하나는 `splice`다. **각각 실행 전과 실행 후에 원본을 출력**해서 무엇이 달라졌는지 확인한다. 그다음 “할 일 목록에서 앞의 두 항목만 보여 준다”와 “처리 대기열에서 앞의 두 할 일을 꺼낸다” 중 어느 요구에 어느 메서드가 맞는지 한 문장으로 적는다.
 
 ## 15. 확인 문제
 
@@ -1749,7 +1885,7 @@ J06에서는 순서가 아니라 **이름으로 찾는** 묶음인 Object를 다
 
 ## 2. 왜 필요한가 / 현실 상황
 
-Wafer 한 장에는 ID, 측정값, 판정 결과가 함께 붙어 있다. 이것을 Array 세 개로 나눠 인덱스를 맞추는 것보다, 이름표가 붙은 한 덩어리로 다루는 편이 정확하다. 그것이 Object다.
+할 일 기록 하나에는 ID, 걸린 시간, 완료 여부가 함께 붙어 있다. 이것을 Array 세 개로 나눠 인덱스를 맞추는 것보다, 이름표가 붙은 한 덩어리로 다루는 편이 정확하다. 그것이 Object다.
 
 그리고 Object를 다른 이름에 넘기는 순간, 프로그래밍 입문에서 가장 많이 물어보는 질문이 나온다. “복사한 줄 알았는데 원본이 바뀌었어요.” 이 레슨은 그 장면을 화면에서 직접 본다.
 
@@ -1763,8 +1899,8 @@ Wafer 한 장에는 ID, 측정값, 판정 결과가 함께 붙어 있다. 이것
 ## 4. 핵심 용어
 
 - **속성(property)**: Object 안의 `키: 값` 한 쌍이다.
-- **점 표기법**: `wafer.id`. 키 이름이 코드에 고정되어 있다.
-- **대괄호 표기법**: `wafer[field]`. 변수에 든 문자열을 키로 쓴다.
+- **점 표기법**: `task.id`. 키 이름이 코드에 고정되어 있다.
+- **대괄호 표기법**: `task[field]`. 변수에 든 문자열을 키로 쓴다.
 - **참조(reference)**: 이름이 객체를 가리키는 연결이다. 값 자체가 아니다.
 - **얕은 복사(shallow copy)**: 한 겹만 새로 만들고 안쪽 객체는 그대로 공유하는 복사다.
 
@@ -1773,11 +1909,11 @@ Wafer 한 장에는 ID, 측정값, 판정 결과가 함께 붙어 있다. 이것
 Object는 이름표가 붙은 칸의 묶음이다.
 
 ```text
-const wafer = { id: "W01", measurement: 94.2, passed: true };
+const task = { id: "T01", minutes: 94.2, passed: true };
 
-wafer ──▶ ┌──────────────┬─────────┐
-          │ id           │ "W01"   │
-          │ measurement  │ 94.2    │
+task ──▶ ┌──────────────┬─────────┐
+          │ id           │ "T01"   │
+          │ minutes  │ 94.2    │
           │ passed       │ true    │
           └──────────────┴─────────┘
 ```
@@ -1785,20 +1921,20 @@ wafer ──▶ ┌──────────────┬─────�
 할당은 **상자를 복사하지 않는다**. 화살표를 하나 더 그릴 뿐이다.
 
 ```text
-const same = wafer;
+const same = task;
 
-wafer ──┐
+task ──┐
         ├──▶ ┌──────────────┬─────────┐
-same  ──┘    │ measurement  │ 99.0    │  ← 어느 쪽으로 고쳐도
+same  ──┘    │ minutes  │ 99.0    │  ← 어느 쪽으로 고쳐도
              └──────────────┴─────────┘     같은 상자가 바뀐다
 ```
 
 spread는 상자를 하나 새로 만든다. 다만 **한 겹만**이다.
 
 ```text
-const copied = { ...wafer };
+const copied = { ...task };
 
-wafer  ──▶ ┌───┬─────┐        copied ──▶ ┌───┬─────┐
+task  ──▶ ┌───┬─────┐        copied ──▶ ┌───┬─────┐
            │ a │ 1   │                   │ a │ 1   │
            │ b │ ●───┼──┐                │ b │ ●───┼──┐
            └───┴─────┘  │                └───┴─────┘  │
@@ -1810,27 +1946,27 @@ wafer  ──▶ ┌───┬─────┐        copied ──▶ ┌�
 ## 6. 핵심 문법 상세 해설
 
 ```javascript
-const wafer = {
-  id: "W01",
-  measurement: 94.2,
+const task = {
+  id: "T01",
+  minutes: 94.2,
   passed: true,
 };
 
-console.log(wafer.id);
-console.log(wafer["id"]);
+console.log(task.id);
+console.log(task["id"]);
 ```
 
 ```text
-W01
-W01
+T01
+T01
 ```
 
 두 표기법은 같은 일을 한다. 다른 것은 **키를 어디서 가져오는가**다.
 
 ```javascript
 const field = "passed";
-console.log(wafer.field);
-console.log(wafer[field]);
+console.log(task.field);
+console.log(task[field]);
 ```
 
 ```text
@@ -1838,19 +1974,19 @@ undefined
 true
 ```
 
-`wafer.field`는 `"field"`라는 이름의 키를 찾는다. 그런 키가 없으니 `undefined`다. `wafer[field]`는 `field`를 먼저 읽어 `"passed"`를 얻고, 그것을 키로 쓴다. 키 이름이 변수에 들어 있으면 대괄호를 써야 한다.
+`task.field`는 `"field"`라는 이름의 키를 찾는다. 그런 키가 없으니 `undefined`다. `task[field]`는 `field`를 먼저 읽어 `"passed"`를 얻고, 그것을 키로 쓴다. 키 이름이 변수에 들어 있으면 대괄호를 써야 한다.
 
 속성은 언제든 추가하고 바꿀 수 있다.
 
 ```javascript
-wafer.measurement = 95.1;
-wafer.retested = true;
-console.log(wafer);
-console.log(wafer.operator);
+task.minutes = 95.1;
+task.retested = true;
+console.log(task);
+console.log(task.note);
 ```
 
 ```text
-{ id: 'W01', measurement: 95.1, passed: true, retested: true }
+{ id: 'T01', minutes: 95.1, passed: true, retested: true }
 undefined
 ```
 
@@ -1858,27 +1994,43 @@ undefined
 
 ```javascript
 // TypeError: Cannot read properties of undefined (reading 'length')
-console.log(wafer.operator.length);
+console.log(task.note.length);
 ```
 
-이 오류 메시지의 “of undefined”가 단서다. `wafer`가 아니라 `wafer.operator`가 `undefined`라는 뜻이다.
+이 오류 메시지의 “of undefined”가 단서다. `task`가 아니라 `task.note`가 `undefined`라는 뜻이다.
 
 참조 공유는 이렇게 확인한다.
 
 ```javascript
-const same = wafer;
-same.measurement = 99.0;
-console.log(wafer.measurement);
+const same = task;
+same.minutes = 99.0;
+console.log(task.minutes);
 
-const copied = { ...wafer };
-copied.measurement = 97.0;
-console.log(wafer.measurement, copied.measurement);
+const copied = { ...task };
+copied.minutes = 97.0;
+console.log(task.minutes, copied.minutes);
 ```
 
 ```text
 99
 99 97
 ```
+
+### 잠깐 실험 — 직접 바꾸고 실행하기
+
+**목표 — Object의 분 값 바꾸기.** 작업 객체의 프로퍼티를 읽어 출력한다. 버튼으로 불러온 뒤 task.minutes = 30을 task.minutes = 35로 바꾸고 실행한다.
+
+```javascript-try
+const task = { dayId: "D01", id: "T01", minutes: 25 };
+task.minutes = 30;
+console.log(task.dayId, task.id, task.minutes);
+```
+
+<details><summary>힌트와 예시 확인</summary>
+
+프로퍼티 값을 바꾼 뒤에는 D01 T01 35가 출력된다. const는 task라는 참조의 재할당을 막지만 객체의 프로퍼티 변경은 막지 않는다.
+
+</details>
 
 ## 7. 컴퓨터처럼 코드 읽기
 
@@ -1990,9 +2142,9 @@ true false
 ### 오해 1: 동적 키를 점으로 읽을 수 있다
 
 ```javascript
-const field = "measurement";
-console.log(wafer.field);  // undefined
-console.log(wafer[field]); // 실제 값
+const field = "minutes";
+console.log(task.field);  // undefined
+console.log(task[field]); // 실제 값
 ```
 
 점 뒤에 오는 것은 **글자 그대로의 키**다. 변수에 든 키는 대괄호를 쓴다.
@@ -2004,7 +2156,7 @@ J02와 같은 이야기다. `const`는 화살표를 고정한다.
 ### 오해 3: `{ ...obj }`가 완전히 복사한다
 
 ```javascript
-const source = { id: "W01", limits: { min: 90, max: 100 } };
+const source = { id: "T01", limits: { min: 90, max: 100 } };
 const copy = { ...source };
 copy.limits.max = 200;
 console.log(source.limits.max);
@@ -2020,20 +2172,20 @@ console.log(source.limits.max);
 
 오류가 나지 않고 `undefined`가 나온다. 오류는 그 `undefined`를 **다시 파고들 때** 난다. 그래서 실패 지점이 원인보다 한두 줄 뒤에 있는 경우가 많다.
 
-## 13. 업무형/엔지니어형 예제
+## 13. 개념 적용 예제
 
 ```javascript
-const wafer = { id: "W01", measurement: 94.2, passed: true };
+const task = { id: "T01", minutes: 94.2, passed: true };
 const field = "passed";
 
-console.log(wafer.field);
-console.log(wafer[field]);
+console.log(task.field);
+console.log(task[field]);
 
-wafer.measurement = 95.1;
-wafer.retested = true;
+task.minutes = 95.1;
+task.retested = true;
 
-console.log(wafer);
-console.log(wafer.operator);
+console.log(task);
+console.log(task.note);
 ```
 
 출력:
@@ -2041,15 +2193,26 @@ console.log(wafer.operator);
 ```text
 undefined
 true
-{ id: 'W01', measurement: 95.1, passed: true, retested: true }
+{ id: 'T01', minutes: 95.1, passed: true, retested: true }
 undefined
 ```
 
 첫 줄과 마지막 줄의 `undefined`는 원인이 다르다. 첫 줄은 **표기법을 잘못 골라서**, 마지막 줄은 **그 속성이 실제로 없어서**다. 화면에서는 구분되지 않으므로, `undefined`를 만나면 “키를 잘못 찾았는가, 값이 정말 없는가”를 먼저 나눠 생각한다.
 
+### 일상 데이터 예제 — 읽을 책 정보
+
+```javascript
+const book = { title: '작은 정원', finished: false };
+const savedBook = book;
+savedBook.finished = true;
+console.log(book.finished); // true
+```
+
+두 이름이 같은 Object를 가리키므로 한쪽에서 바꾼 내용이 다른 쪽에서도 보인다.
+
 ## 14. 직접 해보기
 
-Wafer Object를 하나 만들고 ① 같은 참조 `same`, ② spread 복사본 `copied`를 만들어라. 세 이름의 `measurement`를 각각 다른 값으로 바꾸고 매번 세 이름을 모두 출력한다. 그다음 종이에 상자와 화살표를 그려, 출력 결과가 그림과 맞는지 확인한다.
+할 일 객체를 하나 만들고 ① 같은 참조 `same`, ② spread 복사본 `copied`를 만들어라. 세 이름의 `minutes`를 각각 다른 값으로 바꾸고 매번 세 이름을 모두 출력한다. 그다음 종이에 상자와 화살표를 그려, 출력 결과가 그림과 맞는지 확인한다.
 
 ## 15. 확인 문제
 
@@ -2058,7 +2221,7 @@ Wafer Object를 하나 만들고 ① 같은 참조 `same`, ② spread 복사본 
 3. **Fix**: 다음 코드에서 원본이 바뀌지 않도록 고쳐라.
 
 ```javascript
-const original = { id: "W01", value: 1 };
+const original = { id: "T01", value: 1 };
 const copy = original;
 copy.value = 99;
 console.log(original.value);
@@ -2071,7 +2234,7 @@ console.log(original.value);
 3.
 
 ```javascript
-const original = { id: "W01", value: 1 };
+const original = { id: "T01", value: 1 };
 const copy = { ...original };
 copy.value = 99;
 console.log(original.value); // 1
@@ -2101,7 +2264,7 @@ J07에서는 이렇게 만든 값들을 **판단에 넣는다**. 조건 자리�
 
 ## 2. 왜 필요한가 / 현실 상황
 
-측정값이 규격을 벗어났는지, 입력이 비어 있는지, 이전 오류가 남아 있는지에 따라 프로그램은 다른 길로 간다. `if`는 그 갈림길이다.
+기록 시간이 목표 기준을 벗어났는지, 입력이 비어 있는지, 이전 오류가 남아 있는지에 따라 프로그램은 다른 길로 간다. `if`는 그 갈림길이다.
 
 JavaScript에서는 갈림길에 Boolean이 아닌 값을 그대로 놓는 코드가 흔하다. `if (name)`, `if (list.length)` 같은 것들이다. 편리하지만 `"0"`은 참이고 `0`은 거짓이며 `[]`도 참이다. 규칙을 모르면 조건이 조용히 반대로 동작한다.
 
@@ -2125,11 +2288,11 @@ JavaScript에서는 갈림길에 Boolean이 아닌 값을 그대로 놓는 코�
 `if` 사슬은 위에서부터 검사하다가 **처음 참인 곳에서 멈춘다**. 그 아래는 검사조차 하지 않는다.
 
 ```text
-measurement = 104.3
+minutes = 104.3
 
-  if (measurement < 90.0)     ─── false ──┐
+  if (minutes < 90.0)     ─── false ──┐
                                           │ 검사만 하고 지나감
-  else if (measurement <= 100.0) ─ false ─┤
+  else if (minutes <= 100.0) ─ false ─┤
                                           │
   else                        ─── 여기 ───┘  status = "HIGH"
 
@@ -2152,12 +2315,12 @@ falsy 목록이 짧다는 것이 요령이다. 외울 것은 “참인 것”이
 ## 6. 핵심 문법 상세 해설
 
 ```javascript
-const measurement = 104.3;
+const minutes = 104.3;
 let status;
 
-if (measurement < 90.0) {
+if (minutes < 90.0) {
   status = "LOW";
-} else if (measurement <= 100.0) {
+} else if (minutes <= 100.0) {
   status = "PASS";
 } else {
   status = "HIGH";
@@ -2172,7 +2335,7 @@ HIGH
 
 중괄호가 블록의 범위를 정한다. 들여쓰기는 사람이 읽기 위한 것이고 엔진은 중괄호만 본다.
 
-경계값에 주의한다. 위 코드에서 `measurement`가 정확히 `100.0`이면 `PASS`다. `< 100.0`이었다면 `HIGH`가 된다. 규격이 “100 이하 합격”인지 “100 미만 합격”인지는 코드가 아니라 요구사항이 정한다.
+경계값에 주의한다. 위 코드에서 `minutes`가 정확히 `100.0`이면 `PASS`다. `< 100.0`이었다면 `HIGH`가 된다. 목표 기준이 “100 이하 합격”인지 “100 미만 합격”인지는 코드가 아니라 요구사항이 정한다.
 
 조건 자리에 Boolean이 아닌 값이 오면 변환된다.
 
@@ -2217,6 +2380,27 @@ REVIEW
 ```
 
 `if`는 문장이라 값이 되지 않지만, 삼항 연산자는 표현식이라 그대로 `const`의 오른쪽에 놓을 수 있다. 값 두 개 중 하나를 고르는 단순한 경우에만 쓴다. 조건이 겹치거나 각 갈래에서 여러 일을 해야 하면 `if`가 읽기 좋다.
+
+### 잠깐 실험 — 직접 바꾸고 실행하기
+
+**목표 — 조건에 따라 상태 정하기.** 작업 시간이 30분 이하인지에 따라 상태를 고른다. 버튼을 눌러 불러온 뒤 minutes를 35로 바꾸어 다시 실행한다.
+
+```javascript-try
+const minutes = 25;
+let status;
+if (minutes <= 30) {
+  status = "PASS";
+} else {
+  status = "REVIEW";
+}
+console.log(status);
+```
+
+<details><summary>힌트와 예시 확인</summary>
+
+25분이면 PASS, 35분이면 REVIEW다.
+
+</details>
 
 ## 7. 컴퓨터처럼 코드 읽기
 
@@ -2371,7 +2555,7 @@ if (list.length === 0) {
 ### 오해 3: 들여쓰기가 블록을 만든다
 
 ```javascript
-if (measurement > 100)
+if (minutes > 100)
   console.log("HIGH");
   console.log("이 줄은 조건과 무관하게 실행된다");
 ```
@@ -2390,22 +2574,22 @@ const grade = v < 90 ? "LOW" : v <= 100 ? "PASS" : "HIGH";
 
 동작은 하지만 조건이 셋을 넘어가면 읽기 어렵다. 값을 고르는 것이 아니라 판단을 하는 코드라면 `if` 사슬이 낫다.
 
-## 13. 업무형/엔지니어형 예제
+## 13. 개념 적용 예제
 
 ```javascript
-const measurement = 104.3;
+const minutes = 104.3;
 let status;
 
-if (measurement < 90.0) {
+if (minutes < 90.0) {
   status = "LOW";
-} else if (measurement <= 100.0) {
+} else if (minutes <= 100.0) {
   status = "PASS";
 } else {
   status = "HIGH";
 }
 
 const label = status === "PASS" ? "OK" : "REVIEW";
-console.log(measurement, status, label);
+console.log(minutes, status, label);
 ```
 
 출력:
@@ -2416,9 +2600,24 @@ console.log(measurement, status, label);
 
 `status`를 `let`으로 선언한 이유가 여기서 드러난다. 값이 세 갈래 중 하나로 정해지므로 선언 시점에는 무엇이 될지 모른다. 삼항 연산자를 쓰면 `const`로 선언하면서 값을 정할 수 있지만, 갈래가 셋이라 `if` 쪽이 읽기 좋다.
 
+### 일상 데이터 예제 — 날씨에 따라 준비하기
+
+```javascript
+const rainPercent = 70;
+let plan;
+if (rainPercent >= 60) {
+  plan = '우산 챙기기';
+} else {
+  plan = '가볍게 걷기';
+}
+console.log(plan);
+```
+
+숫자 조건에 따라 준비할 일을 고른다.
+
 ## 14. 직접 해보기
 
-입력값이 `null` 또는 `undefined`이면 `"UNKNOWN"`, 빈 문자열이면 `"EMPTY"`, 그 밖이면 원래 값을 그대로 쓰는 코드를 작성하라. `[null, undefined, "", "EQ-01", 0]` 다섯 값으로 시험하고, `0`이 어느 갈래로 가는지 확인한 뒤 그 결과가 요구사항에 맞는지 판단한다.
+입력값이 `null` 또는 `undefined`이면 `"UNKNOWN"`, 빈 문자열이면 `"EMPTY"`, 그 밖이면 원래 값을 그대로 쓰는 코드를 작성하라. `[null, undefined, "", "CAL-01", 0]` 다섯 값으로 시험하고, `0`이 어느 갈래로 가는지 확인한 뒤 그 결과가 요구사항에 맞는지 판단한다.
 
 ## 15. 확인 문제
 
@@ -2471,7 +2670,7 @@ J08에서는 같은 판단을 **여러 값에 반복해서** 적용한다. 그�
 
 ## 2. 왜 필요한가 / 현실 상황
 
-Wafer 25장, 측정값 1000개를 같은 방식으로 처리하려면 반복이 필요하다. JavaScript에는 반복문이 여러 개 있고 셋 다 자주 쓰인다. 어느 것을 고르느냐에 따라 코드가 드러내는 의도가 달라진다.
+할 일 25개와 기록 시간 1000개를 같은 방식으로 처리하려면 반복이 필요하다. JavaScript에는 반복문이 여러 개 있고 셋 다 자주 쓰인다. 어느 것을 고르느냐에 따라 코드가 드러내는 의도가 달라진다.
 
 전통 `for`는 “몇 번째인가”를 코드에 드러내고, `for...of`는 “무엇인가”만 드러낸다. 인덱스가 필요 없는데 인덱스를 만들면, 읽는 사람은 그 인덱스가 어딘가에서 쓰일 것이라고 기대하게 된다.
 
@@ -2518,11 +2717,11 @@ for (let index = 0; index < 3; index += 1) { ... }
 `for...of`는 조건 검사가 코드에 드러나지 않는다.
 
 ```text
-for (const waferId of wafers)
+for (const taskId of tasks)
 
-  대기 중:  "W01"  "W02"  "W03"
+  대기 중:  "T01"  "T02"  "T03"
               ▲
-           지금 꺼낸 값 ──▶ waferId
+           지금 꺼낸 값 ──▶ taskId
 
   꺼낼 값이 없으면 반복이 끝난다. index도, 비교식도 코드에 없다.
 ```
@@ -2532,17 +2731,17 @@ for (const waferId of wafers)
 ## 6. 핵심 문법 상세 해설
 
 ```javascript
-const wafers = ["W01", "W02", "W03"];
+const tasks = ["T01", "T02", "T03"];
 
-for (let index = 0; index < wafers.length; index += 1) {
-  console.log(index, wafers[index]);
+for (let index = 0; index < tasks.length; index += 1) {
+  console.log(index, tasks[index]);
 }
 ```
 
 ```text
-0 W01
-1 W02
-2 W03
+0 T01
+1 T02
+2 T03
 ```
 
 본문은 3회 실행되지만 조건은 4회 검사된다. 마지막 검사에서 `index`는 3이고 `3 < 3`이 거짓이라 반복이 끝난다.
@@ -2550,23 +2749,23 @@ for (let index = 0; index < wafers.length; index += 1) {
 인덱스가 필요 없으면 `for...of`가 의도를 더 직접 보여 준다.
 
 ```javascript
-for (const waferId of wafers) {
-  console.log(waferId);
+for (const taskId of tasks) {
+  console.log(taskId);
 }
 ```
 
 ```text
-W01
-W02
-W03
+T01
+T02
+T03
 ```
 
-`waferId`에는 인덱스가 아니라 **원소 자체**가 들어간다. 매 회차마다 새로 선언되므로 `const`를 쓸 수 있다.
+`taskId`에는 인덱스가 아니라 **원소 자체**가 들어간다. 매 회차마다 새로 선언되므로 `const`를 쓸 수 있다.
 
 `for...in`은 다르다.
 
 ```javascript
-for (const key in wafers) {
+for (const key in tasks) {
   console.log(key, typeof key);
 }
 ```
@@ -2582,11 +2781,11 @@ for (const key in wafers) {
 `while`은 조건이 참인 동안 반복한다.
 
 ```javascript
-const measurements = [93.1, 95.4, 104.2];
+const durations = [93.1, 95.4, 104.2];
 let index = 0;
 
-while (index < measurements.length) {
-  if (measurements[index] > 100.0) {
+while (index < durations.length) {
+  if (durations[index] > 100.0) {
     console.log("초과:", index);
     break;
   }
@@ -2599,6 +2798,25 @@ while (index < measurements.length) {
 ```
 
 `while`에는 증감 자리가 없다. 본문이 상태를 바꾸지 않으면 조건이 영원히 참이라 프로그램이 멈추지 않는다. `break` 또는 상태 갱신 중 하나는 반드시 있어야 한다.
+
+### 잠깐 실험 — 직접 바꾸고 실행하기
+
+**목표 — 반복해서 시간 합계 구하기.** 배열의 작업 시간을 하나씩 더해 합계를 출력한다. 버튼으로 불러온 뒤 30을 배열에 추가해 실행한다.
+
+```javascript-try
+const minutesList = [10, 20, 25];
+let total = 0;
+for (const minutes of minutesList) {
+  total += minutes;
+}
+console.log(total);
+```
+
+<details><summary>힌트와 예시 확인</summary>
+
+처음 합계는 55다. 30을 추가하면 합계는 85가 된다.
+
+</details>
 
 ## 7. 컴퓨터처럼 코드 읽기
 
@@ -2628,14 +2846,14 @@ console.log(total);
 ## 8. 실행 전 예측 문제
 
 ```javascript
-const wafers = ["W01", "W02", "W03"];
+const tasks = ["T01", "T02", "T03"];
 let bodyRuns = 0;
 let lastIndex = -1;
 
-for (let index = 0; index < wafers.length; index += 1) {
+for (let index = 0; index < tasks.length; index += 1) {
   bodyRuns = bodyRuns + 1;
   lastIndex = index;
-  console.log(index, wafers[index]);
+  console.log(index, tasks[index]);
 }
 
 console.log("본문", bodyRuns, "회 / 마지막 index", lastIndex);
@@ -2648,7 +2866,7 @@ console.log("본문", bodyRuns, "회 / 마지막 index", lastIndex);
 **Before**
 
 ```text
-wafers = ["W01", "W02", "W03"]
+tasks = ["T01", "T02", "T03"]
 bodyRuns = 0
 lastIndex = -1
 index는 아직 없다
@@ -2665,10 +2883,10 @@ index는 아직 없다
 **Step 3 — 본문 1회차**
 
 - `bodyRuns`는 `0 → 1`, `lastIndex`는 `-1 → 0`.
-- `wafers[0]`을 읽어 `"W01"`.
+- `tasks[0]`을 읽어 `"T01"`.
 
 ```text
-Output: 0 W01
+Output: 0 T01
 ```
 
 **Step 4 — 증감**
@@ -2680,7 +2898,7 @@ Output: 0 W01
 - 조건 `1 < 3` 참 → 본문 → `index`는 2.
 
 ```text
-Output: 1 W02
+Output: 1 T02
 ```
 
 **Step 8~10 — 3회차**
@@ -2688,7 +2906,7 @@ Output: 1 W02
 - 조건 `2 < 3` 참 → 본문 → `index`는 3.
 
 ```text
-Output: 2 W03
+Output: 2 T03
 ```
 
 **Step 11 — 조건 4회차**
@@ -2734,15 +2952,15 @@ index     = (사라졌다. 헤더에서 let으로 만든 이름이라 반복문 
 ### 오해 1: `index <= array.length`도 된다
 
 ```javascript
-const wafers = ["W01", "W02"];
-for (let i = 0; i <= wafers.length; i += 1) {
-  console.log(i, wafers[i]);
+const tasks = ["T01", "T02"];
+for (let i = 0; i <= tasks.length; i += 1) {
+  console.log(i, tasks[i]);
 }
 ```
 
 ```text
-0 W01
-1 W02
+0 T01
+1 T02
 2 undefined
 ```
 
@@ -2772,17 +2990,17 @@ while (index < 3) {
 
 조건에 쓰인 값을 본문이 바꾸는지 반드시 확인한다. 이 사이트에서는 실행 상한이 있어 프로그램이 잘리지만, 실제 환경에서는 브라우저가 멈춘다.
 
-## 13. 업무형/엔지니어형 예제
+## 13. 개념 적용 예제
 
 ```javascript
-const measurements = [93.1, 95.4, 104.2, 99.8];
+const durations = [93.1, 95.4, 104.2, 99.8];
 const limit = 100.0;
 
 let index = 0;
 let firstOver = -1;
 
-while (index < measurements.length) {
-  if (measurements[index] > limit) {
+while (index < durations.length) {
+  if (durations[index] > limit) {
     firstOver = index;
     break;
   }
@@ -2791,7 +3009,7 @@ while (index < measurements.length) {
 
 console.log("첫 초과 위치:", firstOver);
 
-for (const value of measurements) {
+for (const value of durations) {
   console.log(value, value > limit ? "OVER" : "ok");
 }
 ```
@@ -2810,6 +3028,19 @@ for (const value of measurements) {
 
 `firstOver`를 `-1`로 시작한 것은 “아직 못 찾았다”를 나타내기 위해서다. 초과값이 없으면 `-1`이 그대로 남는다.
 
+### 일상 데이터 예제 — 하루 공부 시간
+
+```javascript
+const sessions = [20, 15, 30];
+let total = 0;
+for (const minutes of sessions) {
+  total += minutes;
+}
+console.log(total); // 65
+```
+
+각 공부 시간 값을 꺼내 합계를 누적한다.
+
 ## 14. 직접 해보기
 
 같은 Array를 전통 `for`와 `for...of`로 각각 순회하는 코드를 쓰고, 두 버전의 **Step 수**를 화면에서 세어 비교하라. 그다음 “각 줄에 번호를 붙여 출력해야 한다”와 “값만 출력하면 된다”는 두 요구에 각각 어느 버전이 맞는지 고르고 이유를 적는다.
@@ -2821,9 +3052,9 @@ for (const value of measurements) {
 3. **Fix**: 다음 코드가 마지막에 `undefined`를 출력하지 않도록 고쳐라.
 
 ```javascript
-const wafers = ["W01", "W02"];
-for (let i = 0; i <= wafers.length; i += 1) {
-  console.log(wafers[i]);
+const tasks = ["T01", "T02"];
+for (let i = 0; i <= tasks.length; i += 1) {
+  console.log(tasks[i]);
 }
 ```
 
@@ -2834,15 +3065,15 @@ for (let i = 0; i <= wafers.length; i += 1) {
 3.
 
 ```javascript
-const wafers = ["W01", "W02"];
-for (let i = 0; i < wafers.length; i += 1) {
-  console.log(wafers[i]);
+const tasks = ["T01", "T02"];
+for (let i = 0; i < tasks.length; i += 1) {
+  console.log(tasks[i]);
 }
 ```
 
 `i === length`인 순간은 마지막 원소의 다음 자리다.
 
-예측 문제 정답: `0 W01` / `1 W02` / `2 W03` / `본문 3 회 / 마지막 index 2`. 조건 검사는 4회이고 마지막 검사 때 `index`는 3이다.
+예측 문제 정답: `0 T01` / `1 T02` / `2 T03` / `본문 3 회 / 마지막 index 2`. 조건 검사는 4회이고 마지막 검사 때 `index`는 3이다.
 
 ## 17. 핵심 요약
 
@@ -2866,7 +3097,7 @@ J09에서는 반복 안에서 하던 일을 **이름 붙은 작업 단위**로 �
 
 ## 2. 왜 필요한가 / 현실 상황
 
-“측정값이 규격 안에 있는가”라는 판단이 코드 세 군데에 흩어져 있으면, 규격이 바뀔 때 세 군데를 모두 고쳐야 한다. 하나라도 놓치면 그 자리만 옛 규격으로 남는다.
+“기록 시간이 목표 기준 안에 있는가”라는 판단이 코드 세 군데에 흩어져 있으면, 목표 기준이 바뀔 때 세 군데를 모두 고쳐야 한다. 하나라도 놓치면 그 자리만 옛 목표 기준으로 남는다.
 
 함수는 그 판단에 이름을 붙여 한 곳에 모은다. 그리고 이름이 붙으면 코드를 읽는 사람이 그 줄에서 “무엇을 하는가”를 다시 해석하지 않아도 된다.
 
@@ -2987,6 +3218,23 @@ undefined
 ```
 
 출력한 것과 돌려준 것은 다르다. `show`는 화면에 썼을 뿐 아무것도 돌려주지 않았다.
+
+### 잠깐 실험 — 직접 바꾸고 실행하기
+
+**목표 — 함수의 기준값 바꾸기.** 함수로 기준 범위 안의 시간을 판정한다. 버튼을 눌러 불러온 뒤 호출값을 105로 바꾸고 실행한다.
+
+```javascript-try
+function isInRange(minutes, lower = 20, upper = 30) {
+  return minutes >= lower && minutes <= upper;
+}
+console.log(isInRange(25));
+```
+
+<details><summary>힌트와 예시 확인</summary>
+
+25는 범위 안이므로 true다. 호출값을 105로 바꾸면 false가 된다.
+
+</details>
 
 ## 7. 컴퓨터처럼 코드 읽기
 
@@ -3193,7 +3441,7 @@ console.log(change(a), a);
 
 원시값은 값이 이동하므로 바깥은 그대로다. 다만 인수가 Array나 Object이면 참조가 이동하므로 내부 변경은 바깥에서도 보인다.
 
-## 13. 업무형/엔지니어형 예제
+## 13. 개념 적용 예제
 
 ```javascript
 function countFinite(values) {
@@ -3221,6 +3469,17 @@ console.log("사용 가능:", usable, "/", raw.length);
 함수 안에서 출력하지 않고 **개수를 돌려준다**는 점이 이 예제의 형태다. 그래서 이 함수는 화면에 찍는 데도 쓸 수 있고, 다른 계산에 쓸 수도 있다. 안에서 `console.log`를 했다면 두 번째 용도가 사라진다.
 
 `count`가 `let`인 이유는 회차마다 바뀌기 때문이다. 그리고 그 이름은 프레임 안에만 있으므로 함수 밖에서는 보이지 않는다.
+
+### 일상 데이터 예제 — 친구와 영화표 나누기
+
+```javascript
+function splitCost(totalCost, people) {
+  return totalCost / people;
+}
+console.log(splitCost(18000, 3)); // 6000
+```
+
+함수에 두 값을 전달하고 반환된 1인당 금액을 확인한다.
 
 ## 14. 직접 해보기
 
@@ -3366,15 +3625,30 @@ const gap = (a, b) => a - b;
 Object를 바로 반환할 때는 소괄호로 감싼다.
 
 ```javascript
-const toLabel = (wafer) => ({
-  id: wafer.id,
-  label: `${wafer.id}:${wafer.measurement}`,
+const toLabel = (task) => ({
+  id: task.id,
+  label: `${task.id}:${task.minutes}`,
 });
 ```
 
 소괄호가 없으면 `{`가 **함수 본문의 시작**으로 읽힌다. 그러면 안의 `id:`는 속성이 아니라 레이블 문법이 되어 문법 오류가 나거나 `undefined`가 반환된다. 소괄호가 “이것은 값이다”라고 표시해 준다.
 
 `this`에 대해서는 지금 한 가지만 기억한다. Arrow Function은 자기 `this`를 만들지 않고 바깥 것을 그대로 쓴다. 그래서 객체의 메서드로는 보통 일반 함수 문법을 쓴다. 자세한 것은 J20에서 다룬다.
+
+### 잠깐 실험 — 직접 바꾸고 실행하기
+
+**목표 — Arrow Function 계산 수정하기.** 작업 시간에 5분 준비 시간을 더하는 Arrow Function을 실행한다. 버튼으로 불러온 뒤 준비 시간을 10으로 바꾸고 실행한다.
+
+```javascript-try
+const addSetupTime = (minutes) => minutes + 5;
+console.log(addSetupTime(25));
+```
+
+<details><summary>힌트와 예시 확인</summary>
+
+처음 결과는 30이다. 함수 식의 5를 10으로 바꾸면 35가 된다.
+
+</details>
 
 ## 7. 컴퓨터처럼 코드 읽기
 
@@ -3513,11 +3787,11 @@ undefined
 ```javascript
 const wrong = (id) => { id: id };
 const right = (id) => ({ id: id });
-console.log(wrong("W01"), right("W01"));
+console.log(wrong("T01"), right("T01"));
 ```
 
 ```text
-undefined { id: 'W01' }
+undefined { id: 'T01' }
 ```
 
 `wrong`의 중괄호는 블록으로 읽힌다. 안의 `id:`는 레이블 문법이 되어 아무 값도 만들지 않는다.
@@ -3530,20 +3804,20 @@ undefined { id: 'W01' }
 
 `typeof`는 언제나 `"function"`이다. 어떤 함수인지는 알려 주지 않는다.
 
-## 13. 업무형/엔지니어형 예제
+## 13. 개념 적용 예제
 
 ```javascript
-const wafers = [
-  { id: "W01", measurement: 94.2 },
-  { id: "W02", measurement: 101.3 },
+const tasks = [
+  { id: "T01", minutes: 94.2 },
+  { id: "T02", minutes: 101.3 },
 ];
 
-const toLabel = (wafer) => ({
-  id: wafer.id,
-  label: `${wafer.id}:${wafer.measurement}`,
+const toLabel = (task) => ({
+  id: task.id,
+  label: `${task.id}:${task.minutes}`,
 });
 
-const labels = wafers.map(toLabel);
+const labels = tasks.map(toLabel);
 console.log(labels);
 console.log(labels[0].label);
 ```
@@ -3551,17 +3825,26 @@ console.log(labels[0].label);
 출력:
 
 ```text
-[ { id: 'W01', label: 'W01:94.2' }, { id: 'W02', label: 'W02:101.3' } ]
-W01:94.2
+[ { id: 'T01', label: 'T01:94.2' }, { id: 'T02', label: 'T02:101.3' } ]
+T01:94.2
 ```
 
-`wafers.map(toLabel)`에서 `toLabel` 뒤에 괄호가 없다는 점을 본다. 함수를 **넘기는** 것이지 **부르는** 것이 아니다. 부르는 것은 `map`이다.
+`tasks.map(toLabel)`에서 `toLabel` 뒤에 괄호가 없다는 점을 본다. 함수를 **넘기는** 것이지 **부르는** 것이 아니다. 부르는 것은 `map`이다.
 
 화면에서 `toLabel` 프레임이 두 번 생겼다 사라지는 것을 확인한다. 우리 코드에는 호출식이 없는데도 프레임이 생긴다. 그것이 J12에서 자세히 볼 콜백이다.
 
+### 일상 데이터 예제 — 쉬는 시간 더하기
+
+```javascript
+const addBreak = (minutes) => minutes + 10;
+console.log(addBreak(25)); // 35
+```
+
+짧은 화살표 함수가 입력값으로부터 새 값을 돌려준다.
+
 ## 14. 직접 해보기
 
-다음 세 가지를 각각 Arrow Function으로 쓰라. ① 숫자를 제곱하는 함수, ② 측정값이 PASS인지 돌려주는 함수, ③ Wafer Object를 받아 `{ id, label }` Object를 돌려주는 함수. 각각 식 본문과 블록 본문 중 어느 쪽이 읽기 좋은지 고르고, ③은 소괄호를 빼면 어떻게 되는지도 실행해 확인한다.
+다음 세 가지를 각각 Arrow Function으로 쓰라. ① 숫자를 제곱하는 함수, ② 기록 시간이 PASS인지 돌려주는 함수, ③ 할 일 객체를 받아 `{ id, label }` 객체를 돌려주는 함수. 각각 식 본문과 블록 본문 중 어느 쪽이 읽기 좋은지 고르고, ③은 소괄호를 빼면 어떻게 되는지도 실행해 확인한다.
 
 ## 15. 확인 문제
 
@@ -3571,7 +3854,7 @@ W01:94.2
 
 ```javascript
 const toItem = (id) => { id: id, ok: true };
-console.log(toItem("W01"));
+console.log(toItem("T01"));
 ```
 
 ## 16. 정답 및 해설
@@ -3582,11 +3865,11 @@ console.log(toItem("W01"));
 
 ```javascript
 const toItem = (id) => ({ id: id, ok: true });
-console.log(toItem("W01"));
+console.log(toItem("T01"));
 ```
 
 ```text
-{ id: 'W01', ok: true }
+{ id: 'T01', ok: true }
 ```
 
 예측 문제 정답: `6 undefined 6` / `function number`.
@@ -3749,6 +4032,24 @@ true false
 `makeChecker`의 호출은 이미 끝났다. 그런데 `check`가 `lower`와 `upper`를 계속 읽는다. 함수가 “코드만” 기억하는 것이 아니라 **코드와 그 코드가 참조하는 바깥 환경**을 함께 붙들고 있기 때문이다.
 
 두 번의 호출이 두 개의 환경을 만들었으므로 `normal`과 `strict`가 다른 답을 낸다.
+
+### 잠깐 실험 — 직접 바꾸고 실행하기
+
+**목표 — Scope에서 바깥 기준 읽기.** 함수 안에서 바깥에 선언한 목표 시간을 읽는다. 버튼으로 불러온 뒤 limit을 20으로 바꾸고 실행한다.
+
+```javascript-try
+const limit = 30;
+function needsReview(minutes) {
+  return minutes > limit;
+}
+console.log(needsReview(25));
+```
+
+<details><summary>힌트와 예시 확인</summary>
+
+처음에는 false다. limit을 20으로 바꾸면 같은 25분도 true가 된다.
+
+</details>
 
 ## 7. 컴퓨터처럼 코드 읽기
 
@@ -3963,7 +4264,7 @@ console.log(makeReader()());
 
 아니다. `var`는 함수 경계만 본다. 이 과정에서는 쓰지 않는다.
 
-## 13. 업무형/엔지니어형 예제
+## 13. 개념 적용 예제
 
 ```javascript
 function makeHighChecker(limit) {
@@ -3974,9 +4275,9 @@ function makeHighChecker(limit) {
 
 const overSpec = makeHighChecker(100.0);
 const overWarn = makeHighChecker(98.0);
-const measurements = [94.2, 99.1, 104.3];
+const durations = [94.2, 99.1, 104.3];
 
-for (const value of measurements) {
+for (const value of durations) {
   console.log(value, overWarn(value), overSpec(value));
 }
 ```
@@ -3989,9 +4290,25 @@ for (const value of measurements) {
 104.3 true true
 ```
 
-가운데 줄이 두 기준을 나누는 값이다. 99.1은 경고 기준은 넘었지만 규격은 넘지 않았다.
+가운데 줄이 두 기준을 나누는 값이다. 99.1은 경고 기준은 넘었지만 목표 기준은 넘지 않았다.
 
 기준값을 함수의 매개변수로 매번 넘기는 대신 **한 번 기억시켜 두는** 것이 이 형태의 목적이다. 반복문 안에서는 값만 넘기면 되므로 호출부가 짧아지고, 기준이 바뀌면 함수를 만드는 한 줄만 고치면 된다.
+
+### 일상 데이터 예제 — 누적 독서 쪽수
+
+```javascript
+function makeReadingCounter() {
+  let pages = 0;
+  return function (nextPages) {
+    pages += nextPages;
+    return pages;
+  };
+}
+const addPages = makeReadingCounter();
+console.log(addPages(12), addPages(8)); // 12 20
+```
+
+함수가 끝난 뒤에도 내부의 `pages` 값이 다음 호출에 이어진다.
 
 ## 14. 직접 해보기
 
@@ -4059,7 +4376,7 @@ J12에서는 함수를 **다른 함수에 넘긴다**. 우리가 호출식을 �
 
 ## 2. 왜 필요한가 / 현실 상황
 
-측정값 목록을 편차 목록으로, 문자열 목록을 숫자 목록으로 바꾸는 일은 데이터 처리의 절반이다. `for` 반복문으로도 되지만, “빈 Array를 만들고, 돌면서, push한다”는 세 줄이 매번 반복된다.
+기록 시간 목록을 편차 목록으로, 문자열 목록을 숫자 목록으로 바꾸는 일은 데이터 처리의 절반이다. `for` 반복문으로도 되지만, “빈 Array를 만들고, 돌면서, push한다”는 세 줄이 매번 반복된다.
 
 `map`은 그 세 줄을 하나로 줄인다. 대신 **함수를 값으로 넘기는** 방식을 쓴다. J10에서 본 “함수는 값이다”가 여기서 처음 실제로 쓰인다.
 
@@ -4107,10 +4424,10 @@ map이 하는 일:  double(1) → double(2) → double(3)
 ## 6. 핵심 문법 상세 해설
 
 ```javascript
-const measurements = [94.2, 101.3, 96.0];
-const deviations = measurements.map((value) => value - 95.0);
+const durations = [94.2, 101.3, 96.0];
+const deviations = durations.map((value) => value - 95.0);
 console.log(deviations);
-console.log(measurements);
+console.log(durations);
 ```
 
 ```text
@@ -4125,7 +4442,7 @@ console.log(measurements);
 콜백은 값 외에 인덱스도 받을 수 있다.
 
 ```javascript
-const labels = measurements.map((value, index) => `M${index}:${value}`);
+const labels = durations.map((value, index) => `M${index}:${value}`);
 console.log(labels);
 ```
 
@@ -4163,6 +4480,22 @@ console.log(wrong);
 ```
 
 오류가 아니다. 길이는 그대로 2이고 내용만 `undefined`다.
+
+### 잠깐 실험 — 직접 바꾸고 실행하기
+
+**목표 — map으로 시간에 준비 시간 더하기.** map으로 각 작업 시간에 5분을 더한 새 배열을 만든다. 버튼을 눌러 불러온 뒤 더할 값을 10으로 바꾸고 실행한다.
+
+```javascript-try
+const minutesList = [10, 20, 30];
+const planned = minutesList.map((minutes) => minutes + 5);
+console.log(planned);
+```
+
+<details><summary>힌트와 예시 확인</summary>
+
+처음 결과는 [15, 25, 35]다. 5를 10으로 바꾸면 [20, 30, 40]이 된다. 원본 배열은 그대로다.
+
+</details>
 
 ## 7. 컴퓨터처럼 코드 읽기
 
@@ -4319,7 +4652,7 @@ values.map((value) => console.log(value));
 
 값, 인덱스, 원본 Array 세 개를 받는다. 필요한 만큼만 매개변수로 적으면 된다.
 
-## 13. 업무형/엔지니어형 예제
+## 13. 개념 적용 예제
 
 ```javascript
 const raw = ["94.2", "101.3", "N/A"];
@@ -4343,6 +4676,19 @@ console.log(raw);
 세 번째 값이 `NaN`이 되었다. `map`은 **거르지 않는다**. 길이가 같아야 하므로 실패한 값도 자리를 지킨다.
 
 이것이 문제가 아니라 설계다. 변환과 선별은 다른 일이고, 다음 레슨의 `filter`가 선별을 맡는다. 두 단계를 이어 쓰면 `raw.map(...).filter(...)`가 된다.
+
+### 일상 데이터 예제 — 일정표에 시간 표시
+
+```javascript
+const tasks = [
+  { name: '산책', minutes: 20 },
+  { name: '독서', minutes: 30 },
+];
+const labels = tasks.map((task) => `${task.name}: ${task.minutes}분`);
+console.log(labels);
+```
+
+각 일정에서 필요한 정보를 새 문자열 Array로 바꾼다.
 
 ## 14. 직접 해보기
 
@@ -4404,7 +4750,7 @@ J13에서는 **개수를 바꾸는** 도구를 본다. 조건에 맞는 것만 �
 
 ## 2. 왜 필요한가 / 현실 상황
 
-측정값 목록에서 규격을 벗어난 것만 보고 싶을 때가 있고, 첫 번째 이상값이 어디인지만 알면 되는 때가 있다. 두 요구는 비슷해 보이지만 하는 일이 다르다. 하나는 전부 검사하고, 하나는 찾는 즉시 멈춘다.
+기록 시간 목록에서 목표 기준을 벗어난 것만 보고 싶을 때가 있고, 첫 번째 이상값이 어디인지만 알면 되는 때가 있다. 두 요구는 비슷해 보이지만 하는 일이 다르다. 하나는 전부 검사하고, 하나는 찾는 즉시 멈춘다.
 
 그리고 돌려주는 것의 **모양**이 다르다. 하나는 Array, 하나는 원소(또는 `undefined`)다. 이 차이를 놓치면 `.length`를 엉뚱한 것에 부르게 된다.
 
@@ -4519,6 +4865,22 @@ if (firstNegative !== undefined) {
 | `findIndex(fn)` | 첫 원소의 인덱스 또는 `-1` | 예 |
 | `some(fn)` | 하나라도 참이면 `true` | 예 |
 | `every(fn)` | 전부 참이면 `true` | 예(거짓을 만나면) |
+
+### 잠깐 실험 — 직접 바꾸고 실행하기
+
+**목표 — filter 기준 바꾸기.** 30분 이상인 작업만 골라낸다. 버튼으로 불러온 뒤 조건의 30을 25로 바꾸어 실행한다.
+
+```javascript-try
+const minutesList = [10, 25, 30, 40];
+const longTasks = minutesList.filter((minutes) => minutes >= 30);
+console.log(longTasks);
+```
+
+<details><summary>힌트와 예시 확인</summary>
+
+처음에는 [30, 40]이다. 기준을 25로 바꾸면 [25, 30, 40]이 된다.
+
+</details>
 
 ## 7. 컴퓨터처럼 코드 읽기
 
@@ -4672,25 +5034,25 @@ console.log(found.toFixed(1)); // TypeError
 
 바꾸지 않는다. `map`과 마찬가지로 새 Array를 돌려준다.
 
-## 13. 업무형/엔지니어형 예제
+## 13. 개념 적용 예제
 
 ```javascript
-const wafers = [
-  { id: "W01", measurement: 94.2 },
-  { id: "W02", measurement: 101.3 },
-  { id: "W03", measurement: 96.0 },
+const tasks = [
+  { id: "T01", minutes: 94.2 },
+  { id: "T02", minutes: 101.3 },
+  { id: "T03", minutes: 96.0 },
 ];
 
-const passed = wafers.filter((wafer) => wafer.measurement <= 100.0);
-const firstHigh = wafers.find((wafer) => wafer.measurement > 100.0);
+const passed = tasks.filter((task) => task.minutes <= 100.0);
+const firstHigh = tasks.find((task) => task.minutes > 100.0);
 
-console.log("합격:", passed.length, "장");
-for (const wafer of passed) {
-  console.log(" ", wafer.id, wafer.measurement);
+console.log("기준 이내:", passed.length, "개");
+for (const task of passed) {
+  console.log(" ", task.id, task.minutes);
 }
 
 if (firstHigh) {
-  console.log("첫 초과:", firstHigh.id, firstHigh.measurement);
+  console.log("첫 초과:", firstHigh.id, firstHigh.minutes);
 } else {
   console.log("초과 없음");
 }
@@ -4699,19 +5061,34 @@ if (firstHigh) {
 출력:
 
 ```text
-합격: 2 장
-  W01 94.2
-  W03 96
-첫 초과: W02 101.3
+기준 이내: 2 개
+  T01 94.2
+  T03 96
+첫 초과: T02 101.3
 ```
 
 `passed`는 Array이므로 바로 반복한다. 합격이 하나도 없어도 반복이 0회 돌 뿐이라 별도 확인이 필요 없다.
 
 `firstHigh`는 원소 하나이므로 `if`로 확인한 뒤 쓴다. 여기서 `if (firstHigh)`가 쓸 수 있는 이유는 Object가 언제나 truthy이기 때문이다(J07). 다만 원소가 숫자 `0`일 수 있는 목록이라면 `!== undefined`로 명시적으로 비교해야 한다.
 
+### 일상 데이터 예제 — 끝내지 않은 집안일
+
+```javascript
+const chores = [
+  { name: '설거지', done: true },
+  { name: '빨래 개기', done: false },
+  { name: '화분 물 주기', done: false },
+];
+const pending = chores.filter((chore) => !chore.done);
+const nextChore = pending.find((chore) => chore.name.startsWith('빨래'));
+console.log(pending.length, nextChore.name);
+```
+
+`filter`는 미완료 목록을 만들고 `find`는 그중 첫 조건 일치 항목을 찾는다.
+
 ## 14. 직접 해보기
 
-Wafer Object Array에서 ① 모든 PASS 레코드, ② 첫 HIGH 레코드를 각각 찾아라. HIGH가 하나도 없는 목록으로도 실행해, 두 결과가 각각 무엇이 되는지 확인한다. 그다음 `find` 결과를 확인 없이 바로 쓰면 어떤 오류가 나는지 실제로 만들어 본다.
+할 일 객체 배열에서 ① 모든 PASS 기록, ② 첫 HIGH 기록을 각각 찾아라. HIGH가 하나도 없는 목록으로도 실행해, 두 결과가 각각 무엇이 되는지 확인한다. 그다음 `find` 결과를 확인 없이 바로 쓰면 어떤 오류가 나는지 실제로 만들어 본다.
 
 ## 15. 확인 문제
 
@@ -4877,6 +5254,22 @@ console.log(counts);
 `acc[status] ?? 0`은 “아직 그 키가 없으면 0부터”라는 뜻이다. `??`는 왼쪽이 `null`이나 `undefined`일 때만 오른쪽을 쓴다(J03의 `||`와 달리 `0`이나 `""`은 그대로 통과시킨다).
 
 여기서 `return acc;`를 빠뜨리면 두 번째 회차의 `acc`가 `undefined`가 되어 `undefined[status]`에서 오류가 난다.
+
+### 잠깐 실험 — 직접 바꾸고 실행하기
+
+**목표 — reduce로 하루 합계 만들기.** 작업 시간 배열을 하나의 합계로 줄인다. 버튼을 눌러 불러온 뒤 배열 끝에 15를 추가하고 실행한다.
+
+```javascript-try
+const minutesList = [10, 20, 30];
+const total = minutesList.reduce((sum, minutes) => sum + minutes, 0);
+console.log(total);
+```
+
+<details><summary>힌트와 예시 확인</summary>
+
+처음 합계는 60이다. 15를 더하면 75가 된다. 초기값 0부터 누적한다.
+
+</details>
 
 ## 7. 컴퓨터처럼 코드 읽기
 
@@ -5044,20 +5437,20 @@ undefined
 
 변환·선별·집계를 한 콜백에 넣으면 읽기 어려워진다. 중간 결과에 이름을 붙이는 편이 이해를 도우면 `map` → `filter` → `reduce`로 나눈다.
 
-## 13. 업무형/엔지니어형 예제
+## 13. 개념 적용 예제
 
 ```javascript
-const wafers = [
-  { id: "W01", measurement: 94.2, status: "PASS" },
-  { id: "W02", measurement: 101.3, status: "FAIL" },
-  { id: "W03", measurement: 96.0, status: "PASS" },
+const tasks = [
+  { id: "T01", minutes: 94.2, status: "PASS" },
+  { id: "T02", minutes: 101.3, status: "FAIL" },
+  { id: "T03", minutes: 96.0, status: "PASS" },
 ];
 
-const total = wafers.reduce((sum, wafer) => sum + wafer.measurement, 0);
-const average = total / wafers.length;
+const total = tasks.reduce((sum, task) => sum + task.minutes, 0);
+const average = total / tasks.length;
 
-const counts = wafers.reduce((acc, wafer) => {
-  acc[wafer.status] = (acc[wafer.status] ?? 0) + 1;
+const counts = tasks.reduce((acc, task) => {
+  acc[task.status] = (acc[task.status] ?? 0) + 1;
   return acc;
 }, {});
 
@@ -5075,6 +5468,16 @@ console.log(counts);
 두 `reduce`가 같은 목록을 돌지만 누적값의 **타입**이 다르다. 하나는 숫자, 하나는 Object다. 초기값이 그 타입을 정한다는 것이 여기서 분명해진다.
 
 `average`를 `reduce` 안에서 계산하지 않은 이유는 나눗셈이 마지막에 한 번만 필요하기 때문이다. 회차마다 나누면 결과가 틀린다.
+
+### 일상 데이터 예제 — 간식값 합계
+
+```javascript
+const snackCosts = [1200, 1800, 900];
+const total = snackCosts.reduce((sum, cost) => sum + cost, 0);
+console.log(total); // 3900
+```
+
+각 결제 금액을 하나의 합계로 줄인다.
 
 ## 14. 직접 해보기
 
@@ -5129,7 +5532,7 @@ J15에서는 이렇게 만든 요약 Object에서 **필요한 값만 꺼내는**
 
 ## 2. 왜 필요한가 / 현실 상황
 
-`wafer.id`, `wafer.measurement`, `wafer.status`를 한 함수 안에서 열 번 쓰면 `wafer.`이 열 번 반복된다. 읽는 사람은 매번 “어느 객체의 것인가”를 확인해야 한다.
+`task.id`, `task.minutes`, `task.status`를 한 함수 안에서 열 번 쓰면 `task.`이 열 번 반복된다. 읽는 사람은 매번 “어느 객체의 것인가”를 확인해야 한다.
 
 구조 분해는 필요한 값을 **처음에 한 번** 꺼내 이름을 붙인다. 그러면 그 아래 코드는 짧은 이름만 쓴다. 함수 매개변수 자리에 쓰면 “이 함수가 객체의 어느 부분을 쓰는가”가 선언에 드러난다.
 
@@ -5145,7 +5548,7 @@ J15에서는 이렇게 만든 요약 Object에서 **필요한 값만 꺼내는**
 - **구조 분해(destructuring)**: 묶인 값에서 여러 이름을 한 번에 만드는 문법이다.
 - **위치 기반**: Array 구조 분해. 순서가 의미를 정한다.
 - **키 기반**: Object 구조 분해. 이름이 의미를 정하고 순서는 상관없다.
-- **이름 바꾸기**: `{ id: waferId }`. 왼쪽이 원래 키, 오른쪽이 새 이름이다.
+- **이름 바꾸기**: `{ id: taskId }`. 왼쪽이 원래 키, 오른쪽이 새 이름이다.
 
 ## 5. Mental Model
 
@@ -5162,19 +5565,19 @@ Array 구조 분해 — 위치가 전부다
 
 
 Object 구조 분해 — 이름표를 찾는다
-      const { measurement, id } = { id: "W01", measurement: 94.2 };
+      const { minutes, id } = { id: "T01", minutes: 94.2 };
 
-      { id: "W01" , measurement: 94.2 }
+      { id: "T01" , minutes: 94.2 }
            │              │
            └──────┐       └──────┐     쓴 순서와 상관없이
                   ▼              ▼     같은 이름표를 찾아간다
-                 id         measurement
+                 id         minutes
 ```
 
 이름을 바꿔 받는 문법은 방향을 헷갈리기 쉽다.
 
 ```text
-const { id: waferId } = wafer;
+const { id: taskId } = task;
          │      │
          │      └── 새로 만들 이름
          └── 찾아갈 원래 키
@@ -5218,19 +5621,19 @@ B
 Object는 키로 연결한다.
 
 ```javascript
-const wafer = { id: "W01", measurement: 94.2, note: null };
-const { id: waferId, measurement, status = "UNKNOWN", note = "-" } = wafer;
-console.log(waferId, measurement, status, note);
+const task = { id: "T01", minutes: 94.2, note: null };
+const { id: taskId, minutes, status = "UNKNOWN", note = "-" } = task;
+console.log(taskId, minutes, status, note);
 ```
 
 ```text
-W01 94.2 UNKNOWN null
+T01 94.2 UNKNOWN null
 ```
 
 네 가지가 한 줄에 들어 있다.
 
-- `id: waferId` — 원래 키 `id`의 값을 새 이름 `waferId`에 담는다.
-- `measurement` — 키와 이름이 같다.
+- `id: taskId` — 원래 키 `id`의 값을 새 이름 `taskId`에 담는다.
+- `minutes` — 키와 이름이 같다.
 - `status = "UNKNOWN"` — 그런 키가 없어 `undefined`이므로 기본값이 쓰였다.
 - `note = "-"` — 키는 있고 값이 `null`이다. **`undefined`가 아니므로 기본값이 쓰이지 않는다.**
 
@@ -5239,30 +5642,46 @@ W01 94.2 UNKNOWN null
 함수 매개변수 자리에서도 쓴다.
 
 ```javascript
-function label({ id, measurement }) {
-  return `${id}:${measurement}`;
+function label({ id, minutes }) {
+  return `${id}:${minutes}`;
 }
-console.log(label(wafer));
+console.log(label(task));
 ```
 
 ```text
-W01:94.2
+T01:94.2
 ```
 
-이 선언은 “나는 객체를 받고, 그중 `id`와 `measurement`를 쓴다”를 한 줄로 말한다. 프레임에는 `id`와 `measurement` 두 이름이 생긴다. `wafer`라는 이름은 함수 안에 없다.
+이 선언은 “나는 객체를 받고, 그중 `id`와 `minutes`를 쓴다”를 한 줄로 말한다. 프레임에는 `id`와 `minutes` 두 이름이 생긴다. `task`라는 이름은 함수 안에 없다.
+
+### 잠깐 실험 — 직접 바꾸고 실행하기
+
+**목표 — 구조 분해로 작업 시간 나누기.** 첫 번째와 두 번째 작업 시간을 구조 분해로 받는다. 버튼으로 불러온 뒤 첫 번째 배열 값을 15로 바꾸고 실행한다.
+
+```javascript-try
+const minutesList = [10, 20];
+const [first, second] = minutesList;
+console.log(first, second);
+```
+
+<details><summary>힌트와 예시 확인</summary>
+
+처음에는 10 20이 출력된다. 첫 번째 값을 15로 바꾸면 15 20이 된다.
+
+</details>
 
 ## 7. 컴퓨터처럼 코드 읽기
 
 ```javascript
-const wafer = { id: "W01", measurement: 94.2 };
-const { measurement, id, status = "UNKNOWN" } = wafer;
-console.log(id, measurement, status);
+const task = { id: "T01", minutes: 94.2 };
+const { minutes, id, status = "UNKNOWN" } = task;
+console.log(id, minutes, status);
 ```
 
-1. Object를 만들고 `wafer`와 연결한다.
-2. 구조 분해가 시작된다. 오른쪽 `wafer`를 읽어 상자를 찾는다.
-3. `measurement`라는 이름표를 찾는다. 있다. 값 `94.2`로 이름 `measurement`를 만든다.
-4. `id`라는 이름표를 찾는다. 있다. `"W01"`로 이름 `id`를 만든다. **쓴 순서와 상자의 순서가 달라도 상관없다.**
+1. Object를 만들고 `task`와 연결한다.
+2. 구조 분해가 시작된다. 오른쪽 `task`를 읽어 상자를 찾는다.
+3. `minutes`라는 이름표를 찾는다. 있다. 값 `94.2`로 이름 `minutes`를 만든다.
+4. `id`라는 이름표를 찾는다. 있다. `"T01"`로 이름 `id`를 만든다. **쓴 순서와 상자의 순서가 달라도 상관없다.**
 5. `status`라는 이름표를 찾는다. 없다. 읽은 값은 `undefined`다. 기본값이 있으므로 `"UNKNOWN"`으로 이름을 만든다.
 6. 세 이름을 출력한다.
 
@@ -5274,15 +5693,15 @@ console.log(id, measurement, status);
 const limits = [90.0, 100.0];
 const [lower, upper] = limits;
 
-const wafer = { id: "W01", measurement: 94.2, note: null };
-const { id: waferId, measurement, status = "UNKNOWN", note = "-" } = wafer;
+const task = { id: "T01", minutes: 94.2, note: null };
+const { id: taskId, minutes, status = "UNKNOWN", note = "-" } = task;
 
 console.log(lower, upper);
-console.log(waferId, measurement, status, note);
-console.log(wafer.id, wafer.status);
+console.log(taskId, minutes, status, note);
+console.log(task.id, task.status);
 ```
 
-세 줄의 출력을 적는다. 특히 `note`가 `"-"`인지 `null`인지, 그리고 마지막 줄의 두 값이 위 줄의 `waferId`·`status`와 어떻게 다른지 설명해 본다.
+세 줄의 출력을 적는다. 특히 `note`가 `"-"`인지 `null`인지, 그리고 마지막 줄의 두 값이 위 줄의 `taskId`·`status`와 어떻게 다른지 설명해 본다.
 
 ## 9. 단계 실행 Walkthrough
 
@@ -5316,13 +5735,13 @@ Memory: limits, lower = 90, upper = 100
 
 네 이름이 차례로 만들어진다.
 
-- `waferId`: 상자에서 `id` 이름표를 찾아 `"W01"`.
-- `measurement`: 이름표 그대로 `94.2`.
+- `taskId`: 상자에서 `id` 이름표를 찾아 `"T01"`.
+- `minutes`: 이름표 그대로 `94.2`.
 - `status`: 그런 이름표가 없다 → `undefined` → 기본값 `"UNKNOWN"`.
 - `note`: 이름표가 있고 값은 `null`. `undefined`가 아니므로 **기본값을 쓰지 않는다** → `null`.
 
 ```text
-Memory: waferId = "W01", measurement = 94.2,
+Memory: taskId = "T01", minutes = 94.2,
         status = "UNKNOWN", note = null
 ```
 
@@ -5335,28 +5754,28 @@ Output: 90 100
 **Step 6 — 7행 출력**
 
 ```text
-Output: W01 94.2 UNKNOWN null
+Output: T01 94.2 UNKNOWN null
 ```
 
 **Step 7 — 8행 출력**
 
-- 이번에는 상자에서 직접 읽는다. `wafer.id`는 `"W01"`, `wafer.status`는 그런 이름표가 없어 `undefined`다.
+- 이번에는 상자에서 직접 읽는다. `task.id`는 `"T01"`, `task.status`는 그런 이름표가 없어 `undefined`다.
 - 위 줄의 `status`가 `"UNKNOWN"`인 것과 대비된다. 기본값은 **꺼낸 이름**에만 채워졌고 상자는 그대로다.
 
 ```text
-Output: W01 undefined
+Output: T01 undefined
 ```
 
 **After**
 
 ```text
 lower = 90        upper = 100
-waferId = "W01"   measurement = 94.2
+taskId = "T01"   minutes = 94.2
 status = "UNKNOWN"   ← 키가 없어서 기본값
 note = null          ← 키가 있어서 기본값을 안 씀
 
-wafer 상자: { id, measurement, note }   ← status 칸은 생기지 않았다
-`id`라는 이름도 만들어지지 않았다. 우리가 만든 것은 `waferId`다.
+task 상자: { id, minutes, note }   ← status 칸은 생기지 않았다
+`id`라는 이름도 만들어지지 않았다. 우리가 만든 것은 `taskId`다.
 ```
 
 `status`와 `note`가 나란히 있는 것이 이 레슨의 요점이다. 둘 다 기본값이 적혀 있지만 하나만 쓰였다.
@@ -5365,7 +5784,7 @@ wafer 상자: { id, measurement, note }   ← status 칸은 생기지 않았다
 
 1. Array 구조 분해는 칸과 이름을 위치로 잇는 화살표로 그린다. 이름을 바꿔도 화살표가 그대로임을 보여 준다.
 2. Object 구조 분해는 이름표를 찾아가는 화살표로 그린다. 쓴 순서와 상자 순서가 다른 예제를 일부러 쓰고, 화살표가 교차하는 모습을 보여 준다.
-3. `id: waferId`는 두 칸짜리 카드로 그린다. 왼쪽이 “찾을 이름표”, 오른쪽이 “만들 이름”이라는 라벨을 붙인다.
+3. `id: taskId`는 두 칸짜리 카드로 그린다. 왼쪽이 “찾을 이름표”, 오른쪽이 “만들 이름”이라는 라벨을 붙인다.
 4. 기본값 판정은 별도 단계로 그린다: 읽은 값 → `undefined`인가? → 예면 기본값, 아니면 읽은 값. `null`이 “아니오” 쪽으로 가는 것을 강조한다.
 5. 한 줄이 여러 개의 이름 카드를 만드는 것을 애니메이션으로 하나씩 보여 준다.
 6. 함수 매개변수 구조 분해에서는 프레임 안에 꺼낸 이름들만 생기고 원본 객체 이름은 없다는 것을 보여 준다.
@@ -5376,24 +5795,24 @@ Array와 Object의 연결 방식이 다른 것은 두 자료구조의 성격이 
 
 기본값이 `undefined`일 때만 적용되는 것은 J02의 구분과 이어진다. `undefined`는 “아무도 넣지 않았다”이고 `null`은 “없다고 적었다”이다. 후자는 사람이 내린 결정이므로 언어가 덮어쓰지 않는다.
 
-`{ id: waferId }`의 방향이 헷갈리는 것은 Object 리터럴과 모양이 같기 때문이다. 리터럴에서는 왼쪽이 만들 키, 오른쪽이 넣을 값이다. 구조 분해에서는 왼쪽이 찾을 키, 오른쪽이 만들 이름이다. 위치가 같고 역할이 뒤집혀 있다. 이 문법은 “양쪽에서 같은 모양이 같은 구조를 뜻한다”는 원칙을 따른 결과다 — 만드는 쪽과 꺼내는 쪽이 같은 모양이면 눈으로 대응시킬 수 있다.
+`{ id: taskId }`의 방향이 헷갈리는 것은 Object 리터럴과 모양이 같기 때문이다. 리터럴에서는 왼쪽이 만들 키, 오른쪽이 넣을 값이다. 구조 분해에서는 왼쪽이 찾을 키, 오른쪽이 만들 이름이다. 위치가 같고 역할이 뒤집혀 있다. 이 문법은 “양쪽에서 같은 모양이 같은 구조를 뜻한다”는 원칙을 따른 결과다 — 만드는 쪽과 꺼내는 쪽이 같은 모양이면 눈으로 대응시킬 수 있다.
 
 ## 12. 자주 하는 오해/실수
 
 ### 오해 1: Object 구조 분해도 순서대로 연결된다
 
 ```javascript
-const { measurement, id } = { id: "W01", measurement: 94.2 };
-console.log(id, measurement);
+const { minutes, id } = { id: "T01", minutes: 94.2 };
+console.log(id, minutes);
 ```
 
 ```text
-W01 94.2
+T01 94.2
 ```
 
 이름표로 찾으므로 순서는 상관없다.
 
-### 오해 2: `id: waferId`에서 `waferId`가 원래 키다
+### 오해 2: `id: taskId`에서 `taskId`가 원래 키다
 
 반대다. 왼쪽이 원래 키, 오른쪽이 새 이름이다.
 
@@ -5402,7 +5821,7 @@ W01 94.2
 적용되지 않는다. `null`은 값이 있는 것으로 본다. `null`도 걸러야 한다면 `??`를 따로 쓴다.
 
 ```javascript
-const note = wafer.note ?? "-";
+const note = task.note ?? "-";
 ```
 
 ### 오해 4: 구조 분해가 원본을 바꾼다
@@ -5413,52 +5832,62 @@ const note = wafer.note ?? "-";
 
 `undefined`가 된다. 그 값을 바로 파고들면 그때 오류가 난다(J06).
 
-## 13. 업무형/엔지니어형 예제
+## 13. 개념 적용 예제
 
 ```javascript
-const wafers = [
-  { id: "W01", measurement: 94.2 },
-  { id: "W02", measurement: 101.3, status: "FAIL" },
+const tasks = [
+  { id: "T01", minutes: 94.2 },
+  { id: "T02", minutes: 101.3, status: "FAIL" },
 ];
 
-function label({ id, measurement, status = "UNKNOWN" }) {
-  return `${id}:${measurement}:${status}`;
+function label({ id, minutes, status = "UNKNOWN" }) {
+  return `${id}:${minutes}:${status}`;
 }
 
-for (const wafer of wafers) {
-  console.log(label(wafer));
+for (const task of tasks) {
+  console.log(label(task));
 }
 
-const [first, second] = wafers;
+const [first, second] = tasks;
 console.log(first.id, second.id);
 ```
 
 출력:
 
 ```text
-W01:94.2:UNKNOWN
-W02:101.3:FAIL
-W01 W02
+T01:94.2:UNKNOWN
+T02:101.3:FAIL
+T01 T02
 ```
 
-첫 Wafer에는 `status`가 없어 기본값이 쓰였고, 둘째에는 있어 그대로 쓰였다. 같은 함수가 두 모양의 객체를 모두 받는다.
+첫 Task에는 `status`가 없어 기본값이 쓰였고, 둘째에는 있어 그대로 쓰였다. 같은 함수가 두 모양의 객체를 모두 받는다.
 
-매개변수 자리의 구조 분해는 **문서 역할**도 한다. 이 함수의 선언만 보면 “객체에서 세 가지를 쓰고, 그중 하나는 없어도 된다”를 알 수 있다. `function label(wafer)`였다면 본문을 읽어야 안다.
+매개변수 자리의 구조 분해는 **문서 역할**도 한다. 이 함수의 선언만 보면 “객체에서 세 가지를 쓰고, 그중 하나는 없어도 된다”를 알 수 있다. `function label(task)`였다면 본문을 읽어야 안다.
+
+### 일상 데이터 예제 — 영화 예약 확인
+
+```javascript
+const booking = { title: '별빛 여행', seat: 'A3', time: '19:30' };
+const { title, seat } = booking;
+console.log(title, seat);
+```
+
+Object에서 예약 확인에 필요한 속성만 꺼낸다.
 
 ## 14. 직접 해보기
 
-Wafer Object에서 ID는 `waferId`라는 이름으로 바꿔 꺼내고, measurement는 그대로, status는 기본값과 함께 꺼내라. 그다음 Object의 속성 순서를 바꿔 다시 실행해 결과가 같은지 확인한다. 마지막으로 `status: null`인 Wafer로 실행해 기본값이 쓰이는지 확인한다.
+할 일 객체에서 ID는 `taskId`라는 이름으로 바꿔 꺼내고, minutes는 그대로, status는 기본값과 함께 꺼내라. 그다음 객체의 속성 순서를 바꿔 다시 실행해 결과가 같은지 확인한다. 마지막으로 `status: null`인 객체로 실행해 기본값이 쓰이는지 확인한다.
 
 ## 15. 확인 문제
 
 1. **Concept**: Array 구조 분해와 Object 구조 분해는 각각 무엇을 기준으로 연결되는가?
 2. **Trace**: `const { note = "-" } = { note: null };`에서 `note`는 무엇인가?
-3. **Fix**: 다음 코드가 `W01`을 출력하도록 고쳐라.
+3. **Fix**: 다음 코드가 `T01`을 출력하도록 고쳐라.
 
 ```javascript
-const wafer = { id: "W01" };
-const { waferId: id } = wafer;
-console.log(waferId);
+const task = { id: "T01" };
+const { taskId: id } = task;
+console.log(taskId);
 ```
 
 ## 16. 정답 및 해설
@@ -5468,14 +5897,14 @@ console.log(waferId);
 3.
 
 ```javascript
-const wafer = { id: "W01" };
-const { id: waferId } = wafer;
-console.log(waferId);
+const task = { id: "T01" };
+const { id: taskId } = task;
+console.log(taskId);
 ```
 
-왼쪽이 찾아갈 원래 키, 오른쪽이 만들 이름이다. 원래 코드는 `waferId`라는 키를 찾아 `id`라는 이름을 만들려 한 것이다.
+왼쪽이 찾아갈 원래 키, 오른쪽이 만들 이름이다. 원래 코드는 `taskId`라는 키를 찾아 `id`라는 이름을 만들려 한 것이다.
 
-예측 문제 정답: `90 100` / `W01 94.2 UNKNOWN null` / `W01 undefined`.
+예측 문제 정답: `90 100` / `T01 94.2 UNKNOWN null` / `T01 undefined`.
 
 ## 17. 핵심 요약
 
@@ -5532,21 +5961,21 @@ J16에서는 같은 `...` 기호가 자리에 따라 **펼치기**와 **모으�
 Array Spread는 칸을 하나씩 옮겨 담는다.
 
 ```text
-first  [ W01 , W02 ]      second [ W03 ]
+first  [ T01 , T02 ]      second [ T03 ]
           │      │                  │
           ▼      ▼                  ▼
-all    [ W01 , W02 , W03 ]     ← 새 Array. 원본 둘은 그대로다
+all    [ T01 , T02 , T03 ]     ← 새 Array. 원본 둘은 그대로다
 ```
 
 Object Spread는 **왼쪽부터** 넣으므로 뒤가 이긴다.
 
 ```text
-{ ...original, measurement: 95.1 }
+{ ...original, minutes: 95.1 }
    │              │
    │              └── 나중에 들어와 앞의 값을 덮는다  → 95.1
-   └── id, measurement(94.2) 가 먼저 들어간다
+   └── id, minutes(94.2) 가 먼저 들어간다
 
-{ measurement: 95.1, ...original }
+{ minutes: 95.1, ...original }
    │                   │
    └── 먼저 들어가고    └── original의 94.2가 덮는다   → 94.2
 ```
@@ -5554,8 +5983,8 @@ Object Spread는 **왼쪽부터** 넣으므로 뒤가 이긴다.
 ## 6. 핵심 문법 상세 해설
 
 ```javascript
-const first = ["W01", "W02"];
-const second = ["W03"];
+const first = ["T01", "T02"];
+const second = ["T03"];
 const all = [...first, ...second];
 
 console.log(all);
@@ -5563,8 +5992,8 @@ console.log(first, second);
 ```
 
 ```text
-[ 'W01', 'W02', 'W03' ]
-[ 'W01', 'W02' ] [ 'W03' ]
+[ 'T01', 'T02', 'T03' ]
+[ 'T01', 'T02' ] [ 'T03' ]
 ```
 
 `all`은 새 Array이고 원본 둘은 그대로다.
@@ -5572,20 +6001,20 @@ console.log(first, second);
 Object에서는 순서가 결과를 정한다.
 
 ```javascript
-const original = { id: "W01", measurement: 94.2 };
-const updated = { ...original, measurement: 95.1 };
-const reversed = { measurement: 95.1, ...original };
+const original = { id: "T01", minutes: 94.2 };
+const updated = { ...original, minutes: 95.1 };
+const reversed = { minutes: 95.1, ...original };
 
 console.log(updated);
 console.log(reversed);
 ```
 
 ```text
-{ id: 'W01', measurement: 95.1 }
-{ measurement: 94.2, id: 'W01' }
+{ id: 'T01', minutes: 95.1 }
+{ minutes: 94.2, id: 'T01' }
 ```
 
-`updated`는 “원본을 두고 measurement만 바꾼 새 Object”라는 흔한 형태다. `reversed`는 그 의도를 뒤집는다. 순서가 곧 우선순위다.
+`updated`는 “원본을 두고 minutes만 바꾼 새 Object”라는 흔한 형태다. `reversed`는 그 의도를 뒤집는다. 순서가 곧 우선순위다.
 
 Rest는 받는 자리에 온다.
 
@@ -5612,12 +6041,12 @@ console.log(average());
 구조 분해에서도 쓴다.
 
 ```javascript
-const [head, ...rest] = ["W01", "W02", "W03"];
+const [head, ...rest] = ["T01", "T02", "T03"];
 console.log(head, rest);
 ```
 
 ```text
-W01 [ 'W02', 'W03' ]
+T01 [ 'T02', 'T03' ]
 ```
 
 그리고 Spread는 함수 호출에서 반대 방향으로도 쓴다.
@@ -5633,17 +6062,34 @@ console.log(average(...values));
 
 `average(values)`였다면 Array 하나를 받았을 것이다. `...`가 그것을 두 개의 인수로 펼친다.
 
+### 잠깐 실험 — 직접 바꾸고 실행하기
+
+**목표 — Spread로 작업 목록 합치기.** 두 날짜의 작업 목록을 새 배열로 합친다. 버튼을 눌러 불러온 뒤 second에 T04를 추가해 실행한다.
+
+```javascript-try
+const first = ["T01", "T02"];
+const second = ["T03"];
+const allTasks = [...first, ...second];
+console.log(allTasks);
+```
+
+<details><summary>힌트와 예시 확인</summary>
+
+처음에는 [T01, T02, T03]이 된다. second에 T04를 추가하면 결과 끝에도 T04가 포함된다.
+
+</details>
+
 ## 7. 컴퓨터처럼 코드 읽기
 
 ```javascript
-const source = { id: "W01", details: { status: "PASS" } };
+const source = { id: "T01", details: { status: "PASS" } };
 const copy = { ...source };
 copy.details.status = "REVIEW";
 console.log(source.details.status);
 ```
 
 1. 상자가 두 개 만들어진다. 바깥 상자의 `details` 칸은 안쪽 상자를 **가리킨다**.
-2. `{ ...source }`가 새 바깥 상자를 만든다. `id` 칸에는 `"W01"`이 복사되고, `details` 칸에는 **안쪽 상자를 가리키는 화살표가 복사된다**. 안쪽 상자는 새로 만들어지지 않았다.
+2. `{ ...source }`가 새 바깥 상자를 만든다. `id` 칸에는 `"T01"`이 복사되고, `details` 칸에는 **안쪽 상자를 가리키는 화살표가 복사된다**. 안쪽 상자는 새로 만들어지지 않았다.
 3. `copy.details`를 읽으면 그 화살표를 따라 안쪽 상자에 도착한다. `status`를 `"REVIEW"`로 바꾼다.
 4. `source.details`도 같은 안쪽 상자를 가리킨다. `"REVIEW"`가 나온다.
 
@@ -5652,16 +6098,16 @@ console.log(source.details.status);
 ## 8. 실행 전 예측 문제
 
 ```javascript
-const first = ["W01", "W02"];
-const second = ["W03"];
+const first = ["T01", "T02"];
+const second = ["T03"];
 const all = [...first, ...second];
 
-const original = { id: "W01", measurement: 94.2 };
-const updated = { ...original, measurement: 95.1 };
-const reversed = { measurement: 95.1, ...original };
+const original = { id: "T01", minutes: 94.2 };
+const updated = { ...original, minutes: 95.1 };
+const reversed = { minutes: 95.1, ...original };
 
 console.log(all, first);
-console.log(updated.measurement, reversed.measurement);
+console.log(updated.minutes, reversed.minutes);
 
 const source = { details: { status: "PASS" } };
 const copy = { ...source };
@@ -5690,30 +6136,30 @@ Memory: (이름 없음)
 - 원본 두 상자는 손대지 않았다.
 
 ```text
-all ──▶ ["W01", "W02", "W03"]
-first ──▶ ["W01", "W02"]     (그대로)
+all ──▶ ["T01", "T02", "T03"]
+first ──▶ ["T01", "T02"]     (그대로)
 ```
 
 **Step 4 — Object 하나**
 
-- `{ id: "W01", measurement: 94.2 }` 상자.
+- `{ id: "T01", minutes: 94.2 }` 상자.
 
 **Step 5 — `updated`**
 
 - 새 상자를 만든다.
-- 왼쪽부터: `...original`이 `id`와 `measurement(94.2)`를 넣는다.
-- 그다음 `measurement: 95.1`이 같은 칸에 다시 쓴다. **덮어쓴다.**
-- 결과 `measurement`는 95.1.
+- 왼쪽부터: `...original`이 `id`와 `minutes(94.2)`를 넣는다.
+- 그다음 `minutes: 95.1`이 같은 칸에 다시 쓴다. **덮어쓴다.**
+- 결과 `minutes`는 95.1.
 
 **Step 6 — `reversed`**
 
 - 새 상자를 만든다.
-- 왼쪽부터: `measurement: 95.1`이 먼저 들어간다.
-- 그다음 `...original`이 `id`를 넣고 `measurement(94.2)`로 **덮어쓴다**.
-- 결과 `measurement`는 94.2.
+- 왼쪽부터: `minutes: 95.1`이 먼저 들어간다.
+- 그다음 `...original`이 `id`를 넣고 `minutes(94.2)`로 **덮어쓴다**.
+- 결과 `minutes`는 94.2.
 
 ```text
-Output: [ 'W01', 'W02', 'W03' ] [ 'W01', 'W02' ]
+Output: [ 'T01', 'T02', 'T03' ] [ 'T01', 'T02' ]
 Output: 95.1 94.2
 ```
 
@@ -5786,7 +6232,7 @@ function f(...values, last) {} // SyntaxError
 
 전자는 Array 하나를 넘기고, 후자는 원소 개수만큼의 인수를 넘긴다.
 
-## 13. 업무형/엔지니어형 예제
+## 13. 개념 적용 예제
 
 ```javascript
 function average(...values) {
@@ -5800,9 +6246,9 @@ function average(...values) {
 console.log(average(94.2, 101.3, 96.0).toFixed(2));
 console.log(average());
 
-const source = { id: "W01", details: { status: "PASS" } };
+const source = { id: "T01", details: { status: "PASS" } };
 const copy = { ...source };
-copy.id = "W02";
+copy.id = "T02";
 copy.details.status = "REVIEW";
 
 console.log(source.id, copy.id);
@@ -5814,7 +6260,7 @@ console.log(source.details.status, copy.details.status);
 ```text
 97.17
 0
-W01 W02
+T01 T02
 REVIEW REVIEW
 ```
 
@@ -5822,9 +6268,22 @@ REVIEW REVIEW
 
 `average()`를 인수 없이 부를 수 있다는 점도 확인한다. Rest는 “0개 이상”을 받으므로 빈 Array가 된다. 그 경우를 함수가 직접 처리해야 한다.
 
+### 일상 데이터 예제 — 주말 장보기 목록
+
+```javascript
+const weekdayList = ['우유', '빵'];
+const weekendList = [...weekdayList, '사과'];
+function makeList(first, ...others) {
+  return [first, ...others];
+}
+console.log(weekendList, makeList('우유', '빵', '사과'));
+```
+
+Spread는 기존 항목을 펼치고 Rest는 전달받은 나머지 항목을 모은다.
+
 ## 14. 직접 해보기
 
-원본 Wafer Object를 유지하면서 measurement와 status를 바꾼 새 Object를 만들어라. 그다음 그 Wafer에 중첩된 `details` 속성을 추가하고 복사본에서 `details` 안을 고쳐, 어느 값이 갈라지고 어느 값이 공유되는지 확인한다. 고치기 전에 상자와 화살표를 먼저 그려 예측한다.
+원본 할 일 객체를 유지하면서 minutes와 status를 바꾼 새 객체를 만들어라. 그다음 그 객체에 중첩된 `details` 속성을 추가하고 복사본에서 `details` 안을 고쳐, 어느 값이 갈라지고 어느 값이 공유되는지 확인한다. 고치기 전에 상자와 화살표를 먼저 그려 예측한다.
 
 ## 15. 확인 문제
 
@@ -5854,7 +6313,7 @@ console.log(source.details.status); // PASS
 
 깊이가 더 있으면 `structuredClone(source)`을 쓴다.
 
-예측 문제 정답: `[ 'W01', 'W02', 'W03' ] [ 'W01', 'W02' ]` / `95.1 94.2` / `REVIEW REVIEW`.
+예측 문제 정답: `[ 'T01', 'T02', 'T03' ] [ 'T01', 'T02' ]` / `95.1 94.2` / `REVIEW REVIEW`.
 
 ## 17. 핵심 요약
 
@@ -5879,7 +6338,7 @@ J17에서는 프로그램 **바깥**의 텍스트를 다룬다. JSON 문자열�
 
 웹 API나 파일은 JavaScript의 Object를 그대로 보내지 않는다. 언어가 달라도 읽을 수 있는 텍스트 규칙, JSON을 쓴다.
 
-그래서 프로그램의 양 끝에는 언제나 변환이 있다. 들어올 때 텍스트를 값으로 바꾸고, 나갈 때 값을 텍스트로 바꾼다. 이 경계를 흐릿하게 두면 “문자열에 `.measurement`를 붙였는데 `undefined`”라는 오류를 만나게 된다.
+그래서 프로그램의 양 끝에는 언제나 변환이 있다. 들어올 때 텍스트를 값으로 바꾸고, 나갈 때 값을 텍스트로 바꾼다. 이 경계를 흐릿하게 두면 “문자열에 `.minutes`를 붙였는데 `undefined`”라는 오류를 만나게 된다.
 
 ## 3. 학습 목표
 
@@ -5902,7 +6361,7 @@ J17에서는 프로그램 **바깥**의 텍스트를 다룬다. JSON 문자열�
 ```text
    프로그램 바깥                      프로그램 안
   ┌──────────────────┐             ┌──────────────────────┐
-  │ '{"id":"W01",    │  parse  ──▶ │ { id: "W01",         │
+  │ '{"id":"T01",    │  parse  ──▶ │ { id: "T01",         │
   │   "value":94.2}' │             │   value: 94.2 }      │
   │                  │ ◀── stringify│                     │
   │  글자의 나열      │             │  칸이 있는 상자        │
@@ -5913,12 +6372,12 @@ J17에서는 프로그램 **바깥**의 텍스트를 다룬다. JSON 문자열�
 나가는 문은 좁다. 통과하지 못하는 것이 있다.
 
 ```text
-{ id: "W01", note: undefined, check: () => true }
+{ id: "T01", note: undefined, check: () => true }
       │            │                  │
       ▼            ▼                  ▼
    "id" 남음     사라짐              사라짐
 
-  결과: {"id":"W01"}
+  결과: {"id":"T01"}
 
   JSON에는 undefined도, 함수도 표현할 방법이 없다.
   오류가 아니라 조용히 빠진다.
@@ -5927,21 +6386,21 @@ J17에서는 프로그램 **바깥**의 텍스트를 다룬다. JSON 문자열�
 ## 6. 핵심 문법 상세 해설
 
 ```javascript
-const text = '{"lot":"LOT-A01","measurements":[94.2,96.0]}';
+const text = '{"day":"DAY-A01","durations":[94.2,96.0]}';
 const data = JSON.parse(text);
 
 console.log(typeof text, typeof data);
-console.log(data.lot);
-console.log(text.lot);
+console.log(data.day);
+console.log(text.day);
 ```
 
 ```text
 string object
-LOT-A01
+DAY-A01
 undefined
 ```
 
-마지막 줄이 경계를 보여 준다. `text`는 문자열이므로 `lot`이라는 속성이 없다. 오류가 아니라 `undefined`다(J06).
+마지막 줄이 경계를 보여 준다. `text`는 문자열이므로 `day`이라는 속성이 없다. 오류가 아니라 `undefined`다(J06).
 
 거꾸로도 간다.
 
@@ -5969,7 +6428,7 @@ JSON의 규칙은 JavaScript 문법보다 좁다.
 - 값으로는 문자열, 숫자, Boolean, `null`, Array, Object만 쓴다.
 
 ```javascript
-JSON.parse("{'lot': 'A'}");
+JSON.parse("{'day': 'A'}");
 ```
 
 작은따옴표는 JSON이 아니다. `SyntaxError`가 난다. 오류 메시지에 나오는 위치를 보고 따옴표·쉼표·괄호를 확인한다.
@@ -5977,15 +6436,31 @@ JSON.parse("{'lot': 'A'}");
 나가는 문에서 빠지는 것들도 확인해 둔다.
 
 ```javascript
-const source = { id: "W01", note: undefined, check: () => true, at: null };
+const source = { id: "T01", note: undefined, check: () => true, at: null };
 console.log(JSON.stringify(source));
 ```
 
 ```text
-{"id":"W01","at":null}
+{"id":"T01","at":null}
 ```
 
 `null`은 남고 `undefined`는 사라진다. J02에서 나눈 “없다고 적은 것”과 “아직 안 넣은 것”의 차이가 여기서 실제 결과를 가른다.
+
+### 잠깐 실험 — 직접 바꾸고 실행하기
+
+**목표 — JSON의 작업 데이터 고치기.** JSON 문자열을 객체로 읽어 날짜와 분을 출력한다. 버튼을 눌러 불러온 뒤 minutes를 35로 바꾸고 실행한다.
+
+```javascript-try
+const text = "{\"dayId\":\"D01\",\"taskId\":\"T01\",\"minutes\":25}";
+const task = JSON.parse(text);
+console.log(task.dayId, task.taskId, task.minutes);
+```
+
+<details><summary>힌트와 예시 확인</summary>
+
+처음에는 D01 T01 25가 출력된다. JSON 문자열의 minutes 값을 35로 바꾸면 출력도 35가 된다.
+
+</details>
 
 ## 7. 컴퓨터처럼 코드 읽기
 
@@ -6006,16 +6481,16 @@ console.log(Number(data.value) + 1);
 ## 8. 실행 전 예측 문제
 
 ```javascript
-const text = '{"id":"W01","measurement":94.2,"note":null}';
-const wafer = JSON.parse(text);
+const text = '{"id":"T01","minutes":94.2,"note":null}';
+const task = JSON.parse(text);
 
-console.log(typeof text, typeof wafer);
-console.log(wafer.measurement + 1);
-console.log(wafer.note, wafer.missing);
+console.log(typeof text, typeof task);
+console.log(task.minutes + 1);
+console.log(task.note, task.missing);
 
-wafer.checked = undefined;
-wafer.at = "2026-01-01";
-console.log(JSON.stringify(wafer));
+task.checked = undefined;
+task.at = "2026-01-01";
+console.log(JSON.stringify(task));
 ```
 
 네 줄의 출력을 적는다. 특히 마지막 줄에 `checked`가 들어가는지, `note`가 들어가는지 각각 판단한다.
@@ -6038,9 +6513,9 @@ Memory: (이름 없음)
 - 상자를 만들고 칸 셋을 채운다.
 
 ```text
-wafer ──▶ ┌──────────────┬─────────┐
-          │ id           │ "W01"   │  ← 문자열
-          │ measurement  │ 94.2    │  ← 숫자 (따옴표가 없었다)
+task ──▶ ┌──────────────┬─────────┐
+          │ id           │ "T01"   │  ← 문자열
+          │ minutes  │ 94.2    │  ← 숫자 (따옴표가 없었다)
           │ note         │ null    │
           └──────────────┴─────────┘
 ```
@@ -6055,7 +6530,7 @@ Output: string object
 
 **Step 4 — 4행**
 
-- `wafer.measurement`는 숫자 `94.2`. 숫자끼리의 덧셈이다.
+- `task.minutes`는 숫자 `94.2`. 숫자끼리의 덧셈이다.
 
 ```text
 Output: 95.2
@@ -6084,13 +6559,13 @@ Output: null undefined
 - `note`의 `null`은 JSON에 있는 값이므로 그대로 쓴다.
 
 ```text
-Output: {"id":"W01","measurement":94.2,"note":null,"at":"2026-01-01"}
+Output: {"id":"T01","minutes":94.2,"note":null,"at":"2026-01-01"}
 ```
 
 **After**
 
 ```text
-wafer 상자에는 칸이 다섯 (id, measurement, note, checked, at)
+task 상자에는 칸이 다섯 (id, minutes, note, checked, at)
 JSON 텍스트에는 넷 (checked가 빠졌다)
 
 상자와 텍스트가 1:1이 아니다.
@@ -6118,7 +6593,7 @@ JSON은 JavaScript에서 나왔지만 JavaScript 전용이 아니다. 여러 언
 ### 오해 1: JSON 문자열에 바로 속성 접근이 된다
 
 ```javascript
-const text = '{"id":"W01"}';
+const text = '{"id":"T01"}';
 console.log(text.id);
 ```
 
@@ -6131,7 +6606,7 @@ undefined
 ### 오해 2: 이미 Object인 것을 다시 파싱한다
 
 ```javascript
-JSON.parse({ id: "W01" });
+JSON.parse({ id: "T01" });
 ```
 
 Object가 먼저 문자열로 바뀌어 `"[object Object]"`가 되고, 그것은 JSON이 아니라 `SyntaxError`가 난다.
@@ -6148,15 +6623,15 @@ JSON에 따옴표가 있었으면 문자열이다. `Number()`가 여전히 필�
 
 쓸 수 없다. JSON은 JavaScript 문법의 부분집합이 아니라 별도의 좁은 규칙이다.
 
-## 13. 업무형/엔지니어형 예제
+## 13. 개념 적용 예제
 
 ```javascript
-const raw = '[{"id":"W01","measurement":"94.2"},{"id":"W02","measurement":"N/A"}]';
+const raw = '[{"id":"T01","minutes":"94.2"},{"id":"T02","minutes":"N/A"}]';
 const rows = JSON.parse(raw);
 
 const parsed = rows.map((row) => ({
   id: row.id,
-  value: Number(row.measurement),
+  value: Number(row.minutes),
 }));
 
 const usable = parsed.filter((row) => Number.isFinite(row.value));
@@ -6172,13 +6647,23 @@ console.log(JSON.stringify(usable));
 
 ```text
 2 1
-W01 94.2
-[{"id":"W01","value":94.2}]
+T01 94.2
+[{"id":"T01","value":94.2}]
 ```
 
 이 세 단계가 데이터 처리의 기본형이다. **파싱 → 변환 → 선별**. 각 단계가 다른 일을 하고, 각 단계가 새 값을 만든다.
 
-원본 JSON에서 measurement가 문자열이었다는 점을 확인한다. `"94.2"`와 `"N/A"`가 같은 타입으로 들어왔고, 변환 단계에서 하나는 숫자가 되고 하나는 `NaN`이 되었다. 선별은 그다음이다.
+원본 JSON에서 minutes가 문자열이었다는 점을 확인한다. `"94.2"`와 `"N/A"`가 같은 타입으로 들어왔고, 변환 단계에서 하나는 숫자가 되고 하나는 `NaN`이 되었다. 선별은 그다음이다.
+
+### 일상 데이터 예제 — 책 대여 기록 읽기
+
+```javascript
+const savedText = '{"title":"작은 정원","days":7}';
+const rental = JSON.parse(savedText);
+console.log(rental.title, rental.days);
+```
+
+JSON 문자열이 JavaScript Object로 바뀐 뒤 속성을 읽는다.
 
 ## 14. 직접 해보기
 
@@ -6191,8 +6676,8 @@ W01 94.2
 3. **Fix**: 다음 코드가 `94.2`를 출력하도록 고쳐라.
 
 ```javascript
-const text = '{"measurement":94.2}';
-console.log(text.measurement);
+const text = '{"minutes":94.2}';
+console.log(text.minutes);
 ```
 
 ## 16. 정답 및 해설
@@ -6202,12 +6687,12 @@ console.log(text.measurement);
 3.
 
 ```javascript
-const text = '{"measurement":94.2}';
+const text = '{"minutes":94.2}';
 const data = JSON.parse(text);
-console.log(data.measurement);
+console.log(data.minutes);
 ```
 
-예측 문제 정답: `string object` / `95.2` / `null undefined` / `{"id":"W01","measurement":94.2,"note":null,"at":"2026-01-01"}`.
+예측 문제 정답: `string object` / `95.2` / `null undefined` / `{"id":"T01","minutes":94.2,"note":null,"at":"2026-01-01"}`.
 
 ## 17. 핵심 요약
 
@@ -6230,7 +6715,7 @@ J18에서는 이 경계에서 **실패했을 때** 무슨 일이 일어나는지
 
 ## 2. 왜 필요한가 / 현실 상황
 
-숫자가 아닌 measurement를 그대로 계산하면 `NaN`이 조용히 퍼진다. 열 줄 뒤의 평균이 `NaN`이 되어서야 알아차리고, 그때는 어느 값이 원인인지 알 수 없다.
+숫자가 아닌 minutes를 그대로 계산하면 `NaN`이 조용히 퍼진다. 열 줄 뒤의 평균이 `NaN`이 되어서야 알아차리고, 그때는 어느 값이 원인인지 알 수 없다.
 
 발견한 지점에서 오류로 알리면 실패 위치와 원인이 함께 남는다. 그리고 처리할 수 있는 위쪽 코드가 기본값을 쓸지 건너뛸지 결정한다. 발견하는 곳과 결정하는 곳을 나누는 것이 이 문법의 목적이다.
 
@@ -6286,10 +6771,10 @@ Call Stack에 프레임이 여러 겹이면 하나씩 걷어내며 올라간다.
 ## 6. 핵심 문법 상세 해설
 
 ```javascript
-function parseMeasurement(rawValue) {
+function parseTaskDuration(rawValue) {
   const value = Number(rawValue);
   if (!Number.isFinite(value)) {
-    throw new TypeError("measurement must be numeric");
+    throw new TypeError("minutes must be numeric");
   }
   return value;
 }
@@ -6299,7 +6784,7 @@ function parseMeasurement(rawValue) {
 
 ```javascript
 try {
-  const value = parseMeasurement("N/A");
+  const value = parseTaskDuration("N/A");
   console.log("값:", value);
 } catch (error) {
   console.log("실패:", error.name, error.message);
@@ -6309,7 +6794,7 @@ try {
 ```
 
 ```text
-실패: TypeError measurement must be numeric
+실패: TypeError minutes must be numeric
 변환 종료
 ```
 
@@ -6319,7 +6804,7 @@ try {
 
 ```javascript
 try {
-  console.log("값:", parseMeasurement("94.2"));
+  console.log("값:", parseTaskDuration("94.2"));
 } catch (error) {
   console.log("실패:", error.name);
 } finally {
@@ -6360,6 +6845,31 @@ try {
 ```
 
 이 코드는 실패했다는 사실 자체를 지운다. 복구할 방법이 없다면 정보를 붙여 다시 던지거나, 아예 잡지 않고 위로 보낸다.
+
+### 잠깐 실험 — 직접 바꾸고 실행하기
+
+**목표 — 잘못된 작업 시간 입력 처리하기.** 숫자로 바꿀 수 없는 입력을 catch에서 안내한다. 버튼으로 불러온 뒤 parseMinutes에 전달하는 "N/A"를 "25"로 바꾸어 다시 실행한다.
+
+```javascript-try
+function parseMinutes(rawValue) {
+  try {
+    const value = Number(rawValue);
+    if (!Number.isFinite(value)) {
+      throw new Error("숫자가 아닙니다");
+    }
+    return value;
+  } catch (error) {
+    return null;
+  }
+}
+console.log(parseMinutes("N/A"));
+```
+
+<details><summary>힌트와 예시 확인</summary>
+
+"N/A"일 때는 null이 반환된다. 호출 인자를 "25"로 바꾸면 숫자 25가 반환된다.
+
+</details>
 
 ## 7. 컴퓨터처럼 코드 읽기
 
@@ -6550,23 +7060,23 @@ try {
 
 정상 경로에서도 실행된다. 그래서 “언제나”라는 뜻의 이름이다.
 
-## 13. 업무형/엔지니어형 예제
+## 13. 개념 적용 예제
 
 ```javascript
-function readMeasurement(row) {
+function readTaskDuration(row) {
   if (row === null || row === undefined) {
     throw new TypeError("행이 없습니다");
   }
-  const value = Number(row.measurement);
+  const value = Number(row.minutes);
   if (!Number.isFinite(value)) {
-    throw new RangeError(`숫자가 아닙니다: ${row.measurement}`);
+    throw new RangeError(`숫자가 아닙니다: ${row.minutes}`);
   }
   return value;
 }
 
 const rows = [
-  { id: "W01", measurement: "94.2" },
-  { id: "W02", measurement: "N/A" },
+  { id: "T01", minutes: "94.2" },
+  { id: "T02", minutes: "N/A" },
   null,
 ];
 
@@ -6575,7 +7085,7 @@ const failures = [];
 
 for (const row of rows) {
   try {
-    const value = readMeasurement(row);
+    const value = readTaskDuration(row);
     ok = ok + 1;
     console.log("OK", value);
   } catch (error) {
@@ -6597,9 +7107,25 @@ OK 94.2
 
 `try`가 반복문 **안**에 있다는 점이 중요하다. 바깥에 있었다면 첫 실패에서 반복 전체가 끝났을 것이다. “한 행이 실패해도 나머지는 처리한다”는 요구가 `try`의 위치로 표현된다.
 
+### 일상 데이터 예제 — 인원수 입력 확인
+
+```javascript
+try {
+  const people = Number('세 명');
+  if (!Number.isFinite(people)) {
+    throw new Error('숫자로 입력해 주세요');
+  }
+  console.log(people);
+} catch (error) {
+  console.log(error.message);
+}
+```
+
+숫자로 바꿀 수 없는 입력을 오류 경로로 보내고 안내를 출력한다.
+
 ## 14. 직접 해보기
 
-필수 `id`가 없으면 `TypeError`, measurement가 허용 범위 밖이면 `RangeError`를 던지는 검증 함수를 만들어라. `catch`에서는 두 종류를 구분해 다른 메시지를 내되, 예상하지 않은 종류는 `throw error`로 다시 던진다. 그다음 `try`를 반복문 바깥으로 옮겨 보고 결과가 어떻게 달라지는지 확인한다.
+필수 `id`가 없으면 `TypeError`, minutes가 허용 범위 밖이면 `RangeError`를 던지는 검증 함수를 만들어라. `catch`에서는 두 종류를 구분해 다른 메시지를 내되, 예상하지 않은 종류는 `throw error`로 다시 던진다. 그다음 `try`를 반복문 바깥으로 옮겨 보고 결과가 어떻게 달라지는지 확인한다.
 
 ## 15. 확인 문제
 
@@ -6609,7 +7135,7 @@ OK 94.2
 
 ```javascript
 try {
-  throw "measurement가 숫자가 아닙니다";
+  throw "minutes가 숫자가 아닙니다";
 } catch (error) {
   console.log(error.name, error.message);
 }
@@ -6623,14 +7149,14 @@ try {
 
 ```javascript
 try {
-  throw new TypeError("measurement가 숫자가 아닙니다");
+  throw new TypeError("minutes가 숫자가 아닙니다");
 } catch (error) {
   console.log(error.name, error.message);
 }
 ```
 
 ```text
-TypeError measurement가 숫자가 아닙니다
+TypeError minutes가 숫자가 아닙니다
 ```
 
 문자열을 던지면 `name`과 `message`가 없다.
@@ -6659,7 +7185,7 @@ J19에서는 이런 검증 함수들이 늘어났을 때 **파일을 나누는**
 
 ## 2. 왜 필요한가 / 현실 상황
 
-파일 하나에 읽기, 파싱, 검증, 출력이 다 들어 있으면 고칠 자리를 찾기 어렵다. 규격을 바꾸려면 어느 줄을 봐야 하는지가 파일 이름에 드러나야 한다.
+파일 하나에 읽기, 파싱, 검증, 출력이 다 들어 있으면 고칠 자리를 찾기 어렵다. 목표 기준을 바꾸려면 어느 줄을 봐야 하는지가 파일 이름에 드러나야 한다.
 
 모듈은 파일마다 책임을 나누고, **밖에 내보낼 이름**을 명시한다. 내보내지 않은 것은 그 파일 안의 일로 남는다. J11의 Scope가 파일 단위로 한 겹 더 생긴다고 보면 된다.
 
@@ -6763,6 +7289,22 @@ import summarize from "./summarize.js";
 이 과정에서는 named export만 쓴다. 이름이 양쪽에서 같아야 하므로 “어디서 온 이름인가”를 검색으로 찾을 수 있다.
 
 경로 규칙도 확인해 둔다. 같은 폴더의 파일은 `"./config.js"`처럼 `./`로 시작하고 확장자를 적는다. `"config.js"`는 다른 뜻(설치된 패키지)이 된다.
+
+### 잠깐 실험 — 직접 바꾸고 실행하기
+
+**목표 — Module의 기준값 사용하기.** config 모듈의 기준값으로 작업 시간을 비교한다. 버튼을 눌러 불러온 뒤 minutes를 95로 바꾸고 실행한다.
+
+```javascript-try
+import { LIMIT } from "./config.js";
+const task = { dayId: "D01", taskId: "T01", minutes: 101 };
+console.log(task.minutes <= LIMIT);
+```
+
+<details><summary>힌트와 예시 확인</summary>
+
+LIMIT이 100이면 처음 결과는 false다. minutes를 95로 바꾸면 true가 된다.
+
+</details>
 
 ## 7. 컴퓨터처럼 코드 읽기
 
@@ -6935,9 +7477,9 @@ import { LIMIT } from "./config.js"; // 이름을 골라 가져온다
 
 문법상 되지만 어느 쪽이 먼저 돌아야 하는지가 정해지지 않아 값이 `undefined`인 채로 쓰이는 일이 생긴다. 의존은 한 방향으로 그린다.
 
-## 13. 업무형/엔지니어형 예제
+## 13. 개념 적용 예제
 
-`measurement_utils.js`:
+`task_utils.js`:
 
 ```javascript
 export const LIMIT = 100.0;
@@ -6955,7 +7497,7 @@ export function judge(value) {
 `work.js`:
 
 ```javascript
-import { LIMIT, parseValue, judge } from "./measurement_utils.js";
+import { LIMIT, parseValue, judge } from "./task_utils.js";
 
 const raw = ["94.2", "101.3", "N/A"];
 let ok = 0;
@@ -6985,6 +7527,35 @@ N/A → 사용 불가
 `judge`가 쓰는 `LIMIT`은 **자기 파일의 이름**이다. `work.js`가 `LIMIT`을 가져오지 않았더라도 `judge`는 정상 동작한다. 함수가 정의된 자리의 이름을 본다는 J11의 규칙이 파일 경계를 넘어서도 그대로다.
 
 `work.js`가 `LIMIT`을 따로 가져온 이유는 마지막 줄에서 **직접 출력**하기 때문이다. 쓰지 않는 이름은 가져오지 않는다.
+
+### 일상 데이터 예제 — 식품 포장 무게 확인
+
+```javascript
+import { LIMIT, parseValue, judge } from "./task_utils.js";
+
+const labels = ["사과 봉지", "쌀 포장", "우유 팩"];
+const rawWeights = ["94.2", "101.3", "N/A"];
+
+for (let i = 0; i < labels.length; i++) {
+  const weight = parseValue(rawWeights[i]);
+  if (weight === null) {
+    console.log(labels[i], "→ 무게 확인 필요");
+  } else {
+    console.log(labels[i], "→", weight, "g", judge(weight));
+  }
+}
+
+console.log("기준", LIMIT, "g");
+```
+
+기존 `task_utils.js` 모듈을 가져와 장보기 식품의 포장 무게를 확인한다. 실행하려면 Code 패널의 예제 선택에서 **개념 적용 예제 (§13)**를 고른다. 이 예제는 사이트가 제공하는 모듈을 사용한다.
+
+```text
+사과 봉지 → 94.2 g PASS
+쌀 포장 → 101.3 g HIGH
+우유 팩 → 무게 확인 필요
+기준 100 g
+```
 
 ## 14. 직접 해보기
 
@@ -7030,7 +7601,7 @@ export const LIMIT = 100.0;
 
 ## 18. 다음 레슨 연결
 
-J20에서는 파일이 아니라 **대상 하나**를 단위로 묶는다. 같은 구조와 동작을 가진 Wafer가 여러 장일 때, 설계도와 실물을 나누는 방법을 본다.
+J20에서는 파일이 아니라 **대상 하나**를 단위로 묶는다. 같은 구조와 동작을 가진 할 일이 여러 개일 때, 설계도와 실물을 나누는 방법을 본다.
 
 ---
 
@@ -7042,7 +7613,7 @@ J20에서는 파일이 아니라 **대상 하나**를 단위로 묶는다. 같�
 
 ## 2. 왜 필요한가 / 현실 상황
 
-Wafer 스물다섯 장이 각각 ID, 측정값, 판정 결과를 갖고, 모두 같은 방식으로 판정된다. Object 리터럴을 스물다섯 번 쓰면 구조가 어긋날 수 있고, 판정 함수를 따로 두면 “이 함수가 어느 데이터의 것인가”가 코드에 드러나지 않는다.
+할 일 스물다섯 개가 각각 ID, 걸린 시간, 완료 상태를 갖고, 모두 같은 방식으로 처리된다. Task 클래스의 인스턴스를 하나씩 만들면 구조가 일정하고, 처리 함수를 메서드로 두면 “이 함수가 어느 데이터의 것인가”가 코드에 드러난다.
 
 Class는 **만드는 규칙**과 **할 수 있는 일**을 한 곳에 모은다. 그리고 실물마다 자기 값을 갖는다.
 
@@ -7066,17 +7637,17 @@ Class는 **만드는 규칙**과 **할 수 있는 일**을 한 곳에 모은다.
 설계도 카드와 실물 카드는 다른 것이다. 화면에서도 다르게 그려진다.
 
 ```text
-     설계도 (class Wafer)                실물 (instance)
+     설계도 (class Task)                실물 (instance)
 ┌────────────────────────────┐     ┌───────────────────────┐
-│ 초기 상태 규칙              │     │ Wafer                 │
-│   .id  .measurement .status│     │  .id          "W01"   │
-│                            │     │  .measurement 94.2    │
+│ 초기 상태 규칙              │     │ Task                 │
+│   .id  .minutes .status│     │  .id          "T01"   │
+│                            │     │  .minutes 94.2    │
 │ method                     │     │  .status      "PASS"  │
 │   judge(limit)             │     └───────────────────────┘
 │   label()                  │     ┌───────────────────────┐
-└────────────────────────────┘     │ Wafer                 │
-        ▲        ▲                 │  .id          "W02"   │
-        │        │                 │  .measurement 101.3   │
+└────────────────────────────┘     │ Task                 │
+        ▲        ▲                 │  .id          "T02"   │
+        │        │                 │  .minutes 101.3   │
         └────────┴─── method는     │  .status      "HIGH"  │
             여기 하나뿐이다         └───────────────────────┘
 ```
@@ -7084,12 +7655,12 @@ Class는 **만드는 규칙**과 **할 수 있는 일**을 한 곳에 모은다.
 `new`는 두 가지를 한다.
 
 ```text
-  new Wafer("W01", 94.2)
+  new Task("T01", 94.2)
 
    ① 빈 실물 카드를 만든다
    ② constructor를 그 카드를 this로 삼아 실행한다
         this.id = id           → 카드에 칸이 생긴다
-        this.measurement = ... → 칸이 하나 더
+        this.minutes = ... → 칸이 하나 더
         this.status = ...      → 칸이 하나 더
    ③ 그 카드를 돌려준다
 ```
@@ -7106,15 +7677,15 @@ method 안의 `this`는 호출할 때 정해진다.
 ## 6. 핵심 문법 상세 해설
 
 ```javascript
-class Wafer {
-  constructor(id, measurement) {
+class Task {
+  constructor(id, minutes) {
     this.id = id;
-    this.measurement = measurement;
+    this.minutes = minutes;
     this.status = "UNKNOWN";
   }
 
   judge(limit) {
-    this.status = this.measurement > limit ? "HIGH" : "PASS";
+    this.status = this.minutes > limit ? "HIGH" : "PASS";
     return this.status;
   }
 
@@ -7127,14 +7698,14 @@ class Wafer {
 `constructor`에는 `function`을 쓰지 않고, method 사이에 쉼표를 찍지 않는다. Object 리터럴과 모양이 비슷해 헷갈리기 쉬운 지점이다.
 
 ```javascript
-const first = new Wafer("W01", 94.2);
+const first = new Task("T01", 94.2);
 console.log(first.id, first.status);
 console.log(first.judge(100.0));
 console.log(first.status);
 ```
 
 ```text
-W01 UNKNOWN
+T01 UNKNOWN
 PASS
 PASS
 ```
@@ -7142,8 +7713,8 @@ PASS
 `new`를 빠뜨리면 오류다.
 
 ```javascript
-// TypeError: Class constructor Wafer cannot be invoked without 'new'
-const bad = Wafer("W01", 94.2);
+// TypeError: Class constructor Task cannot be invoked without 'new'
+const bad = Task("T01", 94.2);
 ```
 
 class는 “부르는 것”이 아니라 “만드는 것”이다.
@@ -7151,7 +7722,7 @@ class는 “부르는 것”이 아니라 “만드는 것”이다.
 실물이 여럿이면 값은 따로, method는 공유다.
 
 ```javascript
-const second = new Wafer("W02", 101.3);
+const second = new Task("T02", 101.3);
 console.log(first === second);
 console.log(first.judge === second.judge);
 ```
@@ -7161,7 +7732,7 @@ false
 true
 ```
 
-두 줄이 이 레슨의 요점이다. 실물은 다르고 method는 같다. 그래서 스물다섯 장을 만들어도 `judge` 코드는 하나뿐이다.
+두 줄이 이 레슨의 요점이다. 실물은 다르고 method는 같다. 그래서 할 일 스물다섯 개를 만들어도 `judge` 코드는 하나뿐이다.
 
 `this`는 호출 형태가 정한다.
 
@@ -7180,6 +7751,30 @@ PASS HIGH
 같은 `judge`가 두 번 실행됐고 매번 다른 카드를 고쳤다. 점 왼쪽이 무엇이었는지가 그 차이의 전부다.
 
 Arrow Function을 method로 쓰지 않는 이유가 여기 있다. Arrow는 자기 `this`를 만들지 않고 바깥 것을 쓰므로(J10), 점 왼쪽을 받지 못한다.
+
+### 잠깐 실험 — 직접 바꾸고 실행하기
+
+**목표 — Class로 작업 만들기.** Task 객체를 만들고 메서드로 설명을 출력한다. 버튼으로 불러온 뒤 생성할 때 전달하는 분 값을 40으로 바꾼다.
+
+```javascript-try
+class Task {
+  constructor(taskId, minutes) {
+    this.taskId = taskId;
+    this.minutes = minutes;
+  }
+  describe() {
+    console.log(this.taskId, this.minutes);
+  }
+}
+const task = new Task("T01", 25);
+task.describe();
+```
+
+<details><summary>힌트와 예시 확인</summary>
+
+처음에는 T01 25가 출력된다. 생성자 인자를 40으로 바꾸면 메서드가 T01 40을 출력한다.
+
+</details>
 
 ## 7. 컴퓨터처럼 코드 읽기
 
@@ -7213,15 +7808,15 @@ console.log(a.bump(), a.bump(), b.bump());
 ## 8. 실행 전 예측 문제
 
 ```javascript
-class Wafer {
-  constructor(id, measurement) {
+class Task {
+  constructor(id, minutes) {
     this.id = id;
-    this.measurement = measurement;
+    this.minutes = minutes;
     this.status = "UNKNOWN";
   }
 
   judge(limit) {
-    this.status = this.measurement > limit ? "HIGH" : "PASS";
+    this.status = this.minutes > limit ? "HIGH" : "PASS";
     return this.status;
   }
 
@@ -7230,8 +7825,8 @@ class Wafer {
   }
 }
 
-const first = new Wafer("W01", 94.2);
-const second = new Wafer("W02", 101.3);
+const first = new Task("T01", 94.2);
+const second = new Task("T02", 101.3);
 
 console.log(first.judge(100.0), second.judge(100.0));
 console.log(first.label(), second.label());
@@ -7255,18 +7850,18 @@ Call Stack: [ global ]
 - 실물은 아직 없다.
 
 ```text
-class:Wafer ──▶ 초기 상태 규칙: .id .measurement .status
+class:Task ──▶ 초기 상태 규칙: .id .minutes .status
                 method: judge(limit), label()
 ```
 
-**Step 2 — `new Wafer("W01", 94.2)`**
+**Step 2 — `new Task("T01", 94.2)`**
 
-- `Wafer#1` 프레임이 생긴다. `id = "W01"`, `measurement = 94.2`.
+- `Task#1` 프레임이 생긴다. `id = "T01"`, `minutes = 94.2`.
 
 **Step 3~5 — constructor 본문**
 
 - `this.id = id` → 실물 카드가 힙에 나타나고 `id` 칸이 생긴다.
-- `this.measurement = measurement` → 칸 하나 더.
+- `this.minutes = minutes` → 칸 하나 더.
 - `this.status = "UNKNOWN"` → 칸 하나 더.
 
 카드가 **비어 있는 상태로 먼저 생기고 칸이 하나씩 붙는** 순서를 확인한다. 이것이 초기 상태 규칙이 실행되는 장면이다.
@@ -7280,18 +7875,18 @@ class:Wafer ──▶ 초기 상태 규칙: .id .measurement .status
 - 같은 일이 반복된다. **다른 카드**가 만들어진다.
 
 ```text
-힙: class:Wafer , Wafer 실물 2개
+힙: class:Task , Task 실물 2개
 ```
 
 **Step 12 — `first.judge(100.0)`**
 
-- `Wafer.judge#1` 프레임이 생긴다. `limit = 100`.
-- `this.measurement`를 읽는다 → `94.2`. `94.2 > 100` → 거짓 → `"PASS"`.
+- `Task.judge#1` 프레임이 생긴다. `limit = 100`.
+- `this.minutes`를 읽는다 → `94.2`. `94.2 > 100` → 거짓 → `"PASS"`.
 - `this.status`가 `"UNKNOWN" → "PASS"`로 바뀐다. **첫 번째 카드만 바뀐다.**
 
 **Step 13 — `second.judge(100.0)`**
 
-- `Wafer.judge#2`. 같은 코드, 다른 카드. `101.3 > 100` → 참 → `"HIGH"`.
+- `Task.judge#2`. 같은 코드, 다른 카드. `101.3 > 100` → 참 → `"HIGH"`.
 
 ```text
 Output: PASS HIGH
@@ -7302,7 +7897,7 @@ Output: PASS HIGH
 - 각 카드의 `id`와 `status`를 읽어 문자열을 만든다.
 
 ```text
-Output: W01:PASS W02:HIGH
+Output: T01:PASS T02:HIGH
 ```
 
 **Step 16 — 마지막 비교**
@@ -7317,7 +7912,7 @@ Output: false true
 **After**
 
 ```text
-class:Wafer ──▶ method 2개 (여기 하나뿐)
+class:Task ──▶ method 2개 (여기 하나뿐)
    ▲    ▲
    │    │
  실물1  실물2
@@ -7335,7 +7930,7 @@ class:Wafer ──▶ method 2개 (여기 하나뿐)
 
 ## 11. 왜 이렇게 동작하는가
 
-method를 설계도에 두는 것은 메모리 때문만이 아니다. 실물마다 함수 사본이 있으면 “이 실물의 `judge`는 고쳐졌을 수도 있다”가 가능해진다. 하나만 두면 “Wafer의 `judge`는 언제나 그것”이라고 말할 수 있다.
+method를 설계도에 두는 것은 메모리 때문만이 아니다. 실물마다 함수 사본이 있으면 “이 실물의 `judge`는 고쳐졌을 수도 있다”가 가능해진다. 하나만 두면 “Task의 `judge`는 언제나 그것”이라고 말할 수 있다.
 
 `this`가 호출할 때 정해지는 것은 method가 여러 실물을 상대하기 때문이다. 정의 시점에는 어느 실물의 것이 될지 알 수 없다. 그래서 점 왼쪽이 그때그때 알려 준다.
 
@@ -7353,7 +7948,7 @@ Arrow Function은 반대로 자기 `this`를 만들지 않고 정의된 자리�
 ### 오해 1: `new` 없이 부를 수 있다
 
 ```javascript
-const bad = Wafer("W01", 94.2); // TypeError
+const bad = Task("T01", 94.2); // TypeError
 ```
 
 class는 `new`로만 부른다.
@@ -7370,7 +7965,7 @@ Object 리터럴이 아니다. class 본문에서는 쉼표를 찍지 않는다.
 
 ```javascript
 class Bad {
-  judge = (limit) => this.measurement > limit;
+  judge = (limit) => this.minutes > limit;
 }
 ```
 
@@ -7380,31 +7975,31 @@ class Bad {
 
 각 실물은 자기 칸을 갖는다. 공유되는 것은 method뿐이다.
 
-## 13. 업무형/엔지니어형 예제
+## 13. 개념 적용 예제
 
 ```javascript
-class Lot {
+class Day {
   constructor(id) {
     this.id = id;
-    this.wafers = [];
+    this.tasks = [];
   }
 
-  record(waferId, measurement) {
-    this.wafers.push({ id: waferId, measurement });
-    return this.wafers.length;
+  record(taskId, minutes) {
+    this.tasks.push({ id: taskId, minutes });
+    return this.tasks.length;
   }
 
   summary(limit) {
-    const high = this.wafers.filter((wafer) => wafer.measurement > limit);
-    return `${this.id}: ${this.wafers.length}장 중 초과 ${high.length}장`;
+    const high = this.tasks.filter((task) => task.minutes > limit);
+    return `${this.id}: 할 일 ${this.tasks.length}개 중 초과 ${high.length}개`;
   }
 }
 
-const lot = new Lot("L01");
-console.log(lot.record("W01", 94.2));
-console.log(lot.record("W02", 101.3));
-console.log(lot.record("W03", 96.0));
-console.log(lot.summary(100.0));
+const day = new Day("D01");
+console.log(day.record("T01", 94.2));
+console.log(day.record("T02", 101.3));
+console.log(day.record("T03", 96.0));
+console.log(day.summary(100.0));
 ```
 
 출력:
@@ -7413,16 +8008,35 @@ console.log(lot.summary(100.0));
 1
 2
 3
-L01: 3장 중 초과 1장
+D01: 할 일 3개 중 초과 1개
 ```
 
-`this.wafers`는 Array이고 `record`가 그 Array를 고친다. `constructor`에서 `this.wafers = []`로 시작했으므로 **실물마다 자기 Array를 갖는다.** 두 번째 Lot을 만들면 그쪽은 빈 Array부터 시작한다.
+`this.tasks`는 Array이고 `record`가 그 Array를 고친다. `constructor`에서 `this.tasks = []`로 시작했으므로 **실물마다 자기 Array를 갖는다.** 다른 날짜 객체를 만들면 그쪽은 빈 Array부터 시작한다.
 
 `summary` 안의 `filter` 콜백은 `this`를 쓰지 않고 매개변수만 쓴다. 그래서 Arrow Function으로 써도 안전하다. `this`를 써야 했다면 Arrow가 바깥(=method)의 `this`를 그대로 물려받으므로 오히려 이쪽이 편하다.
 
+### 일상 데이터 예제 — 대여 중인 책 카드
+
+```javascript
+class BookRental {
+  constructor(title) {
+    this.title = title;
+    this.returned = false;
+  }
+  returnBook() {
+    this.returned = true;
+  }
+}
+const rental = new BookRental('작은 정원');
+rental.returnBook();
+console.log(rental.title, rental.returned);
+```
+
+Class는 책마다 다른 제목과 반납 상태를 한 객체에 묶는다.
+
 ## 14. 직접 해보기
 
-Wafer class에 `isHigh(limit)` method를 추가하라. `judge`와 달리 상태를 바꾸지 않고 참·거짓만 돌려주는 형태여야 한다. 그다음 실물 세 개를 만들어 각각 호출하고, 화면에서 method 카드가 몇 개인지 확인한다. (하나다.)
+Task 클래스에 `isHigh(limit)` 메서드를 추가하라. `judge`와 달리 상태를 바꾸지 않고 참·거짓만 돌려주는 형태여야 한다. 그다음 실물 세 개를 만들어 각각 호출하고, 화면에서 메서드 카드가 몇 개인지 확인한다. (하나다.)
 
 ## 15. 확인 문제
 
@@ -7431,7 +8045,7 @@ Wafer class에 `isHigh(limit)` method를 추가하라. `judge`와 달리 상태�
 3. **Fix**: 다음 코드가 동작하도록 고쳐라.
 
 ```javascript
-class Wafer {
+class Task {
   constructor(id) {
     this.id = id;
   },
@@ -7448,7 +8062,7 @@ class Wafer {
 3. class 본문에서는 쉼표를 찍지 않는다.
 
 ```javascript
-class Wafer {
+class Task {
   constructor(id) {
     this.id = id;
   }
@@ -7458,7 +8072,7 @@ class Wafer {
 }
 ```
 
-예측 문제 정답: `PASS HIGH` / `W01:PASS W02:HIGH` / `false true`.
+예측 문제 정답: `PASS HIGH` / `T01:PASS T02:HIGH` / `false true`.
 
 ## 17. 핵심 요약
 
@@ -7602,6 +8216,22 @@ Promise.reject(new RangeError("범위 밖"))
 `then`의 성공 콜백은 건너뛰고 가장 가까운 `catch`로 간다. J18의 오류 경로와 같은 모양이다.
 
 `.finally(fn)`은 성공·실패 양쪽에서 실행되며 값을 바꾸지 않는다.
+
+### 잠깐 실험 — 직접 바꾸고 실행하기
+
+**목표 — Promise가 전달하는 값 바꾸기.** Promise가 완료되면 작업 시간을 이어서 출력한다. 버튼을 눌러 불러온 뒤 Promise.resolve 안의 값을 35로 바꾸고 실행한다.
+
+```javascript-try
+Promise.resolve(25).then((minutes) => {
+  console.log("작업 시간", minutes);
+});
+```
+
+<details><summary>힌트와 예시 확인</summary>
+
+처음 출력은 작업 시간 25다. resolve 값을 35로 바꾸면 작업 시간 35가 된다.
+
+</details>
 
 ## 7. 컴퓨터처럼 코드 읽기
 
@@ -7782,14 +8412,14 @@ undefined
 
 `new Promise(fn)`의 `fn`은 **즉시** 실행된다. 나중에 도는 것은 그 안에서 예약한 것뿐이다.
 
-## 13. 업무형/엔지니어형 예제
+## 13. 개념 적용 예제
 
 ```javascript
-function fetchMeasurement(id, ms, value) {
+function fetchTaskDuration(id, ms, value) {
   return new Promise((resolve, reject) => {
     setTimeout(() => {
       if (value === null) {
-        reject(new RangeError(`측정 실패: ${id}`));
+        reject(new RangeError(`기록 실패: ${id}`));
       } else {
         resolve({ id, value });
       }
@@ -7797,7 +8427,7 @@ function fetchMeasurement(id, ms, value) {
   });
 }
 
-fetchMeasurement("W01", 20, 94.2)
+fetchTaskDuration("T01", 20, 94.2)
   .then((row) => {
     console.log("도착:", row.id, row.value);
     return row.value > 100 ? "HIGH" : "PASS";
@@ -7809,7 +8439,7 @@ fetchMeasurement("W01", 20, 94.2)
     console.log("실패:", error.name, error.message);
   });
 
-fetchMeasurement("W02", 10, null)
+fetchTaskDuration("T02", 10, null)
   .then((row) => {
     console.log("도착:", row.id);
   })
@@ -7824,8 +8454,8 @@ console.log("요청 두 건을 보냈습니다");
 
 ```text
 요청 두 건을 보냈습니다
-실패: RangeError 측정 실패: W02
-도착: W01 94.2
+실패: RangeError 기록 실패: T02
+도착: T01 94.2
 판정: PASS
 ```
 
@@ -7833,9 +8463,21 @@ console.log("요청 두 건을 보냈습니다");
 
 첫째, **동기 줄이 가장 먼저** 나온다. 요청 두 건은 예약만 되었다.
 
-둘째, **코드에 먼저 적힌 W01이 나중에** 나온다. 대기 시간이 20ms와 10ms로 다르기 때문이다. 코드 순서가 완료 순서를 정하지 않는다.
+둘째, **코드에 먼저 적힌 T01이 나중에** 나온다. 대기 시간이 20ms와 10ms로 다르기 때문이다. 코드 순서가 완료 순서를 정하지 않는다.
 
-셋째, W02의 실패는 첫 `then`을 건너뛰고 `catch`로 갔다. W01은 두 `then`을 차례로 지나며 값을 넘겼다.
+셋째, T02의 실패는 첫 `then`을 건너뛰고 `catch`로 갔다. T01은 두 `then`을 차례로 지나며 값을 넘겼다.
+
+### 일상 데이터 예제 — 잠시 뒤 준비되는 차
+
+```javascript
+const tea = new Promise((resolve) => {
+  setTimeout(() => resolve('차가 준비됐어요'), 10);
+});
+tea.then((message) => console.log(message));
+console.log('물을 데우는 중');
+```
+
+완료 메시지는 동기 출력 뒤 Promise 작업이 처리될 때 나타난다.
 
 ## 14. 직접 해보기
 
@@ -8000,6 +8642,27 @@ const [first, second] = await Promise.all([loadA(), loadB()]);
 이쪽은 둘을 먼저 시작하고 둘 다 끝나기를 기다린다. `loadA()`와 `loadB()`의 괄호에 주목한다. 여기서 이미 호출되어 두 작업이 동시에 진행 중이다.
 
 서로 의존하는 작업(뒤가 앞의 결과를 쓴다)은 순차가 맞다. 독립일 때만 함께 시작한다.
+
+### 잠깐 실험 — 직접 바꾸고 실행하기
+
+**목표 — async 함수의 반환값 바꾸기.** async 함수에서 작업 시간을 반환하고 await로 받는다. 버튼으로 불러온 뒤 getMinutes의 return 25를 return 40으로 바꾸어 실행한다.
+
+```javascript-try
+async function getMinutes() {
+  return 25;
+}
+async function main() {
+  const minutes = await getMinutes();
+  console.log(minutes);
+}
+main();
+```
+
+<details><summary>힌트와 예시 확인</summary>
+
+처음에는 25가 출력된다. getMinutes의 반환값을 40으로 바꾸면 40이 출력된다.
+
+</details>
 
 ## 7. 컴퓨터처럼 코드 읽기
 
@@ -8215,7 +8878,7 @@ console.log(rows.length); // undefined
 
 `await`가 있는 자리에서는 통한다. rejected된 Promise는 그 자리에서 던져진 것처럼 동작한다.
 
-## 13. 업무형/엔지니어형 예제
+## 13. 개념 적용 예제
 
 ```javascript
 function delay(ms, value) {
@@ -8267,9 +8930,25 @@ OK 101.3
 
 `await`가 반복문 안에 있으므로 세 입력을 **하나씩** 처리한다. 서로 독립이므로 `Promise.all`로 함께 시작할 수도 있지만, 그러면 실패 하나가 전체를 멈추게 할지 아닌지를 따로 정해야 한다.
 
+### 일상 데이터 예제 — 공부 기록 불러오기
+
+```javascript
+function loadMinutes() {
+  return new Promise((resolve) => resolve([20, 30, 15]));
+}
+async function showTotal() {
+  const sessions = await loadMinutes();
+  const total = sessions.reduce((sum, minutes) => sum + minutes, 0);
+  console.log('오늘 공부:', total, '분');
+}
+showTotal();
+```
+
+`await` 뒤에는 불러온 기록이 배열 값으로 이어진다.
+
 ## 14. 직접 해보기
 
-Equipment 두 개의 가상 데이터를 ① 하나씩 `await`로, ② `Promise.all`로 불러오는 코드를 각각 써 보라. 각 버전에서 **두 번째 작업이 시작되는 시점**을 화면의 작업 목록으로 확인한다. 그다음 둘 중 하나가 실패하도록 만들어 전체 결과가 어떻게 달라지는지 본다.
+일정 데이터 두 묶음을 ① 하나씩 `await`로, ② `Promise.all`로 불러오는 코드를 각각 써 보라. 각 버전에서 **두 번째 요청이 시작되는 시점**을 화면의 작업 목록으로 확인한다. 그다음 둘 중 하나가 실패하도록 만들어 전체 결과가 어떻게 달라지는지 본다.
 
 ## 15. 확인 문제
 
@@ -8318,7 +8997,7 @@ J23에서는 지금까지 배운 것을 하나의 프로그램으로 잇는다. 
 
 ---
 
-# J23. 비동기 Measurement 요약기
+# J23. 비동기 데이터 요약기
 
 ## 1. 레슨 한 줄 질문
 
@@ -8356,7 +9035,7 @@ J23에서는 지금까지 배운 것을 하나의 프로그램으로 잇는다. 
            │ JSON.parse
            ▼
         Array<Object>                ← 상자들
-           │ map(toMeasurement)
+           │ map(toMinutes)
            ▼
         Array<Number | null>         ← 실패한 자리는 null
            │ filter(!== null)
@@ -8400,7 +9079,7 @@ function loadVirtualData(ms, text) {
 ### 6.2 값 하나를 읽는 규칙
 
 ```javascript
-function toMeasurement(raw) {
+function toMinutes(raw) {
   if (raw === null || raw === undefined || raw === "") {
     return null;
   }
@@ -8409,7 +9088,7 @@ function toMeasurement(raw) {
 }
 ```
 
-**변환보다 검사가 먼저다.** `Number(null)`과 `Number("")`는 둘 다 `0`이다(J03). 그대로 변환하면 “값이 없음”이 “측정값 0”이 되어 평균에 섞인다. 그래서 명시적 결측을 먼저 걸러 낸다.
+**변환보다 검사가 먼저다.** `Number(null)`과 `Number("")`는 둘 다 `0`이다(J03). 그대로 변환하면 “값이 없음”이 “기록 시간 0”이 되어 평균에 섞인다. 그래서 명시적 결측을 먼저 걸러 낸다.
 
 실패를 `null`로 통일하는 이유는 다음 단계가 한 가지만 검사하면 되게 하기 위해서다. `NaN`을 그대로 흘려보내면 `Number.isFinite`를 매번 다시 불러야 한다.
 
@@ -8418,7 +9097,7 @@ function toMeasurement(raw) {
 ```javascript
 function summarize(rows, lower = 90.0, upper = 100.0) {
   const values = rows
-    .map((row) => toMeasurement(row.measurement))
+    .map((row) => toMinutes(row.minutes))
     .filter((value) => value !== null);
 
   const passed = values.filter((value) => value >= lower && value <= upper);
@@ -8435,7 +9114,7 @@ function summarize(rows, lower = 90.0, upper = 100.0) {
 
 세 도구가 각자의 일만 한다. `map`이 모양을 바꾸고(J12), `filter`가 개수를 줄이고(J13), `reduce`가 하나로 만든다(J14).
 
-평균의 분모가 `0`이 될 수 있으므로 `values.length > 0`을 검사한다. 빈 입력의 평균을 `0`으로 두면 “측정값이 전부 0이었다”와 구분되지 않으므로 `null`로 정한다. 이것은 문법이 아니라 **요구사항 결정**이다.
+평균의 분모가 `0`이 될 수 있으므로 `values.length > 0`을 검사한다. 빈 입력의 평균을 `0`으로 두면 “기록 시간이 전부 0이었다”와 구분되지 않으므로 `null`로 정한다. 이것은 문법이 아니라 **요구사항 결정**이다.
 
 ### 6.4 비동기 경계
 
@@ -8459,9 +9138,9 @@ async function loadAndSummarize(ms, text) {
 
 ```javascript
 const GOOD =
-  '[{"wafer":"W01","measurement":"94.2"},' +
-  '{"wafer":"W02","measurement":"N/A"},' +
-  '{"wafer":"W03","measurement":101.3}]';
+  '[{"task":"T01","minutes":"94.2"},' +
+  '{"task":"T02","minutes":"N/A"},' +
+  '{"task":"T03","minutes":101.3}]';
 
 async function main() {
   const ok = await loadAndSummarize(10, GOOD);
@@ -8483,6 +9162,28 @@ console.log("동기 부분 끝");
 
 네 경우를 한 프로그램에서 확인한다. 정상, 파싱 실패, 로딩 실패, 빈 입력이다.
 
+### 잠깐 실험 — 직접 바꾸고 실행하기
+
+**목표 — 비동기 요약 결과 바꾸기.** 가상 작업 목록을 비동기로 받아 합계를 계산한다. 버튼을 눌러 불러온 뒤 두 번째 작업의 분을 35로 바꾸고 실행 결과를 확인한다.
+
+```javascript-try
+const rows = [
+  { dayId: "D01", taskId: "T01", minutes: 20 },
+  { dayId: "D01", taskId: "T02", minutes: 30 },
+];
+async function summarizeTasks(inputRows) {
+  const loadedRows = await Promise.resolve(inputRows);
+  return loadedRows.reduce((sum, row) => sum + row.minutes, 0);
+}
+summarizeTasks(rows).then((total) => console.log(total));
+```
+
+<details><summary>힌트와 예시 확인</summary>
+
+처음 합계는 50이다. 두 번째 작업을 35분으로 바꾸면 합계는 55가 된다.
+
+</details>
+
 ## 7. 컴퓨터처럼 코드 읽기
 
 전체 프로그램의 큰 순서는 이렇다.
@@ -8499,11 +9200,11 @@ console.log("동기 부분 끝");
 
 레코드별로 따라가면 이렇다.
 
-| Wafer | 원본 | `toMeasurement` | 유효 | PASS(90~100) | 평균에 포함 |
+| 할 일 | 원본 | `toMinutes` | 유효 | PASS(90~100) | 평균에 포함 |
 |---|---|---:|---|---|---|
-| W01 | `"94.2"` | 94.2 | 예 | 예 | 예 |
-| W02 | `"N/A"` | `null` | 아니오 | — | 아니오 |
-| W03 | `101.3` | 101.3 | 예 | 아니오 | 예 |
+| T01 | `"94.2"` | 94.2 | 예 | 예 | 예 |
+| T02 | `"N/A"` | `null` | 아니오 | — | 아니오 |
+| T03 | `101.3` | 101.3 | 예 | 아니오 | 예 |
 
 따라서 `validCount = 2`, `passCount = 1`, `average = (94.2 + 101.3) / 2 = 97.75`다.
 
@@ -8514,7 +9215,7 @@ console.log("동기 부분 끝");
 특히 다음 세 가지를 먼저 정한다.
 
 - 첫 줄은 어느 `console.log`에서 나오는가?
-- `average`는 몇인가? W02의 `"N/A"`가 평균에 들어가는가?
+- `average`는 몇인가? T02의 `"N/A"`가 평균에 들어가는가?
 - 빈 입력의 `average`는 `0`인가 `null`인가?
 
 ## 9. 단계 실행 Walkthrough
@@ -8562,7 +9263,7 @@ Output: 동기 부분 끝
 
 **Step 10 — `summarize` 호출**
 
-- `map` 콜백이 세 번 돈다. `toMeasurement` 프레임도 세 번 생겼다 사라진다.
+- `map` 콜백이 세 번 돈다. `toMinutes` 프레임도 세 번 생겼다 사라진다.
 
 ```text
 map 결과: [94.2, null, 101.3]
@@ -8643,7 +9344,7 @@ Output: 빈 입력: 0 null
 1. 화면 위쪽에 §5의 데이터 모양 사슬을 항상 띄우고, 지금 어느 단계인지 표시한다. 긴 파이프라인에서 위치를 잃지 않게 하는 장치다.
 2. `await` 지점마다 Call Stack이 비고 작업 목록이 차는 것을 보여 준다. 이 프로그램에서는 그 순간이 네 번 나온다.
 3. `map` → `filter` → `reduce`에서 Array가 세 번 새로 만들어지는 것을 나란히 그린다. 원본은 계속 남아 있다.
-4. `toMeasurement`가 `null`을 돌려주는 회차에서 그 자리를 다른 표시로 남긴다. 값이 사라진 것이 아니라 “쓸 수 없음”으로 기록된 것이다.
+4. `toMinutes`가 `null`을 돌려주는 회차에서 그 자리를 다른 표시로 남긴다. 값이 사라진 것이 아니라 “쓸 수 없음”으로 기록된 것이다.
 5. 실패 경로에서는 `try` 안의 남은 줄이 흐려지고 `catch`가 만든 Object가 같은 네 칸으로 채워지는 것을 보여 준다. 성공 결과와 나란히 놓아 키가 같음을 강조한다.
 6. 빈 입력 회차에서는 콜백 프레임이 하나도 생기지 않는 것을 보여 준다. “반복이 0회 돈다”가 화면에 보여야 한다.
 
@@ -8651,7 +9352,7 @@ Output: 빈 입력: 0 null
 
 이 프로그램의 구조는 “각 함수가 한 가지만 한다”는 원칙에서 나왔다.
 
-`toMeasurement`는 값 하나를 판단한다. 여러 값을 보지 않으므로 시험하기 쉽다. `summarize`는 동기 함수다. 비동기를 섞지 않았으므로 Array만 주면 어디서든 부를 수 있다. `loadAndSummarize`만 비동기이고, 그 함수의 일은 **경계를 지키는 것**이다.
+`toMinutes`는 값 하나를 판단한다. 여러 값을 보지 않으므로 시험하기 쉽다. `summarize`는 동기 함수다. 비동기를 섞지 않았으므로 Array만 주면 어디서든 부를 수 있다. `loadAndSummarize`만 비동기이고, 그 함수의 일은 **경계를 지키는 것**이다.
 
 비동기를 한 함수에만 가둔 것이 이 설계의 핵심이다. 파이프라인 전체가 `async`가 되면 각 단계를 따로 시험할 수 없고, `await`가 어디에 필요한지도 흐려진다.
 
@@ -8696,14 +9397,14 @@ catch (error) {
 
 ### 오해 6: 빈 입력의 평균은 0이다
 
-`0`은 “전부 0으로 측정되었다”와 구분되지 않는다. `null`로 두고 호출자가 판단하게 한다.
+`0`은 “전부 0으로 기록되었다”와 구분되지 않는다. `null`로 두고 호출자가 판단하게 한다.
 
-## 13. 업무형/엔지니어형 예제
+## 13. 개념 적용 예제
 
-요약에 두 가지를 더한다. 잘못된 값의 개수와, 다시 봐야 할 Wafer 목록이다.
+요약에 두 가지를 더한다. 잘못된 값의 개수와, 다시 봐야 할 할 일 목록이다.
 
 ```javascript
-function toMeasurement(raw) {
+function toMinutes(raw) {
   if (raw === null || raw === undefined || raw === "") {
     return null;
   }
@@ -8713,8 +9414,8 @@ function toMeasurement(raw) {
 
 function summarize(rows, lower = 90.0, upper = 100.0) {
   const parsed = rows.map((row) => ({
-    wafer: row.wafer,
-    value: toMeasurement(row.measurement),
+    task: row.task,
+    value: toMinutes(row.minutes),
   }));
 
   const valid = parsed.filter((row) => row.value !== null);
@@ -8726,22 +9427,22 @@ function summarize(rows, lower = 90.0, upper = 100.0) {
     invalidCount: parsed.length - valid.length,
     passCount: valid.length - review.length,
     average: valid.length > 0 ? total / valid.length : null,
-    reviewWaferIds: review.map((row) => row.wafer),
+    reviewTaskIds: review.map((row) => row.task),
     error: null,
   };
 }
 
 const rows = [
-  { wafer: "W01", measurement: "94.2" },
-  { wafer: "W02", measurement: "N/A" },
-  { wafer: "W03", measurement: 101.3 },
-  { wafer: "W04", measurement: "" },
+  { task: "T01", minutes: "94.2" },
+  { task: "T02", minutes: "N/A" },
+  { task: "T03", minutes: 101.3 },
+  { task: "T04", minutes: "" },
 ];
 
 const summary = summarize(rows);
 console.log(summary.validCount, summary.invalidCount, summary.passCount);
 console.log(summary.average.toFixed(2));
-console.log(summary.reviewWaferIds);
+console.log(summary.reviewTaskIds);
 console.log(JSON.stringify(summary));
 ```
 
@@ -8750,13 +9451,35 @@ console.log(JSON.stringify(summary));
 ```text
 2 2 1
 97.75
-[ 'W03' ]
-{"validCount":2,"invalidCount":2,"passCount":1,"average":97.75,"reviewWaferIds":["W03"],"error":null}
+[ 'T03' ]
+{"validCount":2,"invalidCount":2,"passCount":1,"average":97.75,"reviewTaskIds":["T03"],"error":null}
 ```
 
-`map`의 결과를 숫자가 아니라 **`{ wafer, value }` Object**로 바꾼 것이 이 버전의 핵심이다. 값만 남기면 나중에 “어느 Wafer였는지”를 되찾을 수 없다. 어느 단계에서 무엇을 버릴지는 마지막에 무엇이 필요한지가 정한다.
+`map`의 결과를 숫자가 아니라 **`{ task, value }` Object**로 바꾼 것이 이 버전의 핵심이다. 값만 남기면 나중에 “어느 Task였는지”를 되찾을 수 없다. 어느 단계에서 무엇을 버릴지는 마지막에 무엇이 필요한지가 정한다.
 
-`W04`의 빈 문자열이 `invalidCount`에 들어간 것도 확인한다. `Number("")`가 `0`이라 그냥 변환했다면 유효값 세 개, 평균 65.17이 되었을 것이다.
+`T04`의 빈 문자열이 `invalidCount`에 들어간 것도 확인한다. `Number("")`가 `0`이라 그냥 변환했다면 유효값 세 개, 평균 65.17이 되었을 것이다.
+
+### 일상 데이터 예제 — 한 주 독서 기록 요약
+
+```javascript
+const readingText = '[{"day":"월","minutes":20},{"day":"수","minutes":15},{"day":"토","minutes":30}]';
+
+function loadReadingText(text) {
+  return new Promise((resolve) => {
+    setTimeout(() => resolve(text), 5);
+  });
+}
+
+async function reportReading() {
+  const text = await loadReadingText(readingText);
+  const sessions = JSON.parse(text);
+  const total = sessions.reduce((sum, session) => sum + session.minutes, 0);
+  console.log('독서 횟수', sessions.length, '총 시간', total, '분');
+}
+reportReading();
+```
+
+가상으로 불러온 JSON을 Array로 바꾸고, 한 주의 독서 횟수와 시간을 계산한다.
 
 ## 14. 직접 해보기
 
@@ -8764,6 +9487,30 @@ console.log(JSON.stringify(summary));
 2. `loadAndSummarize`의 `catch`가 오류 **종류**도 담게 하라(`errorName`). 로딩 실패와 파싱 실패를 구분할 수 있어야 한다.
 3. 다섯 경우로 시험하라: 정상 응답, 빈 Array, 모두 잘못된 값, 잘못된 JSON, 로더 실패.
 4. 다섯 경우 모두 결과 Object의 **키가 같은지** 확인하라.
+
+### 선택 제작 과제 — 한 주 생활 기록 요약기
+
+가상 로더로 생활 기록 JSON을 받아 활동별 시간과 목표 달성 일수를 요약하는 프로그램을 작성하라. Code 패널의 **코드 고치기**를 눌러 작성하고 **고친 코드로 실행**해서 확인한다. 실제 네트워크는 사용하지 않는다.
+
+```javascript
+const weeklyText = '[{"day":"월","activity":"걷기","minutes":"25"},'
+  + '{"day":"화","activity":"독서","minutes":"30"},'
+  + '{"day":"수","activity":"걷기","minutes":"10"},'
+  + '{"day":"목","activity":"요가","minutes":"N/A"}]';
+```
+
+다음을 직접 설계한다.
+
+1. JSON을 읽고 `minutes`를 숫자로 바꾼다. 누락되거나 숫자가 아닌 시간은 유효 기록에 넣지 말고 별도로 센다.
+2. 유효 기록의 총 시간과 평균, 활동별 시간 합계를 계산한다.
+3. 하루 20분 이상 기록한 날 수를 계산한다.
+4. 성공과 실패 모두 `validCount`, `invalidCount`, `totalMinutes`, `averageMinutes`, `goalDays`, `minutesByActivity`, `error` 키를 가진 같은 모양의 Object를 반환한다. 빈 입력의 평균은 `null`이다.
+
+**기본 입력의 확인값:** 유효 3건, 잘못된 입력 1건, 총 65분, 평균은 약 21.67분, 목표 달성 2일, 걷기 35분, 독서 30분이다. 활동별 키 순서는 달라도 된다.
+
+**스스로 시험하기:** 금요일 걷기 20분을 추가하면 유효 4건, 총 85분, 평균 21.25분, 목표 달성 3일이어야 한다. 그다음 빈 Array, 잘못된 JSON, 로더 실패를 넣어 오류와 빈 입력의 결과를 비교한다.
+
+**더 해보기:** 활동별 목표 시간을 다르게 설정하거나, 가장 오래 한 활동을 보고서에 추가한다.
 
 ## 15. 확인 문제
 

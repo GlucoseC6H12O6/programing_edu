@@ -5,17 +5,17 @@
     "path": "work.js",
     "language": "javascript",
     "lines": [
-      "const wafers = [",
-      "  { id: \"W01\", measurement: 94.2, status: \"PASS\" },",
-      "  { id: \"W02\", measurement: 101.3, status: \"FAIL\" },",
-      "  { id: \"W03\", measurement: 96.0, status: \"PASS\" },",
+      "const tasks = [",
+      "  { id: \"T01\", minutes: 94.2, status: \"PASS\" },",
+      "  { id: \"T02\", minutes: 101.3, status: \"FAIL\" },",
+      "  { id: \"T03\", minutes: 96.0, status: \"PASS\" },",
       "];",
       "",
-      "const total = wafers.reduce((sum, wafer) => sum + wafer.measurement, 0);",
-      "const average = total / wafers.length;",
+      "const total = tasks.reduce((sum, task) => sum + task.minutes, 0);",
+      "const average = total / tasks.length;",
       "",
-      "const counts = wafers.reduce((acc, wafer) => {",
-      "  acc[wafer.status] = (acc[wafer.status] ?? 0) + 1;",
+      "const counts = tasks.reduce((acc, task) => {",
+      "  acc[task.status] = (acc[task.status] ?? 0) + 1;",
       "  return acc;",
       "}, {});",
       "",
@@ -51,11 +51,11 @@
             "value": {
               "kind": "primitive",
               "type": "str",
-              "repr": "'W01'"
+              "repr": "'T01'"
             }
           },
           {
-            "key": "measurement",
+            "key": "minutes",
             "value": {
               "kind": "primitive",
               "type": "float",
@@ -89,11 +89,11 @@
             "value": {
               "kind": "primitive",
               "type": "str",
-              "repr": "'W02'"
+              "repr": "'T02'"
             }
           },
           {
-            "key": "measurement",
+            "key": "minutes",
             "value": {
               "kind": "primitive",
               "type": "float",
@@ -127,11 +127,11 @@
             "value": {
               "kind": "primitive",
               "type": "str",
-              "repr": "'W03'"
+              "repr": "'T03'"
             }
           },
           {
-            "key": "measurement",
+            "key": "minutes",
             "value": {
               "kind": "primitive",
               "type": "int",
@@ -181,7 +181,7 @@
       "line": 1,
       "detail": "core",
       "frameId": "global",
-      "name": "wafers",
+      "name": "tasks",
       "value": {
         "kind": "ref",
         "id": "Array@1"
@@ -202,7 +202,7 @@
       "frameId": "global",
       "span": {
         "startCol": 0,
-        "endCol": 72
+        "endCol": 65
       },
       "step": 7
     },
@@ -212,7 +212,7 @@
       "detail": "core",
       "frameId": "global",
       "callee": "reduce 콜백",
-      "substituted": "reduce 콜백(0, {id: 'W01', measurement: 94.2, status: 'PASS'})",
+      "substituted": "reduce 콜백(0, {id: 'T01', minutes: 94.2, status: 'PASS'})",
       "args": [
         {
           "value": {
@@ -230,8 +230,8 @@
       ],
       "targetFrameId": "reduce 콜백#1",
       "span": {
-        "startCol": 28,
-        "endCol": 67
+        "startCol": 27,
+        "endCol": 60
       },
       "step": 8
     },
@@ -264,7 +264,7 @@
       "line": 7,
       "detail": "core",
       "frameId": "reduce 콜백#1",
-      "name": "wafer",
+      "name": "task",
       "value": {
         "kind": "ref",
         "id": "Object@2"
@@ -277,7 +277,7 @@
       "detail": "expression",
       "frameId": "reduce 콜백#1",
       "target": "Object@2",
-      "key": "measurement",
+      "key": "minutes",
       "value": {
         "kind": "primitive",
         "type": "float",
@@ -290,7 +290,7 @@
       "line": 7,
       "detail": "core",
       "frameId": "reduce 콜백#1",
-      "expression": "sum + wafer.measurement",
+      "expression": "sum + task.minutes",
       "substituted": "0 + 94.2",
       "result": {
         "kind": "primitive",
@@ -298,8 +298,8 @@
         "repr": "94.2"
       },
       "span": {
-        "startCol": 44,
-        "endCol": 67
+        "startCol": 42,
+        "endCol": 60
       },
       "step": 13
     },
@@ -330,7 +330,7 @@
       "detail": "core",
       "frameId": "global",
       "callee": "reduce 콜백",
-      "substituted": "reduce 콜백(94.2, {id: 'W02', measurement: 101.3, status: 'FAIL'})",
+      "substituted": "reduce 콜백(94.2, {id: 'T02', minutes: 101.3, status: 'FAIL'})",
       "args": [
         {
           "value": {
@@ -348,8 +348,8 @@
       ],
       "targetFrameId": "reduce 콜백#2",
       "span": {
-        "startCol": 28,
-        "endCol": 67
+        "startCol": 27,
+        "endCol": 60
       },
       "step": 16
     },
@@ -382,7 +382,7 @@
       "line": 7,
       "detail": "core",
       "frameId": "reduce 콜백#2",
-      "name": "wafer",
+      "name": "task",
       "value": {
         "kind": "ref",
         "id": "Object@3"
@@ -395,7 +395,7 @@
       "detail": "expression",
       "frameId": "reduce 콜백#2",
       "target": "Object@3",
-      "key": "measurement",
+      "key": "minutes",
       "value": {
         "kind": "primitive",
         "type": "float",
@@ -408,7 +408,7 @@
       "line": 7,
       "detail": "core",
       "frameId": "reduce 콜백#2",
-      "expression": "sum + wafer.measurement",
+      "expression": "sum + task.minutes",
       "substituted": "94.2 + 101.3",
       "result": {
         "kind": "primitive",
@@ -416,8 +416,8 @@
         "repr": "195.5"
       },
       "span": {
-        "startCol": 44,
-        "endCol": 67
+        "startCol": 42,
+        "endCol": 60
       },
       "step": 21
     },
@@ -448,7 +448,7 @@
       "detail": "core",
       "frameId": "global",
       "callee": "reduce 콜백",
-      "substituted": "reduce 콜백(195.5, {id: 'W03', measurement: 96, status: 'PASS'})",
+      "substituted": "reduce 콜백(195.5, {id: 'T03', minutes: 96, status: 'PASS'})",
       "args": [
         {
           "value": {
@@ -466,8 +466,8 @@
       ],
       "targetFrameId": "reduce 콜백#3",
       "span": {
-        "startCol": 28,
-        "endCol": 67
+        "startCol": 27,
+        "endCol": 60
       },
       "step": 24
     },
@@ -500,7 +500,7 @@
       "line": 7,
       "detail": "core",
       "frameId": "reduce 콜백#3",
-      "name": "wafer",
+      "name": "task",
       "value": {
         "kind": "ref",
         "id": "Object@4"
@@ -513,7 +513,7 @@
       "detail": "expression",
       "frameId": "reduce 콜백#3",
       "target": "Object@4",
-      "key": "measurement",
+      "key": "minutes",
       "value": {
         "kind": "primitive",
         "type": "int",
@@ -526,7 +526,7 @@
       "line": 7,
       "detail": "core",
       "frameId": "reduce 콜백#3",
-      "expression": "sum + wafer.measurement",
+      "expression": "sum + task.minutes",
       "substituted": "195.5 + 96",
       "result": {
         "kind": "primitive",
@@ -534,8 +534,8 @@
         "repr": "291.5"
       },
       "span": {
-        "startCol": 44,
-        "endCol": 67
+        "startCol": 42,
+        "endCol": 60
       },
       "step": 29
     },
@@ -576,7 +576,7 @@
       },
       "span": {
         "startCol": 0,
-        "endCol": 72
+        "endCol": 65
       },
       "step": 32
     },
@@ -587,7 +587,7 @@
       "frameId": "global",
       "span": {
         "startCol": 0,
-        "endCol": 38
+        "endCol": 37
       },
       "step": 33
     },
@@ -596,7 +596,7 @@
       "line": 8,
       "detail": "expression",
       "frameId": "global",
-      "expression": "total / wafers.length",
+      "expression": "total / tasks.length",
       "substituted": "291.5 / 3",
       "result": {
         "kind": "primitive",
@@ -605,7 +605,7 @@
       },
       "span": {
         "startCol": 16,
-        "endCol": 37
+        "endCol": 36
       },
       "step": 34
     },
@@ -625,7 +625,7 @@
       },
       "span": {
         "startCol": 0,
-        "endCol": 38
+        "endCol": 37
       },
       "step": 35
     },
@@ -659,7 +659,7 @@
       "detail": "core",
       "frameId": "global",
       "callee": "reduce 콜백",
-      "substituted": "reduce 콜백({}, {id: 'W01', measurement: 94.2, status: 'PASS'})",
+      "substituted": "reduce 콜백({}, {id: 'T01', minutes: 94.2, status: 'PASS'})",
       "args": [
         {
           "value": {
@@ -676,7 +676,7 @@
       ],
       "targetFrameId": "reduce 콜백#4",
       "span": {
-        "startCol": 29,
+        "startCol": 28,
         "endCol": 1
       },
       "step": 38
@@ -709,7 +709,7 @@
       "line": 10,
       "detail": "core",
       "frameId": "reduce 콜백#4",
-      "name": "wafer",
+      "name": "task",
       "value": {
         "kind": "ref",
         "id": "Object@2"
@@ -723,7 +723,7 @@
       "frameId": "reduce 콜백#4",
       "span": {
         "startCol": 2,
-        "endCol": 51
+        "endCol": 49
       },
       "step": 42
     },
@@ -774,8 +774,8 @@
       "line": 11,
       "detail": "expression",
       "frameId": "reduce 콜백#4",
-      "expression": "acc[wafer.status] ?? 0",
-      "substituted": "acc[wafer.status] ?? 0",
+      "expression": "acc[task.status] ?? 0",
+      "substituted": "acc[task.status] ?? 0",
       "result": {
         "kind": "primitive",
         "type": "int",
@@ -788,7 +788,7 @@
       "line": 11,
       "detail": "expression",
       "frameId": "reduce 콜백#4",
-      "expression": "(acc[wafer.status] ?? 0) + 1",
+      "expression": "(acc[task.status] ?? 0) + 1",
       "substituted": "0 + 1",
       "result": {
         "kind": "primitive",
@@ -796,8 +796,8 @@
         "repr": "1"
       },
       "span": {
-        "startCol": 22,
-        "endCol": 50
+        "startCol": 21,
+        "endCol": 48
       },
       "step": 47
     },
@@ -874,7 +874,7 @@
       "detail": "core",
       "frameId": "global",
       "callee": "reduce 콜백",
-      "substituted": "reduce 콜백({PASS: 1}, {id: 'W02', measurement: 101.3, status: 'FAIL'})",
+      "substituted": "reduce 콜백({PASS: 1}, {id: 'T02', minutes: 101.3, status: 'FAIL'})",
       "args": [
         {
           "value": {
@@ -891,7 +891,7 @@
       ],
       "targetFrameId": "reduce 콜백#5",
       "span": {
-        "startCol": 29,
+        "startCol": 28,
         "endCol": 1
       },
       "step": 53
@@ -924,7 +924,7 @@
       "line": 10,
       "detail": "core",
       "frameId": "reduce 콜백#5",
-      "name": "wafer",
+      "name": "task",
       "value": {
         "kind": "ref",
         "id": "Object@3"
@@ -938,7 +938,7 @@
       "frameId": "reduce 콜백#5",
       "span": {
         "startCol": 2,
-        "endCol": 51
+        "endCol": 49
       },
       "step": 57
     },
@@ -989,8 +989,8 @@
       "line": 11,
       "detail": "expression",
       "frameId": "reduce 콜백#5",
-      "expression": "acc[wafer.status] ?? 0",
-      "substituted": "acc[wafer.status] ?? 0",
+      "expression": "acc[task.status] ?? 0",
+      "substituted": "acc[task.status] ?? 0",
       "result": {
         "kind": "primitive",
         "type": "int",
@@ -1003,7 +1003,7 @@
       "line": 11,
       "detail": "expression",
       "frameId": "reduce 콜백#5",
-      "expression": "(acc[wafer.status] ?? 0) + 1",
+      "expression": "(acc[task.status] ?? 0) + 1",
       "substituted": "0 + 1",
       "result": {
         "kind": "primitive",
@@ -1011,8 +1011,8 @@
         "repr": "1"
       },
       "span": {
-        "startCol": 22,
-        "endCol": 50
+        "startCol": 21,
+        "endCol": 48
       },
       "step": 62
     },
@@ -1097,7 +1097,7 @@
       "detail": "core",
       "frameId": "global",
       "callee": "reduce 콜백",
-      "substituted": "reduce 콜백({PASS: 1, FAIL: 1}, {id: 'W03', measurement: 96, status: 'PASS'})",
+      "substituted": "reduce 콜백({PASS: 1, FAIL: 1}, {id: 'T03', minutes: 96, status: 'PASS'})",
       "args": [
         {
           "value": {
@@ -1114,7 +1114,7 @@
       ],
       "targetFrameId": "reduce 콜백#6",
       "span": {
-        "startCol": 29,
+        "startCol": 28,
         "endCol": 1
       },
       "step": 68
@@ -1147,7 +1147,7 @@
       "line": 10,
       "detail": "core",
       "frameId": "reduce 콜백#6",
-      "name": "wafer",
+      "name": "task",
       "value": {
         "kind": "ref",
         "id": "Object@4"
@@ -1161,7 +1161,7 @@
       "frameId": "reduce 콜백#6",
       "span": {
         "startCol": 2,
-        "endCol": 51
+        "endCol": 49
       },
       "step": 72
     },
@@ -1212,22 +1212,22 @@
       "line": 11,
       "detail": "expression",
       "frameId": "reduce 콜백#6",
-      "expression": "acc[wafer.status] ?? 0",
-      "substituted": "acc[wafer.status]",
+      "expression": "acc[task.status] ?? 0",
+      "substituted": "acc[task.status]",
       "result": {
         "kind": "primitive",
         "type": "int",
         "repr": "1"
       },
       "step": 76,
-      "message": "11번 줄의 `acc[wafer.status] ?? 0`에서 앞쪽 결과만으로 값이 정해져 `0`은 계산하지 않았습니다."
+      "message": "11번 줄의 `acc[task.status] ?? 0`에서 앞쪽 결과만으로 값이 정해져 `0`은 계산하지 않았습니다."
     },
     {
       "type": "EXPRESSION_EVAL",
       "line": 11,
       "detail": "expression",
       "frameId": "reduce 콜백#6",
-      "expression": "(acc[wafer.status] ?? 0) + 1",
+      "expression": "(acc[task.status] ?? 0) + 1",
       "substituted": "1 + 1",
       "result": {
         "kind": "primitive",
@@ -1235,8 +1235,8 @@
         "repr": "2"
       },
       "span": {
-        "startCol": 22,
-        "endCol": 50
+        "startCol": 21,
+        "endCol": 48
       },
       "step": 77
     },

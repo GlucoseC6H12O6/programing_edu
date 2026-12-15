@@ -5,12 +5,12 @@
     "path": "work.js",
     "language": "javascript",
     "lines": [
-      "const raw = '[{\"id\":\"W01\",\"measurement\":\"94.2\"},{\"id\":\"W02\",\"measurement\":\"N/A\"}]';",
+      "const raw = '[{\"id\":\"T01\",\"minutes\":\"94.2\"},{\"id\":\"T02\",\"minutes\":\"N/A\"}]';",
       "const rows = JSON.parse(raw);",
       "",
       "const parsed = rows.map((row) => ({",
       "  id: row.id,",
-      "  value: Number(row.measurement),",
+      "  value: Number(row.minutes),",
       "}));",
       "",
       "const usable = parsed.filter((row) => Number.isFinite(row.value));",
@@ -31,7 +31,7 @@
       "frameId": "global",
       "span": {
         "startCol": 0,
-        "endCol": 83
+        "endCol": 75
       },
       "step": 1
     },
@@ -44,14 +44,14 @@
       "value": {
         "kind": "primitive",
         "type": "str",
-        "repr": "'[{\"id\":\"W01\",\"measurement\":\"94.2\"},{\"id\":\"W02\",\"measurement\":\"N/A\"}]'"
+        "repr": "'[{\"id\":\"T01\",\"minutes\":\"94.2\"},{\"id\":\"T02\",\"minutes\":\"N/A\"}]'"
       },
       "origin": {
         "kind": "literal"
       },
       "span": {
         "startCol": 0,
-        "endCol": 83
+        "endCol": 75
       },
       "step": 2
     },
@@ -81,11 +81,11 @@
             "value": {
               "kind": "primitive",
               "type": "str",
-              "repr": "'W01'"
+              "repr": "'T01'"
             }
           },
           {
-            "key": "measurement",
+            "key": "minutes",
             "value": {
               "kind": "primitive",
               "type": "str",
@@ -111,11 +111,11 @@
             "value": {
               "kind": "primitive",
               "type": "str",
-              "repr": "'W02'"
+              "repr": "'T02'"
             }
           },
           {
-            "key": "measurement",
+            "key": "minutes",
             "value": {
               "kind": "primitive",
               "type": "str",
@@ -184,7 +184,7 @@
       "detail": "core",
       "frameId": "global",
       "callee": "map 콜백",
-      "substituted": "map 콜백({id: 'W01', measurement: '94.2'})",
+      "substituted": "map 콜백({id: 'T01', minutes: '94.2'})",
       "args": [
         {
           "value": {
@@ -233,7 +233,7 @@
       "value": {
         "kind": "primitive",
         "type": "str",
-        "repr": "'W01'"
+        "repr": "'T01'"
       },
       "step": 12
     },
@@ -243,7 +243,7 @@
       "detail": "expression",
       "frameId": "map 콜백#1",
       "target": "Object@2",
-      "key": "measurement",
+      "key": "minutes",
       "value": {
         "kind": "primitive",
         "type": "str",
@@ -266,7 +266,7 @@
             "value": {
               "kind": "primitive",
               "type": "str",
-              "repr": "'W01'"
+              "repr": "'T01'"
             }
           },
           {
@@ -307,7 +307,7 @@
       "detail": "core",
       "frameId": "global",
       "callee": "map 콜백",
-      "substituted": "map 콜백({id: 'W02', measurement: 'N/A'})",
+      "substituted": "map 콜백({id: 'T02', minutes: 'N/A'})",
       "args": [
         {
           "value": {
@@ -356,7 +356,7 @@
       "value": {
         "kind": "primitive",
         "type": "str",
-        "repr": "'W02'"
+        "repr": "'T02'"
       },
       "step": 20
     },
@@ -366,7 +366,7 @@
       "detail": "expression",
       "frameId": "map 콜백#2",
       "target": "Object@3",
-      "key": "measurement",
+      "key": "minutes",
       "value": {
         "kind": "primitive",
         "type": "str",
@@ -389,7 +389,7 @@
             "value": {
               "kind": "primitive",
               "type": "str",
-              "repr": "'W02'"
+              "repr": "'T02'"
             }
           },
           {
@@ -482,7 +482,7 @@
       "detail": "core",
       "frameId": "global",
       "callee": "filter 콜백",
-      "substituted": "filter 콜백({id: 'W01', value: 94.2})",
+      "substituted": "filter 콜백({id: 'T01', value: 94.2})",
       "args": [
         {
           "value": {
@@ -562,7 +562,7 @@
       "detail": "core",
       "frameId": "global",
       "callee": "filter 콜백",
-      "substituted": "filter 콜백({id: 'W02', value: NaN})",
+      "substituted": "filter 콜백({id: 'T02', value: NaN})",
       "args": [
         {
           "value": {
@@ -703,7 +703,7 @@
         "row"
       ],
       "track": [
-        "{id: 'W01', value: 94.2}"
+        "{id: 'T01', value: 94.2}"
       ],
       "span": {
         "startCol": 0,
@@ -757,7 +757,7 @@
       "value": {
         "kind": "primitive",
         "type": "str",
-        "repr": "'W01'"
+        "repr": "'T01'"
       },
       "step": 48
     },
@@ -781,7 +781,7 @@
       "detail": "core",
       "frameId": "global",
       "stream": "stdout",
-      "text": "W01 94.2",
+      "text": "T01 94.2",
       "step": 50
     },
     {
@@ -810,7 +810,7 @@
       "detail": "core",
       "frameId": "global",
       "stream": "stdout",
-      "text": "[{\"id\":\"W01\",\"value\":94.2}]",
+      "text": "[{\"id\":\"T01\",\"value\":94.2}]",
       "step": 53
     },
     {
@@ -825,6 +825,6 @@
   "meta": {
     "generator": "javascript-tracer/1",
     "truncated": false,
-    "stdout": "2 1\nW01 94.2\n[{\"id\":\"W01\",\"value\":94.2}]\n"
+    "stdout": "2 1\nT01 94.2\n[{\"id\":\"T01\",\"value\":94.2}]\n"
   }
 }

@@ -16,4 +16,4 @@ traces:
   - id: "work"
     file: trace.work.golden.json
     source: code/work.py
-    files: { "measurements.txt": "10.1\n10.3\n\n9.8\n" }
+    files: { "durations.txt": "12\n25\n\n8\n" }

@@ -13,9 +13,9 @@
       "",
       "const overSpec = makeHighChecker(100.0);",
       "const overWarn = makeHighChecker(98.0);",
-      "const measurements = [94.2, 99.1, 104.3];",
+      "const durations = [94.2, 99.1, 104.3];",
       "",
-      "for (const value of measurements) {",
+      "for (const value of durations) {",
       "  console.log(value, overWarn(value), overSpec(value));",
       "}",
       ""
@@ -301,7 +301,7 @@
       "frameId": "global",
       "span": {
         "startCol": 0,
-        "endCol": 41
+        "endCol": 38
       },
       "step": 20
     },
@@ -339,7 +339,7 @@
       "line": 9,
       "detail": "core",
       "frameId": "global",
-      "name": "measurements",
+      "name": "durations",
       "value": {
         "kind": "ref",
         "id": "Array@1"
@@ -349,7 +349,7 @@
       },
       "span": {
         "startCol": 0,
-        "endCol": 41
+        "endCol": 38
       },
       "step": 22
     },
@@ -386,7 +386,7 @@
       },
       "origin": {
         "kind": "iteration",
-        "label": "measurements"
+        "label": "durations"
       },
       "step": 24
     },
@@ -631,7 +631,7 @@
       },
       "origin": {
         "kind": "iteration",
-        "label": "measurements"
+        "label": "durations"
       },
       "step": 42
     },
@@ -876,7 +876,7 @@
       },
       "origin": {
         "kind": "iteration",
-        "label": "measurements"
+        "label": "durations"
       },
       "step": 60
     },

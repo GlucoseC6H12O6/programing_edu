@@ -5,16 +5,16 @@
     "path": "predict.js",
     "language": "javascript",
     "lines": [
-      "const first = [\"W01\", \"W02\"];",
-      "const second = [\"W03\"];",
+      "const first = [\"T01\", \"T02\"];",
+      "const second = [\"T03\"];",
       "const all = [...first, ...second];",
       "",
-      "const original = { id: \"W01\", measurement: 94.2 };",
-      "const updated = { ...original, measurement: 95.1 };",
-      "const reversed = { measurement: 95.1, ...original };",
+      "const original = { id: \"T01\", minutes: 94.2 };",
+      "const updated = { ...original, minutes: 95.1 };",
+      "const reversed = { minutes: 95.1, ...original };",
       "",
       "console.log(all, first);",
-      "console.log(updated.measurement, reversed.measurement);",
+      "console.log(updated.minutes, reversed.minutes);",
       "",
       "const source = { details: { status: \"PASS\" } };",
       "const copy = { ...source };",
@@ -48,12 +48,12 @@
           {
             "kind": "primitive",
             "type": "str",
-            "repr": "'W01'"
+            "repr": "'T01'"
           },
           {
             "kind": "primitive",
             "type": "str",
-            "repr": "'W02'"
+            "repr": "'T02'"
           }
         ]
       },
@@ -102,7 +102,7 @@
           {
             "kind": "primitive",
             "type": "str",
-            "repr": "'W03'"
+            "repr": "'T03'"
           }
         ]
       },
@@ -151,17 +151,17 @@
           {
             "kind": "primitive",
             "type": "str",
-            "repr": "'W01'"
+            "repr": "'T01'"
           },
           {
             "kind": "primitive",
             "type": "str",
-            "repr": "'W02'"
+            "repr": "'T02'"
           },
           {
             "kind": "primitive",
             "type": "str",
-            "repr": "'W03'"
+            "repr": "'T03'"
           }
         ]
       },
@@ -193,7 +193,7 @@
       "frameId": "global",
       "span": {
         "startCol": 0,
-        "endCol": 50
+        "endCol": 46
       },
       "step": 10
     },
@@ -212,11 +212,11 @@
             "value": {
               "kind": "primitive",
               "type": "str",
-              "repr": "'W01'"
+              "repr": "'T01'"
             }
           },
           {
-            "key": "measurement",
+            "key": "minutes",
             "value": {
               "kind": "primitive",
               "type": "float",
@@ -242,7 +242,7 @@
       },
       "span": {
         "startCol": 0,
-        "endCol": 50
+        "endCol": 46
       },
       "step": 12
     },
@@ -253,7 +253,7 @@
       "frameId": "global",
       "span": {
         "startCol": 0,
-        "endCol": 51
+        "endCol": 47
       },
       "step": 13
     },
@@ -272,11 +272,11 @@
             "value": {
               "kind": "primitive",
               "type": "str",
-              "repr": "'W01'"
+              "repr": "'T01'"
             }
           },
           {
-            "key": "measurement",
+            "key": "minutes",
             "value": {
               "kind": "primitive",
               "type": "float",
@@ -302,7 +302,7 @@
       },
       "span": {
         "startCol": 0,
-        "endCol": 51
+        "endCol": 47
       },
       "step": 15
     },
@@ -313,7 +313,7 @@
       "frameId": "global",
       "span": {
         "startCol": 0,
-        "endCol": 52
+        "endCol": 48
       },
       "step": 16
     },
@@ -328,7 +328,7 @@
         "label": "object",
         "entries": [
           {
-            "key": "measurement",
+            "key": "minutes",
             "value": {
               "kind": "primitive",
               "type": "float",
@@ -340,7 +340,7 @@
             "value": {
               "kind": "primitive",
               "type": "str",
-              "repr": "'W01'"
+              "repr": "'T01'"
             }
           }
         ]
@@ -362,7 +362,7 @@
       },
       "span": {
         "startCol": 0,
-        "endCol": 52
+        "endCol": 48
       },
       "step": 18
     },
@@ -383,7 +383,7 @@
       "detail": "core",
       "frameId": "global",
       "stream": "stdout",
-      "text": "[ 'W01', 'W02', 'W03' ] [ 'W01', 'W02' ]",
+      "text": "[ 'T01', 'T02', 'T03' ] [ 'T01', 'T02' ]",
       "step": 20
     },
     {
@@ -393,7 +393,7 @@
       "frameId": "global",
       "span": {
         "startCol": 0,
-        "endCol": 55
+        "endCol": 47
       },
       "step": 21
     },
@@ -403,7 +403,7 @@
       "detail": "expression",
       "frameId": "global",
       "target": "Object@5",
-      "key": "measurement",
+      "key": "minutes",
       "value": {
         "kind": "primitive",
         "type": "float",
@@ -417,7 +417,7 @@
       "detail": "expression",
       "frameId": "global",
       "target": "Object@6",
-      "key": "measurement",
+      "key": "minutes",
       "value": {
         "kind": "primitive",
         "type": "float",
@@ -709,6 +709,6 @@
   "meta": {
     "generator": "javascript-tracer/1",
     "truncated": false,
-    "stdout": "[ 'W01', 'W02', 'W03' ] [ 'W01', 'W02' ]\n95.1 94.2\nREVIEW REVIEW\n"
+    "stdout": "[ 'T01', 'T02', 'T03' ] [ 'T01', 'T02' ]\n95.1 94.2\nREVIEW REVIEW\n"
   }
 }

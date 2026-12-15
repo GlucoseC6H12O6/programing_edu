@@ -5,9 +5,9 @@
     "path": "work.py",
     "language": "python",
     "lines": [
-      "print(\"Measurement check\")",
-      "print(\"Lot\", \"L07\", sep=\": \")",
-      "print(\"Equipment\", \"EQ-02\", sep=\": \")",
+      "print(\"Daily plan\")",
+      "print(\"Day\", \"D02\", sep=\": \")",
+      "print(\"Task\", \"T03\", sep=\": \")",
       "print(\"Status\", \"READY\", sep=\": \")"
     ]
   },
@@ -22,7 +22,7 @@
       "detail": "expression",
       "span": {
         "startCol": 0,
-        "endCol": 26
+        "endCol": 19
       }
     },
     {
@@ -32,7 +32,7 @@
       "frameId": "global",
       "detail": "core",
       "stream": "stdout",
-      "text": "Measurement check"
+      "text": "Daily plan"
     },
     {
       "type": "LINE_ENTER",
@@ -52,7 +52,7 @@
       "frameId": "global",
       "detail": "core",
       "stream": "stdout",
-      "text": "Lot: L07"
+      "text": "Day: D02"
     },
     {
       "type": "LINE_ENTER",
@@ -62,7 +62,7 @@
       "detail": "expression",
       "span": {
         "startCol": 0,
-        "endCol": 37
+        "endCol": 30
       }
     },
     {
@@ -72,7 +72,7 @@
       "frameId": "global",
       "detail": "core",
       "stream": "stdout",
-      "text": "Equipment: EQ-02"
+      "text": "Task: T03"
     },
     {
       "type": "LINE_ENTER",
@@ -106,6 +106,6 @@
   "meta": {
     "generator": "python-tracer/1",
     "truncated": false,
-    "stdout": "Measurement check\nLot: L07\nEquipment: EQ-02\nStatus: READY\n"
+    "stdout": "Daily plan\nDay: D02\nTask: T03\nStatus: READY\n"
   }
 }

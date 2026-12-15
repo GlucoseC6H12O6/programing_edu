@@ -5,16 +5,16 @@
     "path": "predict.js",
     "language": "javascript",
     "lines": [
-      "const text = '{\"id\":\"W01\",\"measurement\":94.2,\"note\":null}';",
-      "const wafer = JSON.parse(text);",
+      "const text = '{\"id\":\"T01\",\"minutes\":94.2,\"note\":null}';",
+      "const task = JSON.parse(text);",
       "",
-      "console.log(typeof text, typeof wafer);",
-      "console.log(wafer.measurement + 1);",
-      "console.log(wafer.note, wafer.missing);",
+      "console.log(typeof text, typeof task);",
+      "console.log(task.minutes + 1);",
+      "console.log(task.note, task.missing);",
       "",
-      "wafer.checked = undefined;",
-      "wafer.at = \"2026-01-01\";",
-      "console.log(JSON.stringify(wafer));",
+      "task.checked = undefined;",
+      "task.at = \"2026-01-01\";",
+      "console.log(JSON.stringify(task));",
       ""
     ]
   },
@@ -26,7 +26,7 @@
       "frameId": "global",
       "span": {
         "startCol": 0,
-        "endCol": 59
+        "endCol": 55
       },
       "step": 1
     },
@@ -39,14 +39,14 @@
       "value": {
         "kind": "primitive",
         "type": "str",
-        "repr": "'{\"id\":\"W01\",\"measurement\":94.2,\"note\":null}'"
+        "repr": "'{\"id\":\"T01\",\"minutes\":94.2,\"note\":null}'"
       },
       "origin": {
         "kind": "literal"
       },
       "span": {
         "startCol": 0,
-        "endCol": 59
+        "endCol": 55
       },
       "step": 2
     },
@@ -57,7 +57,7 @@
       "frameId": "global",
       "span": {
         "startCol": 0,
-        "endCol": 31
+        "endCol": 30
       },
       "step": 3
     },
@@ -76,11 +76,11 @@
             "value": {
               "kind": "primitive",
               "type": "str",
-              "repr": "'W01'"
+              "repr": "'T01'"
             }
           },
           {
-            "key": "measurement",
+            "key": "minutes",
             "value": {
               "kind": "primitive",
               "type": "float",
@@ -104,7 +104,7 @@
       "line": 2,
       "detail": "core",
       "frameId": "global",
-      "name": "wafer",
+      "name": "task",
       "value": {
         "kind": "ref",
         "id": "Object@1"
@@ -114,7 +114,7 @@
       },
       "span": {
         "startCol": 0,
-        "endCol": 31
+        "endCol": 30
       },
       "step": 5
     },
@@ -125,7 +125,7 @@
       "frameId": "global",
       "span": {
         "startCol": 0,
-        "endCol": 39
+        "endCol": 38
       },
       "step": 6
     },
@@ -135,7 +135,7 @@
       "detail": "expression",
       "frameId": "global",
       "expression": "typeof text",
-      "substituted": "typeof '{\"id\":\"W01\",\"measurement\":94.2,\"note\":null}'",
+      "substituted": "typeof '{\"id\":\"T01\",\"minutes\":94.2,\"note\":null}'",
       "result": {
         "kind": "primitive",
         "type": "str",
@@ -152,8 +152,8 @@
       "line": 4,
       "detail": "expression",
       "frameId": "global",
-      "expression": "typeof wafer",
-      "substituted": "typeof {id: 'W01', measurement: 94.2, note: null}",
+      "expression": "typeof task",
+      "substituted": "typeof {id: 'T01', minutes: 94.2, note: null}",
       "result": {
         "kind": "primitive",
         "type": "str",
@@ -161,7 +161,7 @@
       },
       "span": {
         "startCol": 25,
-        "endCol": 37
+        "endCol": 36
       },
       "step": 8
     },
@@ -181,7 +181,7 @@
       "frameId": "global",
       "span": {
         "startCol": 0,
-        "endCol": 35
+        "endCol": 30
       },
       "step": 10
     },
@@ -191,7 +191,7 @@
       "detail": "expression",
       "frameId": "global",
       "target": "Object@1",
-      "key": "measurement",
+      "key": "minutes",
       "value": {
         "kind": "primitive",
         "type": "float",
@@ -204,7 +204,7 @@
       "line": 5,
       "detail": "expression",
       "frameId": "global",
-      "expression": "wafer.measurement + 1",
+      "expression": "task.minutes + 1",
       "substituted": "94.2 + 1",
       "result": {
         "kind": "primitive",
@@ -213,7 +213,7 @@
       },
       "span": {
         "startCol": 12,
-        "endCol": 33
+        "endCol": 28
       },
       "step": 12
     },
@@ -233,7 +233,7 @@
       "frameId": "global",
       "span": {
         "startCol": 0,
-        "endCol": 39
+        "endCol": 37
       },
       "step": 14
     },
@@ -281,7 +281,7 @@
       "frameId": "global",
       "span": {
         "startCol": 0,
-        "endCol": 26
+        "endCol": 25
       },
       "step": 18
     },
@@ -314,11 +314,11 @@
             "value": {
               "kind": "primitive",
               "type": "str",
-              "repr": "'W01'"
+              "repr": "'T01'"
             }
           },
           {
-            "key": "measurement",
+            "key": "minutes",
             "value": {
               "kind": "primitive",
               "type": "float",
@@ -352,7 +352,7 @@
       "frameId": "global",
       "span": {
         "startCol": 0,
-        "endCol": 24
+        "endCol": 23
       },
       "step": 21
     },
@@ -385,11 +385,11 @@
             "value": {
               "kind": "primitive",
               "type": "str",
-              "repr": "'W01'"
+              "repr": "'T01'"
             }
           },
           {
-            "key": "measurement",
+            "key": "minutes",
             "value": {
               "kind": "primitive",
               "type": "float",
@@ -431,7 +431,7 @@
       "frameId": "global",
       "span": {
         "startCol": 0,
-        "endCol": 35
+        "endCol": 34
       },
       "step": 24
     },
@@ -441,7 +441,7 @@
       "detail": "core",
       "frameId": "global",
       "stream": "stdout",
-      "text": "{\"id\":\"W01\",\"measurement\":94.2,\"note\":null,\"at\":\"2026-01-01\"}",
+      "text": "{\"id\":\"T01\",\"minutes\":94.2,\"note\":null,\"at\":\"2026-01-01\"}",
       "step": 25
     },
     {
@@ -456,6 +456,6 @@
   "meta": {
     "generator": "javascript-tracer/1",
     "truncated": false,
-    "stdout": "string object\n95.2\nnull undefined\n{\"id\":\"W01\",\"measurement\":94.2,\"note\":null,\"at\":\"2026-01-01\"}\n"
+    "stdout": "string object\n95.2\nnull undefined\n{\"id\":\"T01\",\"minutes\":94.2,\"note\":null,\"at\":\"2026-01-01\"}\n"
   }
 }

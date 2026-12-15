@@ -5,17 +5,17 @@
     "path": "work.js",
     "language": "javascript",
     "lines": [
-      "const wafers = [",
-      "  { id: \"W01\", measurement: 94.2 },",
-      "  { id: \"W02\", measurement: 101.3 },",
+      "const tasks = [",
+      "  { id: \"T01\", minutes: 94.2 },",
+      "  { id: \"T02\", minutes: 101.3 },",
       "];",
       "",
-      "const toLabel = (wafer) => ({",
-      "  id: wafer.id,",
-      "  label: `${wafer.id}:${wafer.measurement}`,",
+      "const toLabel = (task) => ({",
+      "  id: task.id,",
+      "  label: `${task.id}:${task.minutes}`,",
       "});",
       "",
-      "const labels = wafers.map(toLabel);",
+      "const labels = tasks.map(toLabel);",
       "console.log(labels);",
       "console.log(labels[0].label);",
       ""
@@ -48,11 +48,11 @@
             "value": {
               "kind": "primitive",
               "type": "str",
-              "repr": "'W01'"
+              "repr": "'T01'"
             }
           },
           {
-            "key": "measurement",
+            "key": "minutes",
             "value": {
               "kind": "primitive",
               "type": "float",
@@ -78,11 +78,11 @@
             "value": {
               "kind": "primitive",
               "type": "str",
-              "repr": "'W02'"
+              "repr": "'T02'"
             }
           },
           {
-            "key": "measurement",
+            "key": "minutes",
             "value": {
               "kind": "primitive",
               "type": "float",
@@ -120,7 +120,7 @@
       "line": 1,
       "detail": "core",
       "frameId": "global",
-      "name": "wafers",
+      "name": "tasks",
       "value": {
         "kind": "ref",
         "id": "Array@1"
@@ -156,7 +156,7 @@
         "name": "toLabel",
         "params": [
           {
-            "name": "wafer"
+            "name": "task"
           }
         ],
         "defLine": 6
@@ -172,7 +172,7 @@
       "heapId": "fn:anonymous",
       "params": [
         {
-          "name": "wafer"
+          "name": "task"
         }
       ],
       "span": {
@@ -188,7 +188,7 @@
       "frameId": "global",
       "span": {
         "startCol": 0,
-        "endCol": 35
+        "endCol": 34
       },
       "step": 9
     },
@@ -198,7 +198,7 @@
       "detail": "core",
       "frameId": "global",
       "callee": "toLabel",
-      "substituted": "toLabel({id: 'W01', measurement: 94.2})",
+      "substituted": "toLabel({id: 'T01', minutes: 94.2})",
       "args": [
         {
           "value": {
@@ -230,7 +230,7 @@
       "line": 6,
       "detail": "core",
       "frameId": "toLabel#1",
-      "name": "wafer",
+      "name": "task",
       "value": {
         "kind": "ref",
         "id": "Object@2"
@@ -247,7 +247,7 @@
       "value": {
         "kind": "primitive",
         "type": "str",
-        "repr": "'W01'"
+        "repr": "'T01'"
       },
       "step": 13
     },
@@ -261,7 +261,7 @@
       "value": {
         "kind": "primitive",
         "type": "str",
-        "repr": "'W01'"
+        "repr": "'T01'"
       },
       "step": 14
     },
@@ -271,7 +271,7 @@
       "detail": "expression",
       "frameId": "toLabel#1",
       "target": "Object@2",
-      "key": "measurement",
+      "key": "minutes",
       "value": {
         "kind": "primitive",
         "type": "float",
@@ -294,7 +294,7 @@
             "value": {
               "kind": "primitive",
               "type": "str",
-              "repr": "'W01'"
+              "repr": "'T01'"
             }
           },
           {
@@ -302,7 +302,7 @@
             "value": {
               "kind": "primitive",
               "type": "str",
-              "repr": "'W01:94.2'"
+              "repr": "'T01:94.2'"
             }
           }
         ]
@@ -335,7 +335,7 @@
       "detail": "core",
       "frameId": "global",
       "callee": "toLabel",
-      "substituted": "toLabel({id: 'W02', measurement: 101.3})",
+      "substituted": "toLabel({id: 'T02', minutes: 101.3})",
       "args": [
         {
           "value": {
@@ -367,7 +367,7 @@
       "line": 6,
       "detail": "core",
       "frameId": "toLabel#2",
-      "name": "wafer",
+      "name": "task",
       "value": {
         "kind": "ref",
         "id": "Object@3"
@@ -384,7 +384,7 @@
       "value": {
         "kind": "primitive",
         "type": "str",
-        "repr": "'W02'"
+        "repr": "'T02'"
       },
       "step": 22
     },
@@ -398,7 +398,7 @@
       "value": {
         "kind": "primitive",
         "type": "str",
-        "repr": "'W02'"
+        "repr": "'T02'"
       },
       "step": 23
     },
@@ -408,7 +408,7 @@
       "detail": "expression",
       "frameId": "toLabel#2",
       "target": "Object@3",
-      "key": "measurement",
+      "key": "minutes",
       "value": {
         "kind": "primitive",
         "type": "float",
@@ -431,7 +431,7 @@
             "value": {
               "kind": "primitive",
               "type": "str",
-              "repr": "'W02'"
+              "repr": "'T02'"
             }
           },
           {
@@ -439,7 +439,7 @@
             "value": {
               "kind": "primitive",
               "type": "str",
-              "repr": "'W02:101.3'"
+              "repr": "'T02:101.3'"
             }
           }
         ]
@@ -503,7 +503,7 @@
       },
       "span": {
         "startCol": 0,
-        "endCol": 35
+        "endCol": 34
       },
       "step": 29
     },
@@ -524,7 +524,7 @@
       "detail": "core",
       "frameId": "global",
       "stream": "stdout",
-      "text": "[ { id: 'W01', label: 'W01:94.2' }, { id: 'W02', label: 'W02:101.3' } ]",
+      "text": "[ { id: 'T01', label: 'T01:94.2' }, { id: 'T02', label: 'T02:101.3' } ]",
       "step": 31
     },
     {
@@ -561,7 +561,7 @@
       "value": {
         "kind": "primitive",
         "type": "str",
-        "repr": "'W01:94.2'"
+        "repr": "'T01:94.2'"
       },
       "step": 34
     },
@@ -571,7 +571,7 @@
       "detail": "core",
       "frameId": "global",
       "stream": "stdout",
-      "text": "W01:94.2",
+      "text": "T01:94.2",
       "step": 35
     },
     {
@@ -586,6 +586,6 @@
   "meta": {
     "generator": "javascript-tracer/1",
     "truncated": false,
-    "stdout": "[ { id: 'W01', label: 'W01:94.2' }, { id: 'W02', label: 'W02:101.3' } ]\nW01:94.2\n"
+    "stdout": "[ { id: 'T01', label: 'T01:94.2' }, { id: 'T02', label: 'T02:101.3' } ]\nT01:94.2\n"
   }
 }

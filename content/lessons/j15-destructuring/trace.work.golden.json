@@ -5,20 +5,20 @@
     "path": "work.js",
     "language": "javascript",
     "lines": [
-      "const wafers = [",
-      "  { id: \"W01\", measurement: 94.2 },",
-      "  { id: \"W02\", measurement: 101.3, status: \"FAIL\" },",
+      "const tasks = [",
+      "  { id: \"T01\", minutes: 94.2 },",
+      "  { id: \"T02\", minutes: 101.3, status: \"FAIL\" },",
       "];",
       "",
-      "function label({ id, measurement, status = \"UNKNOWN\" }) {",
-      "  return `${id}:${measurement}:${status}`;",
+      "function label({ id, minutes, status = \"UNKNOWN\" }) {",
+      "  return `${id}:${minutes}:${status}`;",
       "}",
       "",
-      "for (const wafer of wafers) {",
-      "  console.log(label(wafer));",
+      "for (const task of tasks) {",
+      "  console.log(label(task));",
       "}",
       "",
-      "const [first, second] = wafers;",
+      "const [first, second] = tasks;",
       "console.log(first.id, second.id);",
       ""
     ]
@@ -50,11 +50,11 @@
             "value": {
               "kind": "primitive",
               "type": "str",
-              "repr": "'W01'"
+              "repr": "'T01'"
             }
           },
           {
-            "key": "measurement",
+            "key": "minutes",
             "value": {
               "kind": "primitive",
               "type": "float",
@@ -80,11 +80,11 @@
             "value": {
               "kind": "primitive",
               "type": "str",
-              "repr": "'W02'"
+              "repr": "'T02'"
             }
           },
           {
-            "key": "measurement",
+            "key": "minutes",
             "value": {
               "kind": "primitive",
               "type": "float",
@@ -130,7 +130,7 @@
       "line": 1,
       "detail": "core",
       "frameId": "global",
-      "name": "wafers",
+      "name": "tasks",
       "value": {
         "kind": "ref",
         "id": "Array@1"
@@ -158,7 +158,7 @@
             "name": "id"
           },
           {
-            "name": "measurement"
+            "name": "minutes"
           },
           {
             "name": "status"
@@ -180,7 +180,7 @@
           "name": "id"
         },
         {
-          "name": "measurement"
+          "name": "minutes"
         },
         {
           "name": "status"
@@ -197,13 +197,13 @@
       "line": 10,
       "detail": "core",
       "frameId": "global",
-      "loopId": "loop:wafer@10",
+      "loopId": "loop:task@10",
       "varNames": [
-        "wafer"
+        "task"
       ],
       "track": [
-        "{id: 'W01', measurement: 94.2}",
-        "{id: 'W02', measurement: 101.3, status: 'FAIL'}"
+        "{id: 'T01', minutes: 94.2}",
+        "{id: 'T02', minutes: 101.3, status: 'FAIL'}"
       ],
       "span": {
         "startCol": 0,
@@ -216,14 +216,14 @@
       "line": 10,
       "detail": "expression",
       "frameId": "global",
-      "name": "wafer",
+      "name": "task",
       "value": {
         "kind": "ref",
         "id": "Object@2"
       },
       "origin": {
         "kind": "iteration",
-        "label": "wafers"
+        "label": "tasks"
       },
       "step": 9
     },
@@ -232,7 +232,7 @@
       "line": 10,
       "detail": "core",
       "frameId": "global",
-      "loopId": "loop:wafer@10",
+      "loopId": "loop:task@10",
       "index": 0,
       "step": 10
     },
@@ -243,7 +243,7 @@
       "frameId": "global",
       "span": {
         "startCol": 2,
-        "endCol": 28
+        "endCol": 27
       },
       "step": 11
     },
@@ -252,14 +252,14 @@
       "line": 11,
       "detail": "expression",
       "frameId": "global",
-      "expression": "wafer",
+      "expression": "task",
       "result": {
         "kind": "ref",
         "id": "Object@2"
       },
       "span": {
         "startCol": 20,
-        "endCol": 25
+        "endCol": 24
       },
       "step": 12
     },
@@ -269,20 +269,20 @@
       "detail": "core",
       "frameId": "global",
       "callee": "label",
-      "substituted": "label({id: 'W01', measurement: 94.2})",
+      "substituted": "label({id: 'T01', minutes: 94.2})",
       "args": [
         {
           "value": {
             "kind": "ref",
             "id": "Object@2"
           },
-          "from": "global.wafer"
+          "from": "global.task"
         }
       ],
       "targetFrameId": "label#1",
       "span": {
         "startCol": 14,
-        "endCol": 26
+        "endCol": 25
       },
       "step": 13
     },
@@ -306,9 +306,9 @@
       "value": {
         "kind": "primitive",
         "type": "str",
-        "repr": "'W01'"
+        "repr": "'T01'"
       },
-      "from": "global.wafer",
+      "from": "global.task",
       "step": 15
     },
     {
@@ -316,7 +316,7 @@
       "line": 6,
       "detail": "expression",
       "frameId": "label#1",
-      "name": "measurement",
+      "name": "minutes",
       "value": {
         "kind": "primitive",
         "type": "float",
@@ -344,7 +344,7 @@
       "frameId": "label#1",
       "span": {
         "startCol": 2,
-        "endCol": 42
+        "endCol": 38
       },
       "step": 18
     },
@@ -356,7 +356,7 @@
       "value": {
         "kind": "primitive",
         "type": "str",
-        "repr": "'W01:94.2:UNKNOWN'"
+        "repr": "'T01:94.2:UNKNOWN'"
       },
       "toLine": 11,
       "step": 19
@@ -375,7 +375,7 @@
       "detail": "core",
       "frameId": "global",
       "stream": "stdout",
-      "text": "W01:94.2:UNKNOWN",
+      "text": "T01:94.2:UNKNOWN",
       "step": 21
     },
     {
@@ -383,7 +383,7 @@
       "line": 10,
       "detail": "expression",
       "frameId": "global",
-      "name": "wafer",
+      "name": "task",
       "before": {
         "kind": "ref",
         "id": "Object@2"
@@ -394,7 +394,7 @@
       },
       "origin": {
         "kind": "iteration",
-        "label": "wafers"
+        "label": "tasks"
       },
       "step": 22
     },
@@ -403,7 +403,7 @@
       "line": 10,
       "detail": "core",
       "frameId": "global",
-      "loopId": "loop:wafer@10",
+      "loopId": "loop:task@10",
       "index": 1,
       "step": 23
     },
@@ -414,7 +414,7 @@
       "frameId": "global",
       "span": {
         "startCol": 2,
-        "endCol": 28
+        "endCol": 27
       },
       "step": 24
     },
@@ -423,14 +423,14 @@
       "line": 11,
       "detail": "expression",
       "frameId": "global",
-      "expression": "wafer",
+      "expression": "task",
       "result": {
         "kind": "ref",
         "id": "Object@3"
       },
       "span": {
         "startCol": 20,
-        "endCol": 25
+        "endCol": 24
       },
       "step": 25
     },
@@ -440,20 +440,20 @@
       "detail": "core",
       "frameId": "global",
       "callee": "label",
-      "substituted": "label({id: 'W02', measurement: 101.3, status: 'FAIL'})",
+      "substituted": "label({id: 'T02', minutes: 101.3, status: 'FAIL'})",
       "args": [
         {
           "value": {
             "kind": "ref",
             "id": "Object@3"
           },
-          "from": "global.wafer"
+          "from": "global.task"
         }
       ],
       "targetFrameId": "label#2",
       "span": {
         "startCol": 14,
-        "endCol": 26
+        "endCol": 25
       },
       "step": 26
     },
@@ -477,9 +477,9 @@
       "value": {
         "kind": "primitive",
         "type": "str",
-        "repr": "'W02'"
+        "repr": "'T02'"
       },
-      "from": "global.wafer",
+      "from": "global.task",
       "step": 28
     },
     {
@@ -487,7 +487,7 @@
       "line": 6,
       "detail": "expression",
       "frameId": "label#2",
-      "name": "measurement",
+      "name": "minutes",
       "value": {
         "kind": "primitive",
         "type": "float",
@@ -515,7 +515,7 @@
       "frameId": "label#2",
       "span": {
         "startCol": 2,
-        "endCol": 42
+        "endCol": 38
       },
       "step": 31
     },
@@ -527,7 +527,7 @@
       "value": {
         "kind": "primitive",
         "type": "str",
-        "repr": "'W02:101.3:FAIL'"
+        "repr": "'T02:101.3:FAIL'"
       },
       "toLine": 11,
       "step": 32
@@ -546,7 +546,7 @@
       "detail": "core",
       "frameId": "global",
       "stream": "stdout",
-      "text": "W02:101.3:FAIL",
+      "text": "T02:101.3:FAIL",
       "step": 34
     },
     {
@@ -554,7 +554,7 @@
       "line": 10,
       "detail": "core",
       "frameId": "global",
-      "loopId": "loop:wafer@10",
+      "loopId": "loop:task@10",
       "reason": "exhausted",
       "step": 35
     },
@@ -565,7 +565,7 @@
       "frameId": "global",
       "span": {
         "startCol": 0,
-        "endCol": 31
+        "endCol": 30
       },
       "step": 36
     },
@@ -584,7 +584,7 @@
       },
       "span": {
         "startCol": 0,
-        "endCol": 31
+        "endCol": 30
       },
       "step": 37
     },
@@ -603,7 +603,7 @@
       },
       "span": {
         "startCol": 0,
-        "endCol": 31
+        "endCol": 30
       },
       "step": 38
     },
@@ -628,7 +628,7 @@
       "value": {
         "kind": "primitive",
         "type": "str",
-        "repr": "'W01'"
+        "repr": "'T01'"
       },
       "step": 40
     },
@@ -642,7 +642,7 @@
       "value": {
         "kind": "primitive",
         "type": "str",
-        "repr": "'W02'"
+        "repr": "'T02'"
       },
       "step": 41
     },
@@ -652,7 +652,7 @@
       "detail": "core",
       "frameId": "global",
       "stream": "stdout",
-      "text": "W01 W02",
+      "text": "T01 T02",
       "step": 42
     },
     {
@@ -667,6 +667,6 @@
   "meta": {
     "generator": "javascript-tracer/1",
     "truncated": false,
-    "stdout": "W01:94.2:UNKNOWN\nW02:101.3:FAIL\nW01 W02\n"
+    "stdout": "T01:94.2:UNKNOWN\nT02:101.3:FAIL\nT01 T02\n"
   }
 }

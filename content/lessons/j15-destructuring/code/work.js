@@ -1,15 +1,15 @@
-const wafers = [
-  { id: "W01", measurement: 94.2 },
-  { id: "W02", measurement: 101.3, status: "FAIL" },
+const tasks = [
+  { id: "T01", minutes: 94.2 },
+  { id: "T02", minutes: 101.3, status: "FAIL" },
 ];
 
-function label({ id, measurement, status = "UNKNOWN" }) {
-  return `${id}:${measurement}:${status}`;
+function label({ id, minutes, status = "UNKNOWN" }) {
+  return `${id}:${minutes}:${status}`;
 }
 
-for (const wafer of wafers) {
-  console.log(label(wafer));
+for (const task of tasks) {
+  console.log(label(task));
 }
 
-const [first, second] = wafers;
+const [first, second] = tasks;
 console.log(first.id, second.id);

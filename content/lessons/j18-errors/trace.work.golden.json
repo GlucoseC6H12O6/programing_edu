@@ -5,20 +5,20 @@
     "path": "work.js",
     "language": "javascript",
     "lines": [
-      "function readMeasurement(row) {",
+      "function readTaskDuration(row) {",
       "  if (row === null || row === undefined) {",
       "    throw new TypeError(\"행이 없습니다\");",
       "  }",
-      "  const value = Number(row.measurement);",
+      "  const value = Number(row.minutes);",
       "  if (!Number.isFinite(value)) {",
-      "    throw new RangeError(`숫자가 아닙니다: ${row.measurement}`);",
+      "    throw new RangeError(`숫자가 아닙니다: ${row.minutes}`);",
       "  }",
       "  return value;",
       "}",
       "",
       "const rows = [",
-      "  { id: \"W01\", measurement: \"94.2\" },",
-      "  { id: \"W02\", measurement: \"N/A\" },",
+      "  { id: \"T01\", minutes: \"94.2\" },",
+      "  { id: \"T02\", minutes: \"N/A\" },",
       "  null,",
       "];",
       "",
@@ -27,7 +27,7 @@
       "",
       "for (const row of rows) {",
       "  try {",
-      "    const value = readMeasurement(row);",
+      "    const value = readTaskDuration(row);",
       "    ok = ok + 1;",
       "    console.log(\"OK\", value);",
       "  } catch (error) {",
@@ -47,8 +47,8 @@
       "frameId": "global",
       "object": {
         "kind": "function",
-        "id": "fn:readMeasurement",
-        "name": "readMeasurement",
+        "id": "fn:readTaskDuration",
+        "name": "readTaskDuration",
         "params": [
           {
             "name": "row"
@@ -63,8 +63,8 @@
       "line": 1,
       "detail": "core",
       "frameId": "global",
-      "name": "readMeasurement",
-      "heapId": "fn:readMeasurement",
+      "name": "readTaskDuration",
+      "heapId": "fn:readTaskDuration",
       "params": [
         {
           "name": "row"
@@ -102,11 +102,11 @@
             "value": {
               "kind": "primitive",
               "type": "str",
-              "repr": "'W01'"
+              "repr": "'T01'"
             }
           },
           {
-            "key": "measurement",
+            "key": "minutes",
             "value": {
               "kind": "primitive",
               "type": "str",
@@ -132,11 +132,11 @@
             "value": {
               "kind": "primitive",
               "type": "str",
-              "repr": "'W02'"
+              "repr": "'T02'"
             }
           },
           {
-            "key": "measurement",
+            "key": "minutes",
             "value": {
               "kind": "primitive",
               "type": "str",
@@ -277,8 +277,8 @@
         "row"
       ],
       "track": [
-        "{id: 'W01', measurement: '94.2'}",
-        "{id: 'W02', measurement: 'N/A'}",
+        "{id: 'T01', minutes: '94.2'}",
+        "{id: 'T02', minutes: 'N/A'}",
         "null"
       ],
       "span": {
@@ -319,7 +319,7 @@
       "frameId": "global",
       "span": {
         "startCol": 4,
-        "endCol": 39
+        "endCol": 40
       },
       "step": 16
     },
@@ -334,8 +334,8 @@
         "id": "Object@2"
       },
       "span": {
-        "startCol": 34,
-        "endCol": 37
+        "startCol": 35,
+        "endCol": 38
       },
       "step": 17
     },
@@ -344,8 +344,8 @@
       "line": 23,
       "detail": "core",
       "frameId": "global",
-      "callee": "readMeasurement",
-      "substituted": "readMeasurement({id: 'W01', measurement: '94.2'})",
+      "callee": "readTaskDuration",
+      "substituted": "readTaskDuration({id: 'T01', minutes: '94.2'})",
       "args": [
         {
           "value": {
@@ -355,10 +355,10 @@
           "from": "global.row"
         }
       ],
-      "targetFrameId": "readMeasurement#1",
+      "targetFrameId": "readTaskDuration#1",
       "span": {
         "startCol": 18,
-        "endCol": 38
+        "endCol": 39
       },
       "step": 18
     },
@@ -366,8 +366,8 @@
       "type": "FUNCTION_ENTER",
       "line": 1,
       "detail": "expression",
-      "frameId": "readMeasurement#1",
-      "name": "readMeasurement",
+      "frameId": "readTaskDuration#1",
+      "name": "readTaskDuration",
       "callNumber": 1,
       "parentFrameId": "global",
       "returnLine": 23,
@@ -377,7 +377,7 @@
       "type": "PARAMETER_BIND",
       "line": 1,
       "detail": "core",
-      "frameId": "readMeasurement#1",
+      "frameId": "readTaskDuration#1",
       "name": "row",
       "value": {
         "kind": "ref",
@@ -390,9 +390,9 @@
       "type": "EXPRESSION_EVAL",
       "line": 2,
       "detail": "expression",
-      "frameId": "readMeasurement#1",
+      "frameId": "readTaskDuration#1",
       "expression": "row === null",
-      "substituted": "{id: 'W01', measurement: '94.2'} === null",
+      "substituted": "{id: 'T01', minutes: '94.2'} === null",
       "result": {
         "kind": "primitive",
         "type": "bool",
@@ -408,9 +408,9 @@
       "type": "EXPRESSION_EVAL",
       "line": 2,
       "detail": "expression",
-      "frameId": "readMeasurement#1",
+      "frameId": "readTaskDuration#1",
       "expression": "row === undefined",
-      "substituted": "{id: 'W01', measurement: '94.2'} === undefined",
+      "substituted": "{id: 'T01', minutes: '94.2'} === undefined",
       "result": {
         "kind": "primitive",
         "type": "bool",
@@ -426,7 +426,7 @@
       "type": "EXPRESSION_EVAL",
       "line": 2,
       "detail": "expression",
-      "frameId": "readMeasurement#1",
+      "frameId": "readTaskDuration#1",
       "expression": "row === null || row === undefined",
       "substituted": "row === null || row === undefined",
       "result": {
@@ -440,7 +440,7 @@
       "type": "BRANCH_TEST",
       "line": 2,
       "detail": "core",
-      "frameId": "readMeasurement#1",
+      "frameId": "readTaskDuration#1",
       "expression": "row === null || row === undefined",
       "result": false,
       "span": {
@@ -453,10 +453,10 @@
       "type": "LINE_ENTER",
       "line": 5,
       "detail": "expression",
-      "frameId": "readMeasurement#1",
+      "frameId": "readTaskDuration#1",
       "span": {
         "startCol": 2,
-        "endCol": 40
+        "endCol": 36
       },
       "step": 25
     },
@@ -464,9 +464,9 @@
       "type": "ITEM_READ",
       "line": 5,
       "detail": "expression",
-      "frameId": "readMeasurement#1",
+      "frameId": "readTaskDuration#1",
       "target": "Object@2",
-      "key": "measurement",
+      "key": "minutes",
       "value": {
         "kind": "primitive",
         "type": "str",
@@ -478,7 +478,7 @@
       "type": "VARIABLE_CREATE",
       "line": 5,
       "detail": "core",
-      "frameId": "readMeasurement#1",
+      "frameId": "readTaskDuration#1",
       "name": "value",
       "value": {
         "kind": "primitive",
@@ -490,7 +490,7 @@
       },
       "span": {
         "startCol": 2,
-        "endCol": 40
+        "endCol": 36
       },
       "step": 27
     },
@@ -498,7 +498,7 @@
       "type": "BRANCH_TEST",
       "line": 6,
       "detail": "core",
-      "frameId": "readMeasurement#1",
+      "frameId": "readTaskDuration#1",
       "expression": "!Number.isFinite(value)",
       "substituted": "!true",
       "result": false,
@@ -512,7 +512,7 @@
       "type": "LINE_ENTER",
       "line": 9,
       "detail": "expression",
-      "frameId": "readMeasurement#1",
+      "frameId": "readTaskDuration#1",
       "span": {
         "startCol": 2,
         "endCol": 15
@@ -523,7 +523,7 @@
       "type": "FUNCTION_RETURN",
       "line": 9,
       "detail": "expression",
-      "frameId": "readMeasurement#1",
+      "frameId": "readTaskDuration#1",
       "value": {
         "kind": "primitive",
         "type": "float",
@@ -537,7 +537,7 @@
       "line": 23,
       "detail": "expression",
       "frameId": "global",
-      "poppedFrameId": "readMeasurement#1",
+      "poppedFrameId": "readTaskDuration#1",
       "step": 31
     },
     {
@@ -553,11 +553,11 @@
       },
       "origin": {
         "kind": "return",
-        "from": "readMeasurement#1"
+        "from": "readTaskDuration#1"
       },
       "span": {
         "startCol": 4,
-        "endCol": 39
+        "endCol": 40
       },
       "step": 32
     },
@@ -671,7 +671,7 @@
       "frameId": "global",
       "span": {
         "startCol": 4,
-        "endCol": 39
+        "endCol": 40
       },
       "step": 40
     },
@@ -686,8 +686,8 @@
         "id": "Object@3"
       },
       "span": {
-        "startCol": 34,
-        "endCol": 37
+        "startCol": 35,
+        "endCol": 38
       },
       "step": 41
     },
@@ -696,8 +696,8 @@
       "line": 23,
       "detail": "core",
       "frameId": "global",
-      "callee": "readMeasurement",
-      "substituted": "readMeasurement({id: 'W02', measurement: 'N/A'})",
+      "callee": "readTaskDuration",
+      "substituted": "readTaskDuration({id: 'T02', minutes: 'N/A'})",
       "args": [
         {
           "value": {
@@ -707,10 +707,10 @@
           "from": "global.row"
         }
       ],
-      "targetFrameId": "readMeasurement#2",
+      "targetFrameId": "readTaskDuration#2",
       "span": {
         "startCol": 18,
-        "endCol": 38
+        "endCol": 39
       },
       "step": 42
     },
@@ -718,8 +718,8 @@
       "type": "FUNCTION_ENTER",
       "line": 1,
       "detail": "expression",
-      "frameId": "readMeasurement#2",
-      "name": "readMeasurement",
+      "frameId": "readTaskDuration#2",
+      "name": "readTaskDuration",
       "callNumber": 2,
       "parentFrameId": "global",
       "returnLine": 23,
@@ -729,7 +729,7 @@
       "type": "PARAMETER_BIND",
       "line": 1,
       "detail": "core",
-      "frameId": "readMeasurement#2",
+      "frameId": "readTaskDuration#2",
       "name": "row",
       "value": {
         "kind": "ref",
@@ -742,9 +742,9 @@
       "type": "EXPRESSION_EVAL",
       "line": 2,
       "detail": "expression",
-      "frameId": "readMeasurement#2",
+      "frameId": "readTaskDuration#2",
       "expression": "row === null",
-      "substituted": "{id: 'W02', measurement: 'N/A'} === null",
+      "substituted": "{id: 'T02', minutes: 'N/A'} === null",
       "result": {
         "kind": "primitive",
         "type": "bool",
@@ -760,9 +760,9 @@
       "type": "EXPRESSION_EVAL",
       "line": 2,
       "detail": "expression",
-      "frameId": "readMeasurement#2",
+      "frameId": "readTaskDuration#2",
       "expression": "row === undefined",
-      "substituted": "{id: 'W02', measurement: 'N/A'} === undefined",
+      "substituted": "{id: 'T02', minutes: 'N/A'} === undefined",
       "result": {
         "kind": "primitive",
         "type": "bool",
@@ -778,7 +778,7 @@
       "type": "EXPRESSION_EVAL",
       "line": 2,
       "detail": "expression",
-      "frameId": "readMeasurement#2",
+      "frameId": "readTaskDuration#2",
       "expression": "row === null || row === undefined",
       "substituted": "row === null || row === undefined",
       "result": {
@@ -792,7 +792,7 @@
       "type": "BRANCH_TEST",
       "line": 2,
       "detail": "core",
-      "frameId": "readMeasurement#2",
+      "frameId": "readTaskDuration#2",
       "expression": "row === null || row === undefined",
       "result": false,
       "span": {
@@ -805,10 +805,10 @@
       "type": "LINE_ENTER",
       "line": 5,
       "detail": "expression",
-      "frameId": "readMeasurement#2",
+      "frameId": "readTaskDuration#2",
       "span": {
         "startCol": 2,
-        "endCol": 40
+        "endCol": 36
       },
       "step": 49
     },
@@ -816,9 +816,9 @@
       "type": "ITEM_READ",
       "line": 5,
       "detail": "expression",
-      "frameId": "readMeasurement#2",
+      "frameId": "readTaskDuration#2",
       "target": "Object@3",
-      "key": "measurement",
+      "key": "minutes",
       "value": {
         "kind": "primitive",
         "type": "str",
@@ -830,7 +830,7 @@
       "type": "VARIABLE_CREATE",
       "line": 5,
       "detail": "core",
-      "frameId": "readMeasurement#2",
+      "frameId": "readTaskDuration#2",
       "name": "value",
       "value": {
         "kind": "primitive",
@@ -842,7 +842,7 @@
       },
       "span": {
         "startCol": 2,
-        "endCol": 40
+        "endCol": 36
       },
       "step": 51
     },
@@ -850,7 +850,7 @@
       "type": "BRANCH_TEST",
       "line": 6,
       "detail": "core",
-      "frameId": "readMeasurement#2",
+      "frameId": "readTaskDuration#2",
       "expression": "!Number.isFinite(value)",
       "substituted": "!false",
       "result": true,
@@ -864,7 +864,7 @@
       "type": "BRANCH_TAKEN",
       "line": 6,
       "detail": "expression",
-      "frameId": "readMeasurement#2",
+      "frameId": "readTaskDuration#2",
       "label": "if",
       "targetLine": 7,
       "step": 53
@@ -873,10 +873,10 @@
       "type": "LINE_ENTER",
       "line": 7,
       "detail": "expression",
-      "frameId": "readMeasurement#2",
+      "frameId": "readTaskDuration#2",
       "span": {
         "startCol": 4,
-        "endCol": 57
+        "endCol": 53
       },
       "step": 54
     },
@@ -884,9 +884,9 @@
       "type": "ITEM_READ",
       "line": 7,
       "detail": "expression",
-      "frameId": "readMeasurement#2",
+      "frameId": "readTaskDuration#2",
       "target": "Object@3",
-      "key": "measurement",
+      "key": "minutes",
       "value": {
         "kind": "primitive",
         "type": "str",
@@ -898,7 +898,7 @@
       "type": "ERROR_THROW",
       "line": 7,
       "detail": "core",
-      "frameId": "readMeasurement#2",
+      "frameId": "readTaskDuration#2",
       "name": "RangeError",
       "message": "숫자가 아닙니다: N/A",
       "step": 56
@@ -907,8 +907,8 @@
       "type": "ERROR_PROPAGATE",
       "line": 7,
       "detail": "expression",
-      "frameId": "readMeasurement#2",
-      "fromFrameId": "readMeasurement#2",
+      "frameId": "readTaskDuration#2",
+      "fromFrameId": "readTaskDuration#2",
       "toFrameId": "global",
       "step": 57
     },
@@ -917,7 +917,7 @@
       "line": 23,
       "detail": "expression",
       "frameId": "global",
-      "poppedFrameId": "readMeasurement#2",
+      "poppedFrameId": "readTaskDuration#2",
       "step": 58
     },
     {
@@ -1036,7 +1036,7 @@
       "frameId": "global",
       "span": {
         "startCol": 4,
-        "endCol": 39
+        "endCol": 40
       },
       "step": 67
     },
@@ -1052,8 +1052,8 @@
         "repr": "null"
       },
       "span": {
-        "startCol": 34,
-        "endCol": 37
+        "startCol": 35,
+        "endCol": 38
       },
       "step": 68
     },
@@ -1062,8 +1062,8 @@
       "line": 23,
       "detail": "core",
       "frameId": "global",
-      "callee": "readMeasurement",
-      "substituted": "readMeasurement(null)",
+      "callee": "readTaskDuration",
+      "substituted": "readTaskDuration(null)",
       "args": [
         {
           "value": {
@@ -1074,10 +1074,10 @@
           "from": "global.row"
         }
       ],
-      "targetFrameId": "readMeasurement#3",
+      "targetFrameId": "readTaskDuration#3",
       "span": {
         "startCol": 18,
-        "endCol": 38
+        "endCol": 39
       },
       "step": 69
     },
@@ -1085,8 +1085,8 @@
       "type": "FUNCTION_ENTER",
       "line": 1,
       "detail": "expression",
-      "frameId": "readMeasurement#3",
-      "name": "readMeasurement",
+      "frameId": "readTaskDuration#3",
+      "name": "readTaskDuration",
       "callNumber": 3,
       "parentFrameId": "global",
       "returnLine": 23,
@@ -1096,7 +1096,7 @@
       "type": "PARAMETER_BIND",
       "line": 1,
       "detail": "core",
-      "frameId": "readMeasurement#3",
+      "frameId": "readTaskDuration#3",
       "name": "row",
       "value": {
         "kind": "primitive",
@@ -1110,7 +1110,7 @@
       "type": "EXPRESSION_EVAL",
       "line": 2,
       "detail": "expression",
-      "frameId": "readMeasurement#3",
+      "frameId": "readTaskDuration#3",
       "expression": "row === null",
       "substituted": "null === null",
       "result": {
@@ -1128,7 +1128,7 @@
       "type": "EXPRESSION_EVAL",
       "line": 2,
       "detail": "expression",
-      "frameId": "readMeasurement#3",
+      "frameId": "readTaskDuration#3",
       "expression": "row === null || row === undefined",
       "substituted": "row === null",
       "result": {
@@ -1143,7 +1143,7 @@
       "type": "BRANCH_TEST",
       "line": 2,
       "detail": "core",
-      "frameId": "readMeasurement#3",
+      "frameId": "readTaskDuration#3",
       "expression": "row === null || row === undefined",
       "result": true,
       "span": {
@@ -1156,7 +1156,7 @@
       "type": "BRANCH_TAKEN",
       "line": 2,
       "detail": "expression",
-      "frameId": "readMeasurement#3",
+      "frameId": "readTaskDuration#3",
       "label": "if",
       "targetLine": 3,
       "step": 75
@@ -1165,7 +1165,7 @@
       "type": "LINE_ENTER",
       "line": 3,
       "detail": "expression",
-      "frameId": "readMeasurement#3",
+      "frameId": "readTaskDuration#3",
       "span": {
         "startCol": 4,
         "endCol": 35
@@ -1176,7 +1176,7 @@
       "type": "ERROR_THROW",
       "line": 3,
       "detail": "core",
-      "frameId": "readMeasurement#3",
+      "frameId": "readTaskDuration#3",
       "name": "TypeError",
       "message": "행이 없습니다",
       "step": 77
@@ -1185,8 +1185,8 @@
       "type": "ERROR_PROPAGATE",
       "line": 3,
       "detail": "expression",
-      "frameId": "readMeasurement#3",
-      "fromFrameId": "readMeasurement#3",
+      "frameId": "readTaskDuration#3",
+      "fromFrameId": "readTaskDuration#3",
       "toFrameId": "global",
       "step": 78
     },
@@ -1195,7 +1195,7 @@
       "line": 23,
       "detail": "expression",
       "frameId": "global",
-      "poppedFrameId": "readMeasurement#3",
+      "poppedFrameId": "readTaskDuration#3",
       "step": 79
     },
     {

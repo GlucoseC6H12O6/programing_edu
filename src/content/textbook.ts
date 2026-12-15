@@ -38,7 +38,7 @@ export const SECTION_TITLES = [
   "Visual Script",
   "왜 이렇게 동작하는가",
   "자주 하는 오해/실수",
-  "업무형/엔지니어형 예제",
+  "개념 적용 예제",
   "직접 해보기",
   "확인 문제",
   "정답 및 해설",
@@ -142,6 +142,22 @@ const CODE_LANGS: Record<string, string> = { python: "Python", javascript: "Java
 
 function renderBlock(code: string, lang: string): string {
   const body = code.replace(/\n$/, "");
+
+  // §6 micro-practice starters are intentionally fenced as `python-try` or
+  // `javascript-try`, not as ordinary source blocks. They stay out of the §8/§13
+  // trace exporter (especially the joined §6 capstone programs), but the learner
+  // can load the starter directly into the existing editable player.
+  const practiceLanguage = lang.endsWith("-try") ? lang.slice(0, -4) : "";
+  if (practiceLanguage === "python" || practiceLanguage === "javascript")
+    return (
+      `<figure class="codeblock codeblock-try">` +
+      `<figcaption><span class="cb-dots" aria-hidden="true"></span>` +
+      `<span class="cb-lang">${CODE_LANGS[practiceLanguage]} · 실험</span>` +
+      `<button type="button" class="code-try-load" data-practice-language="${practiceLanguage}" ` +
+      `data-practice-code="${encodeURIComponent(body)}">코드 편집기에서 실험</button></figcaption>` +
+      `<pre><code class="language-${practiceLanguage}">${highlightHtml(body, practiceLanguage)}</code></pre>` +
+      `</figure>`
+    );
 
   const label = CODE_LANGS[lang];
   if (label)

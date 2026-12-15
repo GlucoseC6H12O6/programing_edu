@@ -7,11 +7,11 @@
     "lines": [
       "import json",
       "",
-      "text = '[{\"id\": \"W01\", \"value\": 10.2}, {\"id\": \"W02\", \"value\": null}]'",
+      "text = '[{\"task_id\": \"T01\", \"minutes\": 25}, {\"task_id\": \"T02\", \"minutes\": null}]'",
       "data = json.loads(text)",
       "print(type(data).__name__)",
       "print(type(data[0]).__name__)",
-      "print(data[1][\"value\"] is None)"
+      "print(data[1][\"minutes\"] is None)"
     ]
   },
   "sources": [],
@@ -111,7 +111,7 @@
       "detail": "expression",
       "span": {
         "startCol": 0,
-        "endCol": 69
+        "endCol": 81
       }
     },
     {
@@ -124,14 +124,14 @@
       "value": {
         "kind": "primitive",
         "type": "str",
-        "repr": "'[{\"id\": \"W01\", \"value\": 10.2}, {\"id\": \"W02\", \"value\": null}]'"
+        "repr": "'[{\"task_id\": \"T01\", \"minutes\": 25}, {\"task_id\": \"T02\", \"minutes\": null}]'"
       },
       "origin": {
         "kind": "literal"
       },
       "span": {
         "startCol": 0,
-        "endCol": 69
+        "endCol": 81
       }
     },
     {
@@ -157,19 +157,19 @@
         "label": "dict",
         "entries": [
           {
-            "key": "id",
+            "key": "task_id",
             "value": {
               "kind": "primitive",
               "type": "str",
-              "repr": "'W01'"
+              "repr": "'T01'"
             }
           },
           {
-            "key": "value",
+            "key": "minutes",
             "value": {
               "kind": "primitive",
-              "type": "float",
-              "repr": "10.2"
+              "type": "int",
+              "repr": "25"
             }
           }
         ]
@@ -187,15 +187,15 @@
         "label": "dict",
         "entries": [
           {
-            "key": "id",
+            "key": "task_id",
             "value": {
               "kind": "primitive",
               "type": "str",
-              "repr": "'W02'"
+              "repr": "'T02'"
             }
           },
           {
-            "key": "value",
+            "key": "minutes",
             "value": {
               "kind": "primitive",
               "type": "none",
@@ -307,7 +307,7 @@
       "detail": "expression",
       "span": {
         "startCol": 0,
-        "endCol": 31
+        "endCol": 33
       }
     },
     {
@@ -330,7 +330,7 @@
       "frameId": "global",
       "detail": "expression",
       "target": "dict@3",
-      "key": "value",
+      "key": "minutes",
       "value": {
         "kind": "primitive",
         "type": "none",
@@ -343,7 +343,7 @@
       "line": 7,
       "frameId": "global",
       "detail": "expression",
-      "expression": "data[1][\"value\"] is None",
+      "expression": "data[1][\"minutes\"] is None",
       "substituted": "None is None",
       "result": {
         "kind": "primitive",
@@ -352,7 +352,7 @@
       },
       "span": {
         "startCol": 6,
-        "endCol": 30
+        "endCol": 32
       }
     },
     {

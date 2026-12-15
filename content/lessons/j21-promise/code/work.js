@@ -1,8 +1,8 @@
-function fetchMeasurement(id, ms, value) {
+function fetchTaskDuration(id, ms, value) {
   return new Promise((resolve, reject) => {
     setTimeout(() => {
       if (value === null) {
-        reject(new RangeError(`측정 실패: ${id}`));
+        reject(new RangeError(`기록 실패: ${id}`));
       } else {
         resolve({ id, value });
       }
@@ -10,7 +10,7 @@ function fetchMeasurement(id, ms, value) {
   });
 }
 
-fetchMeasurement("W01", 20, 94.2)
+fetchTaskDuration("T01", 20, 94.2)
   .then((row) => {
     console.log("도착:", row.id, row.value);
     return row.value > 100 ? "HIGH" : "PASS";
@@ -22,7 +22,7 @@ fetchMeasurement("W01", 20, 94.2)
     console.log("실패:", error.name, error.message);
   });
 
-fetchMeasurement("W02", 10, null)
+fetchTaskDuration("T02", 10, null)
   .then((row) => {
     console.log("도착:", row.id);
   })

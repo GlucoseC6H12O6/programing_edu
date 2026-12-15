@@ -1,4 +1,4 @@
-console.log("Measurement check");
-console.log("Lot:", "L07");
-console.log("Equipment:", "EQ-02");
+console.log("Daily task check");
+console.log("Day:", "D07");
+console.log("Calendar:", "CAL-02");
 console.log("Status:", "READY");

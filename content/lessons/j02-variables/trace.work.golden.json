@@ -5,15 +5,15 @@
     "path": "work.js",
     "language": "javascript",
     "lines": [
-      "const equipment = \"EQ-01\";",
-      "let waferCount = 25;",
+      "const calendar = \"CAL-01\";",
+      "let taskCount = 25;",
       "let lastError = null;",
       "",
-      "waferCount = waferCount - 1;",
-      "lastError = \"TILT\";",
+      "taskCount = taskCount - 1;",
+      "lastError = \"TIME_CONFLICT\";",
       "",
-      "console.log(equipment, waferCount, lastError);",
-      "console.log(typeof equipment, typeof waferCount, typeof lastError);",
+      "console.log(calendar, taskCount, lastError);",
+      "console.log(typeof calendar, typeof taskCount, typeof lastError);",
       ""
     ]
   },
@@ -34,11 +34,11 @@
       "line": 1,
       "detail": "core",
       "frameId": "global",
-      "name": "equipment",
+      "name": "calendar",
       "value": {
         "kind": "primitive",
         "type": "str",
-        "repr": "'EQ-01'"
+        "repr": "'CAL-01'"
       },
       "origin": {
         "kind": "literal"
@@ -56,7 +56,7 @@
       "frameId": "global",
       "span": {
         "startCol": 0,
-        "endCol": 20
+        "endCol": 19
       },
       "step": 3
     },
@@ -65,7 +65,7 @@
       "line": 2,
       "detail": "core",
       "frameId": "global",
-      "name": "waferCount",
+      "name": "taskCount",
       "value": {
         "kind": "primitive",
         "type": "int",
@@ -76,7 +76,7 @@
       },
       "span": {
         "startCol": 0,
-        "endCol": 20
+        "endCol": 19
       },
       "step": 4
     },
@@ -118,7 +118,7 @@
       "frameId": "global",
       "span": {
         "startCol": 0,
-        "endCol": 28
+        "endCol": 26
       },
       "step": 7
     },
@@ -127,7 +127,7 @@
       "line": 5,
       "detail": "expression",
       "frameId": "global",
-      "expression": "waferCount - 1",
+      "expression": "taskCount - 1",
       "substituted": "25 - 1",
       "result": {
         "kind": "primitive",
@@ -135,8 +135,8 @@
         "repr": "24"
       },
       "span": {
-        "startCol": 13,
-        "endCol": 27
+        "startCol": 12,
+        "endCol": 25
       },
       "step": 8
     },
@@ -145,7 +145,7 @@
       "line": 5,
       "detail": "core",
       "frameId": "global",
-      "name": "waferCount",
+      "name": "taskCount",
       "before": {
         "kind": "primitive",
         "type": "int",
@@ -161,7 +161,7 @@
       },
       "span": {
         "startCol": 0,
-        "endCol": 28
+        "endCol": 26
       },
       "step": 9
     },
@@ -172,7 +172,7 @@
       "frameId": "global",
       "span": {
         "startCol": 0,
-        "endCol": 19
+        "endCol": 28
       },
       "step": 10
     },
@@ -190,14 +190,14 @@
       "after": {
         "kind": "primitive",
         "type": "str",
-        "repr": "'TILT'"
+        "repr": "'TIME_CONFLICT'"
       },
       "origin": {
         "kind": "literal"
       },
       "span": {
         "startCol": 0,
-        "endCol": 19
+        "endCol": 28
       },
       "step": 11
     },
@@ -208,7 +208,7 @@
       "frameId": "global",
       "span": {
         "startCol": 0,
-        "endCol": 46
+        "endCol": 44
       },
       "step": 12
     },
@@ -218,7 +218,7 @@
       "detail": "core",
       "frameId": "global",
       "stream": "stdout",
-      "text": "EQ-01 24 TILT",
+      "text": "CAL-01 24 TIME_CONFLICT",
       "step": 13
     },
     {
@@ -228,7 +228,7 @@
       "frameId": "global",
       "span": {
         "startCol": 0,
-        "endCol": 67
+        "endCol": 65
       },
       "step": 14
     },
@@ -237,8 +237,8 @@
       "line": 9,
       "detail": "expression",
       "frameId": "global",
-      "expression": "typeof equipment",
-      "substituted": "typeof 'EQ-01'",
+      "expression": "typeof calendar",
+      "substituted": "typeof 'CAL-01'",
       "result": {
         "kind": "primitive",
         "type": "str",
@@ -246,7 +246,7 @@
       },
       "span": {
         "startCol": 12,
-        "endCol": 28
+        "endCol": 27
       },
       "step": 15
     },
@@ -255,7 +255,7 @@
       "line": 9,
       "detail": "expression",
       "frameId": "global",
-      "expression": "typeof waferCount",
+      "expression": "typeof taskCount",
       "substituted": "typeof 24",
       "result": {
         "kind": "primitive",
@@ -263,8 +263,8 @@
         "repr": "'number'"
       },
       "span": {
-        "startCol": 30,
-        "endCol": 47
+        "startCol": 29,
+        "endCol": 45
       },
       "step": 16
     },
@@ -274,15 +274,15 @@
       "detail": "expression",
       "frameId": "global",
       "expression": "typeof lastError",
-      "substituted": "typeof 'TILT'",
+      "substituted": "typeof 'TIME_CONFLICT'",
       "result": {
         "kind": "primitive",
         "type": "str",
         "repr": "'string'"
       },
       "span": {
-        "startCol": 49,
-        "endCol": 65
+        "startCol": 47,
+        "endCol": 63
       },
       "step": 17
     },
@@ -307,6 +307,6 @@
   "meta": {
     "generator": "javascript-tracer/1",
     "truncated": false,
-    "stdout": "EQ-01 24 TILT\nstring number string\n"
+    "stdout": "CAL-01 24 TIME_CONFLICT\nstring number string\n"
   }
 }

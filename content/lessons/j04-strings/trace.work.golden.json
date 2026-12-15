@@ -5,13 +5,13 @@
     "path": "work.js",
     "language": "javascript",
     "lines": [
-      "const raw = \"  eq-01  \";",
+      "const raw = \"  cal-01  \";",
       "const name = raw.trim().toUpperCase().replace(\"-\", \"_\");",
-      "const measurement = 94.234;",
-      "const report = `${name} measurement=${measurement.toFixed(2)}`;",
+      "const minutes = 94.234;",
+      "const report = `${name} minutes=${minutes.toFixed(2)}`;",
       "",
       "console.log(report);",
-      "console.log(raw);",
+      "console.log(\"raw=[\" + raw + \"]\");",
       "console.log(name.length, raw.length);",
       ""
     ]
@@ -24,7 +24,7 @@
       "frameId": "global",
       "span": {
         "startCol": 0,
-        "endCol": 24
+        "endCol": 25
       },
       "step": 1
     },
@@ -37,14 +37,14 @@
       "value": {
         "kind": "primitive",
         "type": "str",
-        "repr": "'  eq-01  '"
+        "repr": "'  cal-01  '"
       },
       "origin": {
         "kind": "literal"
       },
       "span": {
         "startCol": 0,
-        "endCol": 24
+        "endCol": 25
       },
       "step": 2
     },
@@ -68,7 +68,7 @@
       "value": {
         "kind": "primitive",
         "type": "str",
-        "repr": "'EQ_01'"
+        "repr": "'CAL_01'"
       },
       "origin": {
         "kind": "expression"
@@ -86,7 +86,7 @@
       "frameId": "global",
       "span": {
         "startCol": 0,
-        "endCol": 27
+        "endCol": 23
       },
       "step": 5
     },
@@ -95,7 +95,7 @@
       "line": 3,
       "detail": "core",
       "frameId": "global",
-      "name": "measurement",
+      "name": "minutes",
       "value": {
         "kind": "primitive",
         "type": "float",
@@ -106,7 +106,7 @@
       },
       "span": {
         "startCol": 0,
-        "endCol": 27
+        "endCol": 23
       },
       "step": 6
     },
@@ -117,7 +117,7 @@
       "frameId": "global",
       "span": {
         "startCol": 0,
-        "endCol": 63
+        "endCol": 55
       },
       "step": 7
     },
@@ -130,14 +130,14 @@
       "value": {
         "kind": "primitive",
         "type": "str",
-        "repr": "'EQ_01 measurement=94.23'"
+        "repr": "'CAL_01 minutes=94.23'"
       },
       "origin": {
         "kind": "literal"
       },
       "span": {
         "startCol": 0,
-        "endCol": 63
+        "endCol": 55
       },
       "step": 8
     },
@@ -158,7 +158,7 @@
       "detail": "core",
       "frameId": "global",
       "stream": "stdout",
-      "text": "EQ_01 measurement=94.23",
+      "text": "CAL_01 minutes=94.23",
       "step": 10
     },
     {
@@ -168,9 +168,45 @@
       "frameId": "global",
       "span": {
         "startCol": 0,
-        "endCol": 17
+        "endCol": 33
       },
       "step": 11
+    },
+    {
+      "type": "EXPRESSION_EVAL",
+      "line": 7,
+      "detail": "expression",
+      "frameId": "global",
+      "expression": "\"raw=[\" + raw",
+      "substituted": "'raw=[' + '  cal-01  '",
+      "result": {
+        "kind": "primitive",
+        "type": "str",
+        "repr": "'raw=[  cal-01  '"
+      },
+      "span": {
+        "startCol": 12,
+        "endCol": 25
+      },
+      "step": 12
+    },
+    {
+      "type": "EXPRESSION_EVAL",
+      "line": 7,
+      "detail": "expression",
+      "frameId": "global",
+      "expression": "\"raw=[\" + raw + \"]\"",
+      "substituted": "'raw=[  cal-01  ' + ']'",
+      "result": {
+        "kind": "primitive",
+        "type": "str",
+        "repr": "'raw=[  cal-01  ]'"
+      },
+      "span": {
+        "startCol": 12,
+        "endCol": 31
+      },
+      "step": 13
     },
     {
       "type": "OUTPUT_APPEND",
@@ -178,8 +214,8 @@
       "detail": "core",
       "frameId": "global",
       "stream": "stdout",
-      "text": "  eq-01  ",
-      "step": 12
+      "text": "raw=[  cal-01  ]",
+      "step": 14
     },
     {
       "type": "LINE_ENTER",
@@ -190,7 +226,7 @@
         "startCol": 0,
         "endCol": 37
       },
-      "step": 13
+      "step": 15
     },
     {
       "type": "OUTPUT_APPEND",
@@ -198,8 +234,8 @@
       "detail": "core",
       "frameId": "global",
       "stream": "stdout",
-      "text": "5 9",
-      "step": 14
+      "text": "6 10",
+      "step": 16
     },
     {
       "type": "PROGRAM_END",
@@ -207,12 +243,12 @@
       "frameId": "global",
       "detail": "core",
       "reason": "normal",
-      "step": 15
+      "step": 17
     }
   ],
   "meta": {
     "generator": "javascript-tracer/1",
     "truncated": false,
-    "stdout": "EQ_01 measurement=94.23\n  eq-01  \n5 9\n"
+    "stdout": "CAL_01 minutes=94.23\nraw=[  cal-01  ]\n6 10\n"
   }
 }

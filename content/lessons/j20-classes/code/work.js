@@ -1,22 +1,22 @@
-class Lot {
+class Day {
   constructor(id) {
     this.id = id;
-    this.wafers = [];
+    this.tasks = [];
   }
 
-  record(waferId, measurement) {
-    this.wafers.push({ id: waferId, measurement });
-    return this.wafers.length;
+  record(taskId, minutes) {
+    this.tasks.push({ id: taskId, minutes });
+    return this.tasks.length;
   }
 
   summary(limit) {
-    const high = this.wafers.filter((wafer) => wafer.measurement > limit);
-    return `${this.id}: ${this.wafers.length}장 중 초과 ${high.length}장`;
+    const high = this.tasks.filter((task) => task.minutes > limit);
+    return `${this.id}: 할 일 ${this.tasks.length}개 중 초과 ${high.length}개`;
   }
 }
 
-const lot = new Lot("L01");
-console.log(lot.record("W01", 94.2));
-console.log(lot.record("W02", 101.3));
-console.log(lot.record("W03", 96.0));
-console.log(lot.summary(100.0));
+const day = new Day("D01");
+console.log(day.record("T01", 94.2));
+console.log(day.record("T02", 101.3));
+console.log(day.record("T03", 96.0));
+console.log(day.summary(100.0));

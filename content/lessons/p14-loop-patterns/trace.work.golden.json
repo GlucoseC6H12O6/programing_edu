@@ -5,15 +5,15 @@
     "path": "work.py",
     "language": "python",
     "lines": [
-      "micrometers = [0.010, 0.012, -0.001]",
-      "nanometers = []",
+      "hours = [0.010, 0.012, -0.001]",
+      "minutes = []",
       "",
-      "for value in micrometers:",
-      "    converted = value * 1000",
+      "for value in hours:",
+      "    converted = value * 60",
       "    if converted >= 0:",
-      "        nanometers.append(converted)",
+      "        minutes.append(converted)",
       "",
-      "print(nanometers)  # [10.0, 12.0]"
+      "print(minutes)  # [0.6, 0.72]"
     ]
   },
   "sources": [],
@@ -27,7 +27,7 @@
       "detail": "expression",
       "span": {
         "startCol": 0,
-        "endCol": 36
+        "endCol": 30
       }
     },
     {
@@ -44,8 +44,8 @@
         "repr": "-0.001"
       },
       "span": {
-        "startCol": 29,
-        "endCol": 35
+        "startCol": 23,
+        "endCol": 29
       }
     },
     {
@@ -83,7 +83,7 @@
       "line": 1,
       "frameId": "global",
       "detail": "core",
-      "name": "micrometers",
+      "name": "hours",
       "value": {
         "kind": "ref",
         "id": "list@1"
@@ -93,7 +93,7 @@
       },
       "span": {
         "startCol": 0,
-        "endCol": 36
+        "endCol": 30
       }
     },
     {
@@ -104,7 +104,7 @@
       "detail": "expression",
       "span": {
         "startCol": 0,
-        "endCol": 15
+        "endCol": 12
       }
     },
     {
@@ -126,7 +126,7 @@
       "line": 2,
       "frameId": "global",
       "detail": "core",
-      "name": "nanometers",
+      "name": "minutes",
       "value": {
         "kind": "ref",
         "id": "list@2"
@@ -136,7 +136,7 @@
       },
       "span": {
         "startCol": 0,
-        "endCol": 15
+        "endCol": 12
       }
     },
     {
@@ -156,7 +156,7 @@
       ],
       "span": {
         "startCol": 0,
-        "endCol": 36
+        "endCol": 33
       }
     },
     {
@@ -173,7 +173,7 @@
       },
       "origin": {
         "kind": "iteration",
-        "label": "micrometers"
+        "label": "hours"
       }
     },
     {
@@ -193,7 +193,7 @@
       "detail": "expression",
       "span": {
         "startCol": 4,
-        "endCol": 28
+        "endCol": 26
       }
     },
     {
@@ -202,16 +202,16 @@
       "line": 5,
       "frameId": "global",
       "detail": "expression",
-      "expression": "value * 1000",
-      "substituted": "0.01 * 1000",
+      "expression": "value * 60",
+      "substituted": "0.01 * 60",
       "result": {
         "kind": "primitive",
         "type": "float",
-        "repr": "10.0"
+        "repr": "0.6"
       },
       "span": {
         "startCol": 16,
-        "endCol": 28
+        "endCol": 26
       }
     },
     {
@@ -224,14 +224,14 @@
       "value": {
         "kind": "primitive",
         "type": "float",
-        "repr": "10.0"
+        "repr": "0.6"
       },
       "origin": {
         "kind": "expression"
       },
       "span": {
         "startCol": 4,
-        "endCol": 28
+        "endCol": 26
       }
     },
     {
@@ -241,11 +241,11 @@
       "frameId": "global",
       "detail": "core",
       "expression": "converted >= 0",
-      "substituted": "10.0 >= 0",
+      "substituted": "0.6 >= 0",
       "result": true,
       "span": {
         "startCol": 4,
-        "endCol": 36
+        "endCol": 33
       }
     },
     {
@@ -265,7 +265,7 @@
       "detail": "expression",
       "span": {
         "startCol": 8,
-        "endCol": 36
+        "endCol": 33
       }
     },
     {
@@ -278,7 +278,7 @@
       "value": {
         "kind": "primitive",
         "type": "float",
-        "repr": "10.0"
+        "repr": "0.6"
       }
     },
     {
@@ -295,7 +295,7 @@
           {
             "kind": "primitive",
             "type": "float",
-            "repr": "10.0"
+            "repr": "0.6"
           }
         ]
       }
@@ -319,7 +319,7 @@
       },
       "origin": {
         "kind": "iteration",
-        "label": "micrometers"
+        "label": "hours"
       }
     },
     {
@@ -339,7 +339,7 @@
       "detail": "expression",
       "span": {
         "startCol": 4,
-        "endCol": 28
+        "endCol": 26
       }
     },
     {
@@ -348,16 +348,16 @@
       "line": 5,
       "frameId": "global",
       "detail": "expression",
-      "expression": "value * 1000",
-      "substituted": "0.012 * 1000",
+      "expression": "value * 60",
+      "substituted": "0.012 * 60",
       "result": {
         "kind": "primitive",
         "type": "float",
-        "repr": "12.0"
+        "repr": "0.72"
       },
       "span": {
         "startCol": 16,
-        "endCol": 28
+        "endCol": 26
       }
     },
     {
@@ -370,19 +370,19 @@
       "before": {
         "kind": "primitive",
         "type": "float",
-        "repr": "10.0"
+        "repr": "0.6"
       },
       "after": {
         "kind": "primitive",
         "type": "float",
-        "repr": "12.0"
+        "repr": "0.72"
       },
       "origin": {
         "kind": "expression"
       },
       "span": {
         "startCol": 4,
-        "endCol": 28
+        "endCol": 26
       }
     },
     {
@@ -392,11 +392,11 @@
       "frameId": "global",
       "detail": "core",
       "expression": "converted >= 0",
-      "substituted": "12.0 >= 0",
+      "substituted": "0.72 >= 0",
       "result": true,
       "span": {
         "startCol": 4,
-        "endCol": 36
+        "endCol": 33
       }
     },
     {
@@ -416,7 +416,7 @@
       "detail": "expression",
       "span": {
         "startCol": 8,
-        "endCol": 36
+        "endCol": 33
       }
     },
     {
@@ -429,7 +429,7 @@
       "value": {
         "kind": "primitive",
         "type": "float",
-        "repr": "12.0"
+        "repr": "0.72"
       }
     },
     {
@@ -446,12 +446,12 @@
           {
             "kind": "primitive",
             "type": "float",
-            "repr": "10.0"
+            "repr": "0.6"
           },
           {
             "kind": "primitive",
             "type": "float",
-            "repr": "12.0"
+            "repr": "0.72"
           }
         ]
       }
@@ -475,7 +475,7 @@
       },
       "origin": {
         "kind": "iteration",
-        "label": "micrometers"
+        "label": "hours"
       }
     },
     {
@@ -495,7 +495,7 @@
       "detail": "expression",
       "span": {
         "startCol": 4,
-        "endCol": 28
+        "endCol": 26
       }
     },
     {
@@ -504,16 +504,16 @@
       "line": 5,
       "frameId": "global",
       "detail": "expression",
-      "expression": "value * 1000",
-      "substituted": "-0.001 * 1000",
+      "expression": "value * 60",
+      "substituted": "-0.001 * 60",
       "result": {
         "kind": "primitive",
         "type": "float",
-        "repr": "-1.0"
+        "repr": "-0.06"
       },
       "span": {
         "startCol": 16,
-        "endCol": 28
+        "endCol": 26
       }
     },
     {
@@ -526,19 +526,19 @@
       "before": {
         "kind": "primitive",
         "type": "float",
-        "repr": "12.0"
+        "repr": "0.72"
       },
       "after": {
         "kind": "primitive",
         "type": "float",
-        "repr": "-1.0"
+        "repr": "-0.06"
       },
       "origin": {
         "kind": "expression"
       },
       "span": {
         "startCol": 4,
-        "endCol": 28
+        "endCol": 26
       }
     },
     {
@@ -548,11 +548,11 @@
       "frameId": "global",
       "detail": "core",
       "expression": "converted >= 0",
-      "substituted": "-1.0 >= 0",
+      "substituted": "-0.06 >= 0",
       "result": false,
       "span": {
         "startCol": 4,
-        "endCol": 36
+        "endCol": 33
       }
     },
     {
@@ -572,7 +572,7 @@
       "detail": "expression",
       "span": {
         "startCol": 0,
-        "endCol": 17
+        "endCol": 14
       }
     },
     {
@@ -582,7 +582,7 @@
       "frameId": "global",
       "detail": "core",
       "stream": "stdout",
-      "text": "[10.0, 12.0]"
+      "text": "[0.6, 0.72]"
     },
     {
       "type": "PROGRAM_END",
@@ -596,6 +596,6 @@
   "meta": {
     "generator": "python-tracer/1",
     "truncated": false,
-    "stdout": "[10.0, 12.0]\n"
+    "stdout": "[0.6, 0.72]\n"
   }
 }

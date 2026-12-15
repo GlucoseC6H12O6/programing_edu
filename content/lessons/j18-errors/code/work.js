@@ -1,17 +1,17 @@
-function readMeasurement(row) {
+function readTaskDuration(row) {
   if (row === null || row === undefined) {
     throw new TypeError("행이 없습니다");
   }
-  const value = Number(row.measurement);
+  const value = Number(row.minutes);
   if (!Number.isFinite(value)) {
-    throw new RangeError(`숫자가 아닙니다: ${row.measurement}`);
+    throw new RangeError(`숫자가 아닙니다: ${row.minutes}`);
   }
   return value;
 }
 
 const rows = [
-  { id: "W01", measurement: "94.2" },
-  { id: "W02", measurement: "N/A" },
+  { id: "T01", minutes: "94.2" },
+  { id: "T02", minutes: "N/A" },
   null,
 ];
 
@@ -20,7 +20,7 @@ const failures = [];
 
 for (const row of rows) {
   try {
-    const value = readMeasurement(row);
+    const value = readTaskDuration(row);
     ok = ok + 1;
     console.log("OK", value);
   } catch (error) {

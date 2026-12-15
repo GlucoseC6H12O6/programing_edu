@@ -5,22 +5,22 @@
     "path": "work.js",
     "language": "javascript",
     "lines": [
-      "const wafers = [",
-      "  { id: \"W01\", measurement: 94.2 },",
-      "  { id: \"W02\", measurement: 101.3 },",
-      "  { id: \"W03\", measurement: 96.0 },",
+      "const tasks = [",
+      "  { id: \"T01\", minutes: 94.2 },",
+      "  { id: \"T02\", minutes: 101.3 },",
+      "  { id: \"T03\", minutes: 96.0 },",
       "];",
       "",
-      "const passed = wafers.filter((wafer) => wafer.measurement <= 100.0);",
-      "const firstHigh = wafers.find((wafer) => wafer.measurement > 100.0);",
+      "const passed = tasks.filter((task) => task.minutes <= 100.0);",
+      "const firstHigh = tasks.find((task) => task.minutes > 100.0);",
       "",
-      "console.log(\"합격:\", passed.length, \"장\");",
-      "for (const wafer of passed) {",
-      "  console.log(\" \", wafer.id, wafer.measurement);",
+      "console.log(\"기준 이내:\", passed.length, \"개\");",
+      "for (const task of passed) {",
+      "  console.log(\" \", task.id, task.minutes);",
       "}",
       "",
       "if (firstHigh) {",
-      "  console.log(\"첫 초과:\", firstHigh.id, firstHigh.measurement);",
+      "  console.log(\"첫 초과:\", firstHigh.id, firstHigh.minutes);",
       "} else {",
       "  console.log(\"초과 없음\");",
       "}",
@@ -54,11 +54,11 @@
             "value": {
               "kind": "primitive",
               "type": "str",
-              "repr": "'W01'"
+              "repr": "'T01'"
             }
           },
           {
-            "key": "measurement",
+            "key": "minutes",
             "value": {
               "kind": "primitive",
               "type": "float",
@@ -84,11 +84,11 @@
             "value": {
               "kind": "primitive",
               "type": "str",
-              "repr": "'W02'"
+              "repr": "'T02'"
             }
           },
           {
-            "key": "measurement",
+            "key": "minutes",
             "value": {
               "kind": "primitive",
               "type": "float",
@@ -114,11 +114,11 @@
             "value": {
               "kind": "primitive",
               "type": "str",
-              "repr": "'W03'"
+              "repr": "'T03'"
             }
           },
           {
-            "key": "measurement",
+            "key": "minutes",
             "value": {
               "kind": "primitive",
               "type": "int",
@@ -160,7 +160,7 @@
       "line": 1,
       "detail": "core",
       "frameId": "global",
-      "name": "wafers",
+      "name": "tasks",
       "value": {
         "kind": "ref",
         "id": "Array@1"
@@ -181,7 +181,7 @@
       "frameId": "global",
       "span": {
         "startCol": 0,
-        "endCol": 68
+        "endCol": 61
       },
       "step": 7
     },
@@ -191,7 +191,7 @@
       "detail": "core",
       "frameId": "global",
       "callee": "filter 콜백",
-      "substituted": "filter 콜백({id: 'W01', measurement: 94.2})",
+      "substituted": "filter 콜백({id: 'T01', minutes: 94.2})",
       "args": [
         {
           "value": {
@@ -202,8 +202,8 @@
       ],
       "targetFrameId": "filter 콜백#1",
       "span": {
-        "startCol": 29,
-        "endCol": 66
+        "startCol": 28,
+        "endCol": 59
       },
       "step": 8
     },
@@ -223,7 +223,7 @@
       "line": 7,
       "detail": "core",
       "frameId": "filter 콜백#1",
-      "name": "wafer",
+      "name": "task",
       "value": {
         "kind": "ref",
         "id": "Object@2"
@@ -236,7 +236,7 @@
       "detail": "expression",
       "frameId": "filter 콜백#1",
       "target": "Object@2",
-      "key": "measurement",
+      "key": "minutes",
       "value": {
         "kind": "primitive",
         "type": "float",
@@ -249,7 +249,7 @@
       "line": 7,
       "detail": "core",
       "frameId": "filter 콜백#1",
-      "expression": "wafer.measurement <= 100.0",
+      "expression": "task.minutes <= 100.0",
       "substituted": "94.2 <= 100",
       "result": {
         "kind": "primitive",
@@ -257,8 +257,8 @@
         "repr": "true"
       },
       "span": {
-        "startCol": 40,
-        "endCol": 66
+        "startCol": 38,
+        "endCol": 59
       },
       "step": 12
     },
@@ -289,7 +289,7 @@
       "detail": "core",
       "frameId": "global",
       "callee": "filter 콜백",
-      "substituted": "filter 콜백({id: 'W02', measurement: 101.3})",
+      "substituted": "filter 콜백({id: 'T02', minutes: 101.3})",
       "args": [
         {
           "value": {
@@ -300,8 +300,8 @@
       ],
       "targetFrameId": "filter 콜백#2",
       "span": {
-        "startCol": 29,
-        "endCol": 66
+        "startCol": 28,
+        "endCol": 59
       },
       "step": 15
     },
@@ -321,7 +321,7 @@
       "line": 7,
       "detail": "core",
       "frameId": "filter 콜백#2",
-      "name": "wafer",
+      "name": "task",
       "value": {
         "kind": "ref",
         "id": "Object@3"
@@ -334,7 +334,7 @@
       "detail": "expression",
       "frameId": "filter 콜백#2",
       "target": "Object@3",
-      "key": "measurement",
+      "key": "minutes",
       "value": {
         "kind": "primitive",
         "type": "float",
@@ -347,7 +347,7 @@
       "line": 7,
       "detail": "core",
       "frameId": "filter 콜백#2",
-      "expression": "wafer.measurement <= 100.0",
+      "expression": "task.minutes <= 100.0",
       "substituted": "101.3 <= 100",
       "result": {
         "kind": "primitive",
@@ -355,8 +355,8 @@
         "repr": "false"
       },
       "span": {
-        "startCol": 40,
-        "endCol": 66
+        "startCol": 38,
+        "endCol": 59
       },
       "step": 19
     },
@@ -387,7 +387,7 @@
       "detail": "core",
       "frameId": "global",
       "callee": "filter 콜백",
-      "substituted": "filter 콜백({id: 'W03', measurement: 96})",
+      "substituted": "filter 콜백({id: 'T03', minutes: 96})",
       "args": [
         {
           "value": {
@@ -398,8 +398,8 @@
       ],
       "targetFrameId": "filter 콜백#3",
       "span": {
-        "startCol": 29,
-        "endCol": 66
+        "startCol": 28,
+        "endCol": 59
       },
       "step": 22
     },
@@ -419,7 +419,7 @@
       "line": 7,
       "detail": "core",
       "frameId": "filter 콜백#3",
-      "name": "wafer",
+      "name": "task",
       "value": {
         "kind": "ref",
         "id": "Object@4"
@@ -432,7 +432,7 @@
       "detail": "expression",
       "frameId": "filter 콜백#3",
       "target": "Object@4",
-      "key": "measurement",
+      "key": "minutes",
       "value": {
         "kind": "primitive",
         "type": "int",
@@ -445,7 +445,7 @@
       "line": 7,
       "detail": "core",
       "frameId": "filter 콜백#3",
-      "expression": "wafer.measurement <= 100.0",
+      "expression": "task.minutes <= 100.0",
       "substituted": "96 <= 100",
       "result": {
         "kind": "primitive",
@@ -453,8 +453,8 @@
         "repr": "true"
       },
       "span": {
-        "startCol": 40,
-        "endCol": 66
+        "startCol": 38,
+        "endCol": 59
       },
       "step": 26
     },
@@ -516,7 +516,7 @@
       },
       "span": {
         "startCol": 0,
-        "endCol": 68
+        "endCol": 61
       },
       "step": 30
     },
@@ -527,7 +527,7 @@
       "frameId": "global",
       "span": {
         "startCol": 0,
-        "endCol": 68
+        "endCol": 61
       },
       "step": 31
     },
@@ -537,7 +537,7 @@
       "detail": "core",
       "frameId": "global",
       "callee": "find 콜백",
-      "substituted": "find 콜백({id: 'W01', measurement: 94.2})",
+      "substituted": "find 콜백({id: 'T01', minutes: 94.2})",
       "args": [
         {
           "value": {
@@ -548,8 +548,8 @@
       ],
       "targetFrameId": "find 콜백#1",
       "span": {
-        "startCol": 30,
-        "endCol": 66
+        "startCol": 29,
+        "endCol": 59
       },
       "step": 32
     },
@@ -569,7 +569,7 @@
       "line": 8,
       "detail": "core",
       "frameId": "find 콜백#1",
-      "name": "wafer",
+      "name": "task",
       "value": {
         "kind": "ref",
         "id": "Object@2"
@@ -582,7 +582,7 @@
       "detail": "expression",
       "frameId": "find 콜백#1",
       "target": "Object@2",
-      "key": "measurement",
+      "key": "minutes",
       "value": {
         "kind": "primitive",
         "type": "float",
@@ -595,7 +595,7 @@
       "line": 8,
       "detail": "core",
       "frameId": "find 콜백#1",
-      "expression": "wafer.measurement > 100.0",
+      "expression": "task.minutes > 100.0",
       "substituted": "94.2 > 100",
       "result": {
         "kind": "primitive",
@@ -603,8 +603,8 @@
         "repr": "false"
       },
       "span": {
-        "startCol": 41,
-        "endCol": 66
+        "startCol": 39,
+        "endCol": 59
       },
       "step": 36
     },
@@ -635,7 +635,7 @@
       "detail": "core",
       "frameId": "global",
       "callee": "find 콜백",
-      "substituted": "find 콜백({id: 'W02', measurement: 101.3})",
+      "substituted": "find 콜백({id: 'T02', minutes: 101.3})",
       "args": [
         {
           "value": {
@@ -646,8 +646,8 @@
       ],
       "targetFrameId": "find 콜백#2",
       "span": {
-        "startCol": 30,
-        "endCol": 66
+        "startCol": 29,
+        "endCol": 59
       },
       "step": 39
     },
@@ -667,7 +667,7 @@
       "line": 8,
       "detail": "core",
       "frameId": "find 콜백#2",
-      "name": "wafer",
+      "name": "task",
       "value": {
         "kind": "ref",
         "id": "Object@3"
@@ -680,7 +680,7 @@
       "detail": "expression",
       "frameId": "find 콜백#2",
       "target": "Object@3",
-      "key": "measurement",
+      "key": "minutes",
       "value": {
         "kind": "primitive",
         "type": "float",
@@ -693,7 +693,7 @@
       "line": 8,
       "detail": "core",
       "frameId": "find 콜백#2",
-      "expression": "wafer.measurement > 100.0",
+      "expression": "task.minutes > 100.0",
       "substituted": "101.3 > 100",
       "result": {
         "kind": "primitive",
@@ -701,8 +701,8 @@
         "repr": "true"
       },
       "span": {
-        "startCol": 41,
-        "endCol": 66
+        "startCol": 39,
+        "endCol": 59
       },
       "step": 43
     },
@@ -742,7 +742,7 @@
       },
       "span": {
         "startCol": 0,
-        "endCol": 68
+        "endCol": 61
       },
       "step": 46
     },
@@ -753,7 +753,7 @@
       "frameId": "global",
       "span": {
         "startCol": 0,
-        "endCol": 39
+        "endCol": 42
       },
       "step": 47
     },
@@ -763,7 +763,7 @@
       "detail": "core",
       "frameId": "global",
       "stream": "stdout",
-      "text": "합격: 2 장",
+      "text": "기준 이내: 2 개",
       "step": 48
     },
     {
@@ -771,13 +771,13 @@
       "line": 11,
       "detail": "core",
       "frameId": "global",
-      "loopId": "loop:wafer@11",
+      "loopId": "loop:task@11",
       "varNames": [
-        "wafer"
+        "task"
       ],
       "track": [
-        "{id: 'W01', measurement: 94.2}",
-        "{id: 'W03', measurement: 96}"
+        "{id: 'T01', minutes: 94.2}",
+        "{id: 'T03', minutes: 96}"
       ],
       "span": {
         "startCol": 0,
@@ -790,7 +790,7 @@
       "line": 11,
       "detail": "expression",
       "frameId": "global",
-      "name": "wafer",
+      "name": "task",
       "value": {
         "kind": "ref",
         "id": "Object@2"
@@ -806,7 +806,7 @@
       "line": 11,
       "detail": "core",
       "frameId": "global",
-      "loopId": "loop:wafer@11",
+      "loopId": "loop:task@11",
       "index": 0,
       "step": 51
     },
@@ -817,7 +817,7 @@
       "frameId": "global",
       "span": {
         "startCol": 2,
-        "endCol": 48
+        "endCol": 42
       },
       "step": 52
     },
@@ -831,7 +831,7 @@
       "value": {
         "kind": "primitive",
         "type": "str",
-        "repr": "'W01'"
+        "repr": "'T01'"
       },
       "step": 53
     },
@@ -841,7 +841,7 @@
       "detail": "expression",
       "frameId": "global",
       "target": "Object@2",
-      "key": "measurement",
+      "key": "minutes",
       "value": {
         "kind": "primitive",
         "type": "float",
@@ -855,7 +855,7 @@
       "detail": "core",
       "frameId": "global",
       "stream": "stdout",
-      "text": "  W01 94.2",
+      "text": "  T01 94.2",
       "step": 55
     },
     {
@@ -863,7 +863,7 @@
       "line": 11,
       "detail": "expression",
       "frameId": "global",
-      "name": "wafer",
+      "name": "task",
       "before": {
         "kind": "ref",
         "id": "Object@2"
@@ -883,7 +883,7 @@
       "line": 11,
       "detail": "core",
       "frameId": "global",
-      "loopId": "loop:wafer@11",
+      "loopId": "loop:task@11",
       "index": 1,
       "step": 57
     },
@@ -894,7 +894,7 @@
       "frameId": "global",
       "span": {
         "startCol": 2,
-        "endCol": 48
+        "endCol": 42
       },
       "step": 58
     },
@@ -908,7 +908,7 @@
       "value": {
         "kind": "primitive",
         "type": "str",
-        "repr": "'W03'"
+        "repr": "'T03'"
       },
       "step": 59
     },
@@ -918,7 +918,7 @@
       "detail": "expression",
       "frameId": "global",
       "target": "Object@4",
-      "key": "measurement",
+      "key": "minutes",
       "value": {
         "kind": "primitive",
         "type": "int",
@@ -932,7 +932,7 @@
       "detail": "core",
       "frameId": "global",
       "stream": "stdout",
-      "text": "  W03 96",
+      "text": "  T03 96",
       "step": 61
     },
     {
@@ -940,7 +940,7 @@
       "line": 11,
       "detail": "core",
       "frameId": "global",
-      "loopId": "loop:wafer@11",
+      "loopId": "loop:task@11",
       "reason": "exhausted",
       "step": 62
     },
@@ -973,7 +973,7 @@
       "frameId": "global",
       "span": {
         "startCol": 2,
-        "endCol": 60
+        "endCol": 56
       },
       "step": 65
     },
@@ -987,7 +987,7 @@
       "value": {
         "kind": "primitive",
         "type": "str",
-        "repr": "'W02'"
+        "repr": "'T02'"
       },
       "step": 66
     },
@@ -997,7 +997,7 @@
       "detail": "expression",
       "frameId": "global",
       "target": "Object@3",
-      "key": "measurement",
+      "key": "minutes",
       "value": {
         "kind": "primitive",
         "type": "float",
@@ -1011,7 +1011,7 @@
       "detail": "core",
       "frameId": "global",
       "stream": "stdout",
-      "text": "첫 초과: W02 101.3",
+      "text": "첫 초과: T02 101.3",
       "step": 68
     },
     {
@@ -1026,6 +1026,6 @@
   "meta": {
     "generator": "javascript-tracer/1",
     "truncated": false,
-    "stdout": "합격: 2 장\n  W01 94.2\n  W03 96\n첫 초과: W02 101.3\n"
+    "stdout": "기준 이내: 2 개\n  T01 94.2\n  T03 96\n첫 초과: T02 101.3\n"
   }
 }

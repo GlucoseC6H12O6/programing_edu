@@ -1,7 +1,7 @@
-const waferId = "WAFER-07";
-console.log(waferId.slice(1, 4));
-console.log(waferId.slice(-2));
-const measurement = 94.234;
-const shown = measurement.toFixed(1);
+const taskId = "TASKS-07";
+console.log(taskId.slice(1, 4));
+console.log(taskId.slice(-2));
+const minutes = 94.234;
+const shown = minutes.toFixed(1);
 console.log(shown, typeof shown);
-console.log(`${waferId} → ${shown}`);
+console.log(`${taskId} → ${shown}`);

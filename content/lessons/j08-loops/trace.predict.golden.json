@@ -5,14 +5,14 @@
     "path": "predict.js",
     "language": "javascript",
     "lines": [
-      "const wafers = [\"W01\", \"W02\", \"W03\"];",
+      "const tasks = [\"T01\", \"T02\", \"T03\"];",
       "let bodyRuns = 0;",
       "let lastIndex = -1;",
       "",
-      "for (let index = 0; index < wafers.length; index += 1) {",
+      "for (let index = 0; index < tasks.length; index += 1) {",
       "  bodyRuns = bodyRuns + 1;",
       "  lastIndex = index;",
-      "  console.log(index, wafers[index]);",
+      "  console.log(index, tasks[index]);",
       "}",
       "",
       "console.log(\"본문\", bodyRuns, \"회 / 마지막 index\", lastIndex);",
@@ -27,7 +27,7 @@
       "frameId": "global",
       "span": {
         "startCol": 0,
-        "endCol": 37
+        "endCol": 36
       },
       "step": 1
     },
@@ -44,17 +44,17 @@
           {
             "kind": "primitive",
             "type": "str",
-            "repr": "'W01'"
+            "repr": "'T01'"
           },
           {
             "kind": "primitive",
             "type": "str",
-            "repr": "'W02'"
+            "repr": "'T02'"
           },
           {
             "kind": "primitive",
             "type": "str",
-            "repr": "'W03'"
+            "repr": "'T03'"
           }
         ]
       },
@@ -65,7 +65,7 @@
       "line": 1,
       "detail": "core",
       "frameId": "global",
-      "name": "wafers",
+      "name": "tasks",
       "value": {
         "kind": "ref",
         "id": "Array@1"
@@ -75,7 +75,7 @@
       },
       "span": {
         "startCol": 0,
-        "endCol": 37
+        "endCol": 36
       },
       "step": 3
     },
@@ -196,7 +196,7 @@
       "line": 5,
       "detail": "expression",
       "frameId": "global",
-      "expression": "index < wafers.length",
+      "expression": "index < tasks.length",
       "substituted": "0 < 3",
       "result": true,
       "step": 11
@@ -307,7 +307,7 @@
       "frameId": "global",
       "span": {
         "startCol": 2,
-        "endCol": 36
+        "endCol": 35
       },
       "step": 18
     },
@@ -321,7 +321,7 @@
       "value": {
         "kind": "primitive",
         "type": "str",
-        "repr": "'W01'"
+        "repr": "'T01'"
       },
       "step": 19
     },
@@ -331,7 +331,7 @@
       "detail": "core",
       "frameId": "global",
       "stream": "stdout",
-      "text": "0 W01",
+      "text": "0 T01",
       "step": 20
     },
     {
@@ -364,7 +364,7 @@
       "line": 5,
       "detail": "expression",
       "frameId": "global",
-      "expression": "index < wafers.length",
+      "expression": "index < tasks.length",
       "substituted": "1 < 3",
       "result": true,
       "step": 22
@@ -475,7 +475,7 @@
       "frameId": "global",
       "span": {
         "startCol": 2,
-        "endCol": 36
+        "endCol": 35
       },
       "step": 29
     },
@@ -489,7 +489,7 @@
       "value": {
         "kind": "primitive",
         "type": "str",
-        "repr": "'W02'"
+        "repr": "'T02'"
       },
       "step": 30
     },
@@ -499,7 +499,7 @@
       "detail": "core",
       "frameId": "global",
       "stream": "stdout",
-      "text": "1 W02",
+      "text": "1 T02",
       "step": 31
     },
     {
@@ -532,7 +532,7 @@
       "line": 5,
       "detail": "expression",
       "frameId": "global",
-      "expression": "index < wafers.length",
+      "expression": "index < tasks.length",
       "substituted": "2 < 3",
       "result": true,
       "step": 33
@@ -643,7 +643,7 @@
       "frameId": "global",
       "span": {
         "startCol": 2,
-        "endCol": 36
+        "endCol": 35
       },
       "step": 40
     },
@@ -657,7 +657,7 @@
       "value": {
         "kind": "primitive",
         "type": "str",
-        "repr": "'W03'"
+        "repr": "'T03'"
       },
       "step": 41
     },
@@ -667,7 +667,7 @@
       "detail": "core",
       "frameId": "global",
       "stream": "stdout",
-      "text": "2 W03",
+      "text": "2 T03",
       "step": 42
     },
     {
@@ -700,7 +700,7 @@
       "line": 5,
       "detail": "expression",
       "frameId": "global",
-      "expression": "index < wafers.length",
+      "expression": "index < tasks.length",
       "substituted": "3 < 3",
       "result": false,
       "step": 44
@@ -746,6 +746,6 @@
   "meta": {
     "generator": "javascript-tracer/1",
     "truncated": false,
-    "stdout": "0 W01\n1 W02\n2 W03\n본문 3 회 / 마지막 index 2\n"
+    "stdout": "0 T01\n1 T02\n2 T03\n본문 3 회 / 마지막 index 2\n"
   }
 }

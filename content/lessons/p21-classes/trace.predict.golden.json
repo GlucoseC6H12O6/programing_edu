@@ -5,7 +5,7 @@
     "path": "predict.py",
     "language": "python",
     "lines": [
-      "class Device:",
+      "class TaskCounter:",
       "    def __init__(self, name):",
       "        self.name = name",
       "        self.count = 0",
@@ -13,12 +13,12 @@
       "    def run(self):",
       "        self.count += 1",
       "",
-      "a = Device(\"A\")",
-      "b = Device(\"B\")",
-      "a.run()",
-      "a.run()",
-      "b.run()",
-      "print(a.count, b.count)"
+      "task_a = TaskCounter(\"T01\")",
+      "task_b = TaskCounter(\"T02\")",
+      "task_a.run()",
+      "task_a.run()",
+      "task_b.run()",
+      "print(task_a.count, task_b.count)"
     ]
   },
   "sources": [],
@@ -43,8 +43,8 @@
       "detail": "expression",
       "object": {
         "kind": "class",
-        "id": "class:Device",
-        "name": "Device",
+        "id": "class:TaskCounter",
+        "name": "TaskCounter",
         "methods": [
           {
             "name": "__init__",
@@ -73,8 +73,8 @@
       "line": 1,
       "frameId": "global",
       "detail": "core",
-      "name": "Device",
-      "heapId": "class:Device",
+      "name": "TaskCounter",
+      "heapId": "class:TaskCounter",
       "methods": [
         "__init__",
         "run"
@@ -92,7 +92,7 @@
       "detail": "expression",
       "span": {
         "startCol": 0,
-        "endCol": 15
+        "endCol": 27
       }
     },
     {
@@ -101,21 +101,21 @@
       "line": 9,
       "frameId": "global",
       "detail": "core",
-      "callee": "Device",
-      "substituted": "Device('A')",
+      "callee": "TaskCounter",
+      "substituted": "TaskCounter('T01')",
       "args": [
         {
           "value": {
             "kind": "primitive",
             "type": "str",
-            "repr": "'A'"
+            "repr": "'T01'"
           }
         }
       ],
-      "targetFrameId": "Device.__init__#1",
+      "targetFrameId": "TaskCounter.__init__#1",
       "span": {
-        "startCol": 4,
-        "endCol": 15
+        "startCol": 9,
+        "endCol": 27
       }
     },
     {
@@ -126,9 +126,9 @@
       "detail": "expression",
       "object": {
         "kind": "mapping",
-        "id": "Device@1",
+        "id": "TaskCounter@1",
         "label": "instance",
-        "className": "Device",
+        "className": "TaskCounter",
         "entries": []
       }
     },
@@ -138,21 +138,21 @@
       "line": 9,
       "frameId": "global",
       "detail": "core",
-      "heapId": "Device@1",
-      "className": "Device",
-      "classHeapId": "class:Device",
+      "heapId": "TaskCounter@1",
+      "className": "TaskCounter",
+      "classHeapId": "class:TaskCounter",
       "span": {
-        "startCol": 4,
-        "endCol": 15
+        "startCol": 9,
+        "endCol": 27
       }
     },
     {
       "type": "FUNCTION_ENTER",
       "step": 8,
       "line": 2,
-      "frameId": "Device.__init__#1",
+      "frameId": "TaskCounter.__init__#1",
       "detail": "expression",
-      "name": "Device.__init__",
+      "name": "TaskCounter.__init__",
       "callNumber": 1,
       "parentFrameId": "global",
       "returnLine": 9
@@ -161,32 +161,32 @@
       "type": "PARAMETER_BIND",
       "step": 9,
       "line": 2,
-      "frameId": "Device.__init__#1",
+      "frameId": "TaskCounter.__init__#1",
       "detail": "expression",
       "name": "self",
       "value": {
         "kind": "ref",
-        "id": "Device@1"
+        "id": "TaskCounter@1"
       }
     },
     {
       "type": "PARAMETER_BIND",
       "step": 10,
       "line": 2,
-      "frameId": "Device.__init__#1",
+      "frameId": "TaskCounter.__init__#1",
       "detail": "core",
       "name": "name",
       "value": {
         "kind": "primitive",
         "type": "str",
-        "repr": "'A'"
+        "repr": "'T01'"
       }
     },
     {
       "type": "LINE_ENTER",
       "step": 11,
       "line": 3,
-      "frameId": "Device.__init__#1",
+      "frameId": "TaskCounter.__init__#1",
       "detail": "expression",
       "span": {
         "startCol": 8,
@@ -197,20 +197,20 @@
       "type": "HEAP_ALLOC",
       "step": 12,
       "line": 3,
-      "frameId": "Device.__init__#1",
+      "frameId": "TaskCounter.__init__#1",
       "detail": "expression",
       "object": {
         "kind": "mapping",
-        "id": "Device@1",
+        "id": "TaskCounter@1",
         "label": "instance",
-        "className": "Device",
+        "className": "TaskCounter",
         "entries": [
           {
             "key": "name",
             "value": {
               "kind": "primitive",
               "type": "str",
-              "repr": "'A'"
+              "repr": "'T01'"
             }
           }
         ]
@@ -220,14 +220,14 @@
       "type": "ATTR_WRITE",
       "step": 13,
       "line": 3,
-      "frameId": "Device.__init__#1",
+      "frameId": "TaskCounter.__init__#1",
       "detail": "core",
-      "target": "Device@1",
+      "target": "TaskCounter@1",
       "attr": "name",
       "after": {
         "kind": "primitive",
         "type": "str",
-        "repr": "'A'"
+        "repr": "'T01'"
       },
       "span": {
         "startCol": 8,
@@ -238,7 +238,7 @@
       "type": "LINE_ENTER",
       "step": 14,
       "line": 4,
-      "frameId": "Device.__init__#1",
+      "frameId": "TaskCounter.__init__#1",
       "detail": "expression",
       "span": {
         "startCol": 8,
@@ -249,20 +249,20 @@
       "type": "HEAP_ALLOC",
       "step": 15,
       "line": 4,
-      "frameId": "Device.__init__#1",
+      "frameId": "TaskCounter.__init__#1",
       "detail": "expression",
       "object": {
         "kind": "mapping",
-        "id": "Device@1",
+        "id": "TaskCounter@1",
         "label": "instance",
-        "className": "Device",
+        "className": "TaskCounter",
         "entries": [
           {
             "key": "name",
             "value": {
               "kind": "primitive",
               "type": "str",
-              "repr": "'A'"
+              "repr": "'T01'"
             }
           },
           {
@@ -280,9 +280,9 @@
       "type": "ATTR_WRITE",
       "step": 16,
       "line": 4,
-      "frameId": "Device.__init__#1",
+      "frameId": "TaskCounter.__init__#1",
       "detail": "core",
-      "target": "Device@1",
+      "target": "TaskCounter@1",
       "attr": "count",
       "after": {
         "kind": "primitive",
@@ -298,7 +298,7 @@
       "type": "FUNCTION_RETURN",
       "step": 17,
       "line": 4,
-      "frameId": "Device.__init__#1",
+      "frameId": "TaskCounter.__init__#1",
       "detail": "expression",
       "value": {
         "kind": "primitive",
@@ -313,7 +313,7 @@
       "line": 9,
       "frameId": "global",
       "detail": "expression",
-      "poppedFrameId": "Device.__init__#1"
+      "poppedFrameId": "TaskCounter.__init__#1"
     },
     {
       "type": "VARIABLE_CREATE",
@@ -321,17 +321,17 @@
       "line": 9,
       "frameId": "global",
       "detail": "core",
-      "name": "a",
+      "name": "task_a",
       "value": {
         "kind": "ref",
-        "id": "Device@1"
+        "id": "TaskCounter@1"
       },
       "origin": {
         "kind": "expression"
       },
       "span": {
         "startCol": 0,
-        "endCol": 15
+        "endCol": 27
       }
     },
     {
@@ -342,7 +342,7 @@
       "detail": "expression",
       "span": {
         "startCol": 0,
-        "endCol": 15
+        "endCol": 27
       }
     },
     {
@@ -351,21 +351,21 @@
       "line": 10,
       "frameId": "global",
       "detail": "core",
-      "callee": "Device",
-      "substituted": "Device('B')",
+      "callee": "TaskCounter",
+      "substituted": "TaskCounter('T02')",
       "args": [
         {
           "value": {
             "kind": "primitive",
             "type": "str",
-            "repr": "'B'"
+            "repr": "'T02'"
           }
         }
       ],
-      "targetFrameId": "Device.__init__#2",
+      "targetFrameId": "TaskCounter.__init__#2",
       "span": {
-        "startCol": 4,
-        "endCol": 15
+        "startCol": 9,
+        "endCol": 27
       }
     },
     {
@@ -376,9 +376,9 @@
       "detail": "expression",
       "object": {
         "kind": "mapping",
-        "id": "Device@2",
+        "id": "TaskCounter@2",
         "label": "instance",
-        "className": "Device",
+        "className": "TaskCounter",
         "entries": []
       }
     },
@@ -388,21 +388,21 @@
       "line": 10,
       "frameId": "global",
       "detail": "core",
-      "heapId": "Device@2",
-      "className": "Device",
-      "classHeapId": "class:Device",
+      "heapId": "TaskCounter@2",
+      "className": "TaskCounter",
+      "classHeapId": "class:TaskCounter",
       "span": {
-        "startCol": 4,
-        "endCol": 15
+        "startCol": 9,
+        "endCol": 27
       }
     },
     {
       "type": "FUNCTION_ENTER",
       "step": 24,
       "line": 2,
-      "frameId": "Device.__init__#2",
+      "frameId": "TaskCounter.__init__#2",
       "detail": "expression",
-      "name": "Device.__init__",
+      "name": "TaskCounter.__init__",
       "callNumber": 2,
       "parentFrameId": "global",
       "returnLine": 10
@@ -411,32 +411,32 @@
       "type": "PARAMETER_BIND",
       "step": 25,
       "line": 2,
-      "frameId": "Device.__init__#2",
+      "frameId": "TaskCounter.__init__#2",
       "detail": "expression",
       "name": "self",
       "value": {
         "kind": "ref",
-        "id": "Device@2"
+        "id": "TaskCounter@2"
       }
     },
     {
       "type": "PARAMETER_BIND",
       "step": 26,
       "line": 2,
-      "frameId": "Device.__init__#2",
+      "frameId": "TaskCounter.__init__#2",
       "detail": "core",
       "name": "name",
       "value": {
         "kind": "primitive",
         "type": "str",
-        "repr": "'B'"
+        "repr": "'T02'"
       }
     },
     {
       "type": "LINE_ENTER",
       "step": 27,
       "line": 3,
-      "frameId": "Device.__init__#2",
+      "frameId": "TaskCounter.__init__#2",
       "detail": "expression",
       "span": {
         "startCol": 8,
@@ -447,20 +447,20 @@
       "type": "HEAP_ALLOC",
       "step": 28,
       "line": 3,
-      "frameId": "Device.__init__#2",
+      "frameId": "TaskCounter.__init__#2",
       "detail": "expression",
       "object": {
         "kind": "mapping",
-        "id": "Device@2",
+        "id": "TaskCounter@2",
         "label": "instance",
-        "className": "Device",
+        "className": "TaskCounter",
         "entries": [
           {
             "key": "name",
             "value": {
               "kind": "primitive",
               "type": "str",
-              "repr": "'B'"
+              "repr": "'T02'"
             }
           }
         ]
@@ -470,14 +470,14 @@
       "type": "ATTR_WRITE",
       "step": 29,
       "line": 3,
-      "frameId": "Device.__init__#2",
+      "frameId": "TaskCounter.__init__#2",
       "detail": "core",
-      "target": "Device@2",
+      "target": "TaskCounter@2",
       "attr": "name",
       "after": {
         "kind": "primitive",
         "type": "str",
-        "repr": "'B'"
+        "repr": "'T02'"
       },
       "span": {
         "startCol": 8,
@@ -488,7 +488,7 @@
       "type": "LINE_ENTER",
       "step": 30,
       "line": 4,
-      "frameId": "Device.__init__#2",
+      "frameId": "TaskCounter.__init__#2",
       "detail": "expression",
       "span": {
         "startCol": 8,
@@ -499,20 +499,20 @@
       "type": "HEAP_ALLOC",
       "step": 31,
       "line": 4,
-      "frameId": "Device.__init__#2",
+      "frameId": "TaskCounter.__init__#2",
       "detail": "expression",
       "object": {
         "kind": "mapping",
-        "id": "Device@2",
+        "id": "TaskCounter@2",
         "label": "instance",
-        "className": "Device",
+        "className": "TaskCounter",
         "entries": [
           {
             "key": "name",
             "value": {
               "kind": "primitive",
               "type": "str",
-              "repr": "'B'"
+              "repr": "'T02'"
             }
           },
           {
@@ -530,9 +530,9 @@
       "type": "ATTR_WRITE",
       "step": 32,
       "line": 4,
-      "frameId": "Device.__init__#2",
+      "frameId": "TaskCounter.__init__#2",
       "detail": "core",
-      "target": "Device@2",
+      "target": "TaskCounter@2",
       "attr": "count",
       "after": {
         "kind": "primitive",
@@ -548,7 +548,7 @@
       "type": "FUNCTION_RETURN",
       "step": 33,
       "line": 4,
-      "frameId": "Device.__init__#2",
+      "frameId": "TaskCounter.__init__#2",
       "detail": "expression",
       "value": {
         "kind": "primitive",
@@ -563,7 +563,7 @@
       "line": 10,
       "frameId": "global",
       "detail": "expression",
-      "poppedFrameId": "Device.__init__#2"
+      "poppedFrameId": "TaskCounter.__init__#2"
     },
     {
       "type": "VARIABLE_CREATE",
@@ -571,17 +571,17 @@
       "line": 10,
       "frameId": "global",
       "detail": "core",
-      "name": "b",
+      "name": "task_b",
       "value": {
         "kind": "ref",
-        "id": "Device@2"
+        "id": "TaskCounter@2"
       },
       "origin": {
         "kind": "expression"
       },
       "span": {
         "startCol": 0,
-        "endCol": 15
+        "endCol": 27
       }
     },
     {
@@ -592,7 +592,7 @@
       "detail": "expression",
       "span": {
         "startCol": 0,
-        "endCol": 7
+        "endCol": 12
       }
     },
     {
@@ -601,26 +601,26 @@
       "line": 11,
       "frameId": "global",
       "detail": "core",
-      "callee": "a.run",
-      "substituted": "a.run()",
+      "callee": "task_a.run",
+      "substituted": "task_a.run()",
       "args": [],
-      "targetFrameId": "Device.run#1",
+      "targetFrameId": "TaskCounter.run#1",
       "receiver": {
         "kind": "ref",
-        "id": "Device@1"
+        "id": "TaskCounter@1"
       },
       "span": {
         "startCol": 0,
-        "endCol": 7
+        "endCol": 12
       }
     },
     {
       "type": "FUNCTION_ENTER",
       "step": 38,
       "line": 6,
-      "frameId": "Device.run#1",
+      "frameId": "TaskCounter.run#1",
       "detail": "expression",
-      "name": "Device.run",
+      "name": "TaskCounter.run",
       "callNumber": 1,
       "parentFrameId": "global",
       "returnLine": 11
@@ -629,19 +629,19 @@
       "type": "PARAMETER_BIND",
       "step": 39,
       "line": 6,
-      "frameId": "Device.run#1",
+      "frameId": "TaskCounter.run#1",
       "detail": "core",
       "name": "self",
       "value": {
         "kind": "ref",
-        "id": "Device@1"
+        "id": "TaskCounter@1"
       }
     },
     {
       "type": "LINE_ENTER",
       "step": 40,
       "line": 7,
-      "frameId": "Device.run#1",
+      "frameId": "TaskCounter.run#1",
       "detail": "expression",
       "span": {
         "startCol": 8,
@@ -652,20 +652,20 @@
       "type": "HEAP_ALLOC",
       "step": 41,
       "line": 7,
-      "frameId": "Device.run#1",
+      "frameId": "TaskCounter.run#1",
       "detail": "expression",
       "object": {
         "kind": "mapping",
-        "id": "Device@1",
+        "id": "TaskCounter@1",
         "label": "instance",
-        "className": "Device",
+        "className": "TaskCounter",
         "entries": [
           {
             "key": "name",
             "value": {
               "kind": "primitive",
               "type": "str",
-              "repr": "'A'"
+              "repr": "'T01'"
             }
           },
           {
@@ -683,9 +683,9 @@
       "type": "ATTR_WRITE",
       "step": 42,
       "line": 7,
-      "frameId": "Device.run#1",
+      "frameId": "TaskCounter.run#1",
       "detail": "core",
-      "target": "Device@1",
+      "target": "TaskCounter@1",
       "attr": "count",
       "before": {
         "kind": "primitive",
@@ -706,7 +706,7 @@
       "type": "FUNCTION_RETURN",
       "step": 43,
       "line": 7,
-      "frameId": "Device.run#1",
+      "frameId": "TaskCounter.run#1",
       "detail": "expression",
       "value": {
         "kind": "primitive",
@@ -721,7 +721,7 @@
       "line": 11,
       "frameId": "global",
       "detail": "expression",
-      "poppedFrameId": "Device.run#1"
+      "poppedFrameId": "TaskCounter.run#1"
     },
     {
       "type": "LINE_ENTER",
@@ -731,7 +731,7 @@
       "detail": "expression",
       "span": {
         "startCol": 0,
-        "endCol": 7
+        "endCol": 12
       }
     },
     {
@@ -740,26 +740,26 @@
       "line": 12,
       "frameId": "global",
       "detail": "core",
-      "callee": "a.run",
-      "substituted": "a.run()",
+      "callee": "task_a.run",
+      "substituted": "task_a.run()",
       "args": [],
-      "targetFrameId": "Device.run#2",
+      "targetFrameId": "TaskCounter.run#2",
       "receiver": {
         "kind": "ref",
-        "id": "Device@1"
+        "id": "TaskCounter@1"
       },
       "span": {
         "startCol": 0,
-        "endCol": 7
+        "endCol": 12
       }
     },
     {
       "type": "FUNCTION_ENTER",
       "step": 47,
       "line": 6,
-      "frameId": "Device.run#2",
+      "frameId": "TaskCounter.run#2",
       "detail": "expression",
-      "name": "Device.run",
+      "name": "TaskCounter.run",
       "callNumber": 2,
       "parentFrameId": "global",
       "returnLine": 12
@@ -768,19 +768,19 @@
       "type": "PARAMETER_BIND",
       "step": 48,
       "line": 6,
-      "frameId": "Device.run#2",
+      "frameId": "TaskCounter.run#2",
       "detail": "core",
       "name": "self",
       "value": {
         "kind": "ref",
-        "id": "Device@1"
+        "id": "TaskCounter@1"
       }
     },
     {
       "type": "LINE_ENTER",
       "step": 49,
       "line": 7,
-      "frameId": "Device.run#2",
+      "frameId": "TaskCounter.run#2",
       "detail": "expression",
       "span": {
         "startCol": 8,
@@ -791,20 +791,20 @@
       "type": "HEAP_ALLOC",
       "step": 50,
       "line": 7,
-      "frameId": "Device.run#2",
+      "frameId": "TaskCounter.run#2",
       "detail": "expression",
       "object": {
         "kind": "mapping",
-        "id": "Device@1",
+        "id": "TaskCounter@1",
         "label": "instance",
-        "className": "Device",
+        "className": "TaskCounter",
         "entries": [
           {
             "key": "name",
             "value": {
               "kind": "primitive",
               "type": "str",
-              "repr": "'A'"
+              "repr": "'T01'"
             }
           },
           {
@@ -822,9 +822,9 @@
       "type": "ATTR_WRITE",
       "step": 51,
       "line": 7,
-      "frameId": "Device.run#2",
+      "frameId": "TaskCounter.run#2",
       "detail": "core",
-      "target": "Device@1",
+      "target": "TaskCounter@1",
       "attr": "count",
       "before": {
         "kind": "primitive",
@@ -845,7 +845,7 @@
       "type": "FUNCTION_RETURN",
       "step": 52,
       "line": 7,
-      "frameId": "Device.run#2",
+      "frameId": "TaskCounter.run#2",
       "detail": "expression",
       "value": {
         "kind": "primitive",
@@ -860,7 +860,7 @@
       "line": 12,
       "frameId": "global",
       "detail": "expression",
-      "poppedFrameId": "Device.run#2"
+      "poppedFrameId": "TaskCounter.run#2"
     },
     {
       "type": "LINE_ENTER",
@@ -870,7 +870,7 @@
       "detail": "expression",
       "span": {
         "startCol": 0,
-        "endCol": 7
+        "endCol": 12
       }
     },
     {
@@ -879,26 +879,26 @@
       "line": 13,
       "frameId": "global",
       "detail": "core",
-      "callee": "b.run",
-      "substituted": "b.run()",
+      "callee": "task_b.run",
+      "substituted": "task_b.run()",
       "args": [],
-      "targetFrameId": "Device.run#3",
+      "targetFrameId": "TaskCounter.run#3",
       "receiver": {
         "kind": "ref",
-        "id": "Device@2"
+        "id": "TaskCounter@2"
       },
       "span": {
         "startCol": 0,
-        "endCol": 7
+        "endCol": 12
       }
     },
     {
       "type": "FUNCTION_ENTER",
       "step": 56,
       "line": 6,
-      "frameId": "Device.run#3",
+      "frameId": "TaskCounter.run#3",
       "detail": "expression",
-      "name": "Device.run",
+      "name": "TaskCounter.run",
       "callNumber": 3,
       "parentFrameId": "global",
       "returnLine": 13
@@ -907,19 +907,19 @@
       "type": "PARAMETER_BIND",
       "step": 57,
       "line": 6,
-      "frameId": "Device.run#3",
+      "frameId": "TaskCounter.run#3",
       "detail": "core",
       "name": "self",
       "value": {
         "kind": "ref",
-        "id": "Device@2"
+        "id": "TaskCounter@2"
       }
     },
     {
       "type": "LINE_ENTER",
       "step": 58,
       "line": 7,
-      "frameId": "Device.run#3",
+      "frameId": "TaskCounter.run#3",
       "detail": "expression",
       "span": {
         "startCol": 8,
@@ -930,20 +930,20 @@
       "type": "HEAP_ALLOC",
       "step": 59,
       "line": 7,
-      "frameId": "Device.run#3",
+      "frameId": "TaskCounter.run#3",
       "detail": "expression",
       "object": {
         "kind": "mapping",
-        "id": "Device@2",
+        "id": "TaskCounter@2",
         "label": "instance",
-        "className": "Device",
+        "className": "TaskCounter",
         "entries": [
           {
             "key": "name",
             "value": {
               "kind": "primitive",
               "type": "str",
-              "repr": "'B'"
+              "repr": "'T02'"
             }
           },
           {
@@ -961,9 +961,9 @@
       "type": "ATTR_WRITE",
       "step": 60,
       "line": 7,
-      "frameId": "Device.run#3",
+      "frameId": "TaskCounter.run#3",
       "detail": "core",
-      "target": "Device@2",
+      "target": "TaskCounter@2",
       "attr": "count",
       "before": {
         "kind": "primitive",
@@ -984,7 +984,7 @@
       "type": "FUNCTION_RETURN",
       "step": 61,
       "line": 7,
-      "frameId": "Device.run#3",
+      "frameId": "TaskCounter.run#3",
       "detail": "expression",
       "value": {
         "kind": "primitive",
@@ -999,7 +999,7 @@
       "line": 13,
       "frameId": "global",
       "detail": "expression",
-      "poppedFrameId": "Device.run#3"
+      "poppedFrameId": "TaskCounter.run#3"
     },
     {
       "type": "LINE_ENTER",
@@ -1009,7 +1009,7 @@
       "detail": "expression",
       "span": {
         "startCol": 0,
-        "endCol": 23
+        "endCol": 33
       }
     },
     {
@@ -1018,7 +1018,7 @@
       "line": 14,
       "frameId": "global",
       "detail": "expression",
-      "target": "Device@1",
+      "target": "TaskCounter@1",
       "attr": "count",
       "value": {
         "kind": "primitive",
@@ -1028,7 +1028,7 @@
       "owner": "instance",
       "span": {
         "startCol": 6,
-        "endCol": 13
+        "endCol": 18
       }
     },
     {
@@ -1037,7 +1037,7 @@
       "line": 14,
       "frameId": "global",
       "detail": "expression",
-      "target": "Device@2",
+      "target": "TaskCounter@2",
       "attr": "count",
       "value": {
         "kind": "primitive",
@@ -1046,8 +1046,8 @@
       },
       "owner": "instance",
       "span": {
-        "startCol": 15,
-        "endCol": 22
+        "startCol": 20,
+        "endCol": 32
       }
     },
     {

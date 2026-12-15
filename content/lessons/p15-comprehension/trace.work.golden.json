@@ -5,8 +5,8 @@
     "path": "work.py",
     "language": "python",
     "lines": [
-      "wafer_ids = [f\"W{number:02d}\" for number in range(1, 4)]",
-      "# ['W01', 'W02', 'W03']"
+      "task_ids = [f\"T{number:02d}\" for number in range(1, 4)]",
+      "# ['T01', 'T02', 'T03']"
     ]
   },
   "sources": [],
@@ -20,7 +20,7 @@
       "detail": "expression",
       "span": {
         "startCol": 0,
-        "endCol": 56
+        "endCol": 55
       }
     },
     {
@@ -39,8 +39,8 @@
         "3"
       ],
       "span": {
-        "startCol": 12,
-        "endCol": 56
+        "startCol": 11,
+        "endCol": 55
       }
     },
     {
@@ -88,15 +88,15 @@
       "line": 1,
       "frameId": "global",
       "detail": "core",
-      "expression": "f\"W{number:02d}\"",
+      "expression": "f\"T{number:02d}\"",
       "result": {
         "kind": "primitive",
         "type": "str",
-        "repr": "'W01'"
+        "repr": "'T01'"
       },
       "span": {
-        "startCol": 13,
-        "endCol": 29
+        "startCol": 12,
+        "endCol": 28
       }
     },
     {
@@ -109,7 +109,7 @@
       "value": {
         "kind": "primitive",
         "type": "str",
-        "repr": "'W01'"
+        "repr": "'T01'"
       }
     },
     {
@@ -126,7 +126,7 @@
           {
             "kind": "primitive",
             "type": "str",
-            "repr": "'W01'"
+            "repr": "'T01'"
           }
         ]
       }
@@ -168,15 +168,15 @@
       "line": 1,
       "frameId": "global",
       "detail": "core",
-      "expression": "f\"W{number:02d}\"",
+      "expression": "f\"T{number:02d}\"",
       "result": {
         "kind": "primitive",
         "type": "str",
-        "repr": "'W02'"
+        "repr": "'T02'"
       },
       "span": {
-        "startCol": 13,
-        "endCol": 29
+        "startCol": 12,
+        "endCol": 28
       }
     },
     {
@@ -189,7 +189,7 @@
       "value": {
         "kind": "primitive",
         "type": "str",
-        "repr": "'W02'"
+        "repr": "'T02'"
       }
     },
     {
@@ -206,12 +206,12 @@
           {
             "kind": "primitive",
             "type": "str",
-            "repr": "'W01'"
+            "repr": "'T01'"
           },
           {
             "kind": "primitive",
             "type": "str",
-            "repr": "'W02'"
+            "repr": "'T02'"
           }
         ]
       }
@@ -253,15 +253,15 @@
       "line": 1,
       "frameId": "global",
       "detail": "core",
-      "expression": "f\"W{number:02d}\"",
+      "expression": "f\"T{number:02d}\"",
       "result": {
         "kind": "primitive",
         "type": "str",
-        "repr": "'W03'"
+        "repr": "'T03'"
       },
       "span": {
-        "startCol": 13,
-        "endCol": 29
+        "startCol": 12,
+        "endCol": 28
       }
     },
     {
@@ -274,7 +274,7 @@
       "value": {
         "kind": "primitive",
         "type": "str",
-        "repr": "'W03'"
+        "repr": "'T03'"
       }
     },
     {
@@ -291,17 +291,17 @@
           {
             "kind": "primitive",
             "type": "str",
-            "repr": "'W01'"
+            "repr": "'T01'"
           },
           {
             "kind": "primitive",
             "type": "str",
-            "repr": "'W02'"
+            "repr": "'T02'"
           },
           {
             "kind": "primitive",
             "type": "str",
-            "repr": "'W03'"
+            "repr": "'T03'"
           }
         ]
       }
@@ -329,17 +329,17 @@
           {
             "kind": "primitive",
             "type": "str",
-            "repr": "'W01'"
+            "repr": "'T01'"
           },
           {
             "kind": "primitive",
             "type": "str",
-            "repr": "'W02'"
+            "repr": "'T02'"
           },
           {
             "kind": "primitive",
             "type": "str",
-            "repr": "'W03'"
+            "repr": "'T03'"
           }
         ]
       }
@@ -350,7 +350,7 @@
       "line": 1,
       "frameId": "global",
       "detail": "core",
-      "name": "wafer_ids",
+      "name": "task_ids",
       "value": {
         "kind": "ref",
         "id": "list@2"
@@ -360,7 +360,7 @@
       },
       "span": {
         "startCol": 0,
-        "endCol": 56
+        "endCol": 55
       }
     },
     {

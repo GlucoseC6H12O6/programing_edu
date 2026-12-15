@@ -5,13 +5,13 @@
     "path": "predict.js",
     "language": "javascript",
     "lines": [
-      "const waferId = \"WAFER-07\";",
-      "console.log(waferId.slice(1, 4));",
-      "console.log(waferId.slice(-2));",
-      "const measurement = 94.234;",
-      "const shown = measurement.toFixed(1);",
+      "const taskId = \"TASKS-07\";",
+      "console.log(taskId.slice(1, 4));",
+      "console.log(taskId.slice(-2));",
+      "const minutes = 94.234;",
+      "const shown = minutes.toFixed(1);",
       "console.log(shown, typeof shown);",
-      "console.log(`${waferId} → ${shown}`);",
+      "console.log(`${taskId} → ${shown}`);",
       ""
     ]
   },
@@ -23,7 +23,7 @@
       "frameId": "global",
       "span": {
         "startCol": 0,
-        "endCol": 27
+        "endCol": 26
       },
       "step": 1
     },
@@ -32,18 +32,18 @@
       "line": 1,
       "detail": "core",
       "frameId": "global",
-      "name": "waferId",
+      "name": "taskId",
       "value": {
         "kind": "primitive",
         "type": "str",
-        "repr": "'WAFER-07'"
+        "repr": "'TASKS-07'"
       },
       "origin": {
         "kind": "literal"
       },
       "span": {
         "startCol": 0,
-        "endCol": 27
+        "endCol": 26
       },
       "step": 2
     },
@@ -54,7 +54,7 @@
       "frameId": "global",
       "span": {
         "startCol": 0,
-        "endCol": 33
+        "endCol": 32
       },
       "step": 3
     },
@@ -64,7 +64,7 @@
       "detail": "core",
       "frameId": "global",
       "stream": "stdout",
-      "text": "AFE",
+      "text": "ASK",
       "step": 4
     },
     {
@@ -74,7 +74,7 @@
       "frameId": "global",
       "span": {
         "startCol": 0,
-        "endCol": 31
+        "endCol": 30
       },
       "step": 5
     },
@@ -91,8 +91,8 @@
         "repr": "-2"
       },
       "span": {
-        "startCol": 26,
-        "endCol": 28
+        "startCol": 25,
+        "endCol": 27
       },
       "step": 6
     },
@@ -112,7 +112,7 @@
       "frameId": "global",
       "span": {
         "startCol": 0,
-        "endCol": 27
+        "endCol": 23
       },
       "step": 8
     },
@@ -121,7 +121,7 @@
       "line": 4,
       "detail": "core",
       "frameId": "global",
-      "name": "measurement",
+      "name": "minutes",
       "value": {
         "kind": "primitive",
         "type": "float",
@@ -132,7 +132,7 @@
       },
       "span": {
         "startCol": 0,
-        "endCol": 27
+        "endCol": 23
       },
       "step": 9
     },
@@ -143,7 +143,7 @@
       "frameId": "global",
       "span": {
         "startCol": 0,
-        "endCol": 37
+        "endCol": 33
       },
       "step": 10
     },
@@ -163,7 +163,7 @@
       },
       "span": {
         "startCol": 0,
-        "endCol": 37
+        "endCol": 33
       },
       "step": 11
     },
@@ -212,7 +212,7 @@
       "frameId": "global",
       "span": {
         "startCol": 0,
-        "endCol": 37
+        "endCol": 36
       },
       "step": 15
     },
@@ -222,7 +222,7 @@
       "detail": "core",
       "frameId": "global",
       "stream": "stdout",
-      "text": "WAFER-07 → 94.2",
+      "text": "TASKS-07 → 94.2",
       "step": 16
     },
     {
@@ -237,6 +237,6 @@
   "meta": {
     "generator": "javascript-tracer/1",
     "truncated": false,
-    "stdout": "AFE\n07\n94.2 string\nWAFER-07 → 94.2\n"
+    "stdout": "ASK\n07\n94.2 string\nTASKS-07 → 94.2\n"
   }
 }

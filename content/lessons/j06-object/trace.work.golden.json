@@ -5,17 +5,17 @@
     "path": "work.js",
     "language": "javascript",
     "lines": [
-      "const wafer = { id: \"W01\", measurement: 94.2, passed: true };",
+      "const task = { id: \"T01\", minutes: 94.2, passed: true };",
       "const field = \"passed\";",
       "",
-      "console.log(wafer.field);",
-      "console.log(wafer[field]);",
+      "console.log(task.field);",
+      "console.log(task[field]);",
       "",
-      "wafer.measurement = 95.1;",
-      "wafer.retested = true;",
+      "task.minutes = 95.1;",
+      "task.retested = true;",
       "",
-      "console.log(wafer);",
-      "console.log(wafer.operator);",
+      "console.log(task);",
+      "console.log(task.note);",
       ""
     ]
   },
@@ -27,7 +27,7 @@
       "frameId": "global",
       "span": {
         "startCol": 0,
-        "endCol": 61
+        "endCol": 56
       },
       "step": 1
     },
@@ -46,11 +46,11 @@
             "value": {
               "kind": "primitive",
               "type": "str",
-              "repr": "'W01'"
+              "repr": "'T01'"
             }
           },
           {
-            "key": "measurement",
+            "key": "minutes",
             "value": {
               "kind": "primitive",
               "type": "float",
@@ -74,7 +74,7 @@
       "line": 1,
       "detail": "core",
       "frameId": "global",
-      "name": "wafer",
+      "name": "task",
       "value": {
         "kind": "ref",
         "id": "Object@1"
@@ -84,7 +84,7 @@
       },
       "span": {
         "startCol": 0,
-        "endCol": 61
+        "endCol": 56
       },
       "step": 3
     },
@@ -126,7 +126,7 @@
       "frameId": "global",
       "span": {
         "startCol": 0,
-        "endCol": 25
+        "endCol": 24
       },
       "step": 6
     },
@@ -160,7 +160,7 @@
       "frameId": "global",
       "span": {
         "startCol": 0,
-        "endCol": 26
+        "endCol": 25
       },
       "step": 9
     },
@@ -194,7 +194,7 @@
       "frameId": "global",
       "span": {
         "startCol": 0,
-        "endCol": 25
+        "endCol": 20
       },
       "step": 12
     },
@@ -204,7 +204,7 @@
       "detail": "core",
       "frameId": "global",
       "target": "Object@1",
-      "key": "measurement",
+      "key": "minutes",
       "before": {
         "kind": "primitive",
         "type": "float",
@@ -232,11 +232,11 @@
             "value": {
               "kind": "primitive",
               "type": "str",
-              "repr": "'W01'"
+              "repr": "'T01'"
             }
           },
           {
-            "key": "measurement",
+            "key": "minutes",
             "value": {
               "kind": "primitive",
               "type": "float",
@@ -262,7 +262,7 @@
       "frameId": "global",
       "span": {
         "startCol": 0,
-        "endCol": 22
+        "endCol": 21
       },
       "step": 15
     },
@@ -295,11 +295,11 @@
             "value": {
               "kind": "primitive",
               "type": "str",
-              "repr": "'W01'"
+              "repr": "'T01'"
             }
           },
           {
-            "key": "measurement",
+            "key": "minutes",
             "value": {
               "kind": "primitive",
               "type": "float",
@@ -333,7 +333,7 @@
       "frameId": "global",
       "span": {
         "startCol": 0,
-        "endCol": 19
+        "endCol": 18
       },
       "step": 18
     },
@@ -343,7 +343,7 @@
       "detail": "core",
       "frameId": "global",
       "stream": "stdout",
-      "text": "{ id: 'W01', measurement: 95.1, passed: true, retested: true }",
+      "text": "{ id: 'T01', minutes: 95.1, passed: true, retested: true }",
       "step": 19
     },
     {
@@ -353,7 +353,7 @@
       "frameId": "global",
       "span": {
         "startCol": 0,
-        "endCol": 28
+        "endCol": 23
       },
       "step": 20
     },
@@ -363,7 +363,7 @@
       "detail": "expression",
       "frameId": "global",
       "target": "Object@1",
-      "key": "operator",
+      "key": "note",
       "value": {
         "kind": "primitive",
         "type": "undefined",
@@ -392,6 +392,6 @@
   "meta": {
     "generator": "javascript-tracer/1",
     "truncated": false,
-    "stdout": "undefined\ntrue\n{ id: 'W01', measurement: 95.1, passed: true, retested: true }\nundefined\n"
+    "stdout": "undefined\ntrue\n{ id: 'T01', minutes: 95.1, passed: true, retested: true }\nundefined\n"
   }
 }

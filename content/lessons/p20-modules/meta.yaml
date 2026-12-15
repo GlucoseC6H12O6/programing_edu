@@ -8,11 +8,12 @@ code: code/predict.py
 traces:
   # §5가 "두 파일을 나란히 둔다"고 그린 그림 그대로다. modules에 적힌 파일은
   # import될 때 자기 프레임에서 최상위 코드가 실행된다 (§9 Step 1).
+  # §6 실험도 predict/work 어느 쪽에서든 task_utils를 import할 수 있도록 두 모듈을 제공한다.
   - id: "predict"
     file: trace.predict.golden.json
     source: code/predict.py
-    modules: { config: code/config.py }
+    modules: { config: code/config.py, task_utils: code/task_utils.py }
   - id: "work"
     file: trace.work.golden.json
     source: code/work.py
-    modules: { measurement_utils: code/measurement_utils.py }
+    modules: { config: code/config.py, task_utils: code/task_utils.py }

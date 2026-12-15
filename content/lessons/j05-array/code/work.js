@@ -1,10 +1,10 @@
-const wafers = ["W01", "W02", "W03"];
+const tasks = ["T01", "T02", "T03"];
 
-wafers.push("W04");
-wafers[1] = "W02-R";
-console.log(wafers);
-console.log(wafers.length, wafers[wafers.length - 1]);
+tasks.push("T04");
+tasks[1] = "T02-R";
+console.log(tasks);
+console.log(tasks.length, tasks[tasks.length - 1]);
 
-const firstTwo = wafers.slice(0, 2);
+const firstTwo = tasks.slice(0, 2);
 console.log(firstTwo);
-console.log(wafers);
+console.log(tasks);

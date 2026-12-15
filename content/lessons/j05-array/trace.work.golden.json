@@ -5,16 +5,16 @@
     "path": "work.js",
     "language": "javascript",
     "lines": [
-      "const wafers = [\"W01\", \"W02\", \"W03\"];",
+      "const tasks = [\"T01\", \"T02\", \"T03\"];",
       "",
-      "wafers.push(\"W04\");",
-      "wafers[1] = \"W02-R\";",
-      "console.log(wafers);",
-      "console.log(wafers.length, wafers[wafers.length - 1]);",
+      "tasks.push(\"T04\");",
+      "tasks[1] = \"T02-R\";",
+      "console.log(tasks);",
+      "console.log(tasks.length, tasks[tasks.length - 1]);",
       "",
-      "const firstTwo = wafers.slice(0, 2);",
+      "const firstTwo = tasks.slice(0, 2);",
       "console.log(firstTwo);",
-      "console.log(wafers);",
+      "console.log(tasks);",
       ""
     ]
   },
@@ -26,7 +26,7 @@
       "frameId": "global",
       "span": {
         "startCol": 0,
-        "endCol": 37
+        "endCol": 36
       },
       "step": 1
     },
@@ -43,17 +43,17 @@
           {
             "kind": "primitive",
             "type": "str",
-            "repr": "'W01'"
+            "repr": "'T01'"
           },
           {
             "kind": "primitive",
             "type": "str",
-            "repr": "'W02'"
+            "repr": "'T02'"
           },
           {
             "kind": "primitive",
             "type": "str",
-            "repr": "'W03'"
+            "repr": "'T03'"
           }
         ]
       },
@@ -64,7 +64,7 @@
       "line": 1,
       "detail": "core",
       "frameId": "global",
-      "name": "wafers",
+      "name": "tasks",
       "value": {
         "kind": "ref",
         "id": "Array@1"
@@ -74,7 +74,7 @@
       },
       "span": {
         "startCol": 0,
-        "endCol": 37
+        "endCol": 36
       },
       "step": 3
     },
@@ -85,7 +85,7 @@
       "frameId": "global",
       "span": {
         "startCol": 0,
-        "endCol": 19
+        "endCol": 18
       },
       "step": 4
     },
@@ -98,7 +98,7 @@
       "value": {
         "kind": "primitive",
         "type": "str",
-        "repr": "'W04'"
+        "repr": "'T04'"
       },
       "step": 5
     },
@@ -115,22 +115,22 @@
           {
             "kind": "primitive",
             "type": "str",
-            "repr": "'W01'"
+            "repr": "'T01'"
           },
           {
             "kind": "primitive",
             "type": "str",
-            "repr": "'W02'"
+            "repr": "'T02'"
           },
           {
             "kind": "primitive",
             "type": "str",
-            "repr": "'W03'"
+            "repr": "'T03'"
           },
           {
             "kind": "primitive",
             "type": "str",
-            "repr": "'W04'"
+            "repr": "'T04'"
           }
         ]
       },
@@ -143,7 +143,7 @@
       "frameId": "global",
       "span": {
         "startCol": 0,
-        "endCol": 20
+        "endCol": 19
       },
       "step": 7
     },
@@ -157,12 +157,12 @@
       "before": {
         "kind": "primitive",
         "type": "str",
-        "repr": "'W02'"
+        "repr": "'T02'"
       },
       "after": {
         "kind": "primitive",
         "type": "str",
-        "repr": "'W02-R'"
+        "repr": "'T02-R'"
       },
       "step": 8
     },
@@ -179,22 +179,22 @@
           {
             "kind": "primitive",
             "type": "str",
-            "repr": "'W01'"
+            "repr": "'T01'"
           },
           {
             "kind": "primitive",
             "type": "str",
-            "repr": "'W02-R'"
+            "repr": "'T02-R'"
           },
           {
             "kind": "primitive",
             "type": "str",
-            "repr": "'W03'"
+            "repr": "'T03'"
           },
           {
             "kind": "primitive",
             "type": "str",
-            "repr": "'W04'"
+            "repr": "'T04'"
           }
         ]
       },
@@ -207,7 +207,7 @@
       "frameId": "global",
       "span": {
         "startCol": 0,
-        "endCol": 20
+        "endCol": 19
       },
       "step": 10
     },
@@ -217,7 +217,7 @@
       "detail": "core",
       "frameId": "global",
       "stream": "stdout",
-      "text": "[ 'W01', 'W02-R', 'W03', 'W04' ]",
+      "text": "[ 'T01', 'T02-R', 'T03', 'T04' ]",
       "step": 11
     },
     {
@@ -227,7 +227,7 @@
       "frameId": "global",
       "span": {
         "startCol": 0,
-        "endCol": 54
+        "endCol": 51
       },
       "step": 12
     },
@@ -236,7 +236,7 @@
       "line": 6,
       "detail": "expression",
       "frameId": "global",
-      "expression": "wafers.length - 1",
+      "expression": "tasks.length - 1",
       "substituted": "4 - 1",
       "result": {
         "kind": "primitive",
@@ -244,8 +244,8 @@
         "repr": "3"
       },
       "span": {
-        "startCol": 34,
-        "endCol": 51
+        "startCol": 32,
+        "endCol": 48
       },
       "step": 13
     },
@@ -259,7 +259,7 @@
       "value": {
         "kind": "primitive",
         "type": "str",
-        "repr": "'W04'"
+        "repr": "'T04'"
       },
       "step": 14
     },
@@ -269,7 +269,7 @@
       "detail": "core",
       "frameId": "global",
       "stream": "stdout",
-      "text": "4 W04",
+      "text": "4 T04",
       "step": 15
     },
     {
@@ -279,7 +279,7 @@
       "frameId": "global",
       "span": {
         "startCol": 0,
-        "endCol": 36
+        "endCol": 35
       },
       "step": 16
     },
@@ -296,12 +296,12 @@
           {
             "kind": "primitive",
             "type": "str",
-            "repr": "'W01'"
+            "repr": "'T01'"
           },
           {
             "kind": "primitive",
             "type": "str",
-            "repr": "'W02-R'"
+            "repr": "'T02-R'"
           }
         ]
       },
@@ -322,7 +322,7 @@
       },
       "span": {
         "startCol": 0,
-        "endCol": 36
+        "endCol": 35
       },
       "step": 18
     },
@@ -343,7 +343,7 @@
       "detail": "core",
       "frameId": "global",
       "stream": "stdout",
-      "text": "[ 'W01', 'W02-R' ]",
+      "text": "[ 'T01', 'T02-R' ]",
       "step": 20
     },
     {
@@ -353,7 +353,7 @@
       "frameId": "global",
       "span": {
         "startCol": 0,
-        "endCol": 20
+        "endCol": 19
       },
       "step": 21
     },
@@ -363,7 +363,7 @@
       "detail": "core",
       "frameId": "global",
       "stream": "stdout",
-      "text": "[ 'W01', 'W02-R', 'W03', 'W04' ]",
+      "text": "[ 'T01', 'T02-R', 'T03', 'T04' ]",
       "step": 22
     },
     {
@@ -378,6 +378,6 @@
   "meta": {
     "generator": "javascript-tracer/1",
     "truncated": false,
-    "stdout": "[ 'W01', 'W02-R', 'W03', 'W04' ]\n4 W04\n[ 'W01', 'W02-R' ]\n[ 'W01', 'W02-R', 'W03', 'W04' ]\n"
+    "stdout": "[ 'T01', 'T02-R', 'T03', 'T04' ]\n4 T04\n[ 'T01', 'T02-R' ]\n[ 'T01', 'T02-R', 'T03', 'T04' ]\n"
   }
 }

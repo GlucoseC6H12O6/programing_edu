@@ -1,13 +1,13 @@
-const first = ["W01", "W02"];
-const second = ["W03"];
+const first = ["T01", "T02"];
+const second = ["T03"];
 const all = [...first, ...second];
 
-const original = { id: "W01", measurement: 94.2 };
-const updated = { ...original, measurement: 95.1 };
-const reversed = { measurement: 95.1, ...original };
+const original = { id: "T01", minutes: 94.2 };
+const updated = { ...original, minutes: 95.1 };
+const reversed = { minutes: 95.1, ...original };
 
 console.log(all, first);
-console.log(updated.measurement, reversed.measurement);
+console.log(updated.minutes, reversed.minutes);
 
 const source = { details: { status: "PASS" } };
 const copy = { ...source };

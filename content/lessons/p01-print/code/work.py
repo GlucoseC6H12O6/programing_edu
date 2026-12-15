@@ -1,4 +1,4 @@
-print("Measurement check")
-print("Lot", "L07", sep=": ")
-print("Equipment", "EQ-02", sep=": ")
+print("Daily plan")
+print("Day", "D02", sep=": ")
+print("Task", "T03", sep=": ")
 print("Status", "READY", sep=": ")

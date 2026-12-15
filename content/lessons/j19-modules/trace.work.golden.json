@@ -5,7 +5,7 @@
     "path": "work.js",
     "language": "javascript",
     "lines": [
-      "import { LIMIT, parseValue, judge } from \"./measurement_utils.js\";",
+      "import { LIMIT, parseValue, judge } from \"./task_utils.js\";",
       "",
       "const raw = [\"94.2\", \"101.3\", \"N/A\"];",
       "let ok = 0;",
@@ -26,7 +26,18 @@
   },
   "sources": [
     {
-      "path": "measurement_utils.js",
+      "path": "config.js",
+      "language": "javascript",
+      "lines": [
+        "export const LIMIT = 100.0;",
+        "export const LABEL = \"SPEC\";",
+        "",
+        "console.log(\"config 최상위가 실행되었습니다\");",
+        ""
+      ]
+    },
+    {
+      "path": "task_utils.js",
       "language": "javascript",
       "lines": [
         "export const LIMIT = 100.0;",
@@ -48,10 +59,10 @@
       "type": "FUNCTION_ENTER",
       "line": 1,
       "detail": "core",
-      "frameId": "module:measurement_utils",
-      "source": "measurement_utils.js",
+      "frameId": "module:task_utils",
+      "source": "task_utils.js",
       "kind": "module",
-      "name": "measurement_utils",
+      "name": "task_utils",
       "callNumber": 1,
       "parentFrameId": "global",
       "returnLine": 1,
@@ -61,8 +72,8 @@
       "type": "LINE_ENTER",
       "line": 1,
       "detail": "expression",
-      "frameId": "module:measurement_utils",
-      "source": "measurement_utils.js",
+      "frameId": "module:task_utils",
+      "source": "task_utils.js",
       "span": {
         "startCol": 7,
         "endCol": 27
@@ -73,8 +84,8 @@
       "type": "VARIABLE_CREATE",
       "line": 1,
       "detail": "core",
-      "frameId": "module:measurement_utils",
-      "source": "measurement_utils.js",
+      "frameId": "module:task_utils",
+      "source": "task_utils.js",
       "name": "LIMIT",
       "value": {
         "kind": "primitive",
@@ -94,8 +105,8 @@
       "type": "HEAP_ALLOC",
       "line": 1,
       "detail": "expression",
-      "frameId": "module:measurement_utils",
-      "source": "measurement_utils.js",
+      "frameId": "module:task_utils",
+      "source": "task_utils.js",
       "object": {
         "kind": "function",
         "id": "fn:parseValue",
@@ -113,8 +124,8 @@
       "type": "FUNCTION_DEFINE",
       "line": 3,
       "detail": "core",
-      "frameId": "module:measurement_utils",
-      "source": "measurement_utils.js",
+      "frameId": "module:task_utils",
+      "source": "task_utils.js",
       "name": "parseValue",
       "heapId": "fn:parseValue",
       "params": [
@@ -132,8 +143,8 @@
       "type": "HEAP_ALLOC",
       "line": 1,
       "detail": "expression",
-      "frameId": "module:measurement_utils",
-      "source": "measurement_utils.js",
+      "frameId": "module:task_utils",
+      "source": "task_utils.js",
       "object": {
         "kind": "function",
         "id": "fn:judge",
@@ -151,8 +162,8 @@
       "type": "FUNCTION_DEFINE",
       "line": 8,
       "detail": "core",
-      "frameId": "module:measurement_utils",
-      "source": "measurement_utils.js",
+      "frameId": "module:task_utils",
+      "source": "task_utils.js",
       "name": "judge",
       "heapId": "fn:judge",
       "params": [
@@ -171,7 +182,7 @@
       "line": 1,
       "detail": "expression",
       "frameId": "global",
-      "poppedFrameId": "module:measurement_utils",
+      "poppedFrameId": "module:task_utils",
       "step": 8
     },
     {
@@ -181,8 +192,8 @@
       "frameId": "global",
       "object": {
         "kind": "module",
-        "id": "module:measurement_utils",
-        "name": "measurement_utils",
+        "id": "module:task_utils",
+        "name": "task_utils",
         "names": [
           {
             "key": "LIMIT",
@@ -215,8 +226,8 @@
       "line": 1,
       "detail": "core",
       "frameId": "global",
-      "module": "measurement_utils",
-      "heapId": "module:measurement_utils",
+      "module": "task_utils",
+      "heapId": "module:task_utils",
       "binds": [
         "LIMIT",
         "parseValue",
@@ -230,7 +241,7 @@
       "cached": false,
       "span": {
         "startCol": 0,
-        "endCol": 66
+        "endCol": 59
       },
       "step": 10
     },
@@ -247,7 +258,7 @@
       },
       "origin": {
         "kind": "import",
-        "label": "measurement_utils"
+        "label": "task_utils"
       },
       "step": 11
     },
@@ -263,7 +274,7 @@
       },
       "origin": {
         "kind": "import",
-        "label": "measurement_utils"
+        "label": "task_utils"
       },
       "step": 12
     },
@@ -279,7 +290,7 @@
       },
       "origin": {
         "kind": "import",
-        "label": "measurement_utils"
+        "label": "task_utils"
       },
       "step": 13
     },
@@ -458,7 +469,7 @@
       "line": 3,
       "detail": "expression",
       "frameId": "parseValue#1",
-      "source": "measurement_utils.js",
+      "source": "task_utils.js",
       "name": "parseValue",
       "callNumber": 1,
       "parentFrameId": "global",
@@ -470,7 +481,7 @@
       "line": 3,
       "detail": "core",
       "frameId": "parseValue#1",
-      "source": "measurement_utils.js",
+      "source": "task_utils.js",
       "name": "text",
       "value": {
         "kind": "primitive",
@@ -484,7 +495,7 @@
       "line": 4,
       "detail": "expression",
       "frameId": "parseValue#1",
-      "source": "measurement_utils.js",
+      "source": "task_utils.js",
       "span": {
         "startCol": 2,
         "endCol": 29
@@ -496,7 +507,7 @@
       "line": 4,
       "detail": "core",
       "frameId": "parseValue#1",
-      "source": "measurement_utils.js",
+      "source": "task_utils.js",
       "name": "value",
       "value": {
         "kind": "primitive",
@@ -517,7 +528,7 @@
       "line": 5,
       "detail": "expression",
       "frameId": "parseValue#1",
-      "source": "measurement_utils.js",
+      "source": "task_utils.js",
       "span": {
         "startCol": 2,
         "endCol": 47
@@ -529,7 +540,7 @@
       "line": 5,
       "detail": "expression",
       "frameId": "parseValue#1",
-      "source": "measurement_utils.js",
+      "source": "task_utils.js",
       "value": {
         "kind": "primitive",
         "type": "float",
@@ -682,7 +693,7 @@
       "line": 8,
       "detail": "expression",
       "frameId": "judge#1",
-      "source": "measurement_utils.js",
+      "source": "task_utils.js",
       "name": "judge",
       "callNumber": 1,
       "parentFrameId": "global",
@@ -694,7 +705,7 @@
       "line": 8,
       "detail": "core",
       "frameId": "judge#1",
-      "source": "measurement_utils.js",
+      "source": "task_utils.js",
       "name": "value",
       "value": {
         "kind": "primitive",
@@ -708,7 +719,7 @@
       "line": 9,
       "detail": "expression",
       "frameId": "judge#1",
-      "source": "measurement_utils.js",
+      "source": "task_utils.js",
       "span": {
         "startCol": 2,
         "endCol": 41
@@ -720,7 +731,7 @@
       "line": 9,
       "detail": "expression",
       "frameId": "judge#1",
-      "source": "measurement_utils.js",
+      "source": "task_utils.js",
       "expression": "value > LIMIT",
       "substituted": "94.2 > 100",
       "result": {
@@ -739,7 +750,7 @@
       "line": 9,
       "detail": "expression",
       "frameId": "judge#1",
-      "source": "measurement_utils.js",
+      "source": "task_utils.js",
       "value": {
         "kind": "primitive",
         "type": "str",
@@ -835,7 +846,7 @@
       "line": 3,
       "detail": "expression",
       "frameId": "parseValue#2",
-      "source": "measurement_utils.js",
+      "source": "task_utils.js",
       "name": "parseValue",
       "callNumber": 2,
       "parentFrameId": "global",
@@ -847,7 +858,7 @@
       "line": 3,
       "detail": "core",
       "frameId": "parseValue#2",
-      "source": "measurement_utils.js",
+      "source": "task_utils.js",
       "name": "text",
       "value": {
         "kind": "primitive",
@@ -861,7 +872,7 @@
       "line": 4,
       "detail": "expression",
       "frameId": "parseValue#2",
-      "source": "measurement_utils.js",
+      "source": "task_utils.js",
       "span": {
         "startCol": 2,
         "endCol": 29
@@ -873,7 +884,7 @@
       "line": 4,
       "detail": "core",
       "frameId": "parseValue#2",
-      "source": "measurement_utils.js",
+      "source": "task_utils.js",
       "name": "value",
       "value": {
         "kind": "primitive",
@@ -894,7 +905,7 @@
       "line": 5,
       "detail": "expression",
       "frameId": "parseValue#2",
-      "source": "measurement_utils.js",
+      "source": "task_utils.js",
       "span": {
         "startCol": 2,
         "endCol": 47
@@ -906,7 +917,7 @@
       "line": 5,
       "detail": "expression",
       "frameId": "parseValue#2",
-      "source": "measurement_utils.js",
+      "source": "task_utils.js",
       "value": {
         "kind": "primitive",
         "type": "float",
@@ -1064,7 +1075,7 @@
       "line": 8,
       "detail": "expression",
       "frameId": "judge#2",
-      "source": "measurement_utils.js",
+      "source": "task_utils.js",
       "name": "judge",
       "callNumber": 2,
       "parentFrameId": "global",
@@ -1076,7 +1087,7 @@
       "line": 8,
       "detail": "core",
       "frameId": "judge#2",
-      "source": "measurement_utils.js",
+      "source": "task_utils.js",
       "name": "value",
       "value": {
         "kind": "primitive",
@@ -1090,7 +1101,7 @@
       "line": 9,
       "detail": "expression",
       "frameId": "judge#2",
-      "source": "measurement_utils.js",
+      "source": "task_utils.js",
       "span": {
         "startCol": 2,
         "endCol": 41
@@ -1102,7 +1113,7 @@
       "line": 9,
       "detail": "expression",
       "frameId": "judge#2",
-      "source": "measurement_utils.js",
+      "source": "task_utils.js",
       "expression": "value > LIMIT",
       "substituted": "101.3 > 100",
       "result": {
@@ -1121,7 +1132,7 @@
       "line": 9,
       "detail": "expression",
       "frameId": "judge#2",
-      "source": "measurement_utils.js",
+      "source": "task_utils.js",
       "value": {
         "kind": "primitive",
         "type": "str",
@@ -1217,7 +1228,7 @@
       "line": 3,
       "detail": "expression",
       "frameId": "parseValue#3",
-      "source": "measurement_utils.js",
+      "source": "task_utils.js",
       "name": "parseValue",
       "callNumber": 3,
       "parentFrameId": "global",
@@ -1229,7 +1240,7 @@
       "line": 3,
       "detail": "core",
       "frameId": "parseValue#3",
-      "source": "measurement_utils.js",
+      "source": "task_utils.js",
       "name": "text",
       "value": {
         "kind": "primitive",
@@ -1243,7 +1254,7 @@
       "line": 4,
       "detail": "expression",
       "frameId": "parseValue#3",
-      "source": "measurement_utils.js",
+      "source": "task_utils.js",
       "span": {
         "startCol": 2,
         "endCol": 29
@@ -1255,7 +1266,7 @@
       "line": 4,
       "detail": "core",
       "frameId": "parseValue#3",
-      "source": "measurement_utils.js",
+      "source": "task_utils.js",
       "name": "value",
       "value": {
         "kind": "primitive",
@@ -1276,7 +1287,7 @@
       "line": 5,
       "detail": "expression",
       "frameId": "parseValue#3",
-      "source": "measurement_utils.js",
+      "source": "task_utils.js",
       "span": {
         "startCol": 2,
         "endCol": 47
@@ -1288,7 +1299,7 @@
       "line": 5,
       "detail": "expression",
       "frameId": "parseValue#3",
-      "source": "measurement_utils.js",
+      "source": "task_utils.js",
       "value": {
         "kind": "primitive",
         "type": "null",

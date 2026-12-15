@@ -6,21 +6,30 @@
     "language": "python",
     "lines": [
       "# main.py",
-      "import measurement_utils",
+      "import task_utils",
       "",
-      "value = measurement_utils.parse_value(\"10.2\")"
+      "short_enough = task_utils.is_short_task(25)",
+      "print(short_enough)  # True"
     ]
   },
   "sources": [
     {
-      "path": "measurement_utils.py",
+      "path": "config.py",
       "language": "python",
       "lines": [
-        "# measurement_utils.py",
-        "def parse_value(raw):",
-        "    if raw is None or raw == \"N/A\":",
-        "        return None",
-        "    return float(raw)"
+        "print(\"config start\")",
+        "LIMIT = 10"
+      ]
+    },
+    {
+      "path": "task_utils.py",
+      "language": "python",
+      "lines": [
+        "# task_utils.py",
+        "DEFAULT_MINUTES = 30",
+        "",
+        "def is_short_task(minutes):",
+        "    return minutes <= DEFAULT_MINUTES"
       ]
     }
   ],
@@ -34,65 +43,106 @@
       "detail": "expression",
       "span": {
         "startCol": 0,
-        "endCol": 24
+        "endCol": 17
       }
     },
     {
       "type": "FUNCTION_ENTER",
       "step": 2,
       "line": 1,
-      "frameId": "module:measurement_utils",
+      "frameId": "module:task_utils",
       "detail": "core",
-      "source": "measurement_utils.py",
-      "name": "measurement_utils",
+      "source": "task_utils.py",
+      "name": "task_utils",
       "callNumber": 1,
       "parentFrameId": "global",
       "returnLine": 2,
       "kind": "module"
     },
     {
-      "type": "FUNCTION_DEFINE",
+      "type": "LINE_ENTER",
       "step": 3,
       "line": 2,
-      "frameId": "module:measurement_utils",
+      "frameId": "module:task_utils",
+      "detail": "expression",
+      "source": "task_utils.py",
+      "span": {
+        "startCol": 0,
+        "endCol": 20
+      }
+    },
+    {
+      "type": "VARIABLE_CREATE",
+      "step": 4,
+      "line": 2,
+      "frameId": "module:task_utils",
       "detail": "core",
-      "source": "measurement_utils.py",
-      "name": "parse_value",
-      "heapId": "fn:parse_value",
+      "source": "task_utils.py",
+      "name": "DEFAULT_MINUTES",
+      "value": {
+        "kind": "primitive",
+        "type": "int",
+        "repr": "30"
+      },
+      "origin": {
+        "kind": "literal"
+      },
+      "span": {
+        "startCol": 0,
+        "endCol": 20
+      }
+    },
+    {
+      "type": "FUNCTION_DEFINE",
+      "step": 5,
+      "line": 4,
+      "frameId": "module:task_utils",
+      "detail": "core",
+      "source": "task_utils.py",
+      "name": "is_short_task",
+      "heapId": "fn:is_short_task",
       "params": [
         {
-          "name": "raw"
+          "name": "minutes"
         }
       ],
       "span": {
         "startCol": 0,
-        "endCol": 21
+        "endCol": 37
       }
     },
     {
       "type": "FRAME_POP",
-      "step": 4,
+      "step": 6,
       "line": 2,
       "frameId": "global",
       "detail": "expression",
-      "poppedFrameId": "module:measurement_utils"
+      "poppedFrameId": "module:task_utils"
     },
     {
       "type": "HEAP_ALLOC",
-      "step": 5,
+      "step": 7,
       "line": 2,
       "frameId": "global",
       "detail": "expression",
       "object": {
         "kind": "module",
-        "id": "module:measurement_utils",
-        "name": "measurement_utils",
+        "id": "module:task_utils",
+        "name": "task_utils",
         "names": [
           {
-            "key": "parse_value",
+            "key": "DEFAULT_MINUTES",
+            "value": {
+              "kind": "primitive",
+              "type": "int",
+              "repr": "30"
+            }
+          },
+          {
+            "key": "is_short_task",
             "value": {
               "kind": "ref",
-              "id": "fn:parse_value"
+              "id": "fn:is_short_task"
             }
           }
         ]
@@ -100,225 +150,197 @@
     },
     {
       "type": "MODULE_IMPORT",
-      "step": 6,
+      "step": 8,
       "line": 2,
       "frameId": "global",
       "detail": "core",
-      "module": "measurement_utils",
-      "heapId": "module:measurement_utils",
+      "module": "task_utils",
+      "heapId": "module:task_utils",
       "binds": [
-        "measurement_utils"
+        "task_utils"
       ],
       "cached": false,
       "span": {
         "startCol": 0,
-        "endCol": 24
+        "endCol": 17
       }
     },
     {
       "type": "VARIABLE_CREATE",
-      "step": 7,
+      "step": 9,
       "line": 2,
       "frameId": "global",
       "detail": "expression",
-      "name": "measurement_utils",
+      "name": "task_utils",
       "value": {
         "kind": "ref",
-        "id": "module:measurement_utils"
+        "id": "module:task_utils"
       },
       "origin": {
         "kind": "import",
-        "label": "measurement_utils"
+        "label": "task_utils"
       }
     },
     {
       "type": "LINE_ENTER",
-      "step": 8,
+      "step": 10,
       "line": 4,
       "frameId": "global",
       "detail": "expression",
       "span": {
         "startCol": 0,
-        "endCol": 45
+        "endCol": 43
       }
     },
     {
       "type": "FUNCTION_CALL",
-      "step": 9,
+      "step": 11,
       "line": 4,
       "frameId": "global",
       "detail": "core",
-      "callee": "measurement_utils.parse_value",
-      "substituted": "measurement_utils.parse_value('10.2')",
+      "callee": "task_utils.is_short_task",
+      "substituted": "task_utils.is_short_task(25)",
       "args": [
         {
           "value": {
             "kind": "primitive",
-            "type": "str",
-            "repr": "'10.2'"
+            "type": "int",
+            "repr": "25"
           }
         }
       ],
-      "targetFrameId": "measurement_utils.parse_value#1",
+      "targetFrameId": "task_utils.is_short_task#1",
       "receiver": {
         "kind": "ref",
-        "id": "module:measurement_utils"
+        "id": "module:task_utils"
       },
       "span": {
-        "startCol": 8,
-        "endCol": 45
+        "startCol": 15,
+        "endCol": 43
       }
     },
     {
       "type": "FUNCTION_ENTER",
-      "step": 10,
-      "line": 2,
-      "frameId": "measurement_utils.parse_value#1",
+      "step": 12,
+      "line": 4,
+      "frameId": "task_utils.is_short_task#1",
       "detail": "expression",
-      "name": "parse_value",
+      "name": "is_short_task",
       "callNumber": 1,
       "parentFrameId": "global",
       "returnLine": 4
     },
     {
       "type": "PARAMETER_BIND",
-      "step": 11,
-      "line": 2,
-      "frameId": "measurement_utils.parse_value#1",
+      "step": 13,
+      "line": 4,
+      "frameId": "task_utils.is_short_task#1",
       "detail": "core",
-      "source": "measurement_utils.py",
-      "name": "raw",
+      "source": "task_utils.py",
+      "name": "minutes",
       "value": {
         "kind": "primitive",
-        "type": "str",
-        "repr": "'10.2'"
-      }
-    },
-    {
-      "type": "EXPRESSION_EVAL",
-      "step": 12,
-      "line": 3,
-      "frameId": "measurement_utils.parse_value#1",
-      "detail": "expression",
-      "source": "measurement_utils.py",
-      "expression": "raw is None",
-      "substituted": "'10.2' is None",
-      "result": {
-        "kind": "primitive",
-        "type": "bool",
-        "repr": "False"
-      },
-      "span": {
-        "startCol": 7,
-        "endCol": 18
-      }
-    },
-    {
-      "type": "EXPRESSION_EVAL",
-      "step": 13,
-      "line": 3,
-      "frameId": "measurement_utils.parse_value#1",
-      "detail": "expression",
-      "source": "measurement_utils.py",
-      "expression": "raw == \"N/A\"",
-      "substituted": "'10.2' == 'N/A'",
-      "result": {
-        "kind": "primitive",
-        "type": "bool",
-        "repr": "False"
-      },
-      "span": {
-        "startCol": 22,
-        "endCol": 34
-      }
-    },
-    {
-      "type": "EXPRESSION_EVAL",
-      "step": 14,
-      "line": 3,
-      "frameId": "measurement_utils.parse_value#1",
-      "detail": "expression",
-      "source": "measurement_utils.py",
-      "expression": "raw is None or raw == \"N/A\"",
-      "substituted": "raw is None or raw == \"N/A\"",
-      "result": {
-        "kind": "primitive",
-        "type": "bool",
-        "repr": "False"
-      }
-    },
-    {
-      "type": "BRANCH_TEST",
-      "step": 15,
-      "line": 3,
-      "frameId": "measurement_utils.parse_value#1",
-      "detail": "core",
-      "source": "measurement_utils.py",
-      "expression": "raw is None or raw == \"N/A\"",
-      "result": false,
-      "span": {
-        "startCol": 4,
-        "endCol": 19
+        "type": "int",
+        "repr": "25"
       }
     },
     {
       "type": "LINE_ENTER",
-      "step": 16,
+      "step": 14,
       "line": 5,
-      "frameId": "measurement_utils.parse_value#1",
+      "frameId": "task_utils.is_short_task#1",
       "detail": "expression",
-      "source": "measurement_utils.py",
+      "source": "task_utils.py",
       "span": {
         "startCol": 4,
-        "endCol": 21
+        "endCol": 37
+      }
+    },
+    {
+      "type": "EXPRESSION_EVAL",
+      "step": 15,
+      "line": 5,
+      "frameId": "task_utils.is_short_task#1",
+      "detail": "core",
+      "source": "task_utils.py",
+      "expression": "minutes <= DEFAULT_MINUTES",
+      "substituted": "25 <= 30",
+      "result": {
+        "kind": "primitive",
+        "type": "bool",
+        "repr": "True"
+      },
+      "span": {
+        "startCol": 11,
+        "endCol": 37
       }
     },
     {
       "type": "FUNCTION_RETURN",
-      "step": 17,
+      "step": 16,
       "line": 5,
-      "frameId": "measurement_utils.parse_value#1",
+      "frameId": "task_utils.is_short_task#1",
       "detail": "expression",
-      "source": "measurement_utils.py",
+      "source": "task_utils.py",
       "value": {
         "kind": "primitive",
-        "type": "float",
-        "repr": "10.2"
+        "type": "bool",
+        "repr": "True"
       },
       "toLine": 4
     },
     {
       "type": "FRAME_POP",
-      "step": 18,
+      "step": 17,
       "line": 4,
       "frameId": "global",
       "detail": "expression",
-      "poppedFrameId": "measurement_utils.parse_value#1"
+      "poppedFrameId": "task_utils.is_short_task#1"
     },
     {
       "type": "VARIABLE_CREATE",
-      "step": 19,
+      "step": 18,
       "line": 4,
       "frameId": "global",
       "detail": "core",
-      "name": "value",
+      "name": "short_enough",
       "value": {
         "kind": "primitive",
-        "type": "float",
-        "repr": "10.2"
+        "type": "bool",
+        "repr": "True"
       },
       "origin": {
         "kind": "expression"
       },
       "span": {
         "startCol": 0,
-        "endCol": 45
+        "endCol": 43
       }
     },
     {
-      "type": "PROGRAM_END",
+      "type": "LINE_ENTER",
+      "step": 19,
+      "line": 5,
+      "frameId": "global",
+      "detail": "expression",
+      "span": {
+        "startCol": 0,
+        "endCol": 19
+      }
+    },
+    {
+      "type": "OUTPUT_APPEND",
       "step": 20,
-      "line": 4,
+      "line": 5,
+      "frameId": "global",
+      "detail": "core",
+      "stream": "stdout",
+      "text": "True"
+    },
+    {
+      "type": "PROGRAM_END",
+      "step": 21,
+      "line": 5,
       "frameId": "global",
       "detail": "core",
       "reason": "normal"
@@ -327,6 +349,6 @@
   "meta": {
     "generator": "python-tracer/1",
     "truncated": false,
-    "stdout": ""
+    "stdout": "True\n"
   }
 }
