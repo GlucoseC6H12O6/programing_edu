@@ -1,0 +1,47 @@
+task: |
+  다음을 한 파일에 작성하라.
+
+  1. 전역 변수 `unit = "nm"`
+  2. 함수 `show_local()` — 안에서 **지역 변수** `unit = "um"`을 만들어 출력한다.
+  3. `show_local()`을 호출한 다음, 함수 밖에서 `unit`을 출력한다.
+  4. 함수 `describe(value, unit)` — 값과 단위를 **매개변수**로 받아 `"5um"` 같은 문자열(`value`와 `unit`을 붙인 것)을 **반환**한다.
+
+  3번까지의 출력은 `um`, `nm` 두 줄이어야 한다. 지역 `unit`이 전역 `unit`을 바꾸지 않는다는 것이 핵심이다.
+starter: |
+  # 여기에 작성하세요
+tests:
+  - name: "지역·전역 출력 um, nm"
+    expect: |
+      um
+      nm
+  - name: "describe(5, \"um\")과 describe(2.5, \"nm\")"
+    append: |
+      print(describe(5, "um"))
+      print(describe(2.5, "nm"))
+    expect: |
+      um
+      nm
+      5um
+      2.5nm
+  - name: "숨은 검사: describe는 전역 unit을 읽지 않는다"
+    append: |
+      print(describe(1, "mm"))
+      print(describe(0, ""))
+    expect: |
+      um
+      nm
+      1mm
+      0
+    hidden: true
+solution: |
+  unit = "nm"
+
+  def show_local():
+      unit = "um"
+      print(unit)
+
+  def describe(value, unit):
+      return f"{value}{unit}"
+
+  show_local()
+  print(unit)

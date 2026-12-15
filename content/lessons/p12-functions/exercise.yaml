@@ -1,0 +1,32 @@
+task: |
+  함수 `format_sample(lot, wafer, value)`를 작성하라. 다음 모양의 **문자열을 반환**한다. 함수 안에서는 출력하지 않는다.
+
+  `L03-W02: 10.46 nm` (`value`는 소수 둘째 자리까지 반올림)
+
+  `lot`과 `wafer`는 `-`로 잇고, 콜론과 공백 뒤에 값과 단위 `nm`이 온다.
+starter: |
+  # 여기에 작성하세요
+tests:
+  - name: "L03, W02, 10.4567"
+    append: |
+      print(format_sample("L03", "W02", 10.4567))
+    expect: |
+      L03-W02: 10.46 nm
+  - name: "다른 입력으로 한 번 더"
+    append: |
+      print(format_sample("L11", "W07", 8))
+    expect: |
+      L11-W07: 8.00 nm
+  - name: "숨은 검사: 정수와 반올림"
+    append: |
+      print(format_sample("L01", "W01", 10))
+      print(format_sample("L09", "W10", 0.005))
+      print(format_sample("L02", "W03", 12.349))
+    expect: |
+      L01-W01: 10.00 nm
+      L09-W10: 0.01 nm
+      L02-W03: 12.35 nm
+    hidden: true
+solution: |
+  def format_sample(lot, wafer, value):
+      return f"{lot}-{wafer}: {value:.2f} nm"

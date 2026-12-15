@@ -12,9 +12,10 @@
     "trace:check": "node --experimental-strip-types scripts/emit-traces.ts --check",
     "typecheck": "tsc --noEmit -p tsconfig.json",
     "trace:show": "node --experimental-strip-types scripts/show-trace.ts",
-    "verify": "npm run typecheck && npm run textbook:check && npm run trace:check && npm run build",
+    "verify": "npm run typecheck && npm run textbook:check && npm run trace:check && npm run exercise:check && npm run build",
     "textbook:sync": "node --experimental-strip-types scripts/sync-textbook.ts",
-    "textbook:check": "node --experimental-strip-types scripts/sync-textbook.ts --check"
+    "textbook:check": "node --experimental-strip-types scripts/sync-textbook.ts --check",
+    "exercise:check": "node --experimental-strip-types scripts/check-exercises.ts"
   },
   "dependencies": {
     "@astrojs/react": "^4.4.0",

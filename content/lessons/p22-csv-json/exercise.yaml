@@ -1,0 +1,26 @@
+task: |
+  `import csv, json`을 쓰고, 아래 CSV **줄 리스트** `lines`를 `split`으로 직접 나누지 말고 **`csv.DictReader`**로 읽어라. (DictReader는 줄의 목록을 그대로 받는다.)
+
+  ```text
+  lines = ["wafer,value", "W01,10.2", "W02,N/A", "W03,9.8"]
+  ```
+
+  각 행을 `{"wafer": ..., "value": ...}`로 만들되 `value`가 `"N/A"`이면 `None`, 아니면 `float`으로 바꿔 리스트 `cleaned`에 모은다. 그 뒤 `cleaned`와, `json.dumps(cleaned)` 결과를 차례로 출력하라.
+starter: |
+  # 여기에 작성하세요
+tests:
+  - name: "파이썬 리스트와 JSON 두 줄"
+    expect: |
+      [{'wafer': 'W01', 'value': 10.2}, {'wafer': 'W02', 'value': None}, {'wafer': 'W03', 'value': 9.8}]
+      [{"wafer": "W01", "value": 10.2}, {"wafer": "W02", "value": null}, {"wafer": "W03", "value": 9.8}]
+solution: |
+  import csv
+  import json
+
+  lines = ["wafer,value", "W01,10.2", "W02,N/A", "W03,9.8"]
+  cleaned = []
+  for row in csv.DictReader(lines):
+      value = None if row["value"] == "N/A" else float(row["value"])
+      cleaned.append({"wafer": row["wafer"], "value": value})
+  print(cleaned)
+  print(json.dumps(cleaned))

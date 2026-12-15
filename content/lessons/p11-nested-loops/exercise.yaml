@@ -1,0 +1,24 @@
+task: |
+  `rows = ["A", "B", "C"]`, `columns = [1, 2, 3]`의 모든 조합을 **중첩 for**로 한 줄에 하나씩 출력하라. (`A1`, `A2`, …)
+
+  단, `(row, column)`이 `("B", 2)`인 순간에는 **출력하지 말고 안쪽 반복만 `break`로 끝낸다**. 바깥 반복은 계속된다. 출력 순서를 먼저 예측해 보자.
+starter: |
+  # 여기에 작성하세요
+tests:
+  - name: "B2에서 안쪽만 종료"
+    expect: |
+      A1
+      A2
+      A3
+      B1
+      C1
+      C2
+      C3
+solution: |
+  rows = ["A", "B", "C"]
+  columns = [1, 2, 3]
+  for row in rows:
+      for column in columns:
+          if (row, column) == ("B", 2):
+              break
+          print(f"{row}{column}")

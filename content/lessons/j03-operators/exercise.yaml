@@ -1,0 +1,35 @@
+task: |
+  함수 `isMeasurement(text)`를 작성하라. 문자열이 **실제 측정값으로 쓸 수 있는 숫자**이면 `true`, 아니면 `false`를 반환한다.
+
+  - `"94.2"` → `true`, `"0"` → `true`
+  - `"N/A"`, `""`(빈 문자열), `"94.2nm"` → `false`
+
+  `Number()`는 빈 문자열을 `0`으로 바꾼다는 점에 주의하라. 변환 결과가 유한한 수인지(`Number.isFinite`)와, 문자열이 비어 있지 않은지를 함께 본다.
+starter: |
+  // 여기에 작성하세요
+tests:
+  - name: "\"94.2\", \"0\""
+    append: |
+      console.log(isMeasurement("94.2"));
+      console.log(isMeasurement("0"));
+    expect: |
+      true
+      true
+  - name: "\"N/A\", \"94.2nm\""
+    append: |
+      console.log(isMeasurement("N/A"));
+      console.log(isMeasurement("94.2nm"));
+    expect: |
+      false
+      false
+  - name: "빈 문자열과 공백"
+    append: |
+      console.log(isMeasurement(""));
+      console.log(isMeasurement("  "));
+    expect: |
+      false
+      false
+solution: |
+  function isMeasurement(text) {
+    return text.trim() !== "" && Number.isFinite(Number(text));
+  }

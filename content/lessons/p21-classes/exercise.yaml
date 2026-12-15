@@ -1,0 +1,51 @@
+task: |
+  클래스 `LotSummary`를 만들어라.
+
+  - `__init__(self, lot_id)` — `lot_id`, `pass_count = 0`, `review_count = 0`을 **인스턴스 속성**으로 둔다.
+  - `add_status(self, status)` — `status`가 `"PASS"`면 `pass_count`를, `"REVIEW"`면 `review_count`를 1 늘린다.
+
+  두 Lot 객체의 상태는 서로 **독립적**이어야 한다.
+starter: |
+  # 여기에 작성하세요
+tests:
+  - name: "두 객체가 독립적"
+    append: |
+      a = LotSummary("L01")
+      b = LotSummary("L02")
+      a.add_status("PASS")
+      a.add_status("PASS")
+      a.add_status("REVIEW")
+      b.add_status("REVIEW")
+      print(a.lot_id, a.pass_count, a.review_count)
+      print(b.lot_id, b.pass_count, b.review_count)
+    expect: |
+      L01 2 1
+      L02 0 1
+  - name: "새 객체는 0에서 시작"
+    append: |
+      c = LotSummary("L09")
+      print(c.lot_id, c.pass_count, c.review_count)
+    expect: |
+      L09 0 0
+  - name: "숨은 검사: 모르는 상태는 무시"
+    append: |
+      s = LotSummary("L5")
+      s.add_status("FAIL")
+      s.add_status("REVIEW")
+      s.add_status("REVIEW")
+      print(s.pass_count, s.review_count)
+    expect: |
+      0 2
+    hidden: true
+solution: |
+  class LotSummary:
+      def __init__(self, lot_id):
+          self.lot_id = lot_id
+          self.pass_count = 0
+          self.review_count = 0
+
+      def add_status(self, status):
+          if status == "PASS":
+              self.pass_count += 1
+          elif status == "REVIEW":
+              self.review_count += 1

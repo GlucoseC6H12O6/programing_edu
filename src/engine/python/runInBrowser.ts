@@ -27,6 +27,13 @@ declare global {
 }
 
 let runtime: Promise<Pyodide> | null = null;
+/** tracer.py를 한 번 적재해 둔 전역 네임스페이스. 실행마다 다시 적재하면 약 140ms를 쓴다. */
+let tracerNamespace: Promise<TracerNamespace> | null = null;
+
+type TracerNamespace = {
+  set: (key: string, value: unknown) => void;
+  get: (key: string) => unknown;
+};
 
 export type Progress = (message: string) => void;
 
@@ -64,6 +71,36 @@ async function getRuntime(onProgress?: Progress): Promise<Pyodide> {
   return runtime;
 }
 
+async function getTracer(py: Pyodide, onProgress?: Progress): Promise<TracerNamespace> {
+  if (!tracerNamespace) {
+    tracerNamespace = (async () => {
+      onProgress?.("트레이서를 적재하는 중…");
+      // 빌드 타임 생성기와 **완전히 같은 파일**을 그대로 읽어 온다.
+      const { default: tracerSource } = await import("./tracer.py?raw");
+      const namespace = py.globals.get("dict")() as TracerNamespace;
+      // tracer.py 끝의 CLI 블록이 돌지 않도록 __main__이 아닌 이름을 준다.
+      namespace.set("__name__", "tracer");
+      py.runPython(tracerSource, { globals: namespace });
+      return namespace;
+    })();
+    tracerNamespace.catch(() => {
+      tracerNamespace = null;
+    });
+  }
+  return tracerNamespace;
+}
+
+/**
+ * 런타임과 트레이서를 미리 데워 둔다. 실행 버튼을 누르기 전(입력창에 포커스가
+ * 갔을 때 등)에 불러 두면 첫 실행의 대기가 사라진다. 실패는 삼킨다. 어차피
+ * 실행을 누르면 같은 경로가 다시 시도되고 거기서 오류가 보인다.
+ */
+export function warmUp(): void {
+  getRuntime()
+    .then((py) => getTracer(py))
+    .catch(() => {});
+}
+
 export interface RunOptions {
   lessonId?: string;
   path?: string;
@@ -80,20 +117,8 @@ export async function traceInBrowser(
 ): Promise<TraceDocument> {
   const py = await getRuntime(onProgress);
 
-  onProgress?.("트레이서를 적재하는 중…");
-  // 빌드 타임 생성기와 **완전히 같은 파일**을 그대로 읽어 온다.
-  const { default: tracerSource } = await import("./tracer.py?raw");
-
-  const namespace = py.globals.get("dict")() as {
-    set: (key: string, value: unknown) => void;
-    get: (key: string) => unknown;
-    destroy: () => void;
-  };
+  const namespace = await getTracer(py, onProgress);
   try {
-    // tracer.py 끝의 CLI 블록이 돌지 않도록 __main__이 아닌 이름을 준다.
-    namespace.set("__name__", "tracer");
-    py.runPython(tracerSource, { globals: namespace });
-
     onProgress?.("실행 중…");
     namespace.set("__source__", code);
     namespace.set("__path__", path);
@@ -120,6 +145,9 @@ export async function traceInBrowser(
       proxy.destroy();
     }
   } finally {
-    namespace.destroy();
+    // 다음 실행이 이전 입력을 보지 않도록 비운다. 네임스페이스 자체는 재사용한다.
+    for (const key of ["__source__", "__path__", "__lesson__", "__modules__", "__files__", "__result__"]) {
+      namespace.set(key, undefined);
+    }
   }
 }

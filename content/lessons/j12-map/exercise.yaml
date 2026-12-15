@@ -1,0 +1,24 @@
+task: |
+  `const raw = ["94.2", "101.3", "N/A"]`에서 시작해 다음 세 줄을 출력하라.
+
+  1. `map`으로 만든 숫자 배열 `numbers`를 `join(",")`한 문자열
+  2. `numbers`에서 `NaN`이 남은 자리의 인덱스 (`findIndex`와 `Number.isNaN`)
+  3. 같은 일을 **`for...of`와 `push`**로 해서 만든 배열 `numbers2`를 `join(",")`한 문자열
+starter: |
+  // 여기에 작성하세요
+tests:
+  - name: "세 줄 출력"
+    expect: |
+      94.2,101.3,NaN
+      2
+      94.2,101.3,NaN
+solution: |
+  const raw = ["94.2", "101.3", "N/A"];
+  const numbers = raw.map(Number);
+  console.log(numbers.join(","));
+  console.log(numbers.findIndex(Number.isNaN));
+  const numbers2 = [];
+  for (const text of raw) {
+    numbers2.push(Number(text));
+  }
+  console.log(numbers2.join(","));

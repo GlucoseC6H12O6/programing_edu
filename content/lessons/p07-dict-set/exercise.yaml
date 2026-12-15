@@ -1,0 +1,17 @@
+task: |
+  딕셔너리 `record = {"lot": "L09", "value": 11.2}`를 만들고 다음을 하라.
+
+  1. `"unit"` 키에 `"nm"`을 추가하고 `record`를 출력한다.
+  2. `"operator"` 키가 **없으면 `UNKNOWN`**을 출력한다. (`record["operator"]`로 읽으면 오류가 난다.)
+starter: |
+  # 여기에 작성하세요
+tests:
+  - name: "두 줄 출력"
+    expect: |
+      {'lot': 'L09', 'value': 11.2, 'unit': 'nm'}
+      UNKNOWN
+solution: |
+  record = {"lot": "L09", "value": 11.2}
+  record["unit"] = "nm"
+  print(record)
+  print(record.get("operator", "UNKNOWN"))

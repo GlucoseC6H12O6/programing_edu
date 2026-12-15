@@ -1,0 +1,20 @@
+task: |
+  `range(10, 3, -2)`가 만드는 값을 **한 줄에 하나씩** 출력하고, 마지막 줄에 합계를 `total=` 뒤에 붙여 출력하라.
+
+  `10`, `8`, `6`, `4`가 차례로 나오고 마지막에 `total=28`이 나오는 모양이다. 합계는 누적 변수로 직접 더해서 구한다.
+starter: |
+  # 여기에 작성하세요
+tests:
+  - name: "값 4개와 합계"
+    expect: |
+      10
+      8
+      6
+      4
+      total=28
+solution: |
+  total = 0
+  for n in range(10, 3, -2):
+      print(n)
+      total += n
+  print(f"total={total}")

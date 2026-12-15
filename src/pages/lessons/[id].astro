@@ -1,7 +1,10 @@
 ---
 import Base from "../../layouts/Base.astro";
 import { LessonPlayer, type Variant } from "../../components/LessonPlayer.tsx";
+import { PracticePane, type PracticeSource } from "../../components/PracticePane.tsx";
 import Rich from "../../components/Rich.astro";
+import { PredictBox } from "../../components/PredictBox.tsx";
+import { ExerciseBox } from "../../components/ExerciseBox.tsx";
 import { loadLessons } from "../../content/lessons.ts";
 import { loadIntros } from "../../content/textbook.ts";
 
@@ -38,11 +41,35 @@ const variants: Variant[] = lesson.traces.map((trace) => ({
   gridSize: trace.gridSize,
 }));
 
+/**
+ * 오른쪽 실행창에 싣는 것은 소스뿐이다. 이벤트 배열(9×9는 427KB)을 두 번 싣지 않는다.
+ * 실행하면 브라우저가 새로 트레이스를 만든다.
+ */
+const practice: PracticeSource[] = lesson.traces.map((trace) => ({
+  id: trace.id,
+  label: LABELS[trace.id] ?? trace.id,
+  lessonId: trace.doc.lessonId,
+  language: trace.doc.source.language,
+  path: trace.doc.source.path,
+  code: trace.doc.source.lines.join("\n"),
+  modules: Object.fromEntries(
+    (trace.doc.sources ?? []).map((file) => [file.path.replace(/\.(py|js)$/, ""), file.lines.join("\n")]),
+  ),
+  files: trace.doc.initialFiles,
+}));
+
 // 선행 레슨은 id가 아니라 제목으로 보여야 읽힌다. 아직 없는 레슨 id면 그대로 둔다.
 const titles = new Map(loadLessons().map((item) => [item.id, item.title]));
 const prerequisites = lesson.prerequisites.map((id) => ({ id, title: titles.get(id) ?? id }));
 
 const book = lesson.textbook;
+
+/** §8 예측 문제의 정답은 예측용 트레이스가 낸 진짜 stdout이다. */
+const predictTrace = lesson.traces.find((trace) => trace.id === "predict");
+const predictExpected = predictTrace?.doc.meta.stdout;
+const exercise = lesson.exercise;
+const runPath = lesson.traces[0]?.doc.source.path ?? (lesson.track === "javascript" ? "main.js" : "main.py");
+const runLessonId = lesson.traces[0]?.doc.lessonId ?? lesson.id;
 const section = (n: number) => book!.sections[n - 1]!;
 
 /** 첫 화면의 안내 줄에 적을 규모. 플레이어를 §8 뒤로 내렸으므로 숫자로 존재를 알린다. */
@@ -64,21 +91,32 @@ const FOLDED: Record<number, string> = { 10: "제작 노트 보기", 16: "정답
  * 줄 안다. §17·§18은 셋 중 무엇도 아니라 따로 둔다.
  */
 const RAIL_GROUPS = [
-  { label: "읽기", first: 2, last: 7 },
-  { label: "단계 실행", first: 8, last: 12 },
-  { label: "연습", first: 13, last: 16 },
-  { label: "정리", first: 17, last: 18 },
+  { label: "읽기", sections: [2, 3, 4, 5, 6, 7] },
+  { label: "단계 실행", sections: [8, 9, 10, 11] },
+  { label: "연습", sections: [13, 14, 15, 16] },
+  { label: "정리", sections: [12, 17, 18] },
 ];
+/**
+ * 화면에 놓는 순서. 원고의 번호는 그대로 두고 §12(자주 하는 오해/실수)만
+ * 문제를 다 푼 뒤(§16 다음)로 보낸다. 풀기 전에 "흔한 실수"를 읽으면 문제가
+ * 문제가 아니게 되고, 푼 뒤에 읽으면 방금 내가 한 실수가 꿀팁으로 읽힌다.
+ * 번호를 다시 매기지 않는 이유: 본문과 사이드바가 "§8", "§16"으로 서로를 가리킨다.
+ */
+const SCREEN_ORDER = [2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 13, 14, 15, 16, 12, 17, 18];
+const TIP = 12;
+const mark = (n: number) => (n === TIP ? "★" : String(n));
+const label = (part: { n: number; title: string }) => (part.n === TIP ? `꿀팁 · ${part.title}` : part.title);
+const ordered = book ? SCREEN_ORDER.map((n) => section(n)) : [];
 const railGroups = book
   ? RAIL_GROUPS.map((group) => ({
       ...group,
-      parts: book.sections.filter((part) => part.n >= group.first && part.n <= group.last),
+      parts: group.sections.map((n) => section(n)),
     })).filter((group) => group.parts.length > 0)
   : [];
 ---
 
 <Base title={`${lesson.title} — ${bookTitle}`}>
-  <main class="page page-lesson">
+  <main class:list={["page", "page-lesson", { "has-practice": practice.length > 0 }]}>
     <p class="crumb">
       <a href="/">← 레슨 목록</a>
       <a href={`/guide/${lesson.track}`}>{bookTitle} 시작하기</a>
@@ -101,9 +139,9 @@ const railGroups = book
               <p class="rail-group">{String(index + 1).padStart(2, "0")} · {group.label}</p>
               {group.parts.map((part) => (
                 <>
-                  <a href={`#s${part.n}`} data-rail={`s${part.n}`} data-label={part.title}>
-                    <span class="rail-n">{part.n}</span>
-                    <span class="rail-t">{part.title}</span>
+                  <a href={`#s${part.n}`} data-rail={`s${part.n}`} data-label={label(part)}>
+                    <span class="rail-n">{mark(part.n)}</span>
+                    <span class="rail-t">{label(part)}</span>
                   </a>
                   {part.n === 8 && variants.length > 0 && (
                     <a class="rail-run" href="#run" data-rail="run" data-label="단계 실행">
@@ -118,6 +156,9 @@ const railGroups = book
         </div>
       </nav>
     )}
+
+    {/* 본문 오른쪽의 실행창. 넓은 화면에서는 고정 열, 좁으면 눌러서 여는 서랍. */}
+    {practice.length > 0 && <PracticePane client:load sources={practice} />}
 
     <header class="page-head">
       <p class="eyebrow">
@@ -166,9 +207,9 @@ const railGroups = book
         <details class="toc-fold">
           <summary>이 레슨의 차례 · {book.sections.length}개 절</summary>
           <nav class="toc" aria-label="이 레슨의 차례">
-            {book.sections.slice(1).map((part) => (
+            {ordered.map((part) => (
               <>
-                <a href={`#s${part.n}`}>{part.n}. {part.title}</a>
+                <a href={`#s${part.n}`}>{mark(part.n)}. {label(part)}</a>
                 {part.n === 8 && variants.length > 0 && (
                   <a class="toc-run" href="#run">▶ 단계 실행</a>
                 )}
@@ -203,11 +244,11 @@ const railGroups = book
           </p>
         )}
 
-        {book.sections.slice(1).map((part) => (
+        {ordered.map((part) => (
           <>
-            <section class="lesson-block" id={`s${part.n}`}>
+            <section class:list={["lesson-block", { "lesson-tip": part.n === TIP }]} id={`s${part.n}`}>
               <h2 class="block-title">
-                <span class="block-n">{part.n}</span>{part.title}
+                <span class="block-n">{mark(part.n)}</span>{label(part)}
               </h2>
               {FOLDED[part.n] ? (
                 <details class="folded">
@@ -217,7 +258,47 @@ const railGroups = book
               ) : (
                 <div class="prose" set:html={part.html} />
               )}
+              {part.n === 8 && predictExpected !== undefined && (
+                <PredictBox client:visible lessonId={lesson.id} expected={predictExpected} />
+              )}
+              {part.n === 14 && exercise && (
+                <div class="exercise-task">
+                  <h3>추가 자동 채점 연습</h3>
+                  <p>위의 직접 해보기와 별도 예제입니다. 코드를 작성한 뒤 검사 결과를 확인하세요.</p>
+                  <div class="prose">
+                    {exercise.task.trim().split(/\n\s*\n/).map((paragraph) => (
+                      <p><Rich text={paragraph.trim()} /></p>
+                    ))}
+                  </div>
+                  <ExerciseBox
+                    client:visible
+                    lessonId={runLessonId}
+                    language={lesson.track}
+                    path={runPath}
+                    starter={exercise.starter}
+                    tests={exercise.tests}
+                    solution={exercise.solution}
+                  />
+                </div>
+              )}
             </section>
+
+            {/* 문법을 읽은 직후에 "딸깍 실행"보다 한 사건씩 보는 쪽이 낫다고 알려 준다. */}
+            {part.n === 6 && variants.length > 0 && (
+              <p class="lesson-hint">
+                <strong>💡 눌러 보는 것보다 한 단계씩 보는 편이 더 많이 남습니다.</strong>
+                위 코드를 <b>▶ 실행</b>으로 돌려 결과만 보지 말고, §8에서 먼저 결과를 예측한 뒤 단계 실행으로 한 사건씩 확인해 보세요.
+                <a href="#s8">↓ §8 예측하러 가기</a>
+              </p>
+            )}
+
+            {/* §13은 읽는 칸이다. 짜 보는 것은 바로 다음 §14에서 한다. */}
+            {part.n === 13 && (
+              <p class="lesson-hint">
+                <strong>💡 먼저 출력을 머릿속으로 예상해 보세요.</strong>
+                코드를 읽고 결과를 떠올린 뒤 주석이나 출력과 맞춰 보고, 이해가 되면 아래 §14에서 직접 짜 봅니다.
+              </p>
+            )}
 
             {/* 예측을 적은 바로 다음이 실행기 자리다. §9의 글이 그 뒤를 잇는다. */}
             {part.n === 8 &&
@@ -312,6 +393,36 @@ const railGroups = book
     </nav>
   </main>
 </Base>
+
+<script>
+  /*
+    본문의 코드 블록마다 "실행창에서 실행" 버튼을 붙인다.
+
+    읽다가 바로 돌려 보게 하는 것이 목적이다. 블록은 서버가 그린 HTML이라
+    여기서 붙인다. 실행창이 아직 켜지기 전에 눌리면 이벤트가 사라지므로, 실행창이
+    준비되었다고 알리기 전까지는 CSS가 버튼을 숨겨 둔다.
+  */
+  // §8은 예측하는 자리, §13·§14는 직접 짜 보는 자리다. 코드를 눌러 돌리게 하면
+  // 예측하거나 짜기 전에 답을 본다. §8의 확인은 바로 아래 단계 실행이 한다.
+  const NO_RUN = "#s8, #s13, #s14";
+  for (const block of document.querySelectorAll<HTMLElement>(".prose pre")) {
+    if (block.closest(NO_RUN) || block.closest(".codeblock-try")) continue;
+    const code = block.querySelector("code");
+    if (!code || !/language-(python|javascript)/.test(code.className)) continue;
+    const button = document.createElement("button");
+    button.type = "button";
+    button.className = "snippet-run";
+    button.textContent = "▶ 실행창에서 실행";
+    // 누르기 직전(손이 닿거나 포커스가 갈 때)에 실행기를 미리 데운다.
+    const warm = () => window.dispatchEvent(new Event("practice:warm"));
+    button.addEventListener("pointerenter", warm, { once: true });
+    button.addEventListener("focus", warm, { once: true });
+    button.addEventListener("click", () => {
+      window.dispatchEvent(new CustomEvent("practice:load", { detail: { code: code.textContent ?? "" } }));
+    });
+    block.append(button);
+  }
+</script>
 
 <script>
   /*

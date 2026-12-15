@@ -1,0 +1,37 @@
+task: |
+  `raw_values = ["3", "-1", "8", "0"]`을 가지고 **세 단계**를 거쳐 리스트를 만들고 각각 출력하라. 마지막엔 합계를 출력한다.
+
+  1. `converted` — 모두 정수로 바꾼 리스트
+  2. `kept` — 그중 **0보다 큰 값만** 남긴 리스트
+  3. `squares` — `kept`의 각 값을 제곱한 리스트
+  4. `squares`의 합계
+
+  네 줄이 `converted`, `kept`, `squares`, 합계 순서로 나와야 한다.
+starter: |
+  # 여기에 작성하세요
+tests:
+  - name: "네 줄 출력"
+    expect: |
+      [3, -1, 8, 0]
+      [3, 8]
+      [9, 64]
+      73
+solution: |
+  raw_values = ["3", "-1", "8", "0"]
+  converted = []
+  for raw in raw_values:
+      converted.append(int(raw))
+  kept = []
+  for n in converted:
+      if n > 0:
+          kept.append(n)
+  squares = []
+  for n in kept:
+      squares.append(n * n)
+  total = 0
+  for n in squares:
+      total += n
+  print(converted)
+  print(kept)
+  print(squares)
+  print(total)

@@ -1,0 +1,17 @@
+task: |
+  `equipment = "EQ-7"`, `value = 12.3456`, `passed = True`를 만들고, **f-string 한 번의 `print`**로 아래 한 줄을 출력하라.
+
+  `EQ-7 | value=12.35 | passed=True`
+
+  `value`는 소수 둘째 자리까지 반올림해 보여야 한다.
+starter: |
+  # 여기에 작성하세요
+tests:
+  - name: "출력이 EQ-7 | value=12.35 | passed=True"
+    expect: |
+      EQ-7 | value=12.35 | passed=True
+solution: |
+  equipment = "EQ-7"
+  value = 12.3456
+  passed = True
+  print(f"{equipment} | value={value:.2f} | passed={passed}")

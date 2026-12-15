@@ -1,0 +1,34 @@
+task: |
+  다음 세 가지를 **화살표 함수**로 작성하라.
+
+  1. `square` — 숫자를 받아 제곱을 반환
+  2. `isPass` — 문자열이 `"PASS"`이면 `true`
+  3. `toLabel` — Wafer 객체 `{ id, status, ... }`를 받아 `{ id, label }` 객체를 반환한다. `label`은 `"<id>:<status>"` 문자열이다.
+
+  ③은 객체를 곧바로 반환하는 식 본문이라면 `({ ... })`처럼 소괄호로 감싸야 한다. 빼면 어떻게 되는지 직접 실행해 확인해 보자.
+starter: |
+  // 여기에 작성하세요
+tests:
+  - name: "square"
+    append: |
+      console.log(square(4));
+      console.log(square(2.5));
+    expect: |
+      16
+      6.25
+  - name: "isPass"
+    append: |
+      console.log(isPass("PASS"));
+      console.log(isPass("FAIL"));
+    expect: |
+      true
+      false
+  - name: "toLabel"
+    append: |
+      console.log(JSON.stringify(toLabel({ id: "W1", status: "PASS", measurement: 9 })));
+    expect: |
+      {"id":"W1","label":"W1:PASS"}
+solution: |
+  const square = (n) => n * n;
+  const isPass = (status) => status === "PASS";
+  const toLabel = (wafer) => ({ id: wafer.id, label: `${wafer.id}:${wafer.status}` });

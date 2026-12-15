@@ -1,0 +1,27 @@
+task: |
+  함수 `is_acceptable(temperature, is_calibrated)`를 작성하라. 온도가 **20 이상 25 미만**이고 `is_calibrated`가 참일 때만 `True`, 아니면 `False`를 **반환**한다. 함수 안에서는 출력하지 않는다.
+starter: |
+  # 여기에 작성하세요
+tests:
+  - name: "경계 안쪽 20, 24.9"
+    append: |
+      print(is_acceptable(20, True))
+      print(is_acceptable(24.9, True))
+    expect: |
+      True
+      True
+  - name: "경계 바깥 25, 19.9"
+    append: |
+      print(is_acceptable(25, True))
+      print(is_acceptable(19.9, True))
+    expect: |
+      False
+      False
+  - name: "교정이 안 된 경우"
+    append: |
+      print(is_acceptable(22, False))
+    expect: |
+      False
+solution: |
+  def is_acceptable(temperature, is_calibrated):
+      return 20 <= temperature < 25 and is_calibrated

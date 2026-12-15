@@ -1,0 +1,37 @@
+task: |
+  함수 `loadWafer(ok, delay)`를 작성하라. **Promise**를 반환한다.
+
+  - `delay`밀리초(`setTimeout`) 뒤에 `ok`가 참이면 `{ id: "W01" }`로 **성공**(resolve),
+  - 거짓이면 `new Error("load failed")`로 **실패**(reject)한다.
+
+  그다음 이 함수를 `.then(...)`과 `.catch(...)`로 이어 쓰면 값이 단계마다 어떻게 넘어가는지 볼 수 있다.
+starter: |
+  // 여기에 작성하세요
+tests:
+  - name: "성공하면 then으로 값이 온다"
+    append: |
+      loadWafer(true, 10).then((w) => console.log(w.id));
+    expect: |
+      W01
+  - name: "실패하면 catch로 간다"
+    append: |
+      loadWafer(false, 10).catch((e) => console.log(e.message));
+    expect: |
+      load failed
+  - name: "then 체인은 값을 다음 단계로 넘긴다"
+    append: |
+      loadWafer(true, 5)
+        .then((w) => { console.log(w.id); return w.id + "-checked"; })
+        .then((text) => console.log(text));
+    expect: |
+      W01
+      W01-checked
+solution: |
+  function loadWafer(ok, delay) {
+    return new Promise((resolve, reject) => {
+      setTimeout(() => {
+        if (ok) resolve({ id: "W01" });
+        else reject(new Error("load failed"));
+      }, delay);
+    });
+  }

@@ -1,0 +1,27 @@
+task: |
+  `raw = ["10.1", "9.8", "10.5"]`에서 시작해 다음 세 리스트를 출력하라. **앞의 둘은 comprehension**으로 만든다.
+
+  1. `values` — 각 문자열을 `float`으로 바꾼 리스트
+  2. `high` — `values` 중 **10.0 이상**만 남긴 리스트
+  3. `high_loop` — 위 `high`와 같은 결과를 **일반 `for` 반복**으로 만든 리스트
+
+  세 줄을 `values`, `high`, `high_loop` 순서로 출력한다.
+starter: |
+  # 여기에 작성하세요
+tests:
+  - name: "세 줄 출력"
+    expect: |
+      [10.1, 9.8, 10.5]
+      [10.1, 10.5]
+      [10.1, 10.5]
+solution: |
+  raw = ["10.1", "9.8", "10.5"]
+  values = [float(x) for x in raw]
+  high = [v for v in values if v >= 10.0]
+  high_loop = []
+  for v in values:
+      if v >= 10.0:
+          high_loop.append(v)
+  print(values)
+  print(high)
+  print(high_loop)
