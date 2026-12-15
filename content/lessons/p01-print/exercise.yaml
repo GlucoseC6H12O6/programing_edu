@@ -1,0 +1,15 @@
+task: |
+  `print()`의 `sep`와 `end`만으로 아래 **한 줄**이 출력되게 코드를 짜라.
+
+  `L03-W02:PASS`
+
+  `print()`를 두 번 쓰고, 첫 번째 호출에는 `"L03"`과 `"W02"`를, 두 번째 호출에는 `"PASS"`를 넘겨라. 문자열을 직접 이어 붙이지 말고 `sep`와 `end`로 해결한다.
+starter: |
+  # 여기에 작성하세요
+tests:
+  - name: 출력이 정확히 한 줄 L03-W02:PASS
+    expect: |
+      L03-W02:PASS
+solution: |
+  print("L03", "W02", sep="-", end=":")
+  print("PASS")

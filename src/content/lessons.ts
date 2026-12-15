@@ -12,7 +12,7 @@
  * 이벤트 배열을 props로 받아 커서만 움직인다.
  */
 
-import { readFileSync, readdirSync } from "node:fs";
+import { existsSync, readFileSync, readdirSync } from "node:fs";
 import { join } from "node:path";
 
 import { load as parseYaml } from "js-yaml";
@@ -30,6 +30,21 @@ export interface LessonTrace {
   /** §3.9 레슨 플러그인 설정. P11의 (i, k) 방문 격자 크기. */
   gridSize?: number;
   doc: TraceDocument;
+}
+
+/**
+ * §14 직접 해보기의 문제. `exercise.yaml`에 둔다.
+ *
+ * 코드를 주지 않고 문제만 준다. 학습자가 짠 코드를 브라우저에서 돌려
+ * `tests`의 기대 stdout과 비교한다. `scripts/check-exercises.ts`가 `solution`이
+ * 모든 검사를 통과하는지, `starter`가 통과하지 않는지를 빌드 전에 확인한다.
+ */
+export interface Exercise {
+  /** 문제 설명. 빈 줄로 문단을 나누고 `코드`·**강조**만 쓴다. */
+  task: string;
+  starter: string;
+  tests: { name: string; append?: string; expect: string; hidden?: boolean }[];
+  solution: string;
 }
 
 interface LessonMeta {
@@ -66,6 +81,8 @@ export interface Lesson {
   confusions: string[];
   concept?: string;
   summary?: string[];
+  /** 직접 짜고 채점받는 §14 문제. 아직 쓰지 않은 레슨은 없다. */
+  exercise?: Exercise;
 }
 
 export function loadLessons(): Lesson[] {
@@ -88,8 +105,14 @@ export function loadLessons(): Lesson[] {
         doc: JSON.parse(readFileSync(join(dir, trace.file), "utf8")) as TraceDocument,
       }));
 
+      const exercisePath = join(dir, "exercise.yaml");
+      const exercise = existsSync(exercisePath)
+        ? (parseYaml(readFileSync(exercisePath, "utf8")) as Exercise)
+        : undefined;
+
       return {
         ...meta,
+        exercise,
         title,
         textbook: chapter,
         time: chapter ? estimate(chapter, traces.map((t) => t.doc)) : undefined,

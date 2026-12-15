@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 
-import { highlight } from "../engine/highlight.ts";
+import { CodeEditor } from "./CodeEditor.tsx";
 import type { OutputEntry, TraceDocument } from "../engine/trace/types.ts";
 
 /** 서버에서 레슨 트레이스의 소스 부분만 뽑아 넘긴 것. 이벤트 배열은 싣지 않는다. */
@@ -31,8 +31,6 @@ export function PracticePane({ sources }: { sources: PracticeSource[] }) {
   const [code, setCode] = useState(source.code);
   const [result, setResult] = useState<Result>({ kind: "idle" });
   const [open, setOpen] = useState(false);
-  const area = useRef<HTMLTextAreaElement>(null);
-  const paint = useRef<HTMLPreElement>(null);
   // 가장 최근에 누른 실행만 화면에 반영한다. 느린 실행이 뒤늦게 결과를 덮지 않게.
   const ticket = useRef(0);
 
@@ -123,26 +121,6 @@ export function PracticePane({ sources }: { sources: PracticeSource[] }) {
     setResult({ kind: "idle" });
   };
 
-  const onKey = (e: React.KeyboardEvent<HTMLTextAreaElement>) => {
-    const el = e.currentTarget;
-    if (e.key === "Tab") {
-      // Python은 들여쓰기가 문법이다. Tab이 초점을 옮기면 고칠 수가 없다.
-      // 대신 Esc로 빠져나갈 수 있어 초점이 갇히지 않는다.
-      e.preventDefault();
-      const { selectionStart: from, selectionEnd: to } = el;
-      setCode(`${el.value.slice(0, from)}    ${el.value.slice(to)}`);
-      requestAnimationFrame(() => {
-        el.selectionStart = el.selectionEnd = from + 4;
-      });
-    } else if (e.key === "Escape") {
-      e.preventDefault();
-      el.blur();
-    } else if (e.key === "Enter" && (e.metaKey || e.ctrlKey)) {
-      e.preventDefault();
-      void run(el.value);
-    }
-  };
-
   const call = isJavaScript ? "console.log()" : "print()";
 
   return (
@@ -185,46 +163,14 @@ export function PracticePane({ sources }: { sources: PracticeSource[] }) {
           </div>
         )}
 
-        <label className="practice-editor">
-          <span className="sr-only">실행할 코드</span>
-          <div className="practice-box">
-            {/* 색은 뒤의 <pre>가 그리고, 위의 textarea는 글자를 투명하게 두어 입력만 맡는다. */}
-            <pre ref={paint} className="practice-paint" aria-hidden="true">
-              <code>
-                {code.split("\n").map((line, row) => (
-                  <span key={row}>
-                    {highlight(line, source.language).map((token, i) =>
-                      token.cls ? (
-                        <span key={i} className={token.cls}>
-                          {token.text}
-                        </span>
-                      ) : (
-                        token.text
-                      ),
-                    )}
-                    {"\n"}
-                  </span>
-                ))}
-              </code>
-            </pre>
-            <textarea
-              ref={area}
-              value={code}
-              spellCheck={false}
-              autoCapitalize="off"
-              autoCorrect="off"
-              onChange={(e) => setCode(e.target.value)}
-              onKeyDown={onKey}
-              onScroll={(e) => {
-                const pre = paint.current;
-                if (!pre) return;
-                pre.scrollTop = e.currentTarget.scrollTop;
-                pre.scrollLeft = e.currentTarget.scrollLeft;
-              }}
-              rows={Math.min(26, Math.max(12, code.split("\n").length + 1))}
-            />
-          </div>
-        </label>
+        <CodeEditor
+          code={code}
+          onChange={setCode}
+          language={source.language}
+          onRun={(text) => void run(text)}
+          minRows={12}
+          label="실행할 코드"
+        />
 
         <div className="practice-actions">
           <button type="button" className="practice-run" disabled={busy} onClick={() => void run(code)}>

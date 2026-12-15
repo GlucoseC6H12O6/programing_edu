@@ -3,6 +3,8 @@ import Base from "../../layouts/Base.astro";
 import { LessonPlayer, type Variant } from "../../components/LessonPlayer.tsx";
 import { PracticePane, type PracticeSource } from "../../components/PracticePane.tsx";
 import Rich from "../../components/Rich.astro";
+import { PredictBox } from "../../components/PredictBox.tsx";
+import { ExerciseBox } from "../../components/ExerciseBox.tsx";
 import { loadLessons } from "../../content/lessons.ts";
 import { loadIntros } from "../../content/textbook.ts";
 
@@ -61,6 +63,13 @@ const titles = new Map(loadLessons().map((item) => [item.id, item.title]));
 const prerequisites = lesson.prerequisites.map((id) => ({ id, title: titles.get(id) ?? id }));
 
 const book = lesson.textbook;
+
+/** §8 예측 문제의 정답은 예측용 트레이스가 낸 진짜 stdout이다. */
+const predictTrace = lesson.traces.find((trace) => trace.id === "predict");
+const predictExpected = predictTrace?.doc.meta.stdout;
+const exercise = lesson.exercise;
+const runPath = lesson.traces[0]?.doc.source.path ?? (lesson.track === "javascript" ? "main.js" : "main.py");
+const runLessonId = lesson.traces[0]?.doc.lessonId ?? lesson.id;
 const section = (n: number) => book!.sections[n - 1]!;
 
 /** 첫 화면의 안내 줄에 적을 규모. 플레이어를 §8 뒤로 내렸으므로 숫자로 존재를 알린다. */
@@ -241,13 +250,33 @@ const railGroups = book
               <h2 class="block-title">
                 <span class="block-n">{mark(part.n)}</span>{label(part)}
               </h2>
-              {FOLDED[part.n] ? (
+              {part.n === 14 && exercise ? (
+                <div class="prose">
+                  {exercise.task.trim().split(/\n\s*\n/).map((paragraph) => (
+                    <p><Rich text={paragraph.trim()} /></p>
+                  ))}
+                </div>
+              ) : FOLDED[part.n] ? (
                 <details class="folded">
                   <summary>{FOLDED[part.n]}</summary>
                   <div class="prose" set:html={part.html} />
                 </details>
               ) : (
                 <div class="prose" set:html={part.html} />
+              )}
+              {part.n === 8 && predictExpected !== undefined && (
+                <PredictBox client:visible lessonId={lesson.id} expected={predictExpected} />
+              )}
+              {part.n === 14 && exercise && (
+                <ExerciseBox
+                  client:visible
+                  lessonId={runLessonId}
+                  language={lesson.track}
+                  path={runPath}
+                  starter={exercise.starter}
+                  tests={exercise.tests}
+                  solution={exercise.solution}
+                />
               )}
             </section>
 
