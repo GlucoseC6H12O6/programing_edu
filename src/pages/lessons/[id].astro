@@ -1,6 +1,7 @@
 ---
 import Base from "../../layouts/Base.astro";
 import { LessonPlayer, type Variant } from "../../components/LessonPlayer.tsx";
+import { PracticePane, type PracticeSource } from "../../components/PracticePane.tsx";
 import Rich from "../../components/Rich.astro";
 import { loadLessons } from "../../content/lessons.ts";
 import { loadIntros } from "../../content/textbook.ts";
@@ -36,6 +37,23 @@ const variants: Variant[] = lesson.traces.map((trace) => ({
   label: LABELS[trace.id] ?? trace.id,
   doc: trace.doc,
   gridSize: trace.gridSize,
+}));
+
+/**
+ * 오른쪽 실행창에 싣는 것은 소스뿐이다. 이벤트 배열(9×9는 427KB)을 두 번 싣지 않는다.
+ * 실행하면 브라우저가 새로 트레이스를 만든다.
+ */
+const practice: PracticeSource[] = lesson.traces.map((trace) => ({
+  id: trace.id,
+  label: LABELS[trace.id] ?? trace.id,
+  lessonId: trace.doc.lessonId,
+  language: trace.doc.source.language,
+  path: trace.doc.source.path,
+  code: trace.doc.source.lines.join("\n"),
+  modules: Object.fromEntries(
+    (trace.doc.sources ?? []).map((file) => [file.path.replace(/\.(py|js)$/, ""), file.lines.join("\n")]),
+  ),
+  files: trace.doc.initialFiles,
 }));
 
 // 선행 레슨은 id가 아니라 제목으로 보여야 읽힌다. 아직 없는 레슨 id면 그대로 둔다.
@@ -78,7 +96,7 @@ const railGroups = book
 ---
 
 <Base title={`${lesson.title} — ${bookTitle}`}>
-  <main class="page page-lesson">
+  <main class:list={["page", "page-lesson", { "has-practice": practice.length > 0 }]}>
     <p class="crumb">
       <a href="/">← 레슨 목록</a>
       <a href={`/guide/${lesson.track}`}>{bookTitle} 시작하기</a>
@@ -118,6 +136,9 @@ const railGroups = book
         </div>
       </nav>
     )}
+
+    {/* 본문 오른쪽의 실행창. 넓은 화면에서는 고정 열, 좁으면 눌러서 여는 서랍. */}
+    {practice.length > 0 && <PracticePane client:load sources={practice} />}
 
     <header class="page-head">
       <p class="eyebrow">
@@ -312,6 +333,28 @@ const railGroups = book
     </nav>
   </main>
 </Base>
+
+<script>
+  /*
+    본문의 코드 블록마다 "실행창에서 실행" 버튼을 붙인다.
+
+    읽다가 바로 돌려 보게 하는 것이 목적이다. 블록은 서버가 그린 HTML이라
+    여기서 붙인다. 실행창이 아직 켜지기 전에 눌리면 이벤트가 사라지므로, 실행창이
+    준비되었다고 알리기 전까지는 CSS가 버튼을 숨겨 둔다.
+  */
+  for (const block of document.querySelectorAll<HTMLElement>(".prose pre")) {
+    const code = block.querySelector("code");
+    if (!code || !/language-(python|javascript)/.test(code.className)) continue;
+    const button = document.createElement("button");
+    button.type = "button";
+    button.className = "snippet-run";
+    button.textContent = "▶ 실행창에서 실행";
+    button.addEventListener("click", () => {
+      window.dispatchEvent(new CustomEvent("practice:load", { detail: { code: code.textContent ?? "" } }));
+    });
+    block.append(button);
+  }
+</script>
 
 <script>
   /*
