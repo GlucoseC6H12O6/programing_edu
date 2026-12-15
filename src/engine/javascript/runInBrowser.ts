@@ -24,6 +24,24 @@ export interface RunOptions {
   timeoutMs?: number;
 }
 
+/**
+ * 미리 띄워 둔 워커. 워커를 새로 만들면 tracer.ts와 acorn을 내려받아 파싱하는
+ * 시간이 매번 든다. 입력창에 포커스가 가는 순간(`warmUp`) 하나를 띄워 두고,
+ * 실행이 끝나면 다음 것을 다시 준비한다. 워커는 실행마다 버리므로(무한 루프
+ * 차단) 상태가 새어 나가지 않는다.
+ */
+let spare: Worker | null = null;
+let warmed = false;
+
+function makeWorker(): Worker {
+  return new Worker(new URL("./worker.ts", import.meta.url), { type: "module" });
+}
+
+export function warmUp(): void {
+  warmed = true;
+  spare ??= makeWorker();
+}
+
 export function traceInBrowser(
   code: string,
   {
@@ -35,17 +53,20 @@ export function traceInBrowser(
   }: RunOptions = {},
 ): Promise<TraceDocument> {
   onProgress?.("워커를 시작하는 중…");
-  const worker = new Worker(new URL("./worker.ts", import.meta.url), { type: "module" });
+  const worker = spare ?? makeWorker();
+  spare = null;
 
   return new Promise<TraceDocument>((resolve, reject) => {
     const timer = setTimeout(() => {
       worker.terminate();
+      if (warmed) spare ??= makeWorker();
       reject(new Error(`${timeoutMs / 1000}초 안에 끝나지 않아 중단했습니다.`));
     }, timeoutMs);
 
     const finish = (action: () => void) => {
       clearTimeout(timer);
       worker.terminate();
+      if (warmed) spare ??= makeWorker(); // 다음 실행을 위해 하나 더 준비
       action();
     };
 

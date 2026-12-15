@@ -22,6 +22,7 @@ type Result =
 
 /** 교재 본문의 코드 블록이 "실습창에서 실행" 버튼을 누를 때 보내는 이벤트 이름 */
 export const PRACTICE_LOAD = "practice:load";
+export const PRACTICE_WARM = "practice:warm";
 
 export function PracticePane({ sources }: { sources: PracticeSource[] }) {
   const [active, setActive] = useState(0);
@@ -36,6 +37,17 @@ export function PracticePane({ sources }: { sources: PracticeSource[] }) {
   const isJavaScript = source.language === "javascript";
   const busy = result.kind === "running";
   const edited = code !== source.code;
+
+  // 실행기를 누르기 전에 미리 데운다. 입력창에 포커스가 가거나 실행 버튼에 손이
+  // 가는 순간이 "곧 누른다"는 신호다. 레슨을 여는 것만으로는 아무것도 받지 않는다.
+  const warm = useCallback(() => {
+    (isJavaScript
+      ? import("../engine/javascript/runInBrowser.ts")
+      : import("../engine/python/runInBrowser.ts")
+    )
+      .then((engine) => engine.warmUp())
+      .catch(() => {});
+  }, [isJavaScript]);
 
   const run = useCallback(
     async (text: string) => {
@@ -92,12 +104,14 @@ export function PracticePane({ sources }: { sources: PracticeSource[] }) {
       void run(detail.code);
     };
     window.addEventListener(PRACTICE_LOAD, onLoad);
+    window.addEventListener(PRACTICE_WARM, warm);
     document.documentElement.dataset.practice = "ready";
     return () => {
       window.removeEventListener(PRACTICE_LOAD, onLoad);
+      window.removeEventListener(PRACTICE_WARM, warm);
       delete document.documentElement.dataset.practice;
     };
-  }, [run]);
+  }, [run, warm]);
 
   const pick = (index: number) => {
     setActive(index);
@@ -128,7 +142,13 @@ export function PracticePane({ sources }: { sources: PracticeSource[] }) {
   const call = isJavaScript ? "console.log()" : "print()";
 
   return (
-    <aside className="practice" data-open={open ? "true" : "false"} aria-label="코드 실행창">
+    <aside
+      className="practice"
+      data-open={open ? "true" : "false"}
+      aria-label="코드 실행창"
+      onPointerEnter={warm}
+      onFocus={warm}
+    >
       <button
         type="button"
         className="practice-toggle"

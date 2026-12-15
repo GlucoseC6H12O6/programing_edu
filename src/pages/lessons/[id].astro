@@ -349,6 +349,10 @@ const railGroups = book
     button.type = "button";
     button.className = "snippet-run";
     button.textContent = "▶ 실행창에서 실행";
+    // 누르기 직전(손이 닿거나 포커스가 갈 때)에 실행기를 미리 데운다.
+    const warm = () => window.dispatchEvent(new Event("practice:warm"));
+    button.addEventListener("pointerenter", warm, { once: true });
+    button.addEventListener("focus", warm, { once: true });
     button.addEventListener("click", () => {
       window.dispatchEvent(new CustomEvent("practice:load", { detail: { code: code.textContent ?? "" } }));
     });
