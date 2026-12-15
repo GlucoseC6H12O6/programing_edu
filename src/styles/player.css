@@ -1763,21 +1763,54 @@ html:not([data-practice="ready"]) .snippet-run { display: none; }
 .practice-tabs button.is-on { background: var(--accent-soft); border-color: var(--accent); color: var(--accent); }
 .practice-actions button:disabled { opacity: 0.5; cursor: default; }
 .practice-editor { display: block; }
-.practice-editor textarea {
-  width: 100%;
-  box-sizing: border-box;
-  resize: vertical;
-  padding: 10px 12px;
-  font: 13.5px/1.65 var(--mono);
-  min-height: 260px;
-  tab-size: 4;
-  white-space: pre;
-  overflow: auto;
-  color: #f8f8f2;
+.practice-box {
+  position: relative;
   background: #282a36;
   border: 1px solid var(--border-strong);
   border-radius: var(--radius);
 }
+.practice-box textarea,
+.practice-box .practice-paint {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 10px 12px;
+  font: 13.5px/1.65 var(--mono);
+  tab-size: 4;
+  white-space: pre;
+  letter-spacing: normal;
+  border: 0;
+}
+.practice-box textarea {
+  position: relative;
+  display: block;
+  width: 100%;
+  min-height: 260px;
+  resize: none;
+  overflow: auto;
+  /* 글자는 뒤의 색칠한 <pre>가 보여 준다. 캐럿과 선택 영역만 남긴다. */
+  color: transparent;
+  caret-color: #f8f8f2;
+  background: transparent;
+}
+.practice-box textarea::selection { background: rgba(139, 150, 196, 0.45); }
+.practice-box .practice-paint {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  color: #f8f8f2;
+}
+.practice-box .practice-paint code { font: inherit; }
+.practice-box .tok-kw { color: #ff79c6; font-weight: 500; }
+.practice-box .tok-const { color: #bd93f9; }
+.practice-box .tok-str { color: #f1fa8c; }
+.practice-box .tok-num { color: #bd93f9; }
+.practice-box .tok-builtin { color: #8be9fd; }
+.practice-box .tok-fn { color: #50fa7b; }
+.practice-box .tok-def { color: #50fa7b; font-weight: 600; }
+.practice-box .tok-self { color: #ffb86c; font-style: italic; }
+.practice-box .tok-op { color: #ff79c6; }
+.practice-box .tok-comment { color: #8b96c4; font-style: italic; }
 .practice-actions { display: flex; align-items: center; gap: 8px; margin: 8px 0 10px; }
 .practice-actions .practice-run { background: var(--accent); border-color: var(--accent); color: #fff; font-weight: 600; }
 .practice-hint { margin-left: auto; color: var(--text-faint); font-size: 12px; }
