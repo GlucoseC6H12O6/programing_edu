@@ -2015,3 +2015,4 @@ html:not([data-practice="ready"]) .snippet-run { display: none; }
 }
 .exercise-task > h3 { margin: 0 0 6px; font-size: 15px; }
 .exercise-task > p { margin: 0 0 10px; color: var(--text-dim); font-size: 13px; }
+.exercise-task > .exercise-note { margin: 0 0 10px; }

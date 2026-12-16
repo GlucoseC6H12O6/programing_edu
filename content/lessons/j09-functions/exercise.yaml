@@ -1,3 +1,4 @@
+replaces: true
 task: |
   함수 `averageFinite(values)`를 작성하라. 숫자 배열에서 **유한한 수만** 골라 평균을 **반환**한다. 함수 안에서는 출력하지 않는다.
 

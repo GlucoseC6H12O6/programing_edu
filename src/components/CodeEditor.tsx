@@ -82,7 +82,7 @@ export function CodeEditor({ code, onChange, language, onRun, minRows = 6, label
         setCompletion({ ...completion, selected: (completion.selected + delta + completion.items.length) % completion.items.length });
         return;
       }
-      if ((e.key === "Enter" || e.key === "Tab") && !e.shiftKey && !e.altKey && !e.ctrlKey && !e.metaKey) {
+      if (e.key === "Tab" && !e.shiftKey && !e.altKey && !e.ctrlKey && !e.metaKey) {
         e.preventDefault();
         acceptCompletion(el, completion.items[completion.selected]!);
         return;
@@ -178,7 +178,7 @@ export function CodeEditor({ code, onChange, language, onRun, minRows = 6, label
         </ul>
       )}
       <span className="sr-only" role="status" aria-live="polite">
-        {completion ? `자동완성 ${completion.items.length}개. 위아래 화살표로 선택하고 Enter 또는 Tab으로 적용합니다.` : ""}
+        {completion ? `자동완성 ${completion.items.length}개. 위아래 화살표로 선택하고 Tab으로 적용합니다. Enter는 줄바꿈입니다.` : ""}
       </span>
     </label>
   );

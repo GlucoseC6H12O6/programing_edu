@@ -19,10 +19,10 @@ tests:
   - name: "빈 문자열과 일반 값"
     append: |
       console.log(label(""));
-      console.log(label("EQ-01"));
+      console.log(label("CAL-01"));
     expect: |
       EMPTY
-      EQ-01
+      CAL-01
   - name: "0은 0 그대로"
     append: |
       console.log(label(0));

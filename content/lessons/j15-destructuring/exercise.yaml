@@ -1,7 +1,7 @@
 task: |
-  함수 `describeWafer(wafer)`를 작성하라. 매개변수로 받은 객체에서 **구조 분해**로 값을 꺼낸 뒤 `"<waferId>:<measurement>:<status>"` 문자열을 반환한다.
+  함수 `describeTask(task)`를 작성하라. 매개변수로 받은 객체에서 **구조 분해**로 값을 꺼낸 뒤 `"<taskId>:<measurement>:<status>"` 문자열을 반환한다.
 
-  - 속성 `id`는 `waferId`라는 이름으로 바꿔 꺼낸다.
+  - 속성 `id`는 `taskId`라는 이름으로 바꿔 꺼낸다.
   - `measurement`는 그대로 꺼낸다.
   - `status`는 **없을 때(`undefined`)** `"UNKNOWN"`을 기본값으로 쓴다.
 
@@ -11,26 +11,26 @@ starter: |
 tests:
   - name: "모든 속성이 있을 때"
     append: |
-      console.log(describeWafer({ id: "W1", measurement: 10, status: "PASS" }));
+      console.log(describeTask({ id: "T1", measurement: 10, status: "PASS" }));
     expect: |
-      W1:10:PASS
+      T1:10:PASS
   - name: "속성 순서가 달라도"
     append: |
-      console.log(describeWafer({ status: "PASS", measurement: 7, id: "W2" }));
+      console.log(describeTask({ status: "PASS", measurement: 7, id: "T2" }));
     expect: |
-      W2:7:PASS
+      T2:7:PASS
   - name: "status가 없으면 UNKNOWN"
     append: |
-      console.log(describeWafer({ id: "W3", measurement: 5 }));
+      console.log(describeTask({ id: "T3", measurement: 5 }));
     expect: |
-      W3:5:UNKNOWN
+      T3:5:UNKNOWN
   - name: "status가 null이면 기본값을 쓰지 않는다"
     append: |
-      console.log(describeWafer({ id: "W4", measurement: 5, status: null }));
+      console.log(describeTask({ id: "T4", measurement: 5, status: null }));
     expect: |
-      W4:5:null
+      T4:5:null
 solution: |
-  function describeWafer(wafer) {
-    const { id: waferId, measurement, status = "UNKNOWN" } = wafer;
-    return `${waferId}:${measurement}:${status}`;
+  function describeTask(task) {
+    const { id: taskId, measurement, status = "UNKNOWN" } = task;
+    return `${taskId}:${measurement}:${status}`;
   }

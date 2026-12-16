@@ -1,3 +1,4 @@
+replaces: true
 task: |
   함수 `makeHighChecker(limit)`를 작성하라. **기준값 `limit`을 기억해 두었다가**, 값을 받아 `value > limit`을 반환하는 **함수**를 돌려준다. (클로저)
 

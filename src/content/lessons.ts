@@ -40,6 +40,8 @@ export interface LessonTrace {
  * 모든 검사를 통과하는지, `starter`가 통과하지 않는지를 빌드 전에 확인한다.
  */
 export interface Exercise {
+  /** true면 교재 §14의 과제와 같은 문제다. 문제 문장을 다시 싣지 않고 채점 상자만 붙인다. */
+  replaces?: boolean;
   /** 문제 설명. 빈 줄로 문단을 나누고 `코드`·**강조**만 쓴다. */
   task: string;
   starter: string;

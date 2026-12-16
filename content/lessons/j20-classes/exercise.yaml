@@ -1,5 +1,6 @@
+replaces: true
 task: |
-  클래스 `Wafer`를 만들어라.
+  클래스 `Task`를 만들어라.
 
   - `constructor(id, measurement)` — 두 값을 속성으로 저장
   - `isHigh(limit)` 메서드 — `measurement`가 `limit`보다 크면 `true`. **상태를 바꾸지 않고** 참·거짓만 반환한다.
@@ -10,7 +11,7 @@ starter: |
 tests:
   - name: "limit 10"
     append: |
-      const w = new Wafer("W1", 12);
+      const w = new Task("T1", 12);
       console.log(w.isHigh(10));
       console.log(w.isHigh(15));
     expect: |
@@ -18,20 +19,20 @@ tests:
       false
   - name: "호출해도 상태가 바뀌지 않는다"
     append: |
-      const w = new Wafer("W1", 12);
+      const w = new Task("T1", 12);
       w.isHigh(10);
       console.log(w.measurement);
     expect: |
       12
   - name: "메서드는 객체끼리 공유"
     append: |
-      const a = new Wafer("A", 1);
-      const b = new Wafer("B", 2);
+      const a = new Task("A", 1);
+      const b = new Task("B", 2);
       console.log(a.isHigh === b.isHigh);
     expect: |
       true
 solution: |
-  class Wafer {
+  class Task {
     constructor(id, measurement) {
       this.id = id;
       this.measurement = measurement;

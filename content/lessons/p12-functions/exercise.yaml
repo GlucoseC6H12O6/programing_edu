@@ -1,32 +1,33 @@
+replaces: true
 task: |
-  함수 `format_sample(lot, wafer, value)`를 작성하라. 다음 모양의 **문자열을 반환**한다. 함수 안에서는 출력하지 않는다.
+  함수 `format_sample(day, task, value)`를 작성하라. 다음 모양의 **문자열을 반환**한다. 함수 안에서는 출력하지 않는다.
 
-  `L03-W02: 10.46 nm` (`value`는 소수 둘째 자리까지 반올림)
+  `D03-T02: 10.46 min` (`value`는 소수 둘째 자리까지 반올림)
 
-  `lot`과 `wafer`는 `-`로 잇고, 콜론과 공백 뒤에 값과 단위 `nm`이 온다.
+  `day`과 `task`는 `-`로 잇고, 콜론과 공백 뒤에 값과 단위 `min`이 온다.
 starter: |
   # 여기에 작성하세요
 tests:
-  - name: "L03, W02, 10.4567"
+  - name: "D03, T02, 10.4567"
     append: |
-      print(format_sample("L03", "W02", 10.4567))
+      print(format_sample("D03", "T02", 10.4567))
     expect: |
-      L03-W02: 10.46 nm
+      D03-T02: 10.46 min
   - name: "다른 입력으로 한 번 더"
     append: |
-      print(format_sample("L11", "W07", 8))
+      print(format_sample("D11", "T07", 8))
     expect: |
-      L11-W07: 8.00 nm
+      D11-T07: 8.00 min
   - name: "숨은 검사: 정수와 반올림"
     append: |
-      print(format_sample("L01", "W01", 10))
-      print(format_sample("L09", "W10", 0.005))
-      print(format_sample("L02", "W03", 12.349))
+      print(format_sample("D01", "T01", 10))
+      print(format_sample("D09", "T10", 0.005))
+      print(format_sample("D02", "T03", 12.349))
     expect: |
-      L01-W01: 10.00 nm
-      L09-W10: 0.01 nm
-      L02-W03: 12.35 nm
+      D01-T01: 10.00 min
+      D09-T10: 0.01 min
+      D02-T03: 12.35 min
     hidden: true
 solution: |
-  def format_sample(lot, wafer, value):
-      return f"{lot}-{wafer}: {value:.2f} nm"
+  def format_sample(day, task, value):
+      return f"{day}-{task}: {value:.2f} min"

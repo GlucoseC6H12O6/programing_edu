@@ -263,13 +263,29 @@ const railGroups = book
               )}
               {part.n === 14 && exercise && (
                 <div class="exercise-task">
-                  <h3>추가 자동 채점 연습</h3>
-                  <p>위의 직접 해보기와 별도 예제입니다. 코드를 작성한 뒤 검사 결과를 확인하세요.</p>
-                  <div class="prose">
-                    {exercise.task.trim().split(/\n\s*\n/).map((paragraph) => (
-                      <p><Rich text={paragraph.trim()} /></p>
-                    ))}
-                  </div>
+                  {exercise.replaces ? (
+                    <>
+                      <p class="exercise-note">위 과제를 코드로 짜서 바로 채점해 볼 수 있습니다.</p>
+                      <details class="folded">
+                        <summary>채점 조건 자세히 보기</summary>
+                        <div class="prose">
+                          {exercise.task.trim().split(/\n\s*\n/).map((paragraph) => (
+                            <p><Rich text={paragraph.trim()} /></p>
+                          ))}
+                        </div>
+                      </details>
+                    </>
+                  ) : (
+                    <>
+                      <h3>자동 채점 연습</h3>
+                      <p class="exercise-note">위 과제와는 별도로, 짠 코드를 채점으로 바로 확인하는 연습입니다.</p>
+                      <div class="prose">
+                        {exercise.task.trim().split(/\n\s*\n/).map((paragraph) => (
+                          <p><Rich text={paragraph.trim()} /></p>
+                        ))}
+                      </div>
+                    </>
+                  )}
                   <ExerciseBox
                     client:visible
                     lessonId={runLessonId}

@@ -1,5 +1,5 @@
 task: |
-  Wafer 객체 배열(`{ id, status }`)을 받는 함수 두 개를 작성하라. 둘 다 **반환**만 하고 출력하지 않는다.
+  Task 객체 배열(`{ id, status }`)을 받는 함수 두 개를 작성하라. 둘 다 **반환**만 하고 출력하지 않는다.
 
   1. `passRecords(list)` — `status`가 `"PASS"`인 레코드를 **모두** 모은 배열
   2. `firstHigh(list)` — `status`가 `"HIGH"`인 **첫 레코드**. 하나도 없으면 `undefined`
@@ -10,19 +10,19 @@ starter: |
 tests:
   - name: "PASS 레코드 모두"
     append: |
-      const data = [{ id: "W1", status: "PASS" }, { id: "W2", status: "HIGH" }, { id: "W3", status: "PASS" }, { id: "W4", status: "HIGH" }];
+      const data = [{ id: "T1", status: "PASS" }, { id: "T2", status: "HIGH" }, { id: "T3", status: "PASS" }, { id: "T4", status: "HIGH" }];
       console.log(JSON.stringify(passRecords(data)));
     expect: |
-      [{"id":"W1","status":"PASS"},{"id":"W3","status":"PASS"}]
+      [{"id":"T1","status":"PASS"},{"id":"T3","status":"PASS"}]
   - name: "첫 HIGH 레코드"
     append: |
-      const data = [{ id: "W1", status: "PASS" }, { id: "W2", status: "HIGH" }, { id: "W4", status: "HIGH" }];
+      const data = [{ id: "T1", status: "PASS" }, { id: "T2", status: "HIGH" }, { id: "T4", status: "HIGH" }];
       console.log(JSON.stringify(firstHigh(data)));
     expect: |
-      {"id":"W2","status":"HIGH"}
+      {"id":"T2","status":"HIGH"}
   - name: "HIGH가 없으면 undefined, PASS가 없으면 빈 배열"
     append: |
-      const none = [{ id: "W1", status: "FAIL" }];
+      const none = [{ id: "T1", status: "FAIL" }];
       console.log(firstHigh(none));
       console.log(JSON.stringify(passRecords(none)));
     expect: |

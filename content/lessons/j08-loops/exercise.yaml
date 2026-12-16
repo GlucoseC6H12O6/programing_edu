@@ -1,8 +1,8 @@
 task: |
-  배열 `const wafers = ["W01", "W02", "W03"]`을 두 가지 방식으로 순회해 출력하라.
+  배열 `const tasks = ["T01", "T02", "T03"]`을 두 가지 방식으로 순회해 출력하라.
 
-  1. **전통 `for`**로 `번호: 값` 모양(번호는 1부터)으로 한 줄씩 — `1: W01`
-  2. 이어서 **`for...of`**로 값만 한 줄씩 — `W01`
+  1. **전통 `for`**로 `번호: 값` 모양(번호는 1부터)으로 한 줄씩 — `1: T01`
+  2. 이어서 **`for...of`**로 값만 한 줄씩 — `T01`
 
   번호가 필요한 곳엔 어느 방식이, 값만 필요한 곳엔 어느 방식이 편한지 느껴 보자.
 starter: |
@@ -10,17 +10,17 @@ starter: |
 tests:
   - name: "여섯 줄"
     expect: |
-      1: W01
-      2: W02
-      3: W03
-      W01
-      W02
-      W03
+      1: T01
+      2: T02
+      3: T03
+      T01
+      T02
+      T03
 solution: |
-  const wafers = ["W01", "W02", "W03"];
-  for (let i = 0; i < wafers.length; i++) {
-    console.log(`${i + 1}: ${wafers[i]}`);
+  const tasks = ["T01", "T02", "T03"];
+  for (let i = 0; i < tasks.length; i++) {
+    console.log(`${i + 1}: ${tasks[i]}`);
   }
-  for (const wafer of wafers) {
-    console.log(wafer);
+  for (const task of tasks) {
+    console.log(task);
   }
