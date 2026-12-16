@@ -97,6 +97,17 @@ export function PracticePane({ sources }: { sources: PracticeSource[] }) {
     [isJavaScript, source],
   );
 
+  // 다음에 numpy 같은 패키지를 쓰는 레슨이면 파일만 미리 받아 둔다(켜지는 않는다).
+  useEffect(() => {
+    if (isJavaScript) return;
+    import("../engine/python/runInBrowser.ts")
+      .then((engine) => {
+        const names = engine.PREFETCH_ON[source.lessonId];
+        if (names) engine.prefetchPackages(names);
+      })
+      .catch(() => {});
+  }, [isJavaScript, source.lessonId]);
+
   // 본문의 코드 블록에서 온 요청: 코드를 싣고 바로 실행한다.
   useEffect(() => {
     const onLoad = (event: Event) => {

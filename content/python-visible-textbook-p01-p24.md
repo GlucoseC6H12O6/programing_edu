@@ -92,6 +92,7 @@ Python 코드를 처음 보면 완성된 문장처럼 한꺼번에 이해하려 
 | 확장 | P23 함수형 도구와 Generator | 지연 평가와 짧은 함수형 도구는 언제 유용한가? |
 | 종합 | P24 데이터 요약기 | 입력부터 정제·판정·집계·보고까지 어떻게 연결하는가? |
 | 확장 | P25 numpy 배열 | 한꺼번에 계산하는 배열은 어떤 연산에서 메모리를 공유하는가? |
+| 확장 | P26 pandas 표 | 이름으로 찾는 표에서 어떤 연산이 새 표를 만들고 어떤 연산이 원본을 바꾸는가? |
 
 ## 문서 목차
 
@@ -100,7 +101,7 @@ Python 코드를 처음 보면 완성된 문장처럼 한꺼번에 이해하려 
 - **3부 — 함수와 데이터 처리**: P12 함수, 매개변수, 반환값 · P13 Scope와 이름 탐색 · P14 변환, 필터, 집계 · P15 Comprehension · P16 enumerate, zip, Unpacking · P17 정렬, key, lambda
 - **4부 — 프로그램 경계와 구조**: P18 파일 읽기와 쓰기 · P19 예외 처리 · P20 Module과 Import · P21 Class와 객체 기초 · P22 CSV와 JSON 데이터 · P23 함수형 도구와 Generator 맛보기
 - **5부 — 종합**: P24 가상 데이터 요약기 종합 실습 · P01~P24 개념 연결 지도 · 이 과정을 끝내면 할 수 있는 것 · JavaScript로 넘어갈 때 재사용되는 개념
-- **6부 — 확장(선택)**: P25 numpy 배열과 한꺼번에 계산
+- **6부 — 확장(선택)**: P25 numpy 배열과 한꺼번에 계산 · P26 pandas 표를 이름으로 다루기
 
 ---
 
@@ -8731,7 +8732,362 @@ print(backup[0])
 
 ## 18. 다음 레슨 연결
 
-numpy는 표 형태 데이터를 다루는 pandas와 그림을 그리는 matplotlib의 바탕이다. 둘 다 이번에 본 "배열 하나가 같은 종류의 값을 한꺼번에 가진다"는 모델 위에서 움직인다. 그다음에는 두 도구를 익혀 표 데이터를 읽고 요약하고 그려 보면 된다.
+numpy는 표 형태 데이터를 다루는 pandas와 그림을 그리는 matplotlib의 바탕이다. 둘 다 이번에 본 "배열 하나가 같은 종류의 값을 한꺼번에 가진다"는 모델 위에서 움직인다. 그다음 P26에서 pandas 표를 다루고, 이어서 그림으로 그려 본다.
+
+---
+
+# P26. pandas 표를 이름으로 다루기
+
+## 1. 레슨 한 줄 질문
+
+**pandas 표(DataFrame)는 값을 위치가 아니라 열 이름과 행 이름으로 찾는다. 열을 꺼내고, 조건으로 행을 거르고, 묶어서 합치는 일은 각각 무엇을 새로 만들고 무엇을 그대로 둘까?**
+
+## 2. 왜 필요한가 / 현실 상황
+
+P22에서 CSV를 읽으면 행마다 dict가 하나씩 생겼다. 하루치 Task 수백 건에서 "D02에 30분을 넘긴 Task만 모아 Task별 평균을 내라"는 요청이 오면 `for`와 if와 dict 누적을 직접 짜야 한다. pandas는 같은 일을 표 하나에 대한 몇 줄의 연산으로 줄여 준다.
+
+하지만 줄여 준다는 말은 계산 과정이 안 보인다는 뜻이기도 하다. 이 레슨은 pandas 함수를 외우는 시간이 아니다. 각 줄이 **어떤 모양의 새 표(또는 열)를 만들고, 행 이름이 어떻게 따라오는지**를 실행 화면으로 확인한다.
+
+> pandas 내부는 C로 만들어져 있어서 `groupby` 한 줄 안은 한 칸씩 따라갈 수 없다. 단계 실행이 보여 주는 것은 그 줄이 만든 표와 바뀐 값이다.
+
+## 3. 학습 목표
+
+- DataFrame과 Series가 무엇이고 둘의 관계를 설명할 수 있다.
+- 열 꺼내기, 조건으로 행 거르기, 새 열 만들기를 구분해 쓸 수 있다.
+- 행을 거른 표가 원래의 행 이름(index)을 유지한다는 것을 설명할 수 있다.
+- `groupby`로 묶어 합계와 평균을 낼 수 있다.
+- 어떤 연산이 새 표를 돌려주고 어떤 연산이 원본을 바꾸는지 구분할 수 있다.
+
+## 4. 핵심 용어
+
+- **DataFrame**: 열마다 이름이 있고 행마다 이름이 있는 2차원 표다.
+- **Series**: 이름 붙은 한 줄의 값이다. DataFrame의 열 하나가 Series다.
+- **index**: 행 이름이다. 기본은 0, 1, 2… 이지만 위치 번호가 아니라 이름이다.
+- **열 선택**: `df["minutes"]`처럼 열 이름으로 Series를 꺼내는 것이다.
+- **불리언 마스크**: 조건 결과로 만든 `True`/`False` Series다. `df[마스크]`로 `True`인 행만 남긴다.
+- **groupby**: 같은 값끼리 행을 묶은 뒤 묶음마다 합계·평균 같은 계산을 하는 것이다.
+- **결측값(NaN)**: 값이 없음을 뜻하는 특별한 숫자 값이다.
+
+## 5. Mental Model
+
+DataFrame은 **같은 행 이름을 공유하는 Series들의 묶음**이다.
+
+```text
+        day    task   minutes      ← 열 이름
+index
+  0     D01    T01      25
+  1     D01    T02      40
+  2     D02    T01      30
+  3     D02    T03      55
+  ↑
+ 행 이름
+```
+
+연산은 대부분 새 객체를 돌려준다.
+
+```text
+tasks ─→ 4행 표
+tasks["minutes"] > 30 ─→ [False, True, False, True]   (새 Series)
+tasks[마스크] ─→ 1번, 3번 행만 든 새 표     ← 행 이름 1, 3이 그대로 남는다
+tasks["hours"] = ... ─→ 원본 tasks에 열이 하나 늘어난다
+```
+
+그래서 줄마다 물을 질문은 하나다. **이 줄은 새 표를 만드는가, 원본을 바꾸는가?**
+
+## 6. 핵심 문법 상세 해설
+
+표 만들기와 크기:
+
+```python
+import pandas as pd
+
+tasks = pd.DataFrame({
+    "day": ["D01", "D01", "D02", "D02"],
+    "task": ["T01", "T02", "T01", "T03"],
+    "minutes": [25, 40, 30, 55],
+})
+print(tasks.shape)           # (4, 3)
+print(list(tasks.columns))   # ['day', 'task', 'minutes']
+```
+
+dict의 키가 열 이름, 값 리스트가 열의 내용이다. `shape`는 (행 수, 열 수)다.
+
+열 꺼내기:
+
+```python
+minutes = tasks["minutes"]
+print(minutes)
+# 0    25
+# 1    40
+# 2    30
+# 3    55
+# Name: minutes, dtype: int64
+```
+
+한 열은 Series다. 왼쪽 숫자는 값이 아니라 **행 이름**이다. 열 여러 개는 `tasks[["day", "minutes"]]`처럼 이름의 리스트로 꺼내며 결과는 표다.
+
+조건으로 행 거르기:
+
+```python
+mask = tasks["minutes"] > 30
+print(mask.tolist())              # [False, True, False, True]
+long_tasks = tasks[mask]
+print(list(long_tasks.index))     # [1, 3]
+```
+
+비교는 열 전체에 적용되어 `bool` Series가 되고, 그것으로 표를 고르면 `True`인 행만 남는다. 남은 행은 **원래 행 이름(1, 3)을 유지한다.** 0, 1로 새로 매기지 않는다.
+
+새 열 만들기(원본이 바뀐다):
+
+```python
+tasks["hours"] = tasks["minutes"] / 60
+print(tasks.shape)    # (4, 4)
+```
+
+`tasks[열이름] = 값`은 새 표를 돌려주지 않고 `tasks` 자체에 열을 추가한다. 앞의 거르기와 다른 점이다.
+
+묶어서 계산하기:
+
+```python
+per_day = tasks.groupby("day")["minutes"].sum()
+print(per_day)
+# day
+# D01    65
+# D02    85
+# Name: minutes, dtype: int64
+print(per_day["D02"])   # 85
+```
+
+`groupby("day")`가 `day` 값이 같은 행끼리 묶고, `["minutes"].sum()`이 묶음마다 합계를 낸다. 결과는 **묶음 이름이 행 이름이 된 Series**다.
+
+이름으로 찾기와 위치로 찾기:
+
+```python
+print(tasks.loc[2, "task"])       # T01   (행 이름 2, 열 이름 task)
+print(tasks.iloc[0]["task"])      # T01   (0번째 위치의 행)
+```
+
+`loc`은 행 이름, `iloc`은 위치 번호다. 행을 거른 표에서는 둘이 달라진다. 이름이 1, 3인 표의 `iloc[0]`은 이름 1의 행이다.
+
+자주 쓰는 요약:
+
+```python
+print(tasks["minutes"].sum(), tasks["minutes"].mean())   # 150 37.5
+print(tasks.sort_values("minutes", ascending=False).head(2))
+```
+
+### 잠깐 실험 — 직접 바꾸고 실행하기
+
+**목표 — 기준 바꾸기.** 30분을 넘는 Task만 모은다. 버튼으로 불러온 뒤 기준 `30`을 `50`으로 바꾸고 실행한다.
+
+```python-try
+import pandas as pd
+
+tasks = pd.DataFrame({"task": ["T01", "T02", "T03"], "minutes": [20, 45, 60]})
+long_tasks = tasks[tasks["minutes"] > 30]
+print(long_tasks)
+print(len(long_tasks))
+```
+
+<details><summary>힌트와 예시 확인</summary>
+
+처음에는 T02(45분)와 T03(60분) 두 행이 남고 개수는 2다. 기준을 50으로 바꾸면 T03만 남아 개수가 1이다. 남은 행의 왼쪽 이름이 원래 번호(1, 2 또는 2)로 유지되는 것도 확인하자.
+
+</details>
+
+## 7. 컴퓨터처럼 코드 읽기
+
+```python
+import pandas as pd
+
+tasks = pd.DataFrame({"day": ["D01", "D01", "D02"], "minutes": [25, 40, 55]})
+long_tasks = tasks[tasks["minutes"] > 30]
+tasks["hours"] = tasks["minutes"] / 60
+```
+
+1. `pd.DataFrame({...})`가 열 이름과 값 리스트를 읽어 3행 × 2열 표를 만든다. 행 이름은 0, 1, 2가 붙는다.
+2. `tasks["minutes"]`가 그 열을 Series로 꺼낸다.
+3. `> 30`이 열 전체에 적용되어 `[False, True, True]` Series를 만든다.
+4. `tasks[마스크]`가 `True`인 행(이름 1, 2)만 든 **새 표**를 만든다. `tasks`는 그대로다.
+5. `tasks["minutes"] / 60`이 새 Series를 만들고, 대입이 그것을 `tasks`에 `hours` 열로 붙인다. 이번에는 **원본이 바뀐다.**
+6. `long_tasks`는 4번에서 이미 만들어진 표라 `hours` 열이 생기지 않는다.
+
+## 8. 실행 전 예측 문제
+
+```python
+import pandas as pd
+
+tasks = pd.DataFrame({
+    "day": ["D01", "D01", "D02", "D02"],
+    "task": ["T01", "T02", "T01", "T03"],
+    "minutes": [25, 40, 30, 55],
+})
+tasks["hours"] = tasks["minutes"] / 60
+long_tasks = tasks[tasks["minutes"] > 30]
+per_day = tasks.groupby("day")["minutes"].sum()
+print(long_tasks.shape)
+print(per_day["D02"])
+print(list(long_tasks.index))
+```
+
+세 줄의 출력을 예측하라. `long_tasks`의 열 수와 행 이름이 무엇인지 먼저 생각하자.
+
+## 9. 단계 실행 Walkthrough
+
+**Before**
+
+```text
+tasks: 아직 없음
+표 카드: 아직 없음
+```
+
+**Step 1 — 표 만들기**
+
+`pd.DataFrame({...})`가 4행 × 3열 표를 만들고 `tasks`가 가리킨다. 행 이름은 0~3이다.
+
+**Step 2 — 열 추가는 원본 변경**
+
+`tasks["hours"] = ...`를 실행하면 `minutes / 60`으로 새 Series가 먼저 만들어지고, 그것이 `tasks`에 열로 붙어 같은 표 카드가 4열로 바뀐다. 객체가 새로 생기는 것이 아니라 기존 카드가 갱신된다.
+
+**Step 3 — 행 거르기는 새 표**
+
+`tasks["minutes"] > 30`이 `[False, True, False, True]` Series를 만들고, 그것으로 고른 결과가 **새 표** `long_tasks`다. 2행 × 4열이고 행 이름은 1, 3이다. `hours` 열은 이미 붙어 있어서 같이 따라온다.
+
+**Step 4 — groupby 결과의 행 이름**
+
+`groupby("day")["minutes"].sum()`이 D01 묶음 65와 D02 묶음 85를 가진 Series를 만든다. 행 이름이 0, 1이 아니라 `D01`, `D02`다.
+
+**Step 5 — 출력**
+
+`long_tasks.shape`, `per_day["D02"]`, `list(long_tasks.index)`를 차례로 출력한다.
+
+**After**
+
+```text
+(2, 4)
+85
+[1, 3]
+```
+
+## 10. Visual Script
+
+1. 표는 열 머리(이름과 dtype)와 행 머리(index)를 가진 격자 카드로 그린다.
+2. 열 꺼내기는 표 카드에서 한 열이 떨어져 나와 Series 카드가 되는 장면으로 그린다.
+3. 마스크 거르기는 `True`인 행이 새 표 카드로 복사되고 행 이름이 그대로 따라오는 화살표로 그린다.
+4. `df[열] = ...` 대입은 새 카드가 생기는 대신 기존 표 카드의 오른쪽에 열이 붙는 장면으로 그려 거르기와 모양을 다르게 한다.
+5. groupby는 같은 `day` 값의 행끼리 색으로 묶였다가 합계 한 칸으로 접히는 장면으로 그린다.
+6. 결과 Series의 행 이름이 묶음 이름으로 바뀐 것을 강조한다.
+
+## 11. 왜 이렇게 동작하는가
+
+표의 행과 열에 이름이 붙어 있어서 "세 번째 칸"이 아니라 "D02의 minutes"로 말할 수 있다. 행을 거르거나 순서를 바꿔도 이름이 값을 따라다니므로 데이터가 엉뚱한 행에 붙을 위험이 줄어든다. 거른 표가 원래 행 이름을 유지하는 이유가 이것이다.
+
+대부분의 연산이 새 객체를 돌려주는 것은 원본을 실수로 망가뜨리지 않게 하기 위해서다. 원본을 바꾸는 연산(`df[열] = ...`)은 모양이 다른 문장으로 쓰이므로 눈에 띈다. 이 둘을 구분하는 습관이 pandas 코드를 읽는 가장 빠른 길이다.
+
+## 12. 자주 하는 오해/실수
+
+### 오해 1: 행을 거르면 행 번호가 0부터 다시 매겨진다
+
+거른 표의 행 이름은 원래 이름(1, 3)을 유지한다. 위치로 첫 행을 쓰고 싶으면 `iloc[0]`을, 이름으로 쓰려면 `loc`을 쓴다. 0부터 다시 매기고 싶으면 `reset_index(drop=True)`를 쓴다.
+
+### 오해 2: `tasks["minutes"] > 30`이 참/거짓 하나를 준다
+
+리스트나 숫자와 달리 열 전체에 적용되어 `True`/`False` Series가 된다. 그래서 `if tasks["minutes"] > 30:`은 "값이 여러 개라 참인지 알 수 없다"는 오류가 난다. 개수는 `.sum()`, 하나라도 있는지는 `.any()`로 묻는다.
+
+### 오해 3: 열을 꺼내면 숫자 리스트다
+
+`tasks["minutes"]`는 Series다. 행 이름이 함께 있고, `* 2`는 모든 값에 적용된다. 순수한 리스트가 필요하면 `.tolist()`를 쓴다.
+
+### 오해 4: groupby 결과는 표다
+
+`groupby("day")["minutes"].sum()`의 결과는 Series이고 행 이름이 묶음 이름이다. `per_day["D02"]`처럼 이름으로 꺼낸다. 표로 다시 만들려면 `.reset_index()`를 쓴다.
+
+## 13. 개념 적용 예제
+
+### 예제 A — 하루 합계와 Task별 평균
+
+```python
+import pandas as pd
+
+tasks = pd.DataFrame({
+    "day": ["D01", "D01", "D02", "D02"],
+    "task": ["T01", "T02", "T01", "T03"],
+    "minutes": [25, 40, 30, 55],
+})
+per_day = tasks.groupby("day")["minutes"].sum()
+per_task = tasks.groupby("task")["minutes"].mean()
+print(per_day["D01"])      # 65
+print(per_task["T01"])     # 27.5
+```
+
+### 예제 B — 긴 Task에 표시 열 붙이기
+
+```python
+import pandas as pd
+
+tasks = pd.DataFrame({"task": ["T01", "T02", "T03"], "minutes": [20, 45, 60]})
+tasks["long"] = tasks["minutes"] > 30
+print(tasks["long"].sum())      # 2
+print(tasks.loc[1, "task"])     # T02
+```
+
+### 일상 데이터 예제
+
+```python
+import pandas as pd
+
+steps = pd.DataFrame({"day": ["월", "화", "수"], "steps": [4200, 8100, 6500]})
+print(steps[steps["steps"] >= 6000].shape[0])   # 2
+```
+
+## 14. 직접 해보기
+
+1. 아래 표를 만들어라: `day`는 `["D01", "D01", "D02", "D02", "D02"]`, `minutes`는 `[25, 40, 15, 60, 30]`.
+2. 30분을 넘는 행만 거른 표를 만들고 행 이름을 리스트로 출력하라.
+3. `day`별 `minutes` 합계를 구해 D02의 값을 출력하라.
+4. `minutes` 열의 평균을 구하고, 새 열 `hours`를 추가한 뒤 표의 `shape`를 출력하라.
+
+## 15. 확인 문제
+
+1. **Concept**: `tasks[mask]`와 `tasks["hours"] = ...`는 각각 새 표를 만드는가, 원본을 바꾸는가?
+2. **Trace**: 아래 코드의 출력은 무엇인가?
+
+```python
+import pandas as pd
+
+t = pd.DataFrame({"minutes": [10, 50, 20, 40]})
+big = t[t["minutes"] > 30]
+print(len(big))
+print(list(big.index))
+```
+
+3. **Fix**: 30분 초과 Task가 있는지 알고 싶은데 오류가 난다. 고쳐라.
+
+```python
+import pandas as pd
+
+t = pd.DataFrame({"minutes": [10, 50, 20]})
+if t["minutes"] > 30:
+    print("있음")
+```
+
+## 16. 정답 및 해설
+
+1. `tasks[mask]`는 새 표를 만들고 원본은 그대로다. `tasks["hours"] = ...`는 원본에 열을 추가한다.
+2. `2`와 `[1, 3]`. 50과 40만 남고, 행 이름은 원래 이름 1, 3을 유지한다.
+3. `if (t["minutes"] > 30).any():`로 고친다. 비교 결과는 `True`/`False` Series라서 하나의 참/거짓으로 쓰려면 `.any()`(하나라도) 또는 `.all()`(모두)로 접어야 한다.
+
+## 17. 핵심 요약
+
+- DataFrame은 열 이름과 행 이름으로 값을 찾는 표이고, 열 하나는 Series다.
+- 열 비교는 열 전체에 적용되어 `True`/`False` Series가 되고, 그것으로 표를 거를 수 있다.
+- 행을 거른 표는 원래 행 이름을 유지한다.
+- `df[열] = ...`는 원본을 바꾸고, 거르기·groupby 같은 연산은 새 객체를 돌려준다.
+- `groupby(열)[열].sum()`의 결과는 묶음 이름이 행 이름인 Series다.
+
+## 18. 다음 레슨 연결
+
+숫자 표를 계산했다면 이제 그림으로 보고 싶어진다. P27에서는 matplotlib으로 이 표의 값을 막대와 선으로 그리고, 그림이 만들어지는 순서(그림판 → 축 → 선·막대)를 단계 실행으로 확인한다.
 
 ---
 

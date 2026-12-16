@@ -63,6 +63,8 @@ function heapText(object: HeapObject, state?: ProgramState): string {
       return `클래스 ${object.name}`;
     case "module":
       return `module ${object.name}`;
+    case "table":
+      return `${object.label}(${object.shape[0]}행×${object.shape[1]}열)`;
     case "array": {
       const items = object.items.slice(0, PREVIEW).map((v) => show(v, state));
       if (object.items.length > PREVIEW) items.push("…");
@@ -95,6 +97,7 @@ const KIND_LABEL: Record<string, string> = {
   class: "클래스",
   module: "module",
   array: "배열",
+  table: "표",
 };
 
 export function narrate(event: TraceEvent, state: ProgramState): string {
@@ -335,6 +338,12 @@ export function narrate(event: TraceEvent, state: ProgramState): string {
       // 인스턴스를 "딕셔너리 객체"라고 부르면 §11이 애써 갈라놓은 둘이 붙는다
       if (object.kind === "mapping" && object.label === "instance")
         return `${at}에서 ${object.className ?? ""} 인스턴스 카드의 내용이 갱신됩니다.`;
+      if (object.kind === "table") {
+        const size = `${object.shape[0]}행×${object.shape[1]}열`;
+        return state.heap[object.id]
+          ? `${at}에서 ${object.label}(${size})의 내용이 바뀌어 카드가 갱신됩니다.`
+          : `${at}에서 ${size} ${object.label}가 새로 만들어집니다. 열 이름과 행 이름(index)이 값과 함께 놓입니다.`;
+      }
       if (object.kind === "array") {
         const shape = object.shape.join("×");
         const known = state.heap[object.id];

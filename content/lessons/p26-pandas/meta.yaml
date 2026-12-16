@@ -1,0 +1,12 @@
+# 제목과 본문은 content/python-visible-textbook-p01-p24.md 가 단일 출처다.
+# 여기에는 기계가 쓰는 사실만 둔다.
+id: p26-pandas
+track: python
+stage: 확장
+prerequisites: [p25-numpy, p07-dict-set]
+code: code/predict.py
+traces:
+  # pandas가 설치된 Python으로 만든다(빌드: pip install pandas, 브라우저: Pyodide pandas 패키지).
+  # 표 안의 계산은 C라서 따라갈 수 없고, 단계 실행은 그 줄이 만든 표와 바뀐 값을 보여 준다.
+  # 정수 dtype 폭과 문자열 열 이름(object/str)은 환경마다 달라 트레이서가 "int"/"str"로 적는다.
+  - { id: "predict", file: trace.predict.golden.json, source: code/predict.py }

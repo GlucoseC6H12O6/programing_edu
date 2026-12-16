@@ -102,6 +102,50 @@ export function warmUp(): void {
     .catch(() => {});
 }
 
+/**
+ * 이 레슨(과 그 앞 레슨)에서 곧 쓰게 될 Pyodide 패키지. 열어 보는 순간 한가할 때
+ * 파일만 받아 브라우저 캐시에 넣어 두면, 실행을 눌렀을 때 다운로드 대기가 사라진다.
+ * 모든 레슨에서 받으면 읽기만 하는 사람도 수 MB를 쓰게 되므로 "다음 레슨이 쓰는
+ * 패키지"를 가진 레슨에서만 받는다. 파일을 켜는 것(압축 풀기·초기화)은 하지 않는다.
+ */
+export const PREFETCH_ON: Record<string, string[]> = {
+  "p24-capstone": ["numpy"],
+  "p25-numpy": ["numpy", "pandas"],
+  "p26-pandas": ["pandas", "matplotlib"],
+  "p27-matplotlib": ["matplotlib"],
+};
+
+let lockfile: Promise<{ packages: Record<string, { file_name: string; depends: string[] }> }> | null = null;
+const prefetched = new Set<string>();
+
+export function prefetchPackages(names: string[]): void {
+  const start = () => {
+    lockfile ??= fetch(`${INDEX_URL}pyodide-lock.json`).then((r) => r.json());
+    lockfile
+      .then(async ({ packages }) => {
+        const todo = new Set<string>();
+        const visit = (name: string) => {
+          if (todo.has(name) || !packages[name]) return;
+          todo.add(name);
+          packages[name].depends.forEach(visit);
+        };
+        names.forEach(visit);
+        for (const name of todo) {
+          if (prefetched.has(name)) continue;
+          prefetched.add(name);
+          // 응답을 읽어 두어야 캐시에 완전히 들어간다. 순서대로 받아 회선을 독차지하지 않는다.
+          await fetch(`${INDEX_URL}${packages[name]!.file_name}`).then((r) => r.arrayBuffer());
+        }
+      })
+      .catch(() => {
+        lockfile = null; // 실패해도 읽기에는 영향이 없다. 실행을 누르면 그때 다시 시도한다.
+      });
+  };
+  const idle = (window as unknown as { requestIdleCallback?: (cb: () => void) => void }).requestIdleCallback;
+  if (idle) idle(start);
+  else setTimeout(start, 2000);
+}
+
 export interface RunOptions {
   lessonId?: string;
   path?: string;
@@ -119,12 +163,15 @@ export async function traceInBrowser(
   const py = await getRuntime(onProgress);
 
   const namespace = await getTracer(py, onProgress);
-  // numpy는 표준 라이브러리가 아니라 Pyodide 패키지다. 쓰는 코드일 때만, 처음 한 번만
-  // 내려받는다(수 MB). 이미 올라와 있으면 loadPackage가 바로 돌아온다.
+  // numpy·pandas·matplotlib은 표준 라이브러리가 아니라 Pyodide 패키지다. 쓰는 코드일
+  // 때만, 처음 한 번만 내려받는다(수 MB). 이미 올라와 있으면 바로 돌아온다.
   const sources = [code, ...Object.values(modules ?? {})];
-  if (sources.some((text) => /^\s*(import|from)\s+numpy\b/m.test(text))) {
-    onProgress?.("numpy를 내려받는 중… (처음 한 번만)");
-    await py.loadPackage("numpy");
+  const wanted = ["numpy", "pandas", "matplotlib"].filter((name) =>
+    sources.some((text) => new RegExp(`^\\s*(import|from)\\s+${name}\\b`, "m").test(text)),
+  );
+  if (wanted.length > 0) {
+    onProgress?.(`${wanted.join(", ")}를 내려받는 중… (처음 한 번만)`);
+    await py.loadPackage(wanted);
   }
   try {
     onProgress?.("실행 중…");

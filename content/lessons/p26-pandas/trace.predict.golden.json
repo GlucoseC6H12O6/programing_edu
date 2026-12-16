@@ -1,0 +1,947 @@
+{
+  "version": 1,
+  "lessonId": "p26-pandas",
+  "source": {
+    "path": "predict.py",
+    "language": "python",
+    "lines": [
+      "import pandas as pd",
+      "",
+      "tasks = pd.DataFrame({",
+      "    \"day\": [\"D01\", \"D01\", \"D02\", \"D02\"],",
+      "    \"task\": [\"T01\", \"T02\", \"T01\", \"T03\"],",
+      "    \"minutes\": [25, 40, 30, 55],",
+      "})",
+      "tasks[\"hours\"] = tasks[\"minutes\"] / 60",
+      "long_tasks = tasks[tasks[\"minutes\"] > 30]",
+      "per_day = tasks.groupby(\"day\")[\"minutes\"].sum()",
+      "print(long_tasks.shape)",
+      "print(per_day[\"D02\"])",
+      "print(list(long_tasks.index))"
+    ]
+  },
+  "sources": [],
+  "initialFiles": {},
+  "events": [
+    {
+      "type": "LINE_ENTER",
+      "step": 1,
+      "line": 1,
+      "frameId": "global",
+      "detail": "expression",
+      "span": {
+        "startCol": 0,
+        "endCol": 19
+      }
+    },
+    {
+      "type": "HEAP_ALLOC",
+      "step": 2,
+      "line": 1,
+      "frameId": "global",
+      "detail": "expression",
+      "object": {
+        "kind": "module",
+        "id": "module:pandas",
+        "name": "pandas",
+        "names": [
+          {
+            "key": "DataFrame",
+            "value": {
+              "kind": "ref",
+              "id": "fn:DataFrame"
+            }
+          },
+          {
+            "key": "Series",
+            "value": {
+              "kind": "ref",
+              "id": "fn:Series"
+            }
+          },
+          {
+            "key": "concat",
+            "value": {
+              "kind": "ref",
+              "id": "fn:concat"
+            }
+          },
+          {
+            "key": "merge",
+            "value": {
+              "kind": "ref",
+              "id": "fn:merge"
+            }
+          },
+          {
+            "key": "isna",
+            "value": {
+              "kind": "ref",
+              "id": "fn:isna"
+            }
+          },
+          {
+            "key": "notna",
+            "value": {
+              "kind": "ref",
+              "id": "fn:notna"
+            }
+          },
+          {
+            "key": "to_numeric",
+            "value": {
+              "kind": "ref",
+              "id": "fn:to_numeric"
+            }
+          },
+          {
+            "key": "NA",
+            "value": {
+              "kind": "primitive",
+              "type": "str",
+              "repr": "<NA>"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "type": "MODULE_IMPORT",
+      "step": 3,
+      "line": 1,
+      "frameId": "global",
+      "detail": "core",
+      "module": "pandas",
+      "heapId": "module:pandas",
+      "binds": [
+        "pd"
+      ],
+      "cached": false,
+      "span": {
+        "startCol": 0,
+        "endCol": 19
+      }
+    },
+    {
+      "type": "VARIABLE_CREATE",
+      "step": 4,
+      "line": 1,
+      "frameId": "global",
+      "detail": "expression",
+      "name": "pd",
+      "value": {
+        "kind": "ref",
+        "id": "module:pandas"
+      },
+      "origin": {
+        "kind": "import",
+        "label": "pandas"
+      }
+    },
+    {
+      "type": "LINE_ENTER",
+      "step": 5,
+      "line": 3,
+      "frameId": "global",
+      "detail": "expression",
+      "span": {
+        "startCol": 0,
+        "endCol": 2
+      }
+    },
+    {
+      "type": "HEAP_ALLOC",
+      "step": 6,
+      "line": 3,
+      "frameId": "global",
+      "detail": "expression",
+      "object": {
+        "kind": "table",
+        "id": "DataFrame@1",
+        "label": "DataFrame",
+        "shape": [
+          4,
+          3
+        ],
+        "columns": [
+          "day",
+          "task",
+          "minutes"
+        ],
+        "dtypes": [
+          "str",
+          "str",
+          "int"
+        ],
+        "index": [
+          "0",
+          "1",
+          "2",
+          "3"
+        ],
+        "rows": [
+          [
+            {
+              "kind": "primitive",
+              "type": "str",
+              "repr": "'D01'"
+            },
+            {
+              "kind": "primitive",
+              "type": "str",
+              "repr": "'T01'"
+            },
+            {
+              "kind": "primitive",
+              "type": "int",
+              "repr": "25"
+            }
+          ],
+          [
+            {
+              "kind": "primitive",
+              "type": "str",
+              "repr": "'D01'"
+            },
+            {
+              "kind": "primitive",
+              "type": "str",
+              "repr": "'T02'"
+            },
+            {
+              "kind": "primitive",
+              "type": "int",
+              "repr": "40"
+            }
+          ],
+          [
+            {
+              "kind": "primitive",
+              "type": "str",
+              "repr": "'D02'"
+            },
+            {
+              "kind": "primitive",
+              "type": "str",
+              "repr": "'T01'"
+            },
+            {
+              "kind": "primitive",
+              "type": "int",
+              "repr": "30"
+            }
+          ],
+          [
+            {
+              "kind": "primitive",
+              "type": "str",
+              "repr": "'D02'"
+            },
+            {
+              "kind": "primitive",
+              "type": "str",
+              "repr": "'T03'"
+            },
+            {
+              "kind": "primitive",
+              "type": "int",
+              "repr": "55"
+            }
+          ]
+        ],
+        "truncated": false
+      }
+    },
+    {
+      "type": "VARIABLE_CREATE",
+      "step": 7,
+      "line": 3,
+      "frameId": "global",
+      "detail": "core",
+      "name": "tasks",
+      "value": {
+        "kind": "ref",
+        "id": "DataFrame@1"
+      },
+      "origin": {
+        "kind": "expression"
+      },
+      "span": {
+        "startCol": 0,
+        "endCol": 2
+      }
+    },
+    {
+      "type": "LINE_ENTER",
+      "step": 8,
+      "line": 8,
+      "frameId": "global",
+      "detail": "expression",
+      "span": {
+        "startCol": 0,
+        "endCol": 38
+      }
+    },
+    {
+      "type": "HEAP_ALLOC",
+      "step": 9,
+      "line": 8,
+      "frameId": "global",
+      "detail": "expression",
+      "object": {
+        "kind": "table",
+        "id": "Series@2",
+        "label": "Series",
+        "shape": [
+          4,
+          1
+        ],
+        "columns": [
+          "minutes"
+        ],
+        "dtypes": [
+          "int"
+        ],
+        "index": [
+          "0",
+          "1",
+          "2",
+          "3"
+        ],
+        "rows": [
+          [
+            {
+              "kind": "primitive",
+              "type": "int",
+              "repr": "25"
+            }
+          ],
+          [
+            {
+              "kind": "primitive",
+              "type": "int",
+              "repr": "40"
+            }
+          ],
+          [
+            {
+              "kind": "primitive",
+              "type": "int",
+              "repr": "30"
+            }
+          ],
+          [
+            {
+              "kind": "primitive",
+              "type": "int",
+              "repr": "55"
+            }
+          ]
+        ],
+        "truncated": false,
+        "name": "minutes"
+      }
+    },
+    {
+      "type": "ITEM_READ",
+      "step": 10,
+      "line": 8,
+      "frameId": "global",
+      "detail": "expression",
+      "target": "DataFrame@1",
+      "key": "minutes",
+      "value": {
+        "kind": "ref",
+        "id": "Series@2"
+      }
+    },
+    {
+      "type": "HEAP_ALLOC",
+      "step": 11,
+      "line": 8,
+      "frameId": "global",
+      "detail": "expression",
+      "object": {
+        "kind": "table",
+        "id": "Series@3",
+        "label": "Series",
+        "shape": [
+          4,
+          1
+        ],
+        "columns": [
+          "minutes"
+        ],
+        "dtypes": [
+          "float64"
+        ],
+        "index": [
+          "0",
+          "1",
+          "2",
+          "3"
+        ],
+        "rows": [
+          [
+            {
+              "kind": "primitive",
+              "type": "float",
+              "repr": "0.4166666666666667"
+            }
+          ],
+          [
+            {
+              "kind": "primitive",
+              "type": "float",
+              "repr": "0.6666666666666666"
+            }
+          ],
+          [
+            {
+              "kind": "primitive",
+              "type": "float",
+              "repr": "0.5"
+            }
+          ],
+          [
+            {
+              "kind": "primitive",
+              "type": "float",
+              "repr": "0.9166666666666666"
+            }
+          ]
+        ],
+        "truncated": false,
+        "name": "minutes"
+      }
+    },
+    {
+      "type": "EXPRESSION_EVAL",
+      "step": 12,
+      "line": 8,
+      "frameId": "global",
+      "detail": "expression",
+      "expression": "tasks[\"minutes\"] / 60",
+      "substituted": "Series(4×1) / 60",
+      "result": {
+        "kind": "ref",
+        "id": "Series@3"
+      },
+      "span": {
+        "startCol": 17,
+        "endCol": 38
+      }
+    },
+    {
+      "type": "ITEM_WRITE",
+      "step": 13,
+      "line": 8,
+      "frameId": "global",
+      "detail": "core",
+      "target": "DataFrame@1",
+      "key": "hours",
+      "after": {
+        "kind": "ref",
+        "id": "Series@3"
+      }
+    },
+    {
+      "type": "HEAP_ALLOC",
+      "step": 14,
+      "line": 8,
+      "frameId": "global",
+      "detail": "expression",
+      "object": {
+        "kind": "table",
+        "id": "DataFrame@1",
+        "label": "DataFrame",
+        "shape": [
+          4,
+          4
+        ],
+        "columns": [
+          "day",
+          "task",
+          "minutes",
+          "hours"
+        ],
+        "dtypes": [
+          "str",
+          "str",
+          "int",
+          "float64"
+        ],
+        "index": [
+          "0",
+          "1",
+          "2",
+          "3"
+        ],
+        "rows": [
+          [
+            {
+              "kind": "primitive",
+              "type": "str",
+              "repr": "'D01'"
+            },
+            {
+              "kind": "primitive",
+              "type": "str",
+              "repr": "'T01'"
+            },
+            {
+              "kind": "primitive",
+              "type": "int",
+              "repr": "25"
+            },
+            {
+              "kind": "primitive",
+              "type": "float",
+              "repr": "0.4166666666666667"
+            }
+          ],
+          [
+            {
+              "kind": "primitive",
+              "type": "str",
+              "repr": "'D01'"
+            },
+            {
+              "kind": "primitive",
+              "type": "str",
+              "repr": "'T02'"
+            },
+            {
+              "kind": "primitive",
+              "type": "int",
+              "repr": "40"
+            },
+            {
+              "kind": "primitive",
+              "type": "float",
+              "repr": "0.6666666666666666"
+            }
+          ],
+          [
+            {
+              "kind": "primitive",
+              "type": "str",
+              "repr": "'D02'"
+            },
+            {
+              "kind": "primitive",
+              "type": "str",
+              "repr": "'T01'"
+            },
+            {
+              "kind": "primitive",
+              "type": "int",
+              "repr": "30"
+            },
+            {
+              "kind": "primitive",
+              "type": "float",
+              "repr": "0.5"
+            }
+          ],
+          [
+            {
+              "kind": "primitive",
+              "type": "str",
+              "repr": "'D02'"
+            },
+            {
+              "kind": "primitive",
+              "type": "str",
+              "repr": "'T03'"
+            },
+            {
+              "kind": "primitive",
+              "type": "int",
+              "repr": "55"
+            },
+            {
+              "kind": "primitive",
+              "type": "float",
+              "repr": "0.9166666666666666"
+            }
+          ]
+        ],
+        "truncated": false
+      }
+    },
+    {
+      "type": "LINE_ENTER",
+      "step": 15,
+      "line": 9,
+      "frameId": "global",
+      "detail": "expression",
+      "span": {
+        "startCol": 0,
+        "endCol": 41
+      }
+    },
+    {
+      "type": "ITEM_READ",
+      "step": 16,
+      "line": 9,
+      "frameId": "global",
+      "detail": "expression",
+      "target": "DataFrame@1",
+      "key": "minutes",
+      "value": {
+        "kind": "ref",
+        "id": "Series@2"
+      }
+    },
+    {
+      "type": "HEAP_ALLOC",
+      "step": 17,
+      "line": 9,
+      "frameId": "global",
+      "detail": "expression",
+      "object": {
+        "kind": "table",
+        "id": "Series@4",
+        "label": "Series",
+        "shape": [
+          4,
+          1
+        ],
+        "columns": [
+          "minutes"
+        ],
+        "dtypes": [
+          "bool"
+        ],
+        "index": [
+          "0",
+          "1",
+          "2",
+          "3"
+        ],
+        "rows": [
+          [
+            {
+              "kind": "primitive",
+              "type": "bool",
+              "repr": "False"
+            }
+          ],
+          [
+            {
+              "kind": "primitive",
+              "type": "bool",
+              "repr": "True"
+            }
+          ],
+          [
+            {
+              "kind": "primitive",
+              "type": "bool",
+              "repr": "False"
+            }
+          ],
+          [
+            {
+              "kind": "primitive",
+              "type": "bool",
+              "repr": "True"
+            }
+          ]
+        ],
+        "truncated": false,
+        "name": "minutes"
+      }
+    },
+    {
+      "type": "EXPRESSION_EVAL",
+      "step": 18,
+      "line": 9,
+      "frameId": "global",
+      "detail": "expression",
+      "expression": "tasks[\"minutes\"] > 30",
+      "substituted": "Series(4×1) > 30",
+      "result": {
+        "kind": "ref",
+        "id": "Series@4"
+      },
+      "span": {
+        "startCol": 19,
+        "endCol": 40
+      }
+    },
+    {
+      "type": "HEAP_ALLOC",
+      "step": 19,
+      "line": 9,
+      "frameId": "global",
+      "detail": "expression",
+      "object": {
+        "kind": "table",
+        "id": "DataFrame@5",
+        "label": "DataFrame",
+        "shape": [
+          2,
+          4
+        ],
+        "columns": [
+          "day",
+          "task",
+          "minutes",
+          "hours"
+        ],
+        "dtypes": [
+          "str",
+          "str",
+          "int",
+          "float64"
+        ],
+        "index": [
+          "1",
+          "3"
+        ],
+        "rows": [
+          [
+            {
+              "kind": "primitive",
+              "type": "str",
+              "repr": "'D01'"
+            },
+            {
+              "kind": "primitive",
+              "type": "str",
+              "repr": "'T02'"
+            },
+            {
+              "kind": "primitive",
+              "type": "int",
+              "repr": "40"
+            },
+            {
+              "kind": "primitive",
+              "type": "float",
+              "repr": "0.6666666666666666"
+            }
+          ],
+          [
+            {
+              "kind": "primitive",
+              "type": "str",
+              "repr": "'D02'"
+            },
+            {
+              "kind": "primitive",
+              "type": "str",
+              "repr": "'T03'"
+            },
+            {
+              "kind": "primitive",
+              "type": "int",
+              "repr": "55"
+            },
+            {
+              "kind": "primitive",
+              "type": "float",
+              "repr": "0.9166666666666666"
+            }
+          ]
+        ],
+        "truncated": false
+      }
+    },
+    {
+      "type": "ITEM_READ",
+      "step": 20,
+      "line": 9,
+      "frameId": "global",
+      "detail": "expression",
+      "target": "DataFrame@1",
+      "key": "0    False\n1     True\n2    False\n3     True\nName: minutes, dtype: bool",
+      "value": {
+        "kind": "ref",
+        "id": "DataFrame@5"
+      }
+    },
+    {
+      "type": "VARIABLE_CREATE",
+      "step": 21,
+      "line": 9,
+      "frameId": "global",
+      "detail": "core",
+      "name": "long_tasks",
+      "value": {
+        "kind": "ref",
+        "id": "DataFrame@5"
+      },
+      "origin": {
+        "kind": "expression"
+      },
+      "span": {
+        "startCol": 0,
+        "endCol": 41
+      }
+    },
+    {
+      "type": "LINE_ENTER",
+      "step": 22,
+      "line": 10,
+      "frameId": "global",
+      "detail": "expression",
+      "span": {
+        "startCol": 0,
+        "endCol": 47
+      }
+    },
+    {
+      "type": "HEAP_ALLOC",
+      "step": 23,
+      "line": 10,
+      "frameId": "global",
+      "detail": "expression",
+      "object": {
+        "kind": "table",
+        "id": "Series@6",
+        "label": "Series",
+        "shape": [
+          2,
+          1
+        ],
+        "columns": [
+          "minutes"
+        ],
+        "dtypes": [
+          "int"
+        ],
+        "index": [
+          "D01",
+          "D02"
+        ],
+        "rows": [
+          [
+            {
+              "kind": "primitive",
+              "type": "int",
+              "repr": "65"
+            }
+          ],
+          [
+            {
+              "kind": "primitive",
+              "type": "int",
+              "repr": "85"
+            }
+          ]
+        ],
+        "truncated": false,
+        "name": "minutes"
+      }
+    },
+    {
+      "type": "VARIABLE_CREATE",
+      "step": 24,
+      "line": 10,
+      "frameId": "global",
+      "detail": "core",
+      "name": "per_day",
+      "value": {
+        "kind": "ref",
+        "id": "Series@6"
+      },
+      "origin": {
+        "kind": "expression"
+      },
+      "span": {
+        "startCol": 0,
+        "endCol": 47
+      }
+    },
+    {
+      "type": "LINE_ENTER",
+      "step": 25,
+      "line": 11,
+      "frameId": "global",
+      "detail": "expression",
+      "span": {
+        "startCol": 0,
+        "endCol": 23
+      }
+    },
+    {
+      "type": "OUTPUT_APPEND",
+      "step": 26,
+      "line": 11,
+      "frameId": "global",
+      "detail": "core",
+      "stream": "stdout",
+      "text": "(2, 4)"
+    },
+    {
+      "type": "LINE_ENTER",
+      "step": 27,
+      "line": 12,
+      "frameId": "global",
+      "detail": "expression",
+      "span": {
+        "startCol": 0,
+        "endCol": 21
+      }
+    },
+    {
+      "type": "ITEM_READ",
+      "step": 28,
+      "line": 12,
+      "frameId": "global",
+      "detail": "expression",
+      "target": "Series@6",
+      "key": "D02",
+      "value": {
+        "kind": "primitive",
+        "type": "int",
+        "repr": "85"
+      }
+    },
+    {
+      "type": "OUTPUT_APPEND",
+      "step": 29,
+      "line": 12,
+      "frameId": "global",
+      "detail": "core",
+      "stream": "stdout",
+      "text": "85"
+    },
+    {
+      "type": "LINE_ENTER",
+      "step": 30,
+      "line": 13,
+      "frameId": "global",
+      "detail": "expression",
+      "span": {
+        "startCol": 0,
+        "endCol": 29
+      }
+    },
+    {
+      "type": "OUTPUT_APPEND",
+      "step": 31,
+      "line": 13,
+      "frameId": "global",
+      "detail": "core",
+      "stream": "stdout",
+      "text": "[1, 3]"
+    },
+    {
+      "type": "PROGRAM_END",
+      "step": 32,
+      "line": 13,
+      "frameId": "global",
+      "detail": "core",
+      "reason": "normal"
+    }
+  ],
+  "meta": {
+    "generator": "python-tracer/1",
+    "truncated": false,
+    "stdout": "(2, 4)\n85\n[1, 3]\n"
+  }
+}

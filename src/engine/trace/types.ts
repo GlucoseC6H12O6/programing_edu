@@ -161,6 +161,25 @@ export interface HeapArray {
   baseId?: HeapId;
 }
 
+/**
+ * §P26 pandas의 DataFrame/Series. 행 이름(index)과 열 이름이 값과 함께 실린다.
+ * Series는 열이 하나인 표로 싣는다. 큰 표는 앞부분만 싣고 `truncated`로 알린다.
+ */
+export interface HeapTable {
+  kind: "table";
+  id: HeapId;
+  label: "DataFrame" | "Series";
+  /** Series의 이름. 이름이 없으면 필드가 없다. */
+  name?: string;
+  /** [행 수, 열 수] — 실린 부분이 아니라 실제 크기 */
+  shape: [number, number];
+  columns: string[];
+  dtypes: string[];
+  index: string[];
+  rows: Value[][];
+  truncated: boolean;
+}
+
 export type HeapObject =
   | HeapFunction
   | HeapSequence
@@ -169,7 +188,8 @@ export type HeapObject =
   | HeapRange
   | HeapClass
   | HeapModule
-  | HeapArray;
+  | HeapArray
+  | HeapTable;
 
 // ─────────────────────────────────────────────────────────────
 // 바인딩 / 프레임 / 루프

@@ -480,6 +480,27 @@ img, a { -webkit-user-drag: none; }
 }
 .h-cell .h-val { padding: 3px 7px; }
 .h-cell.is-unkeyed .h-val { padding: 4px 8px; }
+/* pandas 표 카드. 왼쪽 머리 열이 행 이름(index), 위쪽 머리 행이 열 이름이다. */
+.h-table-wrap { margin-top: 6px; overflow-x: auto; }
+.h-table { border-collapse: collapse; font-size: 12px; }
+.h-table th, .h-table td {
+  padding: 2px 8px;
+  border: 1px solid var(--border);
+  text-align: right;
+}
+.h-table thead th, .h-table tbody th {
+  background: var(--surface);
+  color: var(--text-dim);
+  font-weight: 600;
+}
+.h-table thead th small {
+  display: block;
+  color: var(--text-faint);
+  font-size: 10px;
+  font-weight: 400;
+}
+.h-table td { background: var(--surface-2); }
+.h-more { margin: 4px 0 0; color: var(--text-faint); font-size: 11px; }
 /* ndarray: 행과 열이 보이도록 shape의 마지막 축 길이로 접은 격자 */
 .h-grid {
   list-style: none;

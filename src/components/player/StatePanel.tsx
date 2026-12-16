@@ -130,6 +130,37 @@ function HeapContents({ object }: { object: HeapObject }) {
     );
   }
 
+  // §P26 DataFrame/Series. 맨 왼쪽 열은 값이 아니라 행 이름(index)이다.
+  if (object.kind === "table")
+    return (
+      <div className="h-table-wrap">
+        <table className="h-table">
+          <thead>
+            <tr>
+              <th className="h-corner" aria-label="행 이름" />
+              {object.columns.map((name, c) => (
+                <th key={c} scope="col">
+                  {object.label === "Series" ? (object.name ?? "값") : name}
+                  <small>{object.dtypes[c]}</small>
+                </th>
+              ))}
+            </tr>
+          </thead>
+          <tbody>
+            {object.rows.map((row, r) => (
+              <tr key={r}>
+                <th scope="row">{object.index[r]}</th>
+                {row.map((cell, c) => (
+                  <td key={c}>{valueText(cell)}</td>
+                ))}
+              </tr>
+            ))}
+          </tbody>
+        </table>
+        {object.truncated && <p className="h-more">앞부분만 보입니다 (전체 {object.shape[0]}행)</p>}
+      </div>
+    );
+
   if (object.kind === "mapping")
     return (
       <ul className="h-cells">
@@ -277,7 +308,9 @@ export function StatePanel({ state, panelId }: { state: ProgramState; panelId?: 
                     </span>
                   )}
                   <span className="h-count">
-                    {obj.kind === "array"
+                    {obj.kind === "table"
+                      ? `${obj.shape[0]}행 × ${obj.shape[1]}열`
+                      : obj.kind === "array"
                       ? `shape (${obj.shape.join(", ")}${obj.shape.length === 1 ? "," : ""})`
                       : obj.kind === "sequence" || obj.kind === "set"
                       ? `${obj.items.length}개`

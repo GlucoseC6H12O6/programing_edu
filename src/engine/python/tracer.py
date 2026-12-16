@@ -34,16 +34,23 @@ import time
 # numpy는 있을 때만 쓴다. 브라우저에서는 이 파일을 읽은 뒤에 패키지가 올라올 수
 # 있어서, 실행마다 _refresh_numpy()로 다시 확인한다.
 _np = None
+_pd = None
 
 
 def _refresh_numpy() -> None:
-    global _np
+    global _np, _pd
     try:
         import numpy
 
         _np = numpy
     except ImportError:  # 표준 라이브러리만으로도 돌아야 한다
         _np = None
+    try:
+        import pandas
+
+        _pd = pandas
+    except ImportError:
+        _pd = None
 
 
 _refresh_numpy()
@@ -163,6 +170,9 @@ NUMPY_NAMES = (
 )
 
 
+PANDAS_NAMES = "DataFrame Series concat merge isna notna to_numeric NA"
+
+
 def stdlib_modules() -> dict:
     """이 사이트가 여는 표준 모듈. 교재가 실제로 쓰는 것만 있다.
 
@@ -192,6 +202,8 @@ def stdlib_modules() -> dict:
     # 두 경로 모두 여기서 같은 모듈을 만난다. 난수와 파일 입출력은 뺀다.
     if _np is not None:
         table["numpy"] = _members(_np, NUMPY_NAMES)
+    if _pd is not None:
+        table["pandas"] = _members(_pd, PANDAS_NAMES)
     return table
 
 
@@ -463,6 +475,8 @@ class Recorder:
                 return _prim("nan", "nan") if obj != obj else _prim("float", repr(float(obj)))
             if isinstance(obj, _np.ndarray):
                 return {"kind": "ref", "id": self._heap(obj)}
+        if _pd is not None and isinstance(obj, (_pd.DataFrame, _pd.Series)):
+            return {"kind": "ref", "id": self._heap(obj)}
         if isinstance(obj, VirtualModule):
             return {"kind": "ref", "id": self._heap(obj)}
         if isinstance(obj, (list, tuple, dict, set, frozenset, range)) or callable(obj):
@@ -556,12 +570,43 @@ class Recorder:
             flat = obj.ravel(order="C")
             # 기본 정수형은 환경마다 폭이 다르다(리눅스 int64, 브라우저의 Pyodide는
             # int32). 골든과 브라우저 실행이 달라 보이지 않도록 "int"로 적는다.
-            dtype = "int" if obj.dtype == _np.dtype(_np.int_) else obj.dtype.name
+            dtype = "int" if obj.dtype.name in ("int32", "int64") else obj.dtype.name
             body = {"kind": "array", "id": heap_id, "dtype": dtype,
                     "shape": list(obj.shape),
                     "items": [self.value(v) for v in flat[:cap].tolist()]}
             if isinstance(obj.base, _np.ndarray):
                 body["baseId"] = self._heap(obj.base)
+            return body
+        if _pd is not None and isinstance(obj, (_pd.DataFrame, _pd.Series)):
+            # §P26 표 카드. 행 이름(index)과 열 이름이 값과 같이 보여야 "이름으로 찾는다"는
+            # 이 레슨의 요점이 그림이 된다. 큰 표는 앞부분만 싣고 truncated로 알린다.
+            frame = obj.to_frame() if isinstance(obj, _pd.Series) else obj
+            row_cap = min(cap, 12)
+            col_cap = 8
+
+            def dtype_name(dtype) -> str:
+                # pandas 버전마다 문자열 열의 이름이 다르다(object / str). 하나로 적는다.
+                name = str(dtype)
+                if name in ("object", "str", "string", "string[python]"):
+                    return "str"
+                if name in ("int32", "int64"):
+                    return "int"
+                return name
+
+            shown = frame.iloc[:row_cap, :col_cap]
+            body = {
+                "kind": "table", "id": heap_id,
+                "label": "Series" if isinstance(obj, _pd.Series) else "DataFrame",
+                "shape": [int(frame.shape[0]), int(frame.shape[1])],
+                "columns": [str(c) for c in shown.columns],
+                "dtypes": [dtype_name(t) for t in shown.dtypes],
+                "index": [str(i) for i in shown.index],
+                "rows": [[self.value(v) for v in row] for row in shown.itertuples(index=False, name=None)],
+                "truncated": bool(frame.shape[0] > row_cap or frame.shape[1] > col_cap),
+            }
+            # None은 브라우저의 JS 변환에서 필드가 사라지므로 처음부터 싣지 않는다.
+            if isinstance(obj, _pd.Series) and obj.name is not None:
+                body["name"] = str(obj.name)
             return body
         if isinstance(obj, VirtualModule):
             # §P20 §10-1 "독립된 Module Namespace 카드". 값과 함수가 같이 산다.
@@ -626,6 +671,8 @@ class Recorder:
             return "{" + inner + "}"
         if snap["kind"] == "set":
             return "{" + ", ".join(i.get("repr", "…") for i in snap["items"][:6]) + "}"
+        if snap["kind"] == "table":
+            return f"{snap['label']}({snap['shape'][0]}×{snap['shape'][1]})"
         if snap["kind"] == "array":
             inner = ", ".join(i.get("repr", "…") for i in snap["items"][:6])
             return f"array({'x'.join(map(str, snap['shape']))}: {inner})"
