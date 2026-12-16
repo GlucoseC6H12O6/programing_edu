@@ -1,0 +1,50 @@
+task: |
+  `import matplotlib.pyplot as plt`를 쓰고 아래 값으로 막대 그래프를 그려라. 축은 `fig, ax = plt.subplots()`로 만들어 `ax`에 담는다.
+
+  - `days = ["D01", "D02", "D03", "D04"]`
+  - `total = [65, 85, 40, 70]`
+
+  1. 제목을 `"Daily minutes"`, y축 이름을 `"minutes"`로 정한다.
+  2. 차례로 출력한다: 막대의 개수(`len(ax.patches)`), 제목(`ax.get_title()`), y축 이름(`ax.get_ylabel()`).
+  3. 같은 축에 선 하나(`ax.plot([0, 1, 2, 3], [60, 80, 45, 70], label="plan")`)를 더하고 범례를 붙인 뒤 선의 개수(`len(ax.lines)`)를 출력한다.
+
+  `plt.title`이 아니라 `ax.set_title`을 쓰면 어느 그림에 적용되는지 따질 필요가 없다.
+starter: |
+  import matplotlib.pyplot as plt
+
+  days = ["D01", "D02", "D03", "D04"]
+  total = [65, 85, 40, 70]
+  # 여기에 작성하세요
+tests:
+  - name: "막대 수 · 제목 · y축 이름 · 선 수"
+    expect: |
+      4
+      Daily minutes
+      minutes
+      1
+  - name: "막대 높이 합계 · 범례"
+    append: |
+      print(sum(p.get_height() for p in ax.patches))
+      print(ax.get_legend() is not None)
+    expect: |
+      4
+      Daily minutes
+      minutes
+      1
+      260
+      True
+solution: |
+  import matplotlib.pyplot as plt
+
+  days = ["D01", "D02", "D03", "D04"]
+  total = [65, 85, 40, 70]
+  fig, ax = plt.subplots()
+  ax.bar(days, total)
+  ax.set_title("Daily minutes")
+  ax.set_ylabel("minutes")
+  print(len(ax.patches))
+  print(ax.get_title())
+  print(ax.get_ylabel())
+  ax.plot([0, 1, 2, 3], [60, 80, 45, 70], label="plan")
+  ax.legend()
+  print(len(ax.lines))

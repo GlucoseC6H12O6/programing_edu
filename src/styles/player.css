@@ -480,6 +480,14 @@ img, a { -webkit-user-drag: none; }
 }
 .h-cell .h-val { padding: 3px 7px; }
 .h-cell.is-unkeyed .h-val { padding: 4px 8px; }
+/* matplotlib 축 카드: 값에서 다시 그린 SVG. 색은 선 번호로만 구분하지 않고 범례도 둔다. */
+.h-chart { display: block; width: 100%; max-width: 340px; margin-top: 6px; background: var(--surface-2); border: 1px solid var(--border); border-radius: 4px; }
+.h-chart .c-axis { stroke: var(--text-faint); stroke-width: 1; }
+.h-chart .c-tick { fill: var(--text-dim); font-size: 9px; }
+.h-chart .c-label { fill: var(--text-dim); font-size: 10px; }
+.h-chart .c-title { fill: var(--text); font-size: 12px; font-weight: 600; }
+.h-legend { list-style: none; display: flex; flex-wrap: wrap; gap: 10px; margin: 6px 0 0; padding: 0; font-size: 11px; color: var(--text-dim); }
+.h-legend span { display: inline-block; width: 10px; height: 10px; margin-right: 4px; border-radius: 2px; }
 /* pandas 표 카드. 왼쪽 머리 열이 행 이름(index), 위쪽 머리 행이 열 이름이다. */
 .h-table-wrap { margin-top: 6px; overflow-x: auto; }
 .h-table { border-collapse: collapse; font-size: 12px; }

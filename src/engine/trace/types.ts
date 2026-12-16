@@ -180,6 +180,37 @@ export interface HeapTable {
   truncated: boolean;
 }
 
+/**
+ * §P27 matplotlib. Figure는 그림판이고 실제 그림은 축(Axes)에 그려진다. 축 카드는 그려진
+ * 선·막대·점을 값으로 들고 있고, 모양은 화면이 SVG로 다시 그린다(진짜 이미지가 아니다).
+ */
+export interface HeapFigure {
+  kind: "figure";
+  id: HeapId;
+  /** 인치 단위 [가로, 세로] */
+  size: [number, number];
+  axes: HeapId[];
+}
+
+export interface ChartItem {
+  kind: "line" | "bar" | "scatter";
+  label: string;
+  x: number[];
+  y: number[];
+}
+
+export interface HeapChart {
+  kind: "chart";
+  id: HeapId;
+  title: string;
+  xlabel: string;
+  ylabel: string;
+  legend: boolean;
+  items: ChartItem[];
+  /** 문자열로 준 x(막대)의 눈금 이름. 위치는 0, 1, 2… 이다. */
+  xticks?: string[];
+}
+
 export type HeapObject =
   | HeapFunction
   | HeapSequence
@@ -189,7 +220,9 @@ export type HeapObject =
   | HeapClass
   | HeapModule
   | HeapArray
-  | HeapTable;
+  | HeapTable
+  | HeapFigure
+  | HeapChart;
 
 // ─────────────────────────────────────────────────────────────
 // 바인딩 / 프레임 / 루프

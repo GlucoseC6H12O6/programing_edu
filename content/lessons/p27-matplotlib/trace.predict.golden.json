@@ -1,0 +1,557 @@
+{
+  "version": 1,
+  "lessonId": "p27-matplotlib",
+  "source": {
+    "path": "predict.py",
+    "language": "python",
+    "lines": [
+      "import matplotlib.pyplot as plt",
+      "",
+      "plt.plot([1, 2, 3], [25, 40, 15])",
+      "plt.title(\"First\")",
+      "fig, ax = plt.subplots()",
+      "ax.plot([1, 2], [10, 20])",
+      "plt.title(\"Second\")",
+      "print(len(ax.lines))",
+      "print(ax.get_title())",
+      "print(plt.gcf() is fig)"
+    ]
+  },
+  "sources": [],
+  "initialFiles": {},
+  "events": [
+    {
+      "type": "LINE_ENTER",
+      "step": 1,
+      "line": 1,
+      "frameId": "global",
+      "detail": "expression",
+      "span": {
+        "startCol": 0,
+        "endCol": 31
+      }
+    },
+    {
+      "type": "HEAP_ALLOC",
+      "step": 2,
+      "line": 1,
+      "frameId": "global",
+      "detail": "expression",
+      "object": {
+        "kind": "module",
+        "id": "module:matplotlib.pyplot",
+        "name": "matplotlib.pyplot",
+        "names": [
+          {
+            "key": "figure",
+            "value": {
+              "kind": "ref",
+              "id": "fn:figure"
+            }
+          },
+          {
+            "key": "subplots",
+            "value": {
+              "kind": "ref",
+              "id": "fn:subplots"
+            }
+          },
+          {
+            "key": "plot",
+            "value": {
+              "kind": "ref",
+              "id": "fn:plot"
+            }
+          },
+          {
+            "key": "bar",
+            "value": {
+              "kind": "ref",
+              "id": "fn:bar"
+            }
+          },
+          {
+            "key": "scatter",
+            "value": {
+              "kind": "ref",
+              "id": "fn:scatter"
+            }
+          },
+          {
+            "key": "xlabel",
+            "value": {
+              "kind": "ref",
+              "id": "fn:xlabel"
+            }
+          },
+          {
+            "key": "ylabel",
+            "value": {
+              "kind": "ref",
+              "id": "fn:ylabel"
+            }
+          },
+          {
+            "key": "title",
+            "value": {
+              "kind": "ref",
+              "id": "fn:title"
+            }
+          },
+          {
+            "key": "legend",
+            "value": {
+              "kind": "ref",
+              "id": "fn:legend"
+            }
+          },
+          {
+            "key": "grid",
+            "value": {
+              "kind": "ref",
+              "id": "fn:grid"
+            }
+          },
+          {
+            "key": "xlim",
+            "value": {
+              "kind": "ref",
+              "id": "fn:xlim"
+            }
+          },
+          {
+            "key": "ylim",
+            "value": {
+              "kind": "ref",
+              "id": "fn:ylim"
+            }
+          },
+          {
+            "key": "gcf",
+            "value": {
+              "kind": "ref",
+              "id": "fn:gcf"
+            }
+          },
+          {
+            "key": "gca",
+            "value": {
+              "kind": "ref",
+              "id": "fn:gca"
+            }
+          },
+          {
+            "key": "get_fignums",
+            "value": {
+              "kind": "ref",
+              "id": "fn:get_fignums"
+            }
+          },
+          {
+            "key": "tight_layout",
+            "value": {
+              "kind": "ref",
+              "id": "fn:tight_layout"
+            }
+          },
+          {
+            "key": "show",
+            "value": {
+              "kind": "ref",
+              "id": "fn:<lambda>"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "type": "MODULE_IMPORT",
+      "step": 3,
+      "line": 1,
+      "frameId": "global",
+      "detail": "core",
+      "module": "matplotlib.pyplot",
+      "heapId": "module:matplotlib.pyplot",
+      "binds": [
+        "plt"
+      ],
+      "cached": false,
+      "span": {
+        "startCol": 0,
+        "endCol": 31
+      }
+    },
+    {
+      "type": "VARIABLE_CREATE",
+      "step": 4,
+      "line": 1,
+      "frameId": "global",
+      "detail": "expression",
+      "name": "plt",
+      "value": {
+        "kind": "ref",
+        "id": "module:matplotlib.pyplot"
+      },
+      "origin": {
+        "kind": "import",
+        "label": "matplotlib.pyplot"
+      }
+    },
+    {
+      "type": "LINE_ENTER",
+      "step": 5,
+      "line": 3,
+      "frameId": "global",
+      "detail": "expression",
+      "span": {
+        "startCol": 0,
+        "endCol": 33
+      }
+    },
+    {
+      "type": "HEAP_ALLOC",
+      "step": 6,
+      "line": 3,
+      "frameId": "global",
+      "detail": "expression",
+      "object": {
+        "kind": "chart",
+        "id": "Axes@2",
+        "title": "",
+        "xlabel": "",
+        "ylabel": "",
+        "legend": false,
+        "items": [
+          {
+            "kind": "line",
+            "label": "",
+            "x": [
+              1,
+              2,
+              3
+            ],
+            "y": [
+              25,
+              40,
+              15
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "type": "HEAP_ALLOC",
+      "step": 7,
+      "line": 3,
+      "frameId": "global",
+      "detail": "expression",
+      "object": {
+        "kind": "figure",
+        "id": "Figure@1",
+        "size": [
+          6.4,
+          4.8
+        ],
+        "axes": [
+          "Axes@2"
+        ]
+      }
+    },
+    {
+      "type": "LINE_ENTER",
+      "step": 8,
+      "line": 4,
+      "frameId": "global",
+      "detail": "expression",
+      "span": {
+        "startCol": 0,
+        "endCol": 18
+      }
+    },
+    {
+      "type": "HEAP_ALLOC",
+      "step": 9,
+      "line": 4,
+      "frameId": "global",
+      "detail": "expression",
+      "object": {
+        "kind": "chart",
+        "id": "Axes@2",
+        "title": "First",
+        "xlabel": "",
+        "ylabel": "",
+        "legend": false,
+        "items": [
+          {
+            "kind": "line",
+            "label": "",
+            "x": [
+              1,
+              2,
+              3
+            ],
+            "y": [
+              25,
+              40,
+              15
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "type": "LINE_ENTER",
+      "step": 10,
+      "line": 5,
+      "frameId": "global",
+      "detail": "expression",
+      "span": {
+        "startCol": 0,
+        "endCol": 24
+      }
+    },
+    {
+      "type": "HEAP_ALLOC",
+      "step": 11,
+      "line": 5,
+      "frameId": "global",
+      "detail": "expression",
+      "object": {
+        "kind": "chart",
+        "id": "Axes@4",
+        "title": "",
+        "xlabel": "",
+        "ylabel": "",
+        "legend": false,
+        "items": []
+      }
+    },
+    {
+      "type": "HEAP_ALLOC",
+      "step": 12,
+      "line": 5,
+      "frameId": "global",
+      "detail": "expression",
+      "object": {
+        "kind": "figure",
+        "id": "Figure@3",
+        "size": [
+          6.4,
+          4.8
+        ],
+        "axes": [
+          "Axes@4"
+        ]
+      }
+    },
+    {
+      "type": "VARIABLE_CREATE",
+      "step": 13,
+      "line": 5,
+      "frameId": "global",
+      "detail": "core",
+      "name": "fig",
+      "value": {
+        "kind": "ref",
+        "id": "Figure@3"
+      },
+      "origin": {
+        "kind": "expression"
+      },
+      "span": {
+        "startCol": 0,
+        "endCol": 24
+      }
+    },
+    {
+      "type": "VARIABLE_CREATE",
+      "step": 14,
+      "line": 5,
+      "frameId": "global",
+      "detail": "core",
+      "name": "ax",
+      "value": {
+        "kind": "ref",
+        "id": "Axes@4"
+      },
+      "origin": {
+        "kind": "expression"
+      },
+      "span": {
+        "startCol": 0,
+        "endCol": 24
+      }
+    },
+    {
+      "type": "LINE_ENTER",
+      "step": 15,
+      "line": 6,
+      "frameId": "global",
+      "detail": "expression",
+      "span": {
+        "startCol": 0,
+        "endCol": 25
+      }
+    },
+    {
+      "type": "HEAP_ALLOC",
+      "step": 16,
+      "line": 6,
+      "frameId": "global",
+      "detail": "expression",
+      "object": {
+        "kind": "chart",
+        "id": "Axes@4",
+        "title": "",
+        "xlabel": "",
+        "ylabel": "",
+        "legend": false,
+        "items": [
+          {
+            "kind": "line",
+            "label": "",
+            "x": [
+              1,
+              2
+            ],
+            "y": [
+              10,
+              20
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "type": "LINE_ENTER",
+      "step": 17,
+      "line": 7,
+      "frameId": "global",
+      "detail": "expression",
+      "span": {
+        "startCol": 0,
+        "endCol": 19
+      }
+    },
+    {
+      "type": "HEAP_ALLOC",
+      "step": 18,
+      "line": 7,
+      "frameId": "global",
+      "detail": "expression",
+      "object": {
+        "kind": "chart",
+        "id": "Axes@4",
+        "title": "Second",
+        "xlabel": "",
+        "ylabel": "",
+        "legend": false,
+        "items": [
+          {
+            "kind": "line",
+            "label": "",
+            "x": [
+              1,
+              2
+            ],
+            "y": [
+              10,
+              20
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "type": "LINE_ENTER",
+      "step": 19,
+      "line": 8,
+      "frameId": "global",
+      "detail": "expression",
+      "span": {
+        "startCol": 0,
+        "endCol": 20
+      }
+    },
+    {
+      "type": "OUTPUT_APPEND",
+      "step": 20,
+      "line": 8,
+      "frameId": "global",
+      "detail": "core",
+      "stream": "stdout",
+      "text": "1"
+    },
+    {
+      "type": "LINE_ENTER",
+      "step": 21,
+      "line": 9,
+      "frameId": "global",
+      "detail": "expression",
+      "span": {
+        "startCol": 0,
+        "endCol": 21
+      }
+    },
+    {
+      "type": "OUTPUT_APPEND",
+      "step": 22,
+      "line": 9,
+      "frameId": "global",
+      "detail": "core",
+      "stream": "stdout",
+      "text": "Second"
+    },
+    {
+      "type": "LINE_ENTER",
+      "step": 23,
+      "line": 10,
+      "frameId": "global",
+      "detail": "expression",
+      "span": {
+        "startCol": 0,
+        "endCol": 23
+      }
+    },
+    {
+      "type": "EXPRESSION_EVAL",
+      "step": 24,
+      "line": 10,
+      "frameId": "global",
+      "detail": "expression",
+      "expression": "plt.gcf() is fig",
+      "substituted": "Figure(축 1개) is Figure(축 1개)",
+      "result": {
+        "kind": "primitive",
+        "type": "bool",
+        "repr": "True"
+      },
+      "span": {
+        "startCol": 6,
+        "endCol": 22
+      }
+    },
+    {
+      "type": "OUTPUT_APPEND",
+      "step": 25,
+      "line": 10,
+      "frameId": "global",
+      "detail": "core",
+      "stream": "stdout",
+      "text": "True"
+    },
+    {
+      "type": "PROGRAM_END",
+      "step": 26,
+      "line": 10,
+      "frameId": "global",
+      "detail": "core",
+      "reason": "normal"
+    }
+  ],
+  "meta": {
+    "generator": "python-tracer/1",
+    "truncated": false,
+    "stdout": "1\nSecond\nTrue\n"
+  }
+}

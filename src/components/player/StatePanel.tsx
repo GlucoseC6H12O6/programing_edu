@@ -2,6 +2,7 @@ import { heapLabel } from "../../engine/trace/reducer.ts";
 import type {
   Binding,
   Frame,
+  HeapChart,
   HeapObject,
   ProgramState,
   TaskState,
@@ -99,7 +100,106 @@ function FrameCard({ frame, step }: { frame: Frame; step: number }) {
  * 이름표만으로는 P06·P07을 가르칠 수 없다. List는 인덱스가 붙은 칸으로,
  * Dictionary는 키가 값을 여는 칸으로 그려야 레슨이 성립한다.
  */
+const CHART_COLORS = ["#3b5bdb", "#e8590c", "#2b8a3e", "#ae3ec9"];
+const fmt = (n: number) => (Math.abs(n) >= 100 || Number.isInteger(n) ? String(Math.round(n * 100) / 100) : n.toFixed(2));
+
+/**
+ * 축 카드에 담긴 값으로 그림을 다시 그린다. matplotlib이 만든 이미지가 아니라 이 레슨이
+ * 보여 줄 만큼만(선·막대·점·제목·이름표)을 값에서 그리는 것이다. 값이 같으면 항상
+ * 같은 그림이라 저장된 트레이스에서도 그대로 보인다.
+ */
+function ChartSvg({ chart }: { chart: HeapChart }) {
+  const W = 300, H = 190, L = 42, R = 10, T = chart.title ? 24 : 10, B = chart.xlabel ? 38 : 26;
+  const xs = chart.items.flatMap((i) => i.x);
+  const ys = chart.items.flatMap((i) => i.y);
+  const hasBars = chart.items.some((i) => i.kind === "bar");
+  const x0 = xs.length ? Math.min(...xs) : 0;
+  const x1 = xs.length ? Math.max(...xs) : 1;
+  const xPad = hasBars ? 0.6 : (x1 - x0) * 0.08 || 1;
+  const xLo = x0 - xPad, xHi = x1 + xPad;
+  const yLo = ys.length ? Math.min(0, ...ys) : 0;
+  const yTop = ys.length ? Math.max(...ys) : 1;
+  const yHi = yTop + (yTop - yLo) * 0.08 || 1;
+  const px = (x: number) => L + ((x - xLo) / (xHi - xLo)) * (W - L - R);
+  const py = (y: number) => H - B - ((y - yLo) / (yHi - yLo)) * (H - T - B);
+  const barW = hasBars && xs.length > 1 ? ((W - L - R) / (xHi - xLo)) * 0.7 : 24;
+  const yTicks = [yLo, (yLo + yTop) / 2, yTop];
+  const xTicks = chart.xticks ?? [...new Set(xs)].slice(0, 6).map(fmt);
+  const xTickPos = chart.xticks ? chart.xticks.map((_, i) => i) : [...new Set(xs)].slice(0, 6);
+
+  return (
+    <svg className="h-chart" viewBox={`0 0 ${W} ${H}`} role="img" aria-label={`그림: ${chart.title || "제목 없음"}`}>
+      {chart.title && (
+        <text x={W / 2} y={15} textAnchor="middle" className="c-title">{chart.title}</text>
+      )}
+      <line x1={L} y1={T} x2={L} y2={H - B} className="c-axis" />
+      <line x1={L} y1={H - B} x2={W - R} y2={H - B} className="c-axis" />
+      {yTicks.map((t, i) => (
+        <g key={i}>
+          <line x1={L - 3} y1={py(t)} x2={L} y2={py(t)} className="c-axis" />
+          <text x={L - 6} y={py(t) + 3} textAnchor="end" className="c-tick">{fmt(t)}</text>
+        </g>
+      ))}
+      {xTicks.map((t, i) => (
+        <text key={i} x={px(xTickPos[i]!)} y={H - B + 13} textAnchor="middle" className="c-tick">{t}</text>
+      ))}
+      {chart.xlabel && <text x={(L + W - R) / 2} y={H - 4} textAnchor="middle" className="c-label">{chart.xlabel}</text>}
+      {chart.ylabel && (
+        <text transform={`translate(11 ${(T + H - B) / 2}) rotate(-90)`} textAnchor="middle" className="c-label">{chart.ylabel}</text>
+      )}
+      {chart.items.map((item, k) => {
+        const color = CHART_COLORS[k % CHART_COLORS.length];
+        if (item.kind === "bar")
+          return (
+            <g key={k} fill={color}>
+              {item.x.map((x, i) => (
+                <rect key={i} x={px(x) - barW / 2} y={Math.min(py(item.y[i]!), py(0))} width={barW} height={Math.abs(py(0) - py(item.y[i]!))} />
+              ))}
+            </g>
+          );
+        if (item.kind === "scatter")
+          return (
+            <g key={k} fill={color}>
+              {item.x.map((x, i) => <circle key={i} cx={px(x)} cy={py(item.y[i]!)} r={3} />)}
+            </g>
+          );
+        return (
+          <polyline key={k} fill="none" stroke={color} strokeWidth={2}
+            points={item.x.map((x, i) => `${px(x)},${py(item.y[i]!)}`).join(" ")} />
+        );
+      })}
+    </svg>
+  );
+}
+
 function HeapContents({ object }: { object: HeapObject }) {
+  if (object.kind === "chart")
+    return (
+      <>
+        <ChartSvg chart={object} />
+        {object.items.some((i) => i.label) && (
+          <ul className="h-legend">
+            {object.items.map((item, k) =>
+              item.label ? (
+                <li key={k}>
+                  <span style={{ background: CHART_COLORS[k % CHART_COLORS.length] }} aria-hidden="true" />
+                  {item.label}
+                </li>
+              ) : null,
+            )}
+          </ul>
+        )}
+      </>
+    );
+
+  if (object.kind === "figure")
+    return (
+      <p className="h-rule">
+        <span className="h-rule-label">축</span>
+        {object.axes.length ? object.axes.join(", ") : "아직 없음"}
+      </p>
+    );
+
   if (object.kind === "sequence")
     return (
       <ol className="h-cells" start={0}>
@@ -308,7 +408,11 @@ export function StatePanel({ state, panelId }: { state: ProgramState; panelId?: 
                     </span>
                   )}
                   <span className="h-count">
-                    {obj.kind === "table"
+                    {obj.kind === "chart"
+                      ? `그려진 것 ${obj.items.length}개`
+                      : obj.kind === "figure"
+                        ? `축 ${obj.axes.length}개`
+                        : obj.kind === "table"
                       ? `${obj.shape[0]}행 × ${obj.shape[1]}열`
                       : obj.kind === "array"
                       ? `shape (${obj.shape.join(", ")}${obj.shape.length === 1 ? "," : ""})`

@@ -649,6 +649,10 @@ export function heapLabel(obj: HeapObject): string {
       return "ndarray";
     case "table":
       return obj.label;
+    case "figure":
+      return "Figure";
+    case "chart":
+      return "Axes";
   }
 }
 

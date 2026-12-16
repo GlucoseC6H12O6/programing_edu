@@ -93,6 +93,7 @@ Python 코드를 처음 보면 완성된 문장처럼 한꺼번에 이해하려 
 | 종합 | P24 데이터 요약기 | 입력부터 정제·판정·집계·보고까지 어떻게 연결하는가? |
 | 확장 | P25 numpy 배열 | 한꺼번에 계산하는 배열은 어떤 연산에서 메모리를 공유하는가? |
 | 확장 | P26 pandas 표 | 이름으로 찾는 표에서 어떤 연산이 새 표를 만들고 어떤 연산이 원본을 바꾸는가? |
+| 확장 | P27 matplotlib 그림 | `plt.title` 같은 함수는 어느 그림의 어느 축에 적용되는가? |
 
 ## 문서 목차
 
@@ -101,7 +102,7 @@ Python 코드를 처음 보면 완성된 문장처럼 한꺼번에 이해하려 
 - **3부 — 함수와 데이터 처리**: P12 함수, 매개변수, 반환값 · P13 Scope와 이름 탐색 · P14 변환, 필터, 집계 · P15 Comprehension · P16 enumerate, zip, Unpacking · P17 정렬, key, lambda
 - **4부 — 프로그램 경계와 구조**: P18 파일 읽기와 쓰기 · P19 예외 처리 · P20 Module과 Import · P21 Class와 객체 기초 · P22 CSV와 JSON 데이터 · P23 함수형 도구와 Generator 맛보기
 - **5부 — 종합**: P24 가상 데이터 요약기 종합 실습 · P01~P24 개념 연결 지도 · 이 과정을 끝내면 할 수 있는 것 · JavaScript로 넘어갈 때 재사용되는 개념
-- **6부 — 확장(선택)**: P25 numpy 배열과 한꺼번에 계산 · P26 pandas 표를 이름으로 다루기
+- **6부 — 확장(선택)**: P25 numpy 배열과 한꺼번에 계산 · P26 pandas 표를 이름으로 다루기 · P27 matplotlib 그림은 어떤 순서로 만들어지는가
 
 ---
 
@@ -9088,6 +9089,341 @@ if t["minutes"] > 30:
 ## 18. 다음 레슨 연결
 
 숫자 표를 계산했다면 이제 그림으로 보고 싶어진다. P27에서는 matplotlib으로 이 표의 값을 막대와 선으로 그리고, 그림이 만들어지는 순서(그림판 → 축 → 선·막대)를 단계 실행으로 확인한다.
+
+---
+
+# P27. matplotlib 그림은 어떤 순서로 만들어지는가
+
+## 1. 레슨 한 줄 질문
+
+**matplotlib에서 `plt.plot(...)`이나 `plt.title(...)`은 정확히 어느 그림의 어느 곳을 고칠까? 그림판(Figure)과 축(Axes)은 각각 무엇이고, 지금 "현재"인 것은 누가 정할까?**
+
+## 2. 왜 필요한가 / 현실 상황
+
+P26에서 하루 합계를 계산했다면 이제 그것을 한눈에 보고 싶어진다. 막대나 선으로 그리면 하루 D02가 유난히 길었다는 사실이 숫자표보다 빨리 읽힌다.
+
+그런데 matplotlib 입문자가 가장 자주 겪는 일은 "분명히 제목을 달았는데 엉뚱한 그림에 달렸다"는 것이다. 이유는 `plt.title(...)` 같은 함수가 **지금 현재인 축**에 말없이 적용되기 때문이다. 이 레슨은 그림 그리는 함수를 외우는 시간이 아니다. 어떤 객체가 만들어지고 지금 누가 "현재"인지를 실행 화면으로 확인한다.
+
+> 이 사이트의 화면에서는 축 카드가 그려진 선·막대·제목을 값에서 다시 그린 간단한 그림으로 보여 준다. 실제 matplotlib이 만드는 이미지와 모양이 똑같지는 않다. 보여 주려는 것은 그림의 모양이 아니라 **그림이 만들어지는 순서와 구조**다.
+
+## 3. 학습 목표
+
+- Figure(그림판)와 Axes(축)의 관계를 설명할 수 있다.
+- `plt.plot(...)` 방식과 `ax.plot(...)` 방식의 차이를 구분할 수 있다.
+- `plt.title`, `plt.xlabel` 같은 함수가 "현재 축"에 적용된다는 것을 설명할 수 있다.
+- 선과 막대를 그리고 제목, 축 이름, 범례를 붙일 수 있다.
+- 그림을 여러 개 만들었을 때 어느 그림이 현재인지 판단할 수 있다.
+
+## 4. 핵심 용어
+
+- **Figure**: 그림 전체를 담는 그림판이다.
+- **Axes**: Figure 안에서 실제로 데이터가 그려지는 한 칸의 그래프 영역(축)이다. 한 Figure에 여러 개를 둘 수 있다.
+- **pyplot(`plt`)**: 현재 Figure와 현재 Axes를 기억해 두고, 그 위에서 그리는 편의 함수 모음이다.
+- **현재 축(current axes)**: 가장 최근에 만들어졌거나 선택된 Axes다. `plt.plot`, `plt.title`이 여기에 적용된다.
+- **선(line) / 막대(bar)**: Axes 위에 놓이는 그림 요소다.
+- **범례(legend)**: 선마다 붙인 `label`을 모아 보여 주는 설명 상자다.
+
+## 5. Mental Model
+
+그림은 **그림판 → 축 → 그림 요소**의 세 겹이다.
+
+```text
+Figure (그림판)
+ └─ Axes (축)  ← title, xlabel, ylabel
+     ├─ 선 1  (x: [1,2,3]  y: [25,40,15])
+     └─ 막대들
+```
+
+`plt`는 **"지금 현재인 축"을 기억하는 리모컨**이다.
+
+```text
+plt.plot(...)       현재 축에 선을 놓는다 (현재 축이 없으면 새로 만든다)
+plt.title("A")      현재 축의 제목을 정한다
+plt.subplots()      새 Figure와 새 Axes를 만들고, 새 Axes를 현재로 바꾼다
+```
+
+그래서 새 그림을 만든 뒤의 `plt.title(...)`은 **새 그림**에 적용된다. 앞의 그림은 그대로다.
+
+## 6. 핵심 문법 상세 해설
+
+선 그리기:
+
+```python
+import matplotlib.pyplot as plt
+
+plt.plot([1, 2, 3], [25, 40, 15])
+plt.title("Task minutes")
+plt.xlabel("round")
+plt.ylabel("minutes")
+plt.show()
+```
+
+`plt.plot(x, y)`는 x 값들과 y 값들을 같은 순서로 짝지어 선을 놓는다. 그림이 아직 없으면 Figure와 Axes를 말없이 만든다. `plt.show()`는 그림을 화면에 띄우는 요청이다(이 사이트에서는 카드가 이미 보이므로 따로 하는 일이 없다).
+
+막대 그리기:
+
+```python
+days = ["D01", "D02", "D03"]
+total = [65, 85, 40]
+plt.bar(days, total)
+```
+
+문자열 x는 눈금 이름이 되고 막대는 0, 1, 2번 자리에 놓인다.
+
+객체로 직접 다루기(권장하는 방식):
+
+```python
+fig, ax = plt.subplots()
+ax.plot([1, 2, 3], [25, 40, 15], label="T01")
+ax.set_title("Task minutes")
+ax.set_xlabel("round")
+ax.legend()
+```
+
+`plt.subplots()`는 **Figure와 Axes를 한꺼번에** 만들어 둘을 돌려준다. 이후는 `ax`라는 이름이 가리키는 축에만 그린다. 어느 축인지가 변수 이름에 드러나서 헷갈리지 않는다.
+
+`plt` 방식과 `ax` 방식의 대응:
+
+| plt (현재 축에 적용) | ax (이 축에 적용) |
+|---|---|
+| `plt.plot(x, y)` | `ax.plot(x, y)` |
+| `plt.title("제목")` | `ax.set_title("제목")` |
+| `plt.xlabel("이름")` | `ax.set_xlabel("이름")` |
+| `plt.ylabel("이름")` | `ax.set_ylabel("이름")` |
+| `plt.legend()` | `ax.legend()` |
+
+그림이 여러 개일 때의 함정:
+
+```python
+plt.plot([1, 2, 3], [25, 40, 15])
+plt.title("First")                     # 첫 그림의 축
+fig, ax = plt.subplots()               # 새 그림판. 이제 이것이 현재
+ax.plot([1, 2], [10, 20])
+plt.title("Second")                    # 새 그림의 축에 적용된다
+```
+
+첫 그림의 제목은 `First`로 남고 새 그림의 제목이 `Second`가 된다.
+
+그려진 것을 읽기:
+
+```python
+print(len(ax.lines))        # 1   이 축에 놓인 선의 개수
+print(ax.get_title())       # Second
+print(plt.gcf() is fig)     # True   현재 그림판이 fig인가
+```
+
+### 잠깐 실험 — 직접 바꾸고 실행하기
+
+**목표 — 막대 하나 더하기.** 하루 합계를 막대로 그린다. 버튼으로 불러온 뒤 `total` 리스트에 값 하나(예: `50`)를 더하고, `days`에도 `"D04"`를 더한 뒤 실행한다.
+
+```python-try
+import matplotlib.pyplot as plt
+
+days = ["D01", "D02", "D03"]
+total = [65, 85, 40]
+fig, ax = plt.subplots()
+ax.bar(days, total)
+ax.set_title("Daily minutes")
+print(len(ax.patches))
+```
+
+<details><summary>힌트와 예시 확인</summary>
+
+처음에는 막대 3개라 `3`이 출력된다. 두 리스트에 값을 하나씩 더하면 `4`가 된다. 두 리스트의 길이가 서로 다르면 오류가 난다는 것도 확인하자.
+
+</details>
+
+## 7. 컴퓨터처럼 코드 읽기
+
+```python
+import matplotlib.pyplot as plt
+
+fig, ax = plt.subplots()
+ax.plot([1, 2, 3], [25, 40, 15], label="T01")
+ax.set_title("Task minutes")
+```
+
+1. `import matplotlib.pyplot as plt`가 pyplot module 카드를 만들고 `plt`가 그것을 가리킨다.
+2. `plt.subplots()`가 새 Figure 카드와 그 안의 빈 Axes 카드를 만들고, 둘을 튜플로 돌려준다. 이 Axes가 이제 현재 축이다.
+3. `fig, ax = ...`가 튜플을 풀어 `fig`는 Figure를, `ax`는 Axes를 가리키게 한다.
+4. `ax.plot(...)`가 Axes 카드에 선 하나를 놓는다. 선의 x와 y 값, `T01` 이름표가 카드에 들어간다.
+5. `ax.set_title(...)`가 같은 Axes 카드의 제목을 바꾼다. 새 카드가 생기는 것이 아니라 기존 카드가 갱신된다.
+
+## 8. 실행 전 예측 문제
+
+```python
+import matplotlib.pyplot as plt
+
+plt.plot([1, 2, 3], [25, 40, 15])
+plt.title("First")
+fig, ax = plt.subplots()
+ax.plot([1, 2], [10, 20])
+plt.title("Second")
+print(len(ax.lines))
+print(ax.get_title())
+print(plt.gcf() is fig)
+```
+
+세 줄의 출력을 예측하라. 마지막 `plt.title("Second")`가 어느 그림에 적용되는지 먼저 생각하자.
+
+## 9. 단계 실행 Walkthrough
+
+**Before**
+
+```text
+그림판: 아직 없음
+현재 축: 아직 없음
+```
+
+**Step 1 — 말없이 만들어지는 첫 그림**
+
+`plt.plot(...)`을 부르자 그림이 없어서 Figure와 Axes가 자동으로 만들어지고, 그 축에 선이 놓인다. 우리는 변수로 받지 않았지만 카드는 생긴다.
+
+**Step 2 — 첫 그림의 제목**
+
+`plt.title("First")`가 현재 축(첫 그림의 축)의 제목을 `First`로 정한다.
+
+**Step 3 — 새 그림판**
+
+`plt.subplots()`가 두 번째 Figure와 Axes를 만든다. 이 새 축이 현재가 된다. 첫 그림 카드는 그대로 남는다.
+
+**Step 4 — 두 번째 축에 선**
+
+`ax.plot(...)`가 `ax`가 가리키는 두 번째 축에 선을 놓는다.
+
+**Step 5 — plt.title은 현재 축에**
+
+`plt.title("Second")`는 지금 현재인 두 번째 축의 제목을 정한다. 첫 그림의 `First`는 바뀌지 않는다.
+
+**After**
+
+```text
+1
+Second
+True
+```
+
+## 10. Visual Script
+
+1. 화면에 Figure 카드를 놓고 그 안에 Axes 카드가 들어 있는 모양으로 그린다.
+2. 현재 축에는 "현재" 표시를 붙이고, 새 그림이 만들어지면 표시가 새 축으로 옮겨 가는 장면을 보인다.
+3. `plt.xxx(...)`는 리모컨에서 현재 축으로 이어지는 선을, `ax.xxx(...)`는 `ax` 이름에서 그 축으로 이어지는 선을 그려 두 방식을 대비한다.
+4. 선이나 막대가 놓이면 축 카드 안의 그림이 한 요소씩 늘어난다.
+5. 제목과 이름표는 축 카드의 위·옆 글자가 채워지는 장면으로 그린다.
+
+## 11. 왜 이렇게 동작하는가
+
+pyplot은 손으로 그림 그리는 것을 흉내 낸 편의 방식이다. 종이 한 장을 앞에 두고 "여기에 선, 여기에 제목"이라고 말하는 것처럼, 어느 그림인지 매번 말하지 않아도 되도록 **현재 그림과 현재 축**을 기억해 둔다. 짧은 스크립트에서는 편하다.
+
+대신 그림이 둘 이상이 되면 "지금 현재가 무엇인가"를 머릿속으로 계속 추적해야 한다. 그래서 `fig, ax = plt.subplots()`로 축을 변수에 담고 `ax.xxx(...)`로 말하는 방식이 더 안전하다. 어느 축인지가 코드에 적혀 있기 때문이다.
+
+## 12. 자주 하는 오해/실수
+
+### 오해 1: `plt.title`은 가장 먼저 만든 그림에 적용된다
+
+현재 축은 가장 **최근에 만든** 축이다. 새 그림을 만든 뒤의 `plt.title`은 새 그림에 적용된다.
+
+### 오해 2: x와 y의 길이가 달라도 그려진다
+
+`plt.plot([1, 2, 3], [25, 40])`은 오류다. x와 y는 같은 길이여야 한다. 막대도 마찬가지로 이름 리스트와 값 리스트의 길이가 같아야 한다.
+
+### 오해 3: `plt.show()`를 불러야 그림이 만들어진다
+
+그림은 `plot`, `bar`를 부르는 순간 이미 만들어져 있다. `show()`는 만들어진 그림을 화면에 띄우는 요청일 뿐이다.
+
+### 오해 4: `plt.plot`과 `ax.plot`은 다른 그림을 만든다
+
+둘 다 축에 선을 놓는다. 차이는 "현재 축에"인지 "내가 지정한 축에"인지다. 그림이 하나뿐이면 결과가 같다.
+
+## 13. 개념 적용 예제
+
+### 예제 A — 하루 합계 막대
+
+```python
+import matplotlib.pyplot as plt
+
+days = ["D01", "D02", "D03"]
+total = [65, 85, 40]
+fig, ax = plt.subplots()
+ax.bar(days, total)
+ax.set_title("Daily minutes")
+ax.set_ylabel("minutes")
+print(len(ax.patches))     # 3
+print(ax.get_ylabel())     # minutes
+```
+
+### 예제 B — 선 두 개와 범례
+
+```python
+import matplotlib.pyplot as plt
+
+fig, ax = plt.subplots()
+ax.plot([1, 2, 3], [25, 40, 15], label="T01")
+ax.plot([1, 2, 3], [30, 20, 45], label="T02")
+ax.legend()
+print(len(ax.lines))                  # 2
+print(ax.get_legend() is not None)    # True
+```
+
+### 일상 데이터 예제
+
+```python
+import matplotlib.pyplot as plt
+
+fig, ax = plt.subplots()
+ax.bar(["월", "화", "수"], [4200, 8100, 6500])
+ax.set_title("steps")
+print(ax.get_title())    # steps
+```
+
+## 14. 직접 해보기
+
+1. `days = ["D01", "D02", "D03", "D04"]`, `total = [65, 85, 40, 70]`으로 막대 그래프를 그려라. `fig, ax = plt.subplots()`로 축을 변수에 담는다.
+2. 제목을 `"Daily minutes"`, y축 이름을 `"minutes"`로 정하라.
+3. 막대의 개수와 제목, y축 이름을 차례로 출력하라.
+4. 선 하나(`label="plan"`)를 같은 축에 더하고 범례를 붙인 뒤 `ax.lines`의 개수를 출력하라.
+
+## 15. 확인 문제
+
+1. **Concept**: `plt.title("A")`와 `ax.set_title("A")`는 무엇이 다른가?
+2. **Trace**: 아래 코드가 끝난 뒤 `plt.gcf() is fig1`은 무엇이고, 제목이 `B`인 그림은 어느 것인가?
+
+```python
+import matplotlib.pyplot as plt
+
+fig1, ax1 = plt.subplots()
+fig2, ax2 = plt.subplots()
+plt.title("B")
+print(plt.gcf() is fig1)
+```
+
+3. **Fix**: 첫 그림에 제목을 붙이려 했는데 두 번째 그림에 붙는다. 고쳐라.
+
+```python
+import matplotlib.pyplot as plt
+
+fig1, ax1 = plt.subplots()
+fig2, ax2 = plt.subplots()
+plt.title("First")
+```
+
+## 16. 정답 및 해설
+
+1. `plt.title`은 **현재 축**에, `ax.set_title`은 **`ax`가 가리키는 축**에 적용된다. 그림이 하나뿐이면 같지만 둘 이상이면 달라질 수 있다.
+2. `False`. 현재 그림은 가장 최근에 만든 `fig2`이고 제목 `B`는 `ax2`에 붙는다.
+3. `ax1.set_title("First")`로 고친다. 축을 직접 지정하면 현재가 누구인지 따질 필요가 없다.
+
+## 17. 핵심 요약
+
+- 그림은 Figure(그림판) 안의 Axes(축) 위에 놓이는 선·막대 같은 요소다.
+- `plt.plot`, `plt.title` 같은 함수는 말없이 **현재 축**에 적용된다.
+- `plt.subplots()`는 새 Figure와 Axes를 만들고 새 축을 현재로 바꾼다.
+- `fig, ax = plt.subplots()`로 축을 변수에 담고 `ax.xxx(...)`로 그리면 대상이 코드에 드러난다.
+- 그림은 `plot`, `bar`를 부르는 순간 만들어지고 `show()`는 보여 달라는 요청이다.
+
+## 18. 다음 레슨 연결
+
+numpy, pandas, matplotlib은 데이터 분석의 기본 도구 세 가지다. 이제 두 가지 방향으로 이어 갈 수 있다. 데이터를 직접 불러와 표로 다루고 그림으로 확인하는 작은 분석 프로젝트를 해 보거나, 테스트와 패키지 구조로 코드를 더 단단하게 다듬어 볼 수 있다.
 
 ---
 

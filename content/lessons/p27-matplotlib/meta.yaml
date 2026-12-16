@@ -1,0 +1,12 @@
+# 제목과 본문은 content/python-visible-textbook-p01-p24.md 가 단일 출처다.
+# 여기에는 기계가 쓰는 사실만 둔다.
+id: p27-matplotlib
+track: python
+stage: 확장
+prerequisites: [p26-pandas, p06-list-tuple]
+code: code/predict.py
+traces:
+  # matplotlib이 설치된 Python으로 만든다(빌드: pip install matplotlib, 브라우저: Pyodide 패키지).
+  # 그림은 파일·창으로 내보내지 않는다. 축 카드가 그려진 선·막대를 값으로 들고 있고
+  # 화면이 그 값으로 SVG를 다시 그린다. 그래서 이미지 렌더링 차이가 트레이스에 섞이지 않는다.
+  - { id: "predict", file: trace.predict.golden.json, source: code/predict.py }

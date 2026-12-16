@@ -171,6 +171,29 @@ NUMPY_NAMES = (
 
 
 PANDAS_NAMES = "DataFrame Series concat merge isna notna to_numeric NA"
+PYPLOT_NAMES = "figure subplots plot bar scatter xlabel ylabel title legend grid xlim ylim gcf gca get_fignums tight_layout"
+_mpl = None  # (Figure, Axes) 클래스. import하는 순간에 채운다.
+
+
+def _pyplot_members() -> dict:
+    """`import matplotlib.pyplot as plt`가 만드는 module 카드의 내용.
+
+    그림을 파일이나 창으로 내보내지 않는다. 우리가 보여 주는 것은 pyplot이 쥐고 있는
+    "현재 그림"의 상태이고, 그 그림은 카드 안에서 SVG로 다시 그려진다. 그래서 창이 없는
+    Agg 백엔드로 고정하고 `show`는 아무것도 하지 않는다.
+    """
+    global _mpl
+    import matplotlib
+
+    matplotlib.use("Agg")
+    import matplotlib.pyplot as pyplot
+    from matplotlib.axes import Axes
+    from matplotlib.figure import Figure
+
+    _mpl = (Figure, Axes)
+    members = _members(pyplot, PYPLOT_NAMES)
+    members["show"] = lambda *args, **kwargs: None
+    return members
 
 
 def stdlib_modules() -> dict:
@@ -204,6 +227,10 @@ def stdlib_modules() -> dict:
         table["numpy"] = _members(_np, NUMPY_NAMES)
     if _pd is not None:
         table["pandas"] = _members(_pd, PANDAS_NAMES)
+    import importlib.util
+
+    if importlib.util.find_spec("matplotlib") is not None:
+        table["matplotlib.pyplot"] = _pyplot_members
     return table
 
 
@@ -477,6 +504,8 @@ class Recorder:
                 return {"kind": "ref", "id": self._heap(obj)}
         if _pd is not None and isinstance(obj, (_pd.DataFrame, _pd.Series)):
             return {"kind": "ref", "id": self._heap(obj)}
+        if _mpl is not None and isinstance(obj, _mpl):
+            return {"kind": "ref", "id": self._heap(obj)}
         if isinstance(obj, VirtualModule):
             return {"kind": "ref", "id": self._heap(obj)}
         if isinstance(obj, (list, tuple, dict, set, frozenset, range)) or callable(obj):
@@ -577,6 +606,14 @@ class Recorder:
             if isinstance(obj.base, _np.ndarray):
                 body["baseId"] = self._heap(obj.base)
             return body
+        if _mpl is not None and isinstance(obj, _mpl[0]):
+            # §P27 Figure는 그림판이다. 그림은 축(Axes)에 그려지므로 축 카드를 가리킨다.
+            width, height = obj.get_size_inches()
+            return {"kind": "figure", "id": heap_id,
+                    "size": [round(float(width), 2), round(float(height), 2)],
+                    "axes": [self._heap(ax) for ax in obj.axes]}
+        if _mpl is not None and isinstance(obj, _mpl[1]):
+            return self._describe_axes(heap_id, obj)
         if _pd is not None and isinstance(obj, (_pd.DataFrame, _pd.Series)):
             # §P26 표 카드. 행 이름(index)과 열 이름이 값과 같이 보여야 "이름으로 찾는다"는
             # 이 레슨의 요점이 그림이 된다. 큰 표는 앞부분만 싣고 truncated로 알린다.
@@ -647,6 +684,38 @@ class Recorder:
             return None  # FUNCTION_DEFINE이 이미 넣었다
         return None
 
+    def _describe_axes(self, heap_id: str, ax) -> dict:
+        """축에 그려진 것(선·막대·점)을 값으로 읽어 싣는다. 모양은 화면이 다시 그린다."""
+        cap = self.limits["max_items"]
+
+        def nums(values) -> list:
+            return [round(float(v), 6) for v in list(values)[:cap]]
+
+        items = []
+        for line in ax.lines:
+            label = line.get_label()
+            items.append({"kind": "line", "label": "" if label.startswith("_") else label,
+                          "x": nums(line.get_xdata()), "y": nums(line.get_ydata())})
+        for container in ax.containers:
+            label = container.get_label()
+            items.append({"kind": "bar", "label": "" if label.startswith("_") else label,
+                          "x": nums(p.get_x() + p.get_width() / 2 for p in container.patches),
+                          "y": nums(p.get_height() for p in container.patches)})
+        for collection in ax.collections:
+            offsets = collection.get_offsets()
+            label = collection.get_label()
+            items.append({"kind": "scatter", "label": "" if label.startswith("_") else label,
+                          "x": nums(offsets[:, 0]), "y": nums(offsets[:, 1])})
+        body = {"kind": "chart", "id": heap_id, "title": ax.get_title(),
+                "xlabel": ax.get_xlabel(), "ylabel": ax.get_ylabel(),
+                "legend": ax.get_legend() is not None, "items": items}
+        # 문자열을 x로 준 막대는 0, 1, 2번 자리에 놓이고 눈금 이름만 문자열이 된다.
+        units = getattr(ax.xaxis, "units", None)
+        mapping = getattr(units, "_mapping", None)
+        if mapping:
+            body["xticks"] = [str(k) for k in mapping]
+        return body
+
     @staticmethod
     def _key(k) -> str:
         return k if isinstance(k, str) else repr(k)
@@ -671,6 +740,10 @@ class Recorder:
             return "{" + inner + "}"
         if snap["kind"] == "set":
             return "{" + ", ".join(i.get("repr", "…") for i in snap["items"][:6]) + "}"
+        if snap["kind"] == "figure":
+            return f"Figure(축 {len(snap['axes'])}개)"
+        if snap["kind"] == "chart":
+            return f"Axes({snap['title'] or '제목 없음'})"
         if snap["kind"] == "table":
             return f"{snap['label']}({snap['shape'][0]}×{snap['shape'][1]})"
         if snap["kind"] == "array":
@@ -1160,7 +1233,10 @@ class Recorder:
         if name in self._module_sources:
             module = self._run_module(name, line)
         elif name in self._stdlib:
-            module = VirtualModule(name, self._stdlib[name])
+            members = self._stdlib[name]
+            if callable(members):  # 무거운 모듈(matplotlib)은 import하는 순간에 만든다
+                members = members()
+            module = VirtualModule(name, members)
         else:
             raise ImportError(f"이 사이트에서 열 수 있는 모듈이 아닙니다: '{name}'")
         self._modules[name] = module
@@ -1311,6 +1387,8 @@ class Recorder:
             known = self._heap_ids.get(id(__obj))
             if known:
                 self._sync(known, __obj)   # sort()처럼 제자리에서 바꾸는 호출
+            if isinstance(__obj, VirtualModule) and __obj.name == "matplotlib.pyplot":
+                self._sync_current_figure()
             return result
 
         holder = self.value(__obj)
@@ -1336,6 +1414,13 @@ class Recorder:
                               "number": self._call_counts[name], "return_line": st["line"],
                               "parent": self._frames[-1]["id"], "froms": []}
         return self._run_framed(bound, args, kwargs, st, len(self._frames))
+
+    def _sync_current_figure(self) -> None:
+        """pyplot 함수는 "현재 그림"을 말없이 고친다. 변수에 담기지 않아도 카드는 있어야 한다."""
+        import matplotlib.pyplot as pyplot
+
+        if pyplot.get_fignums():
+            self._heap(pyplot.gcf())
 
     def getattr_(self, sid: int, obj):
         st = self.statics[sid]
@@ -1923,8 +2008,9 @@ class Instrumenter(ast.NodeTransformer):
         at = self.pos(node)
         out: list = [self.stmt(self.probe("line", self.add(**at)), node)]
         for alias in node.names:
-            if "." in alias.name:
-                raise SyntaxError(f"점이 들어간 모듈 이름은 아직 열지 않습니다: {alias.name}")
+            if "." in alias.name and alias.asname is None:
+                # `import a.b`는 이름 `a`를 묶는다. 이름 한 개만 묶는 `import a.b as c`만 연다.
+                raise SyntaxError(f"점이 들어간 모듈은 `import {alias.name} as 이름`으로만 열 수 있습니다")
             bind = alias.asname or alias.name
             sid = self.add(**at, kind="plain", module=alias.name, names=[], binds=[bind])
             out.append(self._bind_import(node, sid, [bind]))

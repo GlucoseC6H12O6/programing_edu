@@ -65,6 +65,10 @@ function heapText(object: HeapObject, state?: ProgramState): string {
       return `module ${object.name}`;
     case "table":
       return `${object.label}(${object.shape[0]}행×${object.shape[1]}열)`;
+    case "figure":
+      return `Figure(축 ${object.axes.length}개)`;
+    case "chart":
+      return `Axes(${object.title || "제목 없음"})`;
     case "array": {
       const items = object.items.slice(0, PREVIEW).map((v) => show(v, state));
       if (object.items.length > PREVIEW) items.push("…");
@@ -98,6 +102,8 @@ const KIND_LABEL: Record<string, string> = {
   module: "module",
   array: "배열",
   table: "표",
+  figure: "그림판",
+  chart: "축",
 };
 
 export function narrate(event: TraceEvent, state: ProgramState): string {
@@ -338,6 +344,16 @@ export function narrate(event: TraceEvent, state: ProgramState): string {
       // 인스턴스를 "딕셔너리 객체"라고 부르면 §11이 애써 갈라놓은 둘이 붙는다
       if (object.kind === "mapping" && object.label === "instance")
         return `${at}에서 ${object.className ?? ""} 인스턴스 카드의 내용이 갱신됩니다.`;
+      if (object.kind === "figure")
+        return state.heap[object.id]
+          ? `${at}에서 그림판의 구성이 바뀌어 카드가 갱신됩니다.`
+          : `${at}에서 빈 그림판(Figure)이 만들어집니다. 그림은 이 안의 축(Axes)에 그려집니다.`;
+      if (object.kind === "chart") {
+        const drawn = object.items.map((i) => ({ line: "선", bar: "막대", scatter: "점" })[i.kind]);
+        return state.heap[object.id]
+          ? `${at}에서 축의 내용이 바뀝니다. 지금 그려진 것: ${drawn.length ? drawn.join(", ") : "없음"}.`
+          : `${at}에서 새 축(Axes)이 생깁니다. 선·막대·제목·이름표는 이 축 위에 놓입니다.`;
+      }
       if (object.kind === "table") {
         const size = `${object.shape[0]}행×${object.shape[1]}열`;
         return state.heap[object.id]
