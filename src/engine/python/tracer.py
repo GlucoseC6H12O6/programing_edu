@@ -144,6 +144,7 @@ def stdlib_modules() -> dict:
     것은 골든 트레이스를 무너뜨리므로 넣지 않는다.
     """
     import csv as _csv
+    import dataclasses as _dataclasses
     import json as _json
     import math as _math
     import statistics as _statistics
@@ -153,6 +154,8 @@ def stdlib_modules() -> dict:
         "json": _members(_json, "loads dumps load dump"),
         "math": _members(_math, "sqrt floor ceil fabs pow isnan isinf isfinite inf nan pi e"),
         "statistics": _members(_statistics, "mean median stdev pstdev"),
+        # §P21 §6이 보여 주는 `@dataclass`. 클래스를 고쳐 만들 뿐 입출력이 없어 결정적이다.
+        "dataclasses": _members(_dataclasses, "dataclass field asdict astuple"),
         "csv": _members(_csv, "reader writer DictReader DictWriter"),
         # 진짜 Path는 디스크를 만진다(exists, open ...). 경로 조립만 남긴
         # PurePosixPath면 §13 예제 C의 `/`와 `.name`이 그대로 성립한다.
