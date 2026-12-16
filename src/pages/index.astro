@@ -11,7 +11,7 @@ const totalEvents = lessons.reduce(
 const traced = lessons.filter((lesson) => lesson.traces.length > 0).length;
 
 // §2.1/2.2의 단계 순서. 목록이 25개를 넘으면 평평한 나열은 읽히지 않는다.
-const STAGES = ["기초", "흐름 제어", "함수와 데이터 처리", "응용 문법", "종합 실습"];
+const STAGES = ["기초", "흐름 제어", "함수와 데이터 처리", "응용 문법", "종합 실습", "확장"];
 const TRACKS: { key: Lesson["track"]; label: string }[] = [
   { key: "python", label: "Python" },
   { key: "javascript", label: "JavaScript" },

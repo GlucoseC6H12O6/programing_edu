@@ -63,6 +63,11 @@ function heapText(object: HeapObject, state?: ProgramState): string {
       return `클래스 ${object.name}`;
     case "module":
       return `module ${object.name}`;
+    case "array": {
+      const items = object.items.slice(0, PREVIEW).map((v) => show(v, state));
+      if (object.items.length > PREVIEW) items.push("…");
+      return `array(${object.shape.join("×")}: ${items.join(", ")})`;
+    }
   }
 }
 
@@ -89,6 +94,7 @@ const KIND_LABEL: Record<string, string> = {
   range: "range",
   class: "클래스",
   module: "module",
+  array: "배열",
 };
 
 export function narrate(event: TraceEvent, state: ProgramState): string {
@@ -329,6 +335,14 @@ export function narrate(event: TraceEvent, state: ProgramState): string {
       // 인스턴스를 "딕셔너리 객체"라고 부르면 §11이 애써 갈라놓은 둘이 붙는다
       if (object.kind === "mapping" && object.label === "instance")
         return `${at}에서 ${object.className ?? ""} 인스턴스 카드의 내용이 갱신됩니다.`;
+      if (object.kind === "array") {
+        const shape = object.shape.join("×");
+        const known = state.heap[object.id];
+        if (known) return `${at}에서 배열(${shape})의 값이 바뀌어 카드가 갱신됩니다.`;
+        return object.baseId
+          ? `${at}에서 ${shape} 배열이 만들어집니다. 새 값을 복사한 것이 아니라 ${object.baseId}의 메모리를 같이 보는 view입니다.`
+          : `${at}에서 ${object.dtype} 배열(${shape})이 새로 만들어집니다. 값은 메모리에 한 줄로 놓입니다.`;
+      }
       const kind = KIND_LABEL[object.kind];
       return `${at}에서 ${kind} 객체가 만들어집니다. 변수에는 이 객체를 가리키는 참조가 담깁니다.`;
     }

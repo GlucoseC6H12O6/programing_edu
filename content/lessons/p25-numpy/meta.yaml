@@ -1,0 +1,12 @@
+# 제목과 본문은 content/python-visible-textbook-p01-p24.md 가 단일 출처다.
+# 여기에는 기계가 쓰는 사실만 둔다.
+id: p25-numpy
+track: python
+stage: 확장
+prerequisites: [p06-list-tuple]
+code: code/predict.py
+traces:
+  # numpy가 설치된 Python으로 만든다(빌드: pip install numpy, 브라우저: Pyodide numpy 패키지).
+  # numpy 내부는 C라서 한 줄 안은 따라갈 수 없고, 단계 실행은 그 줄이 만든 배열과
+  # 바뀐 값을 보여 준다. 정수 dtype은 환경마다 폭이 달라 트레이서가 "int"로 적는다.
+  - { id: "predict", file: trace.predict.golden.json, source: code/predict.py }

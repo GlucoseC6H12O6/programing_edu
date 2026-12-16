@@ -480,6 +480,12 @@ img, a { -webkit-user-drag: none; }
 }
 .h-cell .h-val { padding: 3px 7px; }
 .h-cell.is-unkeyed .h-val { padding: 4px 8px; }
+/* ndarray: 행과 열이 보이도록 shape의 마지막 축 길이로 접은 격자 */
+.h-grid {
+  list-style: none;
+  display: grid; gap: 4px;
+  margin: 6px 0 0; padding: 0;
+}
 
 /* §P21 설계도 카드. method는 값이 아니라 규칙이라 칸의 색을 달리한다. */
 .h-cell.is-method { background: transparent; border-style: dashed; }

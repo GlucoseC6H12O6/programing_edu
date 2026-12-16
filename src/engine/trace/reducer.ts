@@ -645,6 +645,8 @@ export function heapLabel(obj: HeapObject): string {
       return `module ${obj.name}`;
     case "range":
       return `range(${obj.start}, ${obj.stop}${obj.step !== 1 ? `, ${obj.step}` : ""})`;
+    case "array":
+      return "ndarray";
   }
 }
 

@@ -31,6 +31,23 @@ import inspect
 import operator
 import time
 
+# numpy는 있을 때만 쓴다. 브라우저에서는 이 파일을 읽은 뒤에 패키지가 올라올 수
+# 있어서, 실행마다 _refresh_numpy()로 다시 확인한다.
+_np = None
+
+
+def _refresh_numpy() -> None:
+    global _np
+    try:
+        import numpy
+
+        _np = numpy
+    except ImportError:  # 표준 라이브러리만으로도 돌아야 한다
+        _np = None
+
+
+_refresh_numpy()
+
 TRACER = "__trace__"
 
 DEFAULT_LIMITS = {
@@ -137,6 +154,15 @@ def _members(module, names: str) -> dict:
     return {n: getattr(module, n) for n in names.split() if hasattr(module, n)}
 
 
+NUMPY_NAMES = (
+    "array asarray arange linspace zeros ones full empty zeros_like ones_like eye "
+    "reshape concatenate stack vstack hstack where sum mean median std var min max "
+    "argmin argmax sort argsort cumsum cumprod abs sqrt exp log sin cos round "
+    "clip dot matmul transpose copy unique any all isnan "
+    "int64 int32 float64 float32 bool_ ndarray newaxis pi e inf nan"
+)
+
+
 def stdlib_modules() -> dict:
     """이 사이트가 여는 표준 모듈. 교재가 실제로 쓰는 것만 있다.
 
@@ -150,7 +176,7 @@ def stdlib_modules() -> dict:
     import statistics as _statistics
     from pathlib import PurePosixPath
 
-    return {
+    table = {
         "json": _members(_json, "loads dumps load dump"),
         "math": _members(_math, "sqrt floor ceil fabs pow isnan isinf isfinite inf nan pi e"),
         "statistics": _members(_statistics, "mean median stdev pstdev"),
@@ -161,6 +187,12 @@ def stdlib_modules() -> dict:
         # PurePosixPath면 §13 예제 C의 `/`와 `.name`이 그대로 성립한다.
         "pathlib": {"Path": PurePosixPath, "PurePosixPath": PurePosixPath},
     }
+    # numpy는 표준 라이브러리가 아니다. 설치돼 있을 때만 연다. 빌드 환경은
+    # pip로, 브라우저는 실행 전에 Pyodide 패키지로 올려 두므로(runInBrowser.ts)
+    # 두 경로 모두 여기서 같은 모듈을 만난다. 난수와 파일 입출력은 뺀다.
+    if _np is not None:
+        table["numpy"] = _members(_np, NUMPY_NAMES)
+    return table
 
 
 class VirtualFile:
@@ -420,6 +452,17 @@ class Recorder:
             return _prim("str", repr(obj))
         if isinstance(obj, VirtualFile):
             return _prim("file", repr(obj))
+        if _np is not None:
+            # numpy 스칼라(np.int64 등)는 파이썬 값처럼 읽힌다. 다만 타입이 다르다는
+            # 것을 repr 대신 type 이름으로 남긴다.
+            if isinstance(obj, _np.bool_):
+                return _prim("bool", "True" if obj else "False")
+            if isinstance(obj, _np.integer):
+                return _prim("int", str(int(obj)))
+            if isinstance(obj, _np.floating):
+                return _prim("nan", "nan") if obj != obj else _prim("float", repr(float(obj)))
+            if isinstance(obj, _np.ndarray):
+                return {"kind": "ref", "id": self._heap(obj)}
         if isinstance(obj, VirtualModule):
             return {"kind": "ref", "id": self._heap(obj)}
         if isinstance(obj, (list, tuple, dict, set, frozenset, range)) or callable(obj):
@@ -476,6 +519,12 @@ class Recorder:
         self._heap_snapshots[heap_id] = snapshot
         line = self._frames[-1].get("line") or 1
         self._emit("HEAP_ALLOC", line, "expression", object=snapshot)
+        if _np is not None and isinstance(obj, _np.ndarray):
+            # 같은 메모리를 보는 다른 배열(view)도 같은 순간에 바뀐다. 읽힐 때까지
+            # 기다리면 "v[0] = 99"에서 a가 바뀌는 장면이 한참 뒤로 밀린다.
+            for other in list(self._heap_keep.values()):
+                if other is not obj and isinstance(other, _np.ndarray) and _np.may_share_memory(obj, other):
+                    self._sync(self._heap(other), other)
 
     def _describe(self, heap_id: str, obj) -> dict | None:
         cap = self.limits["max_items"]
@@ -500,6 +549,20 @@ class Recorder:
             # 알린다. (JS의 Set은 삽입 순서를 지키므로 정렬하지 않는다.)
             items = sorted((self.value(v) for v in obj), key=lambda v: v.get("repr", ""))
             return {"kind": "set", "id": heap_id, "items": items[:cap], "unordered": True}
+        if _np is not None and isinstance(obj, _np.ndarray):
+            # 값은 납작하게(C 순서) 실고 모양은 따로 실는다. 2차원 이상도 화면이
+            # shape로 다시 접는다. base가 배열이면 이 배열은 view다: 같은 메모리를
+            # 다른 모양으로 보고 있는 것이고, 한쪽을 고치면 다른 쪽도 바뀐다.
+            flat = obj.ravel(order="C")
+            # 기본 정수형은 환경마다 폭이 다르다(리눅스 int64, 브라우저의 Pyodide는
+            # int32). 골든과 브라우저 실행이 달라 보이지 않도록 "int"로 적는다.
+            dtype = "int" if obj.dtype == _np.dtype(_np.int_) else obj.dtype.name
+            body = {"kind": "array", "id": heap_id, "dtype": dtype,
+                    "shape": list(obj.shape),
+                    "items": [self.value(v) for v in flat[:cap].tolist()]}
+            if isinstance(obj.base, _np.ndarray):
+                body["baseId"] = self._heap(obj.base)
+            return body
         if isinstance(obj, VirtualModule):
             # §P20 §10-1 "독립된 Module Namespace 카드". 값과 함수가 같이 산다.
             return {
@@ -563,6 +626,9 @@ class Recorder:
             return "{" + inner + "}"
         if snap["kind"] == "set":
             return "{" + ", ".join(i.get("repr", "…") for i in snap["items"][:6]) + "}"
+        if snap["kind"] == "array":
+            inner = ", ".join(i.get("repr", "…") for i in snap["items"][:6])
+            return f"array({'x'.join(map(str, snap['shape']))}: {inner})"
         if snap["kind"] == "class":
             return snap["name"]
         if snap["kind"] == "module":
@@ -2064,6 +2130,7 @@ def trace_source(code: str, *, path: str = "main.py", lesson_id: str = "adhoc",
                  limits: dict | None = None, files: dict | None = None,
                  modules: dict | None = None) -> dict:
     """소스를 계측 실행해 TraceDocument(dict)를 만든다. 브라우저/빌드 공용 진입점."""
+    _refresh_numpy()
     lines = code.splitlines()
     settings = {**DEFAULT_LIMITS, "source_lines": len(lines), **(limits or {})}
 

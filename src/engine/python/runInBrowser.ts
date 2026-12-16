@@ -16,6 +16,7 @@ const PYODIDE_VERSION = "0.28.3";
 const INDEX_URL = `https://cdn.jsdelivr.net/pyodide/v${PYODIDE_VERSION}/full/`;
 
 type Pyodide = {
+  loadPackage: (names: string | string[]) => Promise<unknown>;
   runPython: (code: string, options?: { globals?: unknown }) => unknown;
   globals: { get: (name: string) => (() => unknown) };
 };
@@ -118,6 +119,13 @@ export async function traceInBrowser(
   const py = await getRuntime(onProgress);
 
   const namespace = await getTracer(py, onProgress);
+  // numpy는 표준 라이브러리가 아니라 Pyodide 패키지다. 쓰는 코드일 때만, 처음 한 번만
+  // 내려받는다(수 MB). 이미 올라와 있으면 loadPackage가 바로 돌아온다.
+  const sources = [code, ...Object.values(modules ?? {})];
+  if (sources.some((text) => /^\s*(import|from)\s+numpy\b/m.test(text))) {
+    onProgress?.("numpy를 내려받는 중… (처음 한 번만)");
+    await py.loadPackage("numpy");
+  }
   try {
     onProgress?.("실행 중…");
     namespace.set("__source__", code);

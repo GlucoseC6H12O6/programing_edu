@@ -112,6 +112,24 @@ function HeapContents({ object }: { object: HeapObject }) {
       </ol>
     );
 
+  // §P25 ndarray. 납작한 값을 shape의 마지막 축 길이로 접어 그린다. 2차원이면 격자,
+  // 1차원이면 한 줄이다. 칸 번호는 없다 — 배열의 위치는 [행, 열]로 부르기 때문이다.
+  if (object.kind === "array") {
+    const cols = object.shape.length === 0 ? 1 : object.shape[object.shape.length - 1]!;
+    return (
+      <ol
+        className="h-grid"
+        style={{ gridTemplateColumns: `repeat(${Math.max(1, cols)}, minmax(34px, auto))` }}
+      >
+        {object.items.map((item, index) => (
+          <li key={index} className="h-cell is-unkeyed">
+            <span className="h-val">{valueText(item)}</span>
+          </li>
+        ))}
+      </ol>
+    );
+  }
+
   if (object.kind === "mapping")
     return (
       <ul className="h-cells">
@@ -243,13 +261,25 @@ export function StatePanel({ state, panelId }: { state: ProgramState; panelId?: 
                       설계도
                     </span>
                   )}
+                  {obj.kind === "array" && (
+                    <span className="h-tag" title="배열의 모든 칸은 같은 dtype입니다">
+                      {obj.dtype}
+                    </span>
+                  )}
+                  {obj.kind === "array" && obj.baseId && (
+                    <span className="h-tag" title="새 값을 복사한 것이 아니라 같은 메모리를 보는 view입니다. 한쪽을 고치면 다른 쪽도 바뀝니다">
+                      {obj.baseId}의 view
+                    </span>
+                  )}
                   {obj.kind === "set" && obj.unordered && (
                     <span className="h-tag" title="Python의 set은 순서를 보장하지 않습니다. 보이는 차례는 표시를 위해 고정한 것입니다">
                       순서 없음
                     </span>
                   )}
                   <span className="h-count">
-                    {obj.kind === "sequence" || obj.kind === "set"
+                    {obj.kind === "array"
+                      ? `shape (${obj.shape.join(", ")}${obj.shape.length === 1 ? "," : ""})`
+                      : obj.kind === "sequence" || obj.kind === "set"
                       ? `${obj.items.length}개`
                       : obj.kind === "mapping"
                         ? `${obj.entries.length}개`

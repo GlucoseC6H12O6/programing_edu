@@ -147,6 +147,20 @@ export interface HeapRange {
   step: number;
 }
 
+/**
+ * §P25 numpy의 ndarray. 값은 C 순서로 납작하게 싣고 모양은 shape로 따로 싣는다.
+ * `baseId`가 있으면 이 배열은 그 배열의 view다. 같은 메모리를 다른 모양이나
+ * 다른 범위로 보고 있을 뿐이라, 한쪽을 고치면 다른 쪽도 바뀐다.
+ */
+export interface HeapArray {
+  kind: "array";
+  id: HeapId;
+  dtype: string;
+  shape: number[];
+  items: Value[];
+  baseId?: HeapId;
+}
+
 export type HeapObject =
   | HeapFunction
   | HeapSequence
@@ -154,7 +168,8 @@ export type HeapObject =
   | HeapSet
   | HeapRange
   | HeapClass
-  | HeapModule;
+  | HeapModule
+  | HeapArray;
 
 // ─────────────────────────────────────────────────────────────
 // 바인딩 / 프레임 / 루프

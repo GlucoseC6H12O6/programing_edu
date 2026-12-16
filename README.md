@@ -26,6 +26,11 @@ Python 3.10+ 와 Node 24+ 가 필요합니다. Python 인터프리터는 `PYTHON
 변수로 지정할 수 있고, 스크립트는 Node의 타입 제거 실행(`--experimental-strip-types`)을
 쓰므로 파라미터 프로퍼티 같은 *변환이 필요한* TypeScript 문법은 쓰지 않습니다.
 
+P25(numpy) 레슨의 골든 트레이스와 문제 검사는 numpy가 있어야 돌아갑니다
+(`pip install numpy`). numpy가 없으면 트레이서는 그 모듈만 열지 않고 나머지
+레슨은 그대로 동작합니다. 브라우저에서는 numpy를 쓰는 코드를 실행할 때에만
+Pyodide 패키지로 처음 한 번 내려받습니다.
+
 ---
 
 ## 핵심 아키텍처 결정

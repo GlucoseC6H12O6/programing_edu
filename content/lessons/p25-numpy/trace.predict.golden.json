@@ -1,0 +1,1000 @@
+{
+  "version": 1,
+  "lessonId": "p25-numpy",
+  "source": {
+    "path": "predict.py",
+    "language": "python",
+    "lines": [
+      "import numpy as np",
+      "",
+      "minutes = np.array([25, 40, 15, 60])",
+      "doubled = minutes * 2",
+      "window = minutes[1:3]",
+      "window[0] = 99",
+      "long_tasks = minutes[minutes > 30]",
+      "print(minutes)",
+      "print(doubled)",
+      "print(long_tasks)"
+    ]
+  },
+  "sources": [],
+  "initialFiles": {},
+  "events": [
+    {
+      "type": "LINE_ENTER",
+      "step": 1,
+      "line": 1,
+      "frameId": "global",
+      "detail": "expression",
+      "span": {
+        "startCol": 0,
+        "endCol": 18
+      }
+    },
+    {
+      "type": "HEAP_ALLOC",
+      "step": 2,
+      "line": 1,
+      "frameId": "global",
+      "detail": "expression",
+      "object": {
+        "kind": "module",
+        "id": "module:numpy",
+        "name": "numpy",
+        "names": [
+          {
+            "key": "array",
+            "value": {
+              "kind": "ref",
+              "id": "fn:array"
+            }
+          },
+          {
+            "key": "asarray",
+            "value": {
+              "kind": "ref",
+              "id": "fn:asarray"
+            }
+          },
+          {
+            "key": "arange",
+            "value": {
+              "kind": "ref",
+              "id": "fn:arange"
+            }
+          },
+          {
+            "key": "linspace",
+            "value": {
+              "kind": "ref",
+              "id": "fn:linspace"
+            }
+          },
+          {
+            "key": "zeros",
+            "value": {
+              "kind": "ref",
+              "id": "fn:zeros"
+            }
+          },
+          {
+            "key": "ones",
+            "value": {
+              "kind": "ref",
+              "id": "fn:ones"
+            }
+          },
+          {
+            "key": "full",
+            "value": {
+              "kind": "ref",
+              "id": "fn:full"
+            }
+          },
+          {
+            "key": "empty",
+            "value": {
+              "kind": "ref",
+              "id": "fn:empty"
+            }
+          },
+          {
+            "key": "zeros_like",
+            "value": {
+              "kind": "ref",
+              "id": "fn:zeros_like"
+            }
+          },
+          {
+            "key": "ones_like",
+            "value": {
+              "kind": "ref",
+              "id": "fn:ones_like"
+            }
+          },
+          {
+            "key": "eye",
+            "value": {
+              "kind": "ref",
+              "id": "fn:eye"
+            }
+          },
+          {
+            "key": "reshape",
+            "value": {
+              "kind": "ref",
+              "id": "fn:reshape"
+            }
+          },
+          {
+            "key": "concatenate",
+            "value": {
+              "kind": "ref",
+              "id": "fn:concatenate"
+            }
+          },
+          {
+            "key": "stack",
+            "value": {
+              "kind": "ref",
+              "id": "fn:stack"
+            }
+          },
+          {
+            "key": "vstack",
+            "value": {
+              "kind": "ref",
+              "id": "fn:vstack"
+            }
+          },
+          {
+            "key": "hstack",
+            "value": {
+              "kind": "ref",
+              "id": "fn:hstack"
+            }
+          },
+          {
+            "key": "where",
+            "value": {
+              "kind": "ref",
+              "id": "fn:where"
+            }
+          },
+          {
+            "key": "sum",
+            "value": {
+              "kind": "ref",
+              "id": "fn:sum"
+            }
+          },
+          {
+            "key": "mean",
+            "value": {
+              "kind": "ref",
+              "id": "fn:mean"
+            }
+          },
+          {
+            "key": "median",
+            "value": {
+              "kind": "ref",
+              "id": "fn:median"
+            }
+          },
+          {
+            "key": "std",
+            "value": {
+              "kind": "ref",
+              "id": "fn:std"
+            }
+          },
+          {
+            "key": "var",
+            "value": {
+              "kind": "ref",
+              "id": "fn:var"
+            }
+          },
+          {
+            "key": "min",
+            "value": {
+              "kind": "ref",
+              "id": "fn:min"
+            }
+          },
+          {
+            "key": "max",
+            "value": {
+              "kind": "ref",
+              "id": "fn:max"
+            }
+          },
+          {
+            "key": "argmin",
+            "value": {
+              "kind": "ref",
+              "id": "fn:argmin"
+            }
+          },
+          {
+            "key": "argmax",
+            "value": {
+              "kind": "ref",
+              "id": "fn:argmax"
+            }
+          },
+          {
+            "key": "sort",
+            "value": {
+              "kind": "ref",
+              "id": "fn:sort"
+            }
+          },
+          {
+            "key": "argsort",
+            "value": {
+              "kind": "ref",
+              "id": "fn:argsort"
+            }
+          },
+          {
+            "key": "cumsum",
+            "value": {
+              "kind": "ref",
+              "id": "fn:cumsum"
+            }
+          },
+          {
+            "key": "cumprod",
+            "value": {
+              "kind": "ref",
+              "id": "fn:cumprod"
+            }
+          },
+          {
+            "key": "abs",
+            "value": {
+              "kind": "ref",
+              "id": "fn:absolute"
+            }
+          },
+          {
+            "key": "sqrt",
+            "value": {
+              "kind": "ref",
+              "id": "fn:sqrt"
+            }
+          },
+          {
+            "key": "exp",
+            "value": {
+              "kind": "ref",
+              "id": "fn:exp"
+            }
+          },
+          {
+            "key": "log",
+            "value": {
+              "kind": "ref",
+              "id": "fn:log"
+            }
+          },
+          {
+            "key": "sin",
+            "value": {
+              "kind": "ref",
+              "id": "fn:sin"
+            }
+          },
+          {
+            "key": "cos",
+            "value": {
+              "kind": "ref",
+              "id": "fn:cos"
+            }
+          },
+          {
+            "key": "round",
+            "value": {
+              "kind": "ref",
+              "id": "fn:round"
+            }
+          },
+          {
+            "key": "clip",
+            "value": {
+              "kind": "ref",
+              "id": "fn:clip"
+            }
+          },
+          {
+            "key": "dot",
+            "value": {
+              "kind": "ref",
+              "id": "fn:dot"
+            }
+          },
+          {
+            "key": "matmul",
+            "value": {
+              "kind": "ref",
+              "id": "fn:matmul"
+            }
+          },
+          {
+            "key": "transpose",
+            "value": {
+              "kind": "ref",
+              "id": "fn:transpose"
+            }
+          },
+          {
+            "key": "copy",
+            "value": {
+              "kind": "ref",
+              "id": "fn:copy"
+            }
+          },
+          {
+            "key": "unique",
+            "value": {
+              "kind": "ref",
+              "id": "fn:unique"
+            }
+          },
+          {
+            "key": "any",
+            "value": {
+              "kind": "ref",
+              "id": "fn:any"
+            }
+          },
+          {
+            "key": "all",
+            "value": {
+              "kind": "ref",
+              "id": "fn:all"
+            }
+          },
+          {
+            "key": "isnan",
+            "value": {
+              "kind": "ref",
+              "id": "fn:isnan"
+            }
+          },
+          {
+            "key": "int64",
+            "value": {
+              "kind": "ref",
+              "id": "fn:int64"
+            }
+          },
+          {
+            "key": "int32",
+            "value": {
+              "kind": "ref",
+              "id": "fn:int32"
+            }
+          },
+          {
+            "key": "float64",
+            "value": {
+              "kind": "ref",
+              "id": "fn:float64"
+            }
+          },
+          {
+            "key": "float32",
+            "value": {
+              "kind": "ref",
+              "id": "fn:float32"
+            }
+          },
+          {
+            "key": "bool_",
+            "value": {
+              "kind": "ref",
+              "id": "fn:bool"
+            }
+          },
+          {
+            "key": "ndarray",
+            "value": {
+              "kind": "ref",
+              "id": "fn:ndarray"
+            }
+          },
+          {
+            "key": "newaxis",
+            "value": {
+              "kind": "primitive",
+              "type": "none",
+              "repr": "None"
+            }
+          },
+          {
+            "key": "pi",
+            "value": {
+              "kind": "primitive",
+              "type": "float",
+              "repr": "3.141592653589793"
+            }
+          },
+          {
+            "key": "e",
+            "value": {
+              "kind": "primitive",
+              "type": "float",
+              "repr": "2.718281828459045"
+            }
+          },
+          {
+            "key": "inf",
+            "value": {
+              "kind": "primitive",
+              "type": "float",
+              "repr": "inf"
+            }
+          },
+          {
+            "key": "nan",
+            "value": {
+              "kind": "primitive",
+              "type": "nan",
+              "repr": "nan"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "type": "MODULE_IMPORT",
+      "step": 3,
+      "line": 1,
+      "frameId": "global",
+      "detail": "core",
+      "module": "numpy",
+      "heapId": "module:numpy",
+      "binds": [
+        "np"
+      ],
+      "cached": false,
+      "span": {
+        "startCol": 0,
+        "endCol": 18
+      }
+    },
+    {
+      "type": "VARIABLE_CREATE",
+      "step": 4,
+      "line": 1,
+      "frameId": "global",
+      "detail": "expression",
+      "name": "np",
+      "value": {
+        "kind": "ref",
+        "id": "module:numpy"
+      },
+      "origin": {
+        "kind": "import",
+        "label": "numpy"
+      }
+    },
+    {
+      "type": "LINE_ENTER",
+      "step": 5,
+      "line": 3,
+      "frameId": "global",
+      "detail": "expression",
+      "span": {
+        "startCol": 0,
+        "endCol": 36
+      }
+    },
+    {
+      "type": "HEAP_ALLOC",
+      "step": 6,
+      "line": 3,
+      "frameId": "global",
+      "detail": "expression",
+      "object": {
+        "kind": "array",
+        "id": "ndarray@1",
+        "dtype": "int",
+        "shape": [
+          4
+        ],
+        "items": [
+          {
+            "kind": "primitive",
+            "type": "int",
+            "repr": "25"
+          },
+          {
+            "kind": "primitive",
+            "type": "int",
+            "repr": "40"
+          },
+          {
+            "kind": "primitive",
+            "type": "int",
+            "repr": "15"
+          },
+          {
+            "kind": "primitive",
+            "type": "int",
+            "repr": "60"
+          }
+        ]
+      }
+    },
+    {
+      "type": "VARIABLE_CREATE",
+      "step": 7,
+      "line": 3,
+      "frameId": "global",
+      "detail": "core",
+      "name": "minutes",
+      "value": {
+        "kind": "ref",
+        "id": "ndarray@1"
+      },
+      "origin": {
+        "kind": "expression"
+      },
+      "span": {
+        "startCol": 0,
+        "endCol": 36
+      }
+    },
+    {
+      "type": "LINE_ENTER",
+      "step": 8,
+      "line": 4,
+      "frameId": "global",
+      "detail": "expression",
+      "span": {
+        "startCol": 0,
+        "endCol": 21
+      }
+    },
+    {
+      "type": "HEAP_ALLOC",
+      "step": 9,
+      "line": 4,
+      "frameId": "global",
+      "detail": "expression",
+      "object": {
+        "kind": "array",
+        "id": "ndarray@2",
+        "dtype": "int",
+        "shape": [
+          4
+        ],
+        "items": [
+          {
+            "kind": "primitive",
+            "type": "int",
+            "repr": "50"
+          },
+          {
+            "kind": "primitive",
+            "type": "int",
+            "repr": "80"
+          },
+          {
+            "kind": "primitive",
+            "type": "int",
+            "repr": "30"
+          },
+          {
+            "kind": "primitive",
+            "type": "int",
+            "repr": "120"
+          }
+        ]
+      }
+    },
+    {
+      "type": "EXPRESSION_EVAL",
+      "step": 10,
+      "line": 4,
+      "frameId": "global",
+      "detail": "expression",
+      "expression": "minutes * 2",
+      "substituted": "array(4: 25, 40, 15, 60) * 2",
+      "result": {
+        "kind": "ref",
+        "id": "ndarray@2"
+      },
+      "span": {
+        "startCol": 10,
+        "endCol": 21
+      }
+    },
+    {
+      "type": "VARIABLE_CREATE",
+      "step": 11,
+      "line": 4,
+      "frameId": "global",
+      "detail": "core",
+      "name": "doubled",
+      "value": {
+        "kind": "ref",
+        "id": "ndarray@2"
+      },
+      "origin": {
+        "kind": "expression"
+      },
+      "span": {
+        "startCol": 0,
+        "endCol": 21
+      }
+    },
+    {
+      "type": "LINE_ENTER",
+      "step": 12,
+      "line": 5,
+      "frameId": "global",
+      "detail": "expression",
+      "span": {
+        "startCol": 0,
+        "endCol": 21
+      }
+    },
+    {
+      "type": "HEAP_ALLOC",
+      "step": 13,
+      "line": 5,
+      "frameId": "global",
+      "detail": "expression",
+      "object": {
+        "kind": "array",
+        "id": "ndarray@3",
+        "dtype": "int",
+        "shape": [
+          2
+        ],
+        "items": [
+          {
+            "kind": "primitive",
+            "type": "int",
+            "repr": "40"
+          },
+          {
+            "kind": "primitive",
+            "type": "int",
+            "repr": "15"
+          }
+        ],
+        "baseId": "ndarray@1"
+      }
+    },
+    {
+      "type": "ITEM_READ",
+      "step": 14,
+      "line": 5,
+      "frameId": "global",
+      "detail": "expression",
+      "target": "ndarray@1",
+      "key": "slice(1, 3, None)",
+      "value": {
+        "kind": "ref",
+        "id": "ndarray@3"
+      }
+    },
+    {
+      "type": "VARIABLE_CREATE",
+      "step": 15,
+      "line": 5,
+      "frameId": "global",
+      "detail": "core",
+      "name": "window",
+      "value": {
+        "kind": "ref",
+        "id": "ndarray@3"
+      },
+      "origin": {
+        "kind": "expression"
+      },
+      "span": {
+        "startCol": 0,
+        "endCol": 21
+      }
+    },
+    {
+      "type": "LINE_ENTER",
+      "step": 16,
+      "line": 6,
+      "frameId": "global",
+      "detail": "expression",
+      "span": {
+        "startCol": 0,
+        "endCol": 14
+      }
+    },
+    {
+      "type": "ITEM_WRITE",
+      "step": 17,
+      "line": 6,
+      "frameId": "global",
+      "detail": "core",
+      "target": "ndarray@3",
+      "key": "0",
+      "before": {
+        "kind": "primitive",
+        "type": "int",
+        "repr": "40"
+      },
+      "after": {
+        "kind": "primitive",
+        "type": "int",
+        "repr": "99"
+      }
+    },
+    {
+      "type": "HEAP_ALLOC",
+      "step": 18,
+      "line": 6,
+      "frameId": "global",
+      "detail": "expression",
+      "object": {
+        "kind": "array",
+        "id": "ndarray@1",
+        "dtype": "int",
+        "shape": [
+          4
+        ],
+        "items": [
+          {
+            "kind": "primitive",
+            "type": "int",
+            "repr": "25"
+          },
+          {
+            "kind": "primitive",
+            "type": "int",
+            "repr": "99"
+          },
+          {
+            "kind": "primitive",
+            "type": "int",
+            "repr": "15"
+          },
+          {
+            "kind": "primitive",
+            "type": "int",
+            "repr": "60"
+          }
+        ]
+      }
+    },
+    {
+      "type": "HEAP_ALLOC",
+      "step": 19,
+      "line": 6,
+      "frameId": "global",
+      "detail": "expression",
+      "object": {
+        "kind": "array",
+        "id": "ndarray@3",
+        "dtype": "int",
+        "shape": [
+          2
+        ],
+        "items": [
+          {
+            "kind": "primitive",
+            "type": "int",
+            "repr": "99"
+          },
+          {
+            "kind": "primitive",
+            "type": "int",
+            "repr": "15"
+          }
+        ],
+        "baseId": "ndarray@1"
+      }
+    },
+    {
+      "type": "LINE_ENTER",
+      "step": 20,
+      "line": 7,
+      "frameId": "global",
+      "detail": "expression",
+      "span": {
+        "startCol": 0,
+        "endCol": 34
+      }
+    },
+    {
+      "type": "HEAP_ALLOC",
+      "step": 21,
+      "line": 7,
+      "frameId": "global",
+      "detail": "expression",
+      "object": {
+        "kind": "array",
+        "id": "ndarray@4",
+        "dtype": "bool",
+        "shape": [
+          4
+        ],
+        "items": [
+          {
+            "kind": "primitive",
+            "type": "bool",
+            "repr": "False"
+          },
+          {
+            "kind": "primitive",
+            "type": "bool",
+            "repr": "True"
+          },
+          {
+            "kind": "primitive",
+            "type": "bool",
+            "repr": "False"
+          },
+          {
+            "kind": "primitive",
+            "type": "bool",
+            "repr": "True"
+          }
+        ]
+      }
+    },
+    {
+      "type": "EXPRESSION_EVAL",
+      "step": 22,
+      "line": 7,
+      "frameId": "global",
+      "detail": "expression",
+      "expression": "minutes > 30",
+      "substituted": "array(4: 25, 99, 15, 60) > 30",
+      "result": {
+        "kind": "ref",
+        "id": "ndarray@4"
+      },
+      "span": {
+        "startCol": 21,
+        "endCol": 33
+      }
+    },
+    {
+      "type": "HEAP_ALLOC",
+      "step": 23,
+      "line": 7,
+      "frameId": "global",
+      "detail": "expression",
+      "object": {
+        "kind": "array",
+        "id": "ndarray@5",
+        "dtype": "int",
+        "shape": [
+          2
+        ],
+        "items": [
+          {
+            "kind": "primitive",
+            "type": "int",
+            "repr": "99"
+          },
+          {
+            "kind": "primitive",
+            "type": "int",
+            "repr": "60"
+          }
+        ]
+      }
+    },
+    {
+      "type": "ITEM_READ",
+      "step": 24,
+      "line": 7,
+      "frameId": "global",
+      "detail": "expression",
+      "target": "ndarray@1",
+      "key": "array([False,  True, False,  True])",
+      "value": {
+        "kind": "ref",
+        "id": "ndarray@5"
+      }
+    },
+    {
+      "type": "VARIABLE_CREATE",
+      "step": 25,
+      "line": 7,
+      "frameId": "global",
+      "detail": "core",
+      "name": "long_tasks",
+      "value": {
+        "kind": "ref",
+        "id": "ndarray@5"
+      },
+      "origin": {
+        "kind": "expression"
+      },
+      "span": {
+        "startCol": 0,
+        "endCol": 34
+      }
+    },
+    {
+      "type": "LINE_ENTER",
+      "step": 26,
+      "line": 8,
+      "frameId": "global",
+      "detail": "expression",
+      "span": {
+        "startCol": 0,
+        "endCol": 14
+      }
+    },
+    {
+      "type": "OUTPUT_APPEND",
+      "step": 27,
+      "line": 8,
+      "frameId": "global",
+      "detail": "core",
+      "stream": "stdout",
+      "text": "[25 99 15 60]"
+    },
+    {
+      "type": "LINE_ENTER",
+      "step": 28,
+      "line": 9,
+      "frameId": "global",
+      "detail": "expression",
+      "span": {
+        "startCol": 0,
+        "endCol": 14
+      }
+    },
+    {
+      "type": "OUTPUT_APPEND",
+      "step": 29,
+      "line": 9,
+      "frameId": "global",
+      "detail": "core",
+      "stream": "stdout",
+      "text": "[ 50  80  30 120]"
+    },
+    {
+      "type": "LINE_ENTER",
+      "step": 30,
+      "line": 10,
+      "frameId": "global",
+      "detail": "expression",
+      "span": {
+        "startCol": 0,
+        "endCol": 17
+      }
+    },
+    {
+      "type": "OUTPUT_APPEND",
+      "step": 31,
+      "line": 10,
+      "frameId": "global",
+      "detail": "core",
+      "stream": "stdout",
+      "text": "[99 60]"
+    },
+    {
+      "type": "PROGRAM_END",
+      "step": 32,
+      "line": 10,
+      "frameId": "global",
+      "detail": "core",
+      "reason": "normal"
+    }
+  ],
+  "meta": {
+    "generator": "python-tracer/1",
+    "truncated": false,
+    "stdout": "[25 99 15 60]\n[ 50  80  30 120]\n[99 60]\n"
+  }
+}
