@@ -6364,13 +6364,14 @@ P20에서는 코드가 커질 때 여러 Python 파일로 나누고, import가 �
 두 파일을 나란히 둔다.
 
 ```text
-task_utils.py                    main.py
+task_utils.py                           main.py
 ┌────────────────────────────┐          ┌─────────────────────────────┐
-│ def is_short_task(...):    │          │ import task_utils    │
+│ def is_short_task(...):    │          │ import task_utils           │
 │ DEFAULT_MINUTES = 30       │  ─────→  │                             │
+│                            │          │                             │
 │                            │          │ task_utils.is_short_task    │
 └────────────────────────────┘          └─────────────────────────────┘
-       module namespace                       main namespace
+       module namespace                        main namespace
 ```
 
 `import task_utils`는 함수 내용을 main에 복사하는 것이 아니다. module 객체를 만들거나 재사용하고 main의 `task_utils` 이름이 그 객체를 가리키게 한다. 점 `.`은 그 module namespace 안의 이름을 찾는다.
@@ -7955,11 +7956,11 @@ result = summarize(test_values, low=5.0, high=7.0)
 
 ```text
 Call Stack:
-┌ summarize frame ┐
-│ raw_values ─────────→ Raw List A
-│ low = 9.5       │
-│ high = 10.5     │
-└─────────────────┘
+┌─ summarize frame ──┐
+│ raw_values ────────┼──→ Raw List A
+│ low = 9.5          │
+│ high = 10.5        │
+└────────────────────┘
 
 valid_values=[]
 invalid_count=0

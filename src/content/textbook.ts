@@ -11,6 +11,7 @@
  * P09와 J08을 나란히 놓고 "여기서 두 언어가 갈린다"고 말할 수 있다.
  */
 
+import { diagramSvg, hasShapes } from "./diagram.ts";
 import { existsSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 
@@ -183,6 +184,13 @@ function renderBlock(code: string, lang: string): string {
   // §5는 Mental Model이다. 이 절의 text 블록은 정의상 프로그램이 뱉은 것이
   // 아니라 그림이다(원고 24개 레슨 전부 그렇다). 선 문자가 없는 그림도 있어서
   // — P04의 인덱스 자, P11의 방문 격자 — 글자 모양만 보면 놓친다.
+  if (hasShapes(body))
+    return (
+      `<figure class="diagram diagram-svg">` +
+      diagramSvg(body) +
+      `<figcaption>그림</figcaption>` +
+      `</figure>`
+    );
   if (currentSection === 5 || DIAGRAM_GLYPHS.test(body))
     return (
       `<figure class="diagram">` +

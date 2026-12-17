@@ -1479,6 +1479,22 @@ kbd {
   text-align: center;
 }
 
+/* 선 문자 그림은 diagram.ts가 SVG로 다시 그린다. */
+.diagram-svg { overflow: hidden; }
+.diagram .dg { display: block; max-width: 100%; height: auto; }
+.diagram .dg-box { fill: var(--surface-2); stroke: none; }
+.diagram .dg-line {
+  fill: none;
+  stroke: var(--text-dim);
+  stroke-width: 1.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.diagram .dg-head { fill: var(--text-dim); }
+.diagram .dg text { fill: var(--text); }
+.diagram .dg-s { font-family: var(--sans); font-size: 14px; }
+.diagram .dg-m { font-family: var(--mono); font-size: 13px; }
+
 @media (max-width: 620px) {
   .diagram pre { font-size: 11px; }
 }
