@@ -1849,8 +1849,10 @@ Memory: 이름 없음, 객체 없음
 
 **Step 1 — 리스트 생성과 `a` 연결**
 
-```text
-a ─→ List A [1, 2]
+```diagram
+[
+{"t":"map","rows":[{"from":{"t":"name","s":"a"},"to":{"t":"cells","cells":["1","2"],"idx":[0,1],"title":"List A"}}]}
+]
 ```
 
 **Step 2 — `b = a`**

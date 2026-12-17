@@ -3678,10 +3678,11 @@ Output: function number
 
 **After**
 
-```text
-a ──▶ function (x)
-b ──▶ function (x)     ← 세 카드가 나란히 남아 있다
-c ──▶ function (x)
+```diagram
+[
+{"t":"map","rows":[{"from":{"t":"name","s":"a"},"to":{"t":"val","s":"function (x)"}},{"from":{"t":"name","s":"b"},"to":{"t":"val","s":"function (x)"}},{"from":{"t":"name","s":"c"},"to":{"t":"val","s":"function (x)"}}]},
+{"t":"note","s":"세 카드가 나란히 남아 있다"}
+]
 ```
 
 ## 10. Visual Script
