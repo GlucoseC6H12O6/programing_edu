@@ -13,6 +13,15 @@ function valueText(value: Value): string {
   return value.kind === "primitive" ? value.repr : `→ ${value.id}`;
 }
 
+/** 표 칸의 긴 소수는 앞 몇 자리만 보인다. 칸에 담긴 값은 그대로이고 보이는 글자만 줄인다. */
+function cellText(value: Value): string {
+  if (value.kind === "primitive" && value.type === "float" && value.repr.length > 8) {
+    const short = String(Number(Number(value.repr).toPrecision(5)));
+    return short;
+  }
+  return valueText(value);
+}
+
 function typeText(value: Value): string {
   return value.kind === "primitive" ? value.type : "ref";
 }
@@ -256,7 +265,7 @@ function HeapContents({ object }: { object: HeapObject }) {
               <tr key={r}>
                 <th scope="row">{object.index[r]}</th>
                 {row.map((cell, c) => (
-                  <td key={c}>{valueText(cell)}</td>
+                  <td key={c} title={valueText(cell)}>{cellText(cell)}</td>
                 ))}
               </tr>
             ))}
