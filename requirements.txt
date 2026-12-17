@@ -1,0 +1,9 @@
+# 골든 트레이스(trace:check)와 문제 검사(exercise:check)가 P25~P27에서 쓰는 패키지.
+# 브라우저의 Pyodide 0.28.3이 쓰는 버전과 맞춰야 한다. 버전이 다르면 같은 코드가
+# 다른 객체를 돌려줘서(예: pandas 3은 df["열"]을 읽을 때마다 새 Series를 만든다)
+# 브라우저 실행과 저장된 트레이스가 어긋난다.
+# numpy와 pandas는 Pyodide와 같은 버전이고, matplotlib은 Pyodide의 3.8.4가 최신
+# Python용 휠이 없어 3.9.4로 둔다(이 레슨의 코드에서는 결과가 같다).
+numpy==2.2.5
+pandas==2.3.1
+matplotlib==3.9.4
