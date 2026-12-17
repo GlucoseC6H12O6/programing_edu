@@ -134,22 +134,20 @@ JavaScript로 계산한 값은 저절로 보이지 않는다. 웹 페이지에�
 
 처음에는 실행 위치를 책갈피라고 생각하자. 엔진은 파일의 첫 실행 문장에 책갈피를 놓고, 문장을 완료하면 보통 다음 실행 문장으로 이동한다.
 
-```text
-코드                                 출력
-
-▶ console.log("START")   ─────→     START
-  // 준비 완료                       (아무 변화 없음)
-  console.log("END")
+```diagram
+[
+{"t":"flow","kids":[{"t":"box","kids":[{"t":"code","s":"console.log(\"START\")","tone":"accent","cap":"▶ 지금 실행하는 줄"},{"t":"code","s":"// 준비 완료","tone":"dim","cap":"주석 — 실행되지 않는다"},{"t":"code","s":"console.log(\"END\")"}],"title":"코드"},{"t":"box","kids":[{"t":"val","s":"START"},{"t":"note","s":"주석 줄은 아무 변화도 일으키지 않는다"}],"title":"출력"}],"dir":"right","vias":["실행"]}
+]
 ```
 
 `console.log()`는 출력 패널에 내용을 추가하지만, 그 내용을 자동으로 변수에 보관하지는 않는다. 주석에서는 책갈피가 멈추지 않는다.
 
 `console`은 마법 낱말이 아니라 **객체**이고 `log`는 그 객체의 **메서드**다. 점은 “이 객체 안에서 이 이름을 찾아라”라는 뜻이다.
 
-```text
-console ─── .log ───→ 콘솔에 한 줄 추가
-   │
-   └── .warn, .error 도 같은 자리에 있다
+```diagram
+[
+{"t":"map","rows":[{"from":{"t":"code","s":"console.log(...)"},"to":{"t":"val","s":"콘솔에 한 줄 추가"}},{"from":{"t":"code","s":"console.warn(...) · console.error(...)"},"to":{"t":"val","s":"같은 자리에 쌓인다","tone":"dim"},"via":"도"}]}
+]
 ```
 
 ## 6. 핵심 문법 상세 해설
@@ -459,23 +457,18 @@ J02에서는 고정된 값을 바로 출력하는 데서 나아가, 값을 **이
 
 이름은 값을 담는 상자가 아니라 값을 가리키는 **꼬리표**다. `const`는 그 꼬리표를 다른 값에 옮겨 붙이지 못하게 못을 박는 것이지, 가리키는 대상 자체를 얼리는 것이 아니다.
 
-```text
-let  count ──▶ 25          const calendar ──▶ "CAL-01"
-     count ──▶ 24                  ✗ 다른 값으로 옮길 수 없음
-     (꼬리표를 옮겼다)
+```diagram
+[
+{"t":"cols","kids":[{"t":"box","kids":[{"t":"flow","kids":[{"t":"map","rows":[{"from":{"t":"name","s":"count"},"to":{"t":"val","s":"25","tone":"dim"}}]},{"t":"map","rows":[{"from":{"t":"name","s":"count"},"to":{"t":"val","s":"24","tone":"ok"}}]}],"vias":["꼬리표를 옮겼다"]}],"title":"let — 꼬리표를 옮길 수 있다"},{"t":"box","kids":[{"t":"map","rows":[{"from":{"t":"name","s":"calendar","tone":"hot"},"to":{"t":"val","s":"\"CAL-01\""}}]},{"t":"val","s":"✗ 다른 값으로 옮길 수 없음","tone":"bad"}],"title":"const — 못 박힌 꼬리표"}]}
+]
 ```
 
 값이 객체이면 그림이 한 겹 더 생긴다.
 
-```text
-const tasks ══▶ ┌────────────────────┐
-       ✗        │ Array              │
-   (못 박힘)    ├────┬───────────────┤
-                │ 0  │ "T01"         │
-                │ 1  │ "T02"         │ ← push로 늘어남
-                └────┴───────────────┘
-                        ↑
-              못은 화살표에 박혀 있지 상자 안에 박혀 있지 않다
+```diagram
+[
+{"t":"map","rows":[{"from":{"t":"name","s":"tasks","tone":"hot","cap":"const — 못 박힘"},"to":{"t":"cells","cells":["\"T01\"","\"T02\""],"idx":[0,1],"title":"Array","cap":"push로 늘어남"}}],"cap":"못은 화살표에 박혀 있지, 상자 안에 박혀 있지 않다"}
+]
 ```
 
 `tasks.push("T02")`는 화살표를 건드리지 않고 화살표 **끝의 내용**을 바꾼다. `tasks = []`는 화살표 자체를 다른 곳으로 옮기려는 시도이고, 그것이 못에 막힌다.
@@ -782,23 +775,20 @@ CSV 파일, 입력 상자, 네트워크 응답에서 받은 `"94.2"`는 숫자�
 
 `+`만 두 얼굴을 가진다. 나머지 산술 연산자는 숫자로 바꾸려고 시도한다.
 
-```text
-        피연산자 중 문자열이 하나라도 있는가?
-                    │
-        ┌───── 예 ──┴── 아니오 ─────┐
-        ▼                           ▼
-  문자열 연결                     덧셈
-  "1" + 1 → "11"              1 + 1 → 2
-
-  나머지 연산자는 얼굴이 하나다
-  "6" - 1 → 5      "6" * 2 → 12
+```diagram
+[
+{"t":"step","s":"피연산자 중 문자열이 하나라도 있는가?","tone":"accent"},
+{"t":"cols","kids":[{"t":"box","kids":[{"t":"step","s":"문자열 연결"},{"t":"code","s":"\"1\" + 1  →  \"11\""}],"title":"예","tone":"accent"},{"t":"box","kids":[{"t":"step","s":"덧셈"},{"t":"code","s":"1 + 1  →  2"}],"title":"아니오"}]},
+{"t":"box","kids":[{"t":"code","s":"\"6\" - 1  →  5"},{"t":"code","s":"\"6\" * 2  →  12"}],"title":"나머지 연산자는 얼굴이 하나다"}
+]
 ```
 
 비교는 두 갈래다.
 
-```text
-"1" == 1     타입을 맞춘 뒤 비교  ──▶ true   (규칙이 길다)
-"1" === 1    타입부터 비교        ──▶ false  (규칙이 짧다)
+```diagram
+[
+{"t":"map","rows":[{"from":{"t":"code","s":"\"1\" == 1"},"to":{"t":"val","s":"true","sub":"규칙이 길다","tone":"warn"},"via":"타입을 맞춘 뒤 비교"},{"from":{"t":"code","s":"\"1\" === 1"},"to":{"t":"val","s":"false","sub":"규칙이 짧다","tone":"ok"},"via":"타입부터 비교"}]}
+]
 ```
 
 `===`를 기본으로 쓰는 이유는 “엄격해서”가 아니라 **머릿속에서 결과를 예측할 수 있어서**다.
@@ -1160,23 +1150,19 @@ J04에서는 숫자를 **사람이 읽을 문장으로 만드는** 방법을 본
 
 문자열은 글자가 순서대로 놓인 자리표다. 자리 번호는 0부터 센다.
 
-```text
-문자열:  T  A  S  K  S  -  0  7
-인덱스:  0  1  2  3  4  5  6  7
-                                8  ← 길이(length)는 8, 마지막 인덱스는 7
-
-slice(0, 5)  →  [0, 5)  →  "TASKS"
-slice(-2)    →  뒤에서 2칸  →  "07"
+```diagram
+[
+{"t":"cells","cells":["T","A","S","K","S","-","0","7"],"idx":[0,1,2,3,4,5,6,7],"title":"문자열","cap":"길이(length)는 8 — 마지막 인덱스는 7"},
+{"t":"map","rows":[{"from":{"t":"code","s":"slice(0, 5)"},"to":{"t":"val","s":"\"TASKS\""},"via":"[0, 5)"},{"from":{"t":"code","s":"slice(-2)"},"to":{"t":"val","s":"\"07\""},"via":"뒤에서 2칸"}]}
+]
 ```
 
 그리고 문자열은 **바뀌지 않는다**. 메서드는 원본을 고치는 것이 아니라 새 문자열을 만들어 돌려준다.
 
-```text
-raw ──▶ "  CAL-01  "        (그대로 남는다)
-             │
-             │ .trim()
-             ▼
-         "CAL-01"  ──▶ 새 문자열. 어디에도 연결되지 않으면 사라진다
+```diagram
+[
+{"t":"flow","kids":[{"t":"map","rows":[{"from":{"t":"name","s":"raw"},"to":{"t":"val","s":"\"  CAL-01  \"","sub":"그대로 남는다"}}]},{"t":"val","s":"\"CAL-01\"","tone":"ok","cap":"새 문자열. 어디에도 연결되지 않으면 사라진다"}],"vias":[".trim()"]}
+]
 ```
 
 받아서 이름에 연결하지 않으면 그 결과는 없는 것과 같다. 이것이 문자열 메서드에서 가장 자주 나오는 실수의 원인이다.
@@ -1533,30 +1519,20 @@ J05에서는 값 하나가 아니라 **여러 값을 순서대로 묶는** Array
 
 Array는 번호가 붙은 칸의 줄이다.
 
-```text
-const tasks = ["T01", "T02", "T03"];
-
-인덱스:   0       1       2          3
-        ┌──────┬───────┬───────┐
-        │ T01  │ T02   │ T03   │     length = 3
-        └──────┴───────┴───────┘
-                                 ↑
-                        tasks[3] 은 칸이 없다 → undefined
-                        마지막 유효 인덱스는 length - 1 = 2
+```diagram
+[
+{"t":"code","s":"const tasks = [\"T01\", \"T02\", \"T03\"];"},
+{"t":"cells","cells":["T01","T02","T03"],"idx":[0,1,2],"title":"tasks","cap":"length = 3"},
+{"t":"note","s":"tasks[3] 은 칸이 없다 → undefined. 마지막 유효 인덱스는 length - 1 = 2"}
+]
 ```
 
 메서드는 두 무리로 나뉜다. 이 그림이 이 레슨의 전부다.
 
-```text
-원본을 바꾸는 것            원본을 두는 것
-push  ┌───┬───┬───┬───┐    slice  ┌───┬───┐  ← 새 Array
-      │ A │ B │ C │ D │           │ A │ B │
-      └───┴───┴───┴───┘           └───┴───┘
-       같은 상자가 길어졌다        원본은 그대로
-                                  ┌───┬───┬───┐
-pop   ┌───┬───┐                   │ A │ B │ C │
-      │ A │ B │  ← C가 빠지고     └───┴───┴───┘
-      └───┴───┘     반환값으로 C가 나온다
+```diagram
+[
+{"t":"cols","kids":[{"t":"box","kids":[{"t":"code","s":"push"},{"t":"cells","cells":["A","B","C","D"],"cap":"같은 상자가 길어졌다"},{"t":"code","s":"pop"},{"t":"cells","cells":["A","B"],"cap":"C가 빠지고 반환값으로 C가 나온다"}],"title":"원본을 바꾸는 것","tone":"warn"},{"t":"box","kids":[{"t":"code","s":"slice"},{"t":"cells","cells":["A","B"],"tone":"ok","cap":"새 Array"},{"t":"cells","cells":["A","B","C"],"cap":"원본은 그대로"}],"title":"원본을 두는 것","tone":"ok"}]}
+]
 ```
 
 ## 6. 핵심 문법 상세 해설
@@ -1705,9 +1681,10 @@ Output: [ 1, 2, 3, 4 ] 4
 - 객체 패널에 상자가 하나 더 생긴다. 원래 상자는 손대지 않았다.
 - `copied`가 새 상자를 가리킨다.
 
-```text
-객체 1: [1, 2, 3, 4]   ← values
-객체 2: [1, 2]         ← copied
+```diagram
+[
+{"t":"map","rows":[{"from":{"t":"name","s":"values"},"to":{"t":"cells","cells":["1","2","3","4"],"title":"객체 1"}},{"from":{"t":"name","s":"copied"},"to":{"t":"cells","cells":["1","2"],"title":"객체 2"}}]}
+]
 ```
 
 **Step 5 — 6행 출력**
@@ -1909,39 +1886,29 @@ J06에서는 순서가 아니라 **이름으로 찾는** 묶음인 Object를 다
 
 Object는 이름표가 붙은 칸의 묶음이다.
 
-```text
-const task = { id: "T01", minutes: 94.2, passed: true };
-
-task ──▶ ┌──────────────┬─────────┐
-         │ id           │ "T01"   │
-         │ minutes      │ 94.2    │
-         │ passed       │ true    │
-         └──────────────┴─────────┘
+```diagram
+[
+{"t":"code","s":"const task = { id: \"T01\", minutes: 94.2, passed: true };"},
+{"t":"map","rows":[{"from":{"t":"name","s":"task"},"to":{"t":"record","rows":[["id","\"T01\""],["minutes","94.2"],["passed","true"]],"title":"Object"}}]}
+]
 ```
 
 할당은 **상자를 복사하지 않는다**. 화살표를 하나 더 그릴 뿐이다.
 
-```text
-const same = task;
-
-task ──┐
-       ├──▶ ┌──────────────┬─────────┐
-same ──┘    │ minutes      │ 99.0    │  ← 어느 쪽으로 고쳐도
-            └──────────────┴─────────┘     같은 상자가 바뀐다
+```diagram
+[
+{"t":"code","s":"const same = task;"},
+{"t":"alias","names":["task","same"],"to":{"t":"record","rows":[["minutes","99.0"]],"title":"Object"},"cap":"어느 쪽으로 고쳐도 같은 상자가 바뀐다"}
+]
 ```
 
 spread는 상자를 하나 새로 만든다. 다만 **한 겹만**이다.
 
-```text
-const copied = { ...task };
-
-task  ──▶ ┌───┬─────┐        copied ──▶ ┌───┬─────┐
-          │ a │ 1   │                   │ a │ 1   │
-          │ b │ ●───┼──┐                │ b │ ●───┼──┐
-          └───┴─────┘  │                └───┴─────┘  │
-                       └───────▶ ┌───┬─────┐ ◀───────┘
-                                 │ c │ 2   │   안쪽 상자는
-                                 └───┴─────┘   여전히 하나다
+```diagram
+[
+{"t":"code","s":"const copied = { ...task };"},
+{"t":"flow","kids":[{"t":"cols","kids":[{"t":"map","rows":[{"from":{"t":"name","s":"task"},"to":{"t":"record","rows":[["a","1"],["b","● ↓"]],"title":"Object"}}]},{"t":"map","rows":[{"from":{"t":"name","s":"copied"},"to":{"t":"record","rows":[["a","1"],["b","● ↓"]],"title":"Object (복사본)","tone":"ok"}}]}]},{"t":"record","rows":[["c","2"]],"title":"안쪽 Object","tone":"warn","cap":"안쪽 상자는 여전히 하나다"}],"vias":["두 ●가 같은 상자를 가리킨다"]}
+]
 ```
 
 ## 6. 핵심 문법 상세 해설
@@ -2085,10 +2052,10 @@ Memory: (이름 없음)
 - `a`를 읽어 참조를 얻고 `b`와 연결한다.
 - **객체 패널에는 아무 변화가 없다.** 새 상자가 생기지 않았다는 것이 이 Step의 관찰 포인트다.
 
-```text
-a ──┐
-    ├──▶ { value: 1 }
-b ──┘
+```diagram
+[
+{"t":"alias","names":["a","b"],"to":{"t":"record","rows":[["value","1"]],"title":"Object"}}
+]
 ```
 
 **Step 3 — 3행**
@@ -2114,9 +2081,11 @@ true false
 
 **After**
 
-```text
-상자 1: { value: 2 }   ← a, b 가 함께 가리킨다
-상자 2: { value: 3 }   ← c 가 가리킨다
+```diagram
+[
+{"t":"alias","names":["a","b"],"to":{"t":"record","rows":[["value","2"]],"title":"상자 1"}},
+{"t":"map","rows":[{"from":{"t":"name","s":"c"},"to":{"t":"record","rows":[["value","3"]],"title":"상자 2"}}]}
+]
 ```
 
 `a === b`가 `true`인 이유는 내용이 같아서가 아니라 **같은 상자**여서다. `a === c`는 내용이 달라서가 아니라 다른 상자여서 `false`다. 내용이 똑같아도 `false`였을 것이다.
@@ -2288,27 +2257,21 @@ JavaScript에서는 갈림길에 Boolean이 아닌 값을 그대로 놓는 코�
 
 `if` 사슬은 위에서부터 검사하다가 **처음 참인 곳에서 멈춘다**. 그 아래는 검사조차 하지 않는다.
 
-```text
-minutes = 104.3
-
-  if (minutes < 90.0)     ─── false ──┐
-                                          │ 검사만 하고 지나감
-  else if (minutes <= 100.0) ─ false ─┤
-                                          │
-  else                        ─── 여기 ───┘  status = "HIGH"
-
-  ↓ 사슬 전체에서 실행되는 블록은 정확히 하나 (또는 없음)
+```diagram
+[
+{"t":"code","s":"minutes = 104.3"},
+{"t":"flow","kids":[{"t":"step","s":"if (minutes < 90.0)","n":"1","tone":"accent","side":{"node":{"t":"step","s":"검사만 하고 지나감","tone":"dim"},"via":"false"}},{"t":"step","s":"else if (minutes <= 100.0)","n":"2","tone":"accent","side":{"node":{"t":"step","s":"검사만 하고 지나감","tone":"dim"},"via":"false"}},{"t":"step","s":"else  →  status = \"HIGH\"","n":"3","tone":"ok"}],"vias":["",""]},
+{"t":"note","s":"사슬 전체에서 실행되는 블록은 정확히 하나(또는 없음)"}
+]
 ```
 
 조건 자리의 값은 Boolean으로 한 번 걸러진다.
 
-```text
-값  ──▶ [ falsy 목록에 있는가? ] ──▶ 예 ──▶ 거짓
-             │                        (여섯 개뿐이다)
-             └── 아니오 ──▶ 참
-
-falsy:  false   0   -0   ""   null   undefined   NaN
-그 밖의 모든 값:  "0"  "false"  []  {}  -1  →  전부 참
+```diagram
+[
+{"t":"flow","kids":[{"t":"name","s":"값"},{"t":"step","s":"falsy 목록에 있는가?","tone":"accent","side":{"node":{"t":"val","s":"거짓","sub":"여섯 개뿐이다","tone":"bad"},"via":"예"}},{"t":"val","s":"참","tone":"ok"}],"vias":["","아니오"]},
+{"t":"cols","kids":[{"t":"box","kids":[{"t":"cells","cells":["false","0","-0","\"\"","null","undefined","NaN"]}],"title":"falsy","tone":"bad"},{"t":"box","kids":[{"t":"cells","cells":["\"0\"","\"false\"","[]","{}","-1"]}],"title":"그 밖의 모든 값 → 전부 참","tone":"ok"}]}
+]
 ```
 
 falsy 목록이 짧다는 것이 요령이다. 외울 것은 “참인 것”이 아니라 “거짓인 일곱 가지”뿐이다.
@@ -2694,37 +2657,22 @@ J08에서는 같은 판단을 **여러 값에 반복해서** 적용한다. 그�
 
 전통 `for`의 네 부분은 정해진 순서로 돈다. 초기화만 반복 밖에 있다.
 
-```text
-for (let index = 0; index < 3; index += 1) { ... }
-
-  ① 초기화 index = 0        (한 번)
-        │
-        ▼
-  ② 조건 index < 3  ──거짓──▶ 반복 끝
-        │ 참
-        ▼
-  ③ 본문 실행
-        │
-        ▼
-  ④ 증감 index += 1
-        │
-        └──────────▶ ② 로 돌아간다
-
-  길이 3짜리에서:  ① 1회   ② 4회   ③ 3회   ④ 3회
-                            ↑
-                  마지막 한 번은 "거짓"을 확인하는 검사다
+```diagram
+[
+{"t":"code","s":"for (let index = 0; index < 3; index += 1) { ... }"},
+{"t":"flow","kids":[{"t":"step","s":"초기화  index = 0","n":"①","sub":"한 번만"},{"t":"step","s":"조건  index < 3","n":"②","tone":"accent","side":{"node":{"t":"step","s":"반복 끝","tone":"ok"},"via":"거짓"}},{"t":"step","s":"본문 실행","n":"③"},{"t":"step","s":"증감  index += 1","n":"④"},{"t":"step","s":"② 로 돌아간다","tone":"hot"}],"vias":["","참","",""]},
+{"t":"table","rows":[["1회","4회","3회","3회"]],"head":["①","②","③","④"],"hl":[[0,1]],"cap":"길이 3짜리에서 — 마지막 한 번은 \"거짓\"을 확인하는 검사다"}
+]
 ```
 
 `for...of`는 조건 검사가 코드에 드러나지 않는다.
 
-```text
-for (const taskId of tasks)
-
-  대기 중:  "T01"  "T02"  "T03"
-              ▲
-           지금 꺼낸 값 ──▶ taskId
-
-  꺼낼 값이 없으면 반복이 끝난다. index도, 비교식도 코드에 없다.
+```diagram
+[
+{"t":"code","s":"for (const taskId of tasks)"},
+{"t":"flow","kids":[{"t":"cells","cells":["\"T01\"","\"T02\"","\"T03\""],"title":"대기 중","hl":[0]},{"t":"name","s":"taskId"}],"vias":["지금 꺼낸 값"]},
+{"t":"note","s":"꺼낼 값이 없으면 반복이 끝난다. index도, 비교식도 코드에 없다."}
+]
 ```
 
 같은 배열을 도는데 화면의 단계 수가 다르다. 이것은 트레이서의 한계가 아니라 두 문법의 실제 차이다.
@@ -3121,24 +3069,19 @@ J09에서는 반복 안에서 하던 일을 **이름 붙은 작업 단위**로 �
 
 호출은 **작업 공간을 하나 새로 만드는 일**이다. 그 공간은 반환과 함께 사라진다.
 
-```text
-  global                          isInRange#1
-┌──────────────┐   호출        ┌──────────────────┐
-│ passed = ?   │ ──────────▶   │ value  = 94.2    │
-│              │   94.2        │ lower  = 90.0    │  ← 기본값이 채운 자리
-│              │               │ upper  = 100.0   │
-│              │   반환 true   │                  │
-│ passed=true  │ ◀──────────   └──────────────────┘
-└──────────────┘                    (사라진다)
+```diagram
+[
+{"t":"flow","kids":[{"t":"box","kids":[{"t":"record","rows":[["passed","?"]]}],"title":"global"},{"t":"box","kids":[{"t":"record","rows":[["value","94.2"],["lower","90.0"],["upper","100.0"]],"cap":"lower·upper는 기본값이 채운 자리"}],"title":"isInRange#1","tone":"accent"}],"dir":"right","vias":["호출 · 94.2"]},
+{"t":"note","s":"return true → global의 passed = true. isInRange#1 프레임은 사라진다."}
+]
 ```
 
 `return`은 두 가지 일을 동시에 한다. **값을 돌려주고**, **그 함수의 실행을 끝낸다**. 아래에 코드가 더 있어도 실행되지 않는다.
 
-```text
-function check(value) {
-  return value > 100;      ◀── 여기서 함수가 끝난다
-  console.log("여기는 실행되지 않는다");
-}
+```diagram
+[
+{"t":"flow","kids":[{"t":"step","s":"return value > 100;","n":"1","tone":"ok"},{"t":"step","s":"console.log(\"여기는 실행되지 않는다\");","sub":"실행되지 않는다","tone":"dim"}],"vias":["여기서 함수가 끝난다"]}
+]
 ```
 
 ## 6. 핵심 문법 상세 해설
@@ -3293,11 +3236,10 @@ Memory: (이름 없음)
 - 인수 `94.2` 하나만 전달된다.
 - 프레임 `isInRange#1`이 생긴다.
 
-```text
-Call Stack: [ global | isInRange#1 ]
-  value = 94.2   ← 인수가 채웠다
-  lower = 90.0   ← 기본값이 채웠다
-  upper = 100.0  ← 기본값이 채웠다
+```diagram
+[
+{"t":"box","kids":[{"t":"record","rows":[["value","94.2  ← 인수가 채웠다"],["lower","90.0  ← 기본값이 채웠다"],["upper","100.0  ← 기본값이 채웠다"]]}],"title":"Call Stack: [ global | isInRange#1 ]","tone":"accent"}
+]
 ```
 
 **Step 3 — 본문 평가**
@@ -3316,10 +3258,10 @@ Output: true
 
 **Step 5 — 둘째 호출: `isInRange(94.2, 95.0)`**
 
-```text
-  value = 94.2
-  lower = 95.0   ← 이번에는 인수가 채웠다
-  upper = 100.0  ← 여전히 기본값
+```diagram
+[
+{"t":"box","kids":[{"t":"record","rows":[["value","94.2"],["lower","95.0  ← 이번에는 인수가 채웠다"],["upper","100.0  ← 여전히 기본값"]]}],"title":"Call Stack: [ global | isInRange#1 ]","tone":"accent"}
+]
 ```
 
 - `94.2 >= 95.0` → **거짓**.
@@ -3331,10 +3273,10 @@ Output: false
 
 **Step 6 — 셋째 호출: `isInRange(94.2, 90.0, 94.0)`**
 
-```text
-  value = 94.2
-  lower = 90.0
-  upper = 94.0   ← 인수가 채웠다
+```diagram
+[
+{"t":"box","kids":[{"t":"record","rows":[["value","94.2"],["lower","90.0"],["upper","94.0  ← 인수가 채웠다"]]}],"title":"Call Stack: [ global | isInRange#1 ]","tone":"accent"}
+]
 ```
 
 - `94.2 >= 90.0` → 참. 오른쪽도 계산한다.
@@ -3346,12 +3288,10 @@ Output: false
 
 **After**
 
-```text
-Call Stack: [ global ]     ← 세 프레임이 모두 생겼다 사라졌다
-Output:
-true
-false
-false
+```diagram
+[
+{"t":"cols","kids":[{"t":"box","kids":[{"t":"note","s":"세 프레임이 모두 생겼다 사라졌다"}],"title":"Call Stack: [ global ]"},{"t":"box","kids":[{"t":"code","s":"true\nfalse\nfalse"}],"title":"Output"}]}
+]
 ```
 
 둘째 호출과 셋째 호출은 답이 같지만 **거짓이 된 지점이 다르다**. 둘째는 첫 비교에서, 셋째는 두 번째 비교에서 갈렸다. 화면의 단계 수가 다르다.
@@ -3560,36 +3500,27 @@ Arrow Function은 그 껍질을 줄인다. 다만 줄이는 방법이 두 가지
 
 같은 함수를 세 가지로 쓸 수 있다. 다른 것은 **껍질뿐**이다.
 
-```text
-function difference(value) {          ┐
-  return value - 95.0;                │ 선언
-}                                     ┘
-
-const difference = function (value) { ┐
-  return value - 95.0;                │ 함수 표현식
-};                                    ┘
-
-const difference = (value) => value - 95.0;   ← 식 본문 Arrow
+```diagram
+[
+{"t":"cols","kids":[{"t":"box","kids":[{"t":"code","s":"function difference(value) {\n  return value - 95.0;\n}"}],"title":"선언"},{"t":"box","kids":[{"t":"code","s":"const difference = function (value) {\n  return value - 95.0;\n};"}],"title":"함수 표현식"},{"t":"box","kids":[{"t":"code","s":"const difference = (value) => value - 95.0;"}],"title":"식 본문 Arrow","tone":"accent"}]},
+{"t":"note","s":"셋 다 같은 일을 하는 함수다."}
+]
 ```
 
 중괄호가 붙는 순간 규칙이 바뀐다.
 
-```text
-(x) => x * 2          중괄호 없음 → 그 값이 반환된다        → 6
-(x) => { x * 2; }     중괄호 있음 → return이 없다           → undefined
-(x) => { return x * 2; }  중괄호 있음 + return             → 6
-                        ↑
-             이 한 글자 쌍이 반환 규칙을 바꾼다
+```diagram
+[
+{"t":"table","rows":[["(x) => x * 2","없음 → 그 값이 반환된다","6"],["(x) => { x * 2; }","있음 · return 없음","undefined"],["(x) => { return x * 2; }","있음 + return","6"]],"head":["코드","중괄호","결과"],"hl":[[1,2]],"cap":"이 한 글자 쌍이 반환 규칙을 바꾼다"}
+]
 ```
 
 그리고 함수는 값이다. Memory 카드에 담기고, 다른 함수에 넘어가고, 배열에 들어간다.
 
-```text
-double ──▶ ┌─────────────────┐
-           │ function        │
-           │ (n)             │   ← 힙에 놓인 함수 객체
-           │ 정의 위치: 1행  │
-           └─────────────────┘
+```diagram
+[
+{"t":"map","rows":[{"from":{"t":"name","s":"double"},"to":{"t":"record","rows":[["매개변수","(n)"],["정의 위치","1행"]],"title":"function","cap":"힙에 놓인 함수 객체"}}]}
+]
 ```
 
 ## 6. 핵심 문법 상세 해설
@@ -3918,39 +3849,22 @@ J11에서는 이 함수들이 **어느 이름을 볼 수 있는지**를 본다. 
 
 이름을 찾을 때는 **안쪽에서 바깥으로** 한 겹씩 나간다. 처음 찾은 것을 쓴다.
 
-```text
-┌─ global ─────────────────────────────────────┐
-│  status = "GLOBAL"                           │
-│                                              │
-│  ┌─ inspect#1 ──────────────────────────┐    │
-│  │  status = "LOCAL"   ◀── 여기서       │    │
-│  │  console.log(status)   먼저 찾힌다   │    │
-│  └──────────────────────────────────────┘    │
-│                                              │
-│  console.log(status)  ◀── 바깥에서는         │
-│                            GLOBAL            │
-└──────────────────────────────────────────────┘
+```diagram
+[
+{"t":"box","kids":[{"t":"record","rows":[["status","\"GLOBAL\""]]},{"t":"box","kids":[{"t":"record","rows":[["status","\"LOCAL\""]],"cap":"console.log(status) — 여기서 먼저 찾힌다"}],"title":"inspect#1","tone":"accent"},{"t":"code","s":"console.log(status)","cap":"바깥에서는 \"GLOBAL\""}],"title":"global"}
+]
 ```
 
 안쪽 이름은 바깥 이름을 **가릴 뿐 지우지 않는다**. 프레임이 사라지면 바깥 것이 다시 보인다.
 
 Closure는 이 그림에서 화살표 하나를 남기는 일이다.
 
-```text
-makeChecker(90, 100) 호출
-
-  makeChecker#1 ┌──────────────┐
-                │ lower = 90   │ ◀────────────┐
-                │ upper = 100  │              │ check 함수가
-                └──────────────┘              │ 이 환경을 붙들고 있다
-                       │ return               │
-                       ▼                      │
-  normal ──▶ ┌─────────────────┐ ─────────────┘
-             │ function check  │
-             └─────────────────┘
-
-  makeChecker#1 프레임은 Call Stack에서 사라졌지만
-  그 안의 값은 아직 참조되고 있으므로 살아 있다.
+```diagram
+[
+{"t":"code","s":"makeChecker(90, 100) 호출"},
+{"t":"flow","kids":[{"t":"map","rows":[{"from":{"t":"name","s":"normal"},"to":{"t":"record","rows":[["붙들고 있는 환경","makeChecker#1"]],"title":"function check"}}]},{"t":"box","kids":[{"t":"record","rows":[["lower","90"],["upper","100"]]}],"title":"makeChecker#1 (환경)","tone":"hot"}],"vias":["check 함수가 이 환경을 붙들고 있다"]},
+{"t":"note","s":"makeChecker#1 프레임은 Call Stack에서 사라졌지만, 그 안의 값은 아직 참조되고 있으므로 살아 있다."}
+]
 ```
 
 `makeChecker`를 두 번 부르면 환경도 두 개다. 두 검사 함수는 서로 다른 기준을 기억한다.
@@ -4192,11 +4106,11 @@ Output: true false
 
 **After**
 
-```text
-normal ──▶ check   ── 기억: lower=90,  upper=100
-strict ──▶ check   ── 기억: lower=95,  upper=98
-
-같은 코드를 가리키는 두 함수가 서로 다른 답을 낸다.
+```diagram
+[
+{"t":"map","rows":[{"from":{"t":"name","s":"normal"},"to":{"t":"record","rows":[["기억","lower=90, upper=100"]],"title":"function check"}},{"from":{"t":"name","s":"strict"},"to":{"t":"record","rows":[["기억","lower=95, upper=98"]],"title":"function check"}}]},
+{"t":"note","s":"같은 코드를 가리키는 두 함수가 서로 다른 답을 낸다."}
+]
 ```
 
 ## 10. Visual Script
@@ -4399,27 +4313,19 @@ J12에서는 함수를 **다른 함수에 넘긴다**. 우리가 호출식을 �
 
 `map`은 칸마다 한 번씩 콜백을 부르고, 그 **반환값**을 같은 자리에 넣는다.
 
-```text
-values   ┌──────┬──────┬──────┐
-         │  1   │  2   │  3   │
-         └──┬───┴──┬───┴──┬───┘
-            │      │      │      각 칸마다 콜백을 한 번씩 부른다
-            ▼      ▼      ▼
-         콜백(1) 콜백(2) 콜백(3)
-            │      │      │      콜백이 return한 값이
-            ▼      ▼      ▼      같은 자리에 놓인다
-doubled  ┌──────┬──────┬──────┐
-         │  10  │  20  │  30  │  ← 길이는 언제나 원본과 같다
-         └──────┴──────┴──────┘
-
-values 는 그대로다.
+```diagram
+[
+{"t":"flow","kids":[{"t":"cells","cells":["1","2","3"],"title":"values"},{"t":"cells","cells":["콜백(1)","콜백(2)","콜백(3)"],"tone":"accent"},{"t":"cells","cells":["10","20","30"],"title":"doubled","tone":"ok","cap":"길이는 언제나 원본과 같다"}],"vias":["각 칸마다 콜백을 한 번씩 부른다","콜백이 return한 값이 같은 자리에 놓인다"]},
+{"t":"note","s":"values는 그대로다."}
+]
 ```
 
 호출식이 우리 코드에 없다는 점이 중요하다. `values.map(double)`에는 `double(...)`이 없다. 부르는 것은 `map`이다.
 
-```text
-우리가 쓴 것 :  values.map(double)      ← double 뒤에 괄호가 없다
-map이 하는 일:  double(1) → double(2) → double(3)
+```diagram
+[
+{"t":"map","rows":[{"from":{"t":"name","s":"우리가 쓴 것"},"to":{"t":"code","s":"values.map(double)","cap":"double 뒤에 괄호가 없다"}},{"from":{"t":"name","s":"map이 하는 일"},"to":{"t":"flow","kids":[{"t":"code","s":"double(1)"},{"t":"code","s":"double(2)"},{"t":"code","s":"double(3)"}],"dir":"right"}}]}
+]
 ```
 
 ## 6. 핵심 문법 상세 해설
@@ -4773,31 +4679,20 @@ J13에서는 **개수를 바꾸는** 도구를 본다. 조건에 맞는 것만 �
 
 두 메서드는 같은 술어를 쓰지만 결과의 모양과 멈추는 시점이 다르다.
 
-```text
-values = [94.2, 101.3, 96.0, 88.7]
-조건   = value > 100
-
-filter                                find
-┌──────┐ 검사 → 거짓 → 버림           ┌──────┐ 검사 → 거짓 → 다음
-│ 94.2 │                              │ 94.2 │
-├──────┤ 검사 → 참   → 담음           ├──────┤ 검사 → 참 → 이것을 돌려주고 끝
-│101.3 │                              │101.3 │ ◀── 반환값
-├──────┤ 검사 → 거짓                  ├──────┤
-│ 96.0 │                              │ 96.0 │  검사하지 않음
-├──────┤ 검사 → 거짓                  ├──────┤
-│ 88.7 │                              │ 88.7 │  검사하지 않음
-└──────┘                              └──────┘
-결과: [101.3]  (Array, 길이 1)        결과: 101.3   (원소 그 자체)
-콜백 4회                              콜백 2회
+```diagram
+[
+{"t":"code","s":"values = [94.2, 101.3, 96.0, 88.7]   조건 = value > 100"},
+{"t":"cols","kids":[{"t":"box","kids":[{"t":"table","rows":[["94.2","거짓","버림"],["101.3","참","담음"],["96.0","거짓","버림"],["88.7","거짓","버림"]],"head":["값","검사","결과"],"hl":[[1,2]]},{"t":"val","s":"[101.3]","sub":"Array, 길이 1","tone":"ok"},{"t":"note","s":"콜백 4회"}],"title":"filter"},{"t":"box","kids":[{"t":"table","rows":[["94.2","거짓","다음"],["101.3","참","이것을 돌려주고 끝"],["96.0","—","검사하지 않음"],["88.7","—","검사하지 않음"]],"head":["값","검사","결과"],"hl":[[1,2]]},{"t":"val","s":"101.3","sub":"원소 그 자체","tone":"ok"},{"t":"note","s":"콜백 2회"}],"title":"find"}]}
+]
 ```
 
 찾지 못했을 때도 다르다.
 
-```text
-조건에 맞는 것이 하나도 없으면
-
-  filter  ──▶  []          빈 Array. 길이 0. 반복해도 안전하다.
-  find    ──▶  undefined   Array가 아니다. .length를 부르면 오류다.
+```diagram
+[
+{"t":"note","s":"조건에 맞는 것이 하나도 없으면"},
+{"t":"map","rows":[{"from":{"t":"code","s":"filter"},"to":{"t":"val","s":"[]","sub":"빈 Array. 길이 0. 반복해도 안전하다.","tone":"ok"}},{"from":{"t":"code","s":"find"},"to":{"t":"val","s":"undefined","sub":"Array가 아니다. .length를 부르면 오류다.","tone":"bad"}}]}
+]
 ```
 
 ## 6. 핵심 문법 상세 해설
@@ -5163,32 +5058,18 @@ J14에서는 여러 값을 **하나로 줄인다**. 합계와 집계표를 만�
 
 `reduce`는 누적값을 손에 들고 칸을 하나씩 지나간다. 매번 **새 누적값을 받아 든다**.
 
-```text
-초기값 0
-   │
-   ▼
-  0  +  94.2  ──▶  94.2      (1회차 반환값)
-   │
-   ▼
-94.2 + 101.3  ──▶ 195.5      (2회차 반환값 = 1회차 반환값을 이어받았다)
-   │
-   ▼
-195.5 + 96.0  ──▶ 291.5      (3회차 반환값)
-   │
-   ▼
- 결과 291.5                   마지막 반환값이 reduce 전체의 값이다
+```diagram
+[
+{"t":"flow","kids":[{"t":"val","s":"초기값 0"},{"t":"step","s":"0 + 94.2  →  94.2","sub":"1회차 반환값"},{"t":"step","s":"94.2 + 101.3  →  195.5","sub":"2회차 — 1회차 반환값을 이어받았다"},{"t":"step","s":"195.5 + 96.0  →  291.5","sub":"3회차 반환값"},{"t":"val","s":"결과 291.5","sub":"마지막 반환값이 reduce 전체의 값이다","tone":"ok"}]}
+]
 ```
 
 콜백이 반환하지 않으면 그 자리에서 사슬이 끊긴다.
 
-```text
-0 + 94.2 ──▶ (return 없음) ──▶ undefined
-                                   │
-                                   ▼
-                         undefined + 101.3 ──▶ NaN
-                                   │
-                                   ▼
-                                 NaN + 96.0 ──▶ NaN
+```diagram
+[
+{"t":"flow","kids":[{"t":"step","s":"0 + 94.2  →  (return 없음)  →  undefined","tone":"bad"},{"t":"step","s":"undefined + 101.3  →  NaN","tone":"bad"},{"t":"step","s":"NaN + 96.0  →  NaN","tone":"bad"}],"vias":["다음 회차로","다음 회차로"]}
+]
 ```
 
 첫 회차의 실수가 마지막까지 번진다. 그래서 `reduce`의 오류는 어디서 시작됐는지 찾기 어렵다.
@@ -5336,9 +5217,10 @@ Call Stack: [ global | reduce 콜백#1 ]
 
 **Step 3 — 2회차**
 
-```text
-  sum   = 11    ◀── 앞 회차의 반환값이 여기로 들어왔다
-  value = 2
+```diagram
+[
+{"t":"record","rows":[["sum","11"],["value","2"]],"cap":"sum에는 앞 회차의 반환값이 들어왔다"}
+]
 ```
 
 - `13`을 반환한다.
@@ -5382,10 +5264,10 @@ Output: 0
 
 **After**
 
-```text
-total  = 16
-counts ──▶ { PASS: 2, FAIL: 1 }   (초기값으로 준 그 상자)
-empty  = 0                        (콜백 0회 호출)
+```diagram
+[
+{"t":"record","rows":[["total","16"],["counts","{ PASS: 2, FAIL: 1 }"],["empty","0"]],"cap":"counts는 초기값으로 준 그 상자 · empty는 콜백을 한 번도 부르지 않은 결과"}
+]
 ```
 
 ## 10. Visual Script
@@ -5555,45 +5437,30 @@ J15에서는 이렇게 만든 요약 Object에서 **필요한 값만 꺼내는**
 
 Array는 **자리**를 보고, Object는 **이름표**를 본다.
 
-```text
-Array 구조 분해 — 위치가 전부다
-      const [lower, upper] = [90.0, 100.0];
-
-      [ 90.0 , 100.0 ]
-         │        │
-         ▼        ▼
-       lower    upper       이름은 마음대로. 순서가 연결을 정한다
-
-
-Object 구조 분해 — 이름표를 찾는다
-      const { minutes, id } = { id: "T01", minutes: 94.2 };
-
-      { id: "T01" , minutes: 94.2 }
-           │              │
-           └──────┐       └──────┐     쓴 순서와 상관없이
-                  ▼              ▼     같은 이름표를 찾아간다
-                 id         minutes
+```diagram
+[
+{"t":"box","kids":[{"t":"code","s":"const [lower, upper] = [90.0, 100.0];"},{"t":"map","rows":[{"from":{"t":"val","s":"90.0"},"to":{"t":"name","s":"lower"},"via":"위치 0"},{"from":{"t":"val","s":"100.0"},"to":{"t":"name","s":"upper"},"via":"위치 1"}]},{"t":"note","s":"이름은 마음대로. 순서가 연결을 정한다."}],"title":"Array 구조 분해 — 위치가 전부다","tone":"accent"},
+{"t":"box","kids":[{"t":"code","s":"const { minutes, id } = { id: \"T01\", minutes: 94.2 };"},{"t":"map","rows":[{"from":{"t":"val","s":"id: \"T01\""},"to":{"t":"name","s":"id"},"via":"같은 이름표"},{"from":{"t":"val","s":"minutes: 94.2"},"to":{"t":"name","s":"minutes"},"via":"같은 이름표"}]},{"t":"note","s":"쓴 순서와 상관없이 같은 이름표를 찾아간다."}],"title":"Object 구조 분해 — 이름표를 찾는다","tone":"hot"}
+]
 ```
 
 이름을 바꿔 받는 문법은 방향을 헷갈리기 쉽다.
 
-```text
-const { id: taskId } = task;
-         │      │
-         │      └── 새로 만들 이름
-         └── 찾아갈 원래 키
-
-"원래 키 : 새 이름" 이다. Object 리터럴과 같은 모양이지만 방향이 반대다.
+```diagram
+[
+{"t":"code","s":"const { id: taskId } = task;"},
+{"t":"flow","kids":[{"t":"val","s":"id","sub":"찾아갈 원래 키","tone":"accent"},{"t":"name","s":"taskId","cap":"새로 만들 이름"}],"dir":"right","vias":["→"]},
+{"t":"note","s":"\"원래 키 : 새 이름\" 이다. Object 리터럴과 같은 모양이지만 방향이 반대다."}
+]
 ```
 
 기본값은 `undefined`일 때만 쓰인다.
 
-```text
-{ note = "-" } 에서
-
-  note가 undefined   ──▶ "-"  를 쓴다
-  note가 null        ──▶ null 을 쓴다   ← 값이 있는 것으로 본다
-  note가 0 이나 ""   ──▶ 그대로 쓴다
+```diagram
+[
+{"t":"code","s":"{ note = \"-\" } 에서"},
+{"t":"map","rows":[{"from":{"t":"code","s":"note가 undefined"},"to":{"t":"val","s":"\"-\"","sub":"기본값을 쓴다","tone":"ok"}},{"from":{"t":"code","s":"note가 null"},"to":{"t":"val","s":"null","sub":"값이 있는 것으로 본다","tone":"warn"}},{"from":{"t":"code","s":"note가 0 이나 \"\""},"to":{"t":"val","s":"그대로 쓴다"}}]}
+]
 ```
 
 ## 6. 핵심 문법 상세 해설
@@ -5769,14 +5636,11 @@ Output: T01 undefined
 
 **After**
 
-```text
-lower = 90        upper = 100
-taskId = "T01"   minutes = 94.2
-status = "UNKNOWN"   ← 키가 없어서 기본값
-note = null          ← 키가 있어서 기본값을 안 씀
-
-task 상자: { id, minutes, note }   ← status 칸은 생기지 않았다
-`id`라는 이름도 만들어지지 않았다. 우리가 만든 것은 `taskId`다.
+```diagram
+[
+{"t":"record","rows":[["lower","90"],["upper","100"],["taskId","\"T01\""],["minutes","94.2"],["status","\"UNKNOWN\"  ← 키가 없어서 기본값"],["note","null  ← 키가 있어서 기본값을 안 씀"]]},
+{"t":"note","s":"task 상자: { id, minutes, note } — status 칸은 생기지 않았다. id라는 이름도 만들어지지 않았다. 우리가 만든 것은 taskId다."}
+]
 ```
 
 `status`와 `note`가 나란히 있는 것이 이 레슨의 요점이다. 둘 다 기본값이 적혀 있지만 하나만 쓰였다.
@@ -5950,35 +5814,26 @@ J16에서는 같은 `...` 기호가 자리에 따라 **펼치기**와 **모으�
 
 자리로 구분한다.
 
-```text
-쓰는 자리 (값이 필요한 곳)              받는 자리 (이름을 만드는 곳)
-  [...first, ...second]                  function f(...values)
-  { ...original, note: "x" }              const [head, ...rest] = list
-  f(...args)
-
-  ── 펼친다 ──▶                          ◀── 모은다 ──
+```diagram
+[
+{"t":"cols","kids":[{"t":"box","kids":[{"t":"code","s":"[...first, ...second]"},{"t":"code","s":"{ ...original, note: \"x\" }"},{"t":"code","s":"f(...args)"}],"title":"쓰는 자리 — 펼친다 (값이 필요한 곳)","tone":"accent"},{"t":"box","kids":[{"t":"code","s":"function f(...values)"},{"t":"code","s":"const [head, ...rest] = list"}],"title":"받는 자리 — 모은다 (이름을 만드는 곳)","tone":"hot"}]}
+]
 ```
 
 Array Spread는 칸을 하나씩 옮겨 담는다.
 
-```text
-first  [ T01 , T02 ]      second [ T03 ]
-          │      │                  │
-          ▼      ▼                  ▼
-all    [ T01 , T02 , T03 ]     ← 새 Array. 원본 둘은 그대로다
+```diagram
+[
+{"t":"flow","kids":[{"t":"cols","kids":[{"t":"cells","cells":["T01","T02"],"title":"first"},{"t":"cells","cells":["T03"],"title":"second"}]},{"t":"cells","cells":["T01","T02","T03"],"title":"all","tone":"ok","cap":"새 Array — 원본 둘은 그대로다"}],"vias":["펼쳐서 이어붙인다"]}
+]
 ```
 
 Object Spread는 **왼쪽부터** 넣으므로 뒤가 이긴다.
 
-```text
-{ ...original, minutes: 95.1 }
-   │              │
-   │              └── 나중에 들어와 앞의 값을 덮는다  → 95.1
-   └── id, minutes(94.2) 가 먼저 들어간다
-
-{ minutes: 95.1, ...original }
-   │                   │
-   └── 먼저 들어가고    └── original의 94.2가 덮는다   → 94.2
+```diagram
+[
+{"t":"map","rows":[{"from":{"t":"code","s":"{ ...original, minutes: 95.1 }"},"to":{"t":"record","rows":[["id","\"T01\""],["minutes","95.1"]]},"via":"나중에 들어온 minutes가 94.2를 덮는다"},{"from":{"t":"code","s":"{ minutes: 95.1, ...original }"},"to":{"t":"record","rows":[["minutes","94.2"],["id","\"T01\""]]},"via":"나중에 들어온 original이 95.1을 덮는다"}]}
+]
 ```
 
 ## 6. 핵심 문법 상세 해설
@@ -6184,10 +6039,10 @@ Output: REVIEW REVIEW
 
 **After**
 
-```text
-source ──▶ { details: ●──┐
-copy   ──▶ { details: ●──┤
-                          └──▶ { status: "REVIEW" }   ← 상자는 하나뿐이다
+```diagram
+[
+{"t":"flow","kids":[{"t":"cols","kids":[{"t":"map","rows":[{"from":{"t":"name","s":"source"},"to":{"t":"record","rows":[["details","●"]]}}]},{"t":"map","rows":[{"from":{"t":"name","s":"copy"},"to":{"t":"record","rows":[["details","●"]],"tone":"ok"}}]}]},{"t":"record","rows":[["status","\"REVIEW\""]],"tone":"warn","cap":"상자는 하나뿐이다"}],"vias":["두 ●가 같은 상자를 가리킨다"]}
+]
 ```
 
 ## 10. Visual Script
@@ -6359,29 +6214,20 @@ J17에서는 프로그램 **바깥**의 텍스트를 다룬다. JSON 문자열�
 
 경계에 두 개의 문이 있다. 각 문은 한 방향으로만 연다.
 
-```text
-   프로그램 바깥                     프로그램 안
-  ┌──────────────────┐               ┌──────────────────────┐
-  │ '{"id":"T01",    │ parse  ──▶    │ { id: "T01",         │
-  │   "value":94.2}' │               │   value: 94.2 }      │
-  │                  │ ◀── stringify │                      │
-  │  글자의 나열     │               │ 칸이 있는 상자       │
-  │  .id 로 못 읽는다│               │  .id 로 읽는다       │
-  └──────────────────┘               └──────────────────────┘
+```diagram
+[
+{"t":"flow","kids":[{"t":"box","kids":[{"t":"val","s":"'{\"id\":\"T01\",\"value\":94.2}'","sub":"글자의 나열 — .id 로 못 읽는다"}],"title":"프로그램 바깥"},{"t":"box","kids":[{"t":"record","rows":[["id","\"T01\""],["value","94.2"]],"title":"Object","cap":"칸이 있는 상자 — .id 로 읽는다"}],"title":"프로그램 안","tone":"accent"}],"dir":"right","vias":["parse ⇄ stringify"]}
+]
 ```
 
 나가는 문은 좁다. 통과하지 못하는 것이 있다.
 
-```text
-{ id: "T01", note: undefined, check: () => true }
-      │            │                  │
-      ▼            ▼                  ▼
-   "id" 남음     사라짐              사라짐
-
-  결과: {"id":"T01"}
-
-  JSON에는 undefined도, 함수도 표현할 방법이 없다.
-  오류가 아니라 조용히 빠진다.
+```diagram
+[
+{"t":"code","s":"{ id: \"T01\", note: undefined, check: () => true }"},
+{"t":"map","rows":[{"from":{"t":"code","s":"id: \"T01\""},"to":{"t":"val","s":"남음","tone":"ok"}},{"from":{"t":"code","s":"note: undefined"},"to":{"t":"val","s":"사라짐","tone":"bad"}},{"from":{"t":"code","s":"check: () => true"},"to":{"t":"val","s":"사라짐","tone":"bad"}}]},
+{"t":"val","s":"{\"id\":\"T01\"}","cap":"JSON에는 undefined도, 함수도 표현할 방법이 없다. 오류가 아니라 조용히 빠진다."}
+]
 ```
 
 ## 6. 핵심 문법 상세 해설
@@ -6513,12 +6359,10 @@ Memory: (이름 없음)
 - 텍스트를 앞에서부터 읽으며 문법을 검사한다.
 - 상자를 만들고 칸 셋을 채운다.
 
-```text
-task ──▶ ┌──────────────┬─────────┐
-         │ id           │ "T01"   │  ← 문자열
-         │ minutes      │ 94.2    │  ← 숫자 (따옴표가 없었다)
-         │ note         │ null    │
-         └──────────────┴─────────┘
+```diagram
+[
+{"t":"map","rows":[{"from":{"t":"name","s":"task"},"to":{"t":"record","rows":[["id","\"T01\"  ← 문자열"],["minutes","94.2  ← 숫자 (따옴표가 없었다)"],["note","null"]],"title":"Object"}}]}
+]
 ```
 
 **Step 3 — 3행**
@@ -6738,33 +6582,18 @@ J18에서는 이 경계에서 **실패했을 때** 무슨 일이 일어나는지
 
 오류는 값이 아니라 **경로**다. 정상 경로가 끊기고 가장 가까운 `catch`로 점프한다.
 
-```text
-  try {
-    const value = parseValue("N/A");   ──┐  ① 호출
-    console.log(value);         ✗ 건너뜀 │
-  } catch (error) {                      │
-    console.log(error.name);    ◀────────┘  ③ 여기로 점프
-  } finally {
-    console.log("정리");        ◀───────── ④ 언제나 실행
-  }
-
-  function parseValue(text) {
-    const value = Number(text);
-    if (!Number.isFinite(value)) {
-      throw new RangeError(...);  ────────  ② 여기서 경로가 끊긴다
-    }
-    return value;                ✗ 건너뜀
-  }
+```diagram
+[
+{"t":"flow","kids":[{"t":"box","kids":[{"t":"step","s":"const value = parseValue(\"N/A\")","n":"①","sub":"호출"},{"t":"step","s":"console.log(value)","sub":"✗ 건너뜀","tone":"dim"}],"title":"try"},{"t":"box","kids":[{"t":"step","s":"Number(text)"},{"t":"step","s":"throw new RangeError(...)","n":"②","sub":"여기서 경로가 끊긴다","tone":"bad"},{"t":"step","s":"return value","sub":"✗ 건너뜀","tone":"dim"}],"title":"parseValue 안"},{"t":"box","kids":[{"t":"step","s":"console.log(error.name)","n":"③","sub":"여기로 점프","tone":"ok"}],"title":"catch (error)"},{"t":"box","kids":[{"t":"step","s":"console.log(\"정리\")","n":"④","sub":"언제나 실행"}],"title":"finally"}],"vias":["호출","throw — 가장 가까운 catch를 찾아 올라간다","catch가 끝나면"]}
+]
 ```
 
 Call Stack에 프레임이 여러 겹이면 하나씩 걷어내며 올라간다.
 
-```text
-  global  ◀── catch 있음. 여기서 멈춘다
-    │
-  work#1  ── catch 없음 → 프레임을 걷어내고 위로
-    │
-  parse#1 ── throw 발생
+```diagram
+[
+{"t":"flow","kids":[{"t":"step","s":"parse#1","sub":"throw 발생","tone":"bad"},{"t":"step","s":"work#1","sub":"catch 없음 → 프레임을 걷어내고 위로"},{"t":"step","s":"global","sub":"catch 있음 — 여기서 멈춘다","tone":"ok"}],"vias":["위로","위로"]}
+]
 ```
 
 `catch`는 실패한 줄로 **돌아가지 않는다**. 그 줄은 끝난 일이다.
@@ -7209,32 +7038,19 @@ J19에서는 이런 검증 함수들이 늘어났을 때 **파일을 나누는**
 
 파일 두 개를 나란히 놓고 본다. `import` 줄에서 실행 위치가 **건너간다**.
 
-```text
-  predict.js                          config.js
-┌───────────────────────────┐       ┌──────────────────────────┐
-│ 1 import { LIMIT } from   │──────▶│ 1 export const LIMIT=100 │
-│     "./config.js"         │  ①    │ 2                        │
-│                           │       │ 3 console.log("config…") │
-│ 3 console.log("main…")    │◀──────│                          │
-│                           │  ②    └──────────────────────────┘
-└───────────────────────────┘
-
-  ① import 줄에서 config.js의 최상위가 끝까지 돈다
-  ② 그다음에야 main의 첫 줄이 돈다
-
-  그래서 출력 순서는 config가 먼저다.
+```diagram
+[
+{"t":"flow","kids":[{"t":"step","s":"predict.js의 import 줄","n":"①"},{"t":"box","kids":[{"t":"code","s":"export const LIMIT = 100"},{"t":"code","s":"console.log(\"config…\")"}],"title":"config.js 최상위가 끝까지 돈다","tone":"accent"},{"t":"step","s":"predict.js의 첫 줄 console.log(\"main…\")","n":"②"}],"vias":["import","다 끝난 뒤에야"]},
+{"t":"note","s":"그래서 출력 순서는 config가 먼저다."}
+]
 ```
 
 `import`가 만드는 것은 함수의 사본이 아니라 **카드 하나와 그것을 가리키는 이름**이다.
 
-```text
-  module:config ──▶ ┌──────────────┬─────────┐
-                    │ LIMIT        │ 100     │
-                    │ LABEL        │ "SPEC"  │
-                    └──────────────┴─────────┘
-                          ▲       ▲
-                          │       │
-                       LIMIT   LABEL      ← predict.js에 생긴 이름들
+```diagram
+[
+{"t":"flow","kids":[{"t":"box","kids":[{"t":"name","s":"LIMIT"},{"t":"name","s":"LABEL"}],"title":"predict.js에 생긴 이름들"},{"t":"box","kids":[{"t":"record","rows":[["LIMIT","100"],["LABEL","\"SPEC\""]]}],"title":"module:config","tone":"accent"}],"dir":"right","vias":["각자 config의 칸을 가리킨다"]}
+]
 ```
 
 내보내지 않은 이름은 이 카드에 없다. 그래서 밖에서 찾을 수 없다.
@@ -7637,46 +7453,28 @@ Class는 **만드는 규칙**과 **할 수 있는 일**을 한 곳에 모은다.
 
 설계도 카드와 실물 카드는 다른 것이다. 화면에서도 다르게 그려진다.
 
-```text
-     설계도 (class Task)           실물 (instance)
-┌────────────────────────────┐     ┌───────────────────────┐
-│ 초기 상태 규칙             │     │ Task                  │
-│   .id  .minutes .status    │     │   .id      "T01"      │
-│                            │     │   .minutes 94.2       │
-│ method                     │     │   .status  "PASS"     │
-│   judge(limit)             │     └───────────────────────┘
-│   label()                  │     ┌───────────────────────┐
-└────────────────────────────┘     │ Task                  │
-                                   │   .id      "T02"      │
-                                   │   .minutes 101.3      │
-                                   │   .status  "HIGH"     │
-                                   └───────────────────────┘
-        ▲        ▲
-        │        │
-        └────────┴─── method는
-            여기 하나뿐이다
+```diagram
+[
+{"t":"flow","kids":[{"t":"box","kids":[{"t":"box","kids":[{"t":"code","s":".id   .minutes   .status"}],"title":"초기 상태 규칙"},{"t":"box","kids":[{"t":"code","s":"judge(limit)"},{"t":"code","s":"label()"}],"title":"method — 여기 하나뿐이다","tone":"hot"}],"title":"설계도 (class Task)"},{"t":"box","kids":[{"t":"record","rows":[[".id","\"T01\""],[".minutes","94.2"],[".status","\"PASS\""]],"title":"Task"},{"t":"record","rows":[[".id","\"T02\""],[".minutes","101.3"],[".status","\"HIGH\""]],"title":"Task"}],"title":"실물 (instance)","tone":"accent"}],"dir":"right","vias":["new"]}
+]
 ```
 
 `new`는 두 가지를 한다.
 
-```text
-  new Task("T01", 94.2)
-
-   ① 빈 실물 카드를 만든다
-   ② constructor를 그 카드를 this로 삼아 실행한다
-        this.id = id           → 카드에 칸이 생긴다
-        this.minutes = ... → 칸이 하나 더
-        this.status = ...      → 칸이 하나 더
-   ③ 그 카드를 돌려준다
+```diagram
+[
+{"t":"code","s":"new Task(\"T01\", 94.2)"},
+{"t":"flow","kids":[{"t":"step","s":"빈 실물 카드를 만든다","n":"①"},{"t":"step","s":"constructor를 그 카드를 this로 삼아 실행한다","n":"②","sub":"this.id = id → 카드에 칸이 생긴다  ·  this.minutes = … → 칸이 하나 더  ·  this.status = … → 칸이 하나 더"},{"t":"step","s":"그 카드를 돌려준다","n":"③","tone":"ok"}]}
+]
 ```
 
 method 안의 `this`는 호출할 때 정해진다.
 
-```text
-  first.judge(100)   →  this = first  (점 왼쪽의 그것)
-  second.judge(100)  →  this = second
-
-  같은 코드가 다른 카드를 고친다.
+```diagram
+[
+{"t":"map","rows":[{"from":{"t":"code","s":"first.judge(100)"},"to":{"t":"val","s":"this = first","sub":"점 왼쪽의 그것"}},{"from":{"t":"code","s":"second.judge(100)"},"to":{"t":"val","s":"this = second","sub":"점 왼쪽의 그것"}}]},
+{"t":"note","s":"같은 코드가 다른 카드를 고친다."}
+]
 ```
 
 ## 6. 핵심 문법 상세 해설
@@ -7854,9 +7652,10 @@ Call Stack: [ global ]
 - 설계도 카드가 힙에 놓인다. method 둘과 초기 상태 규칙 셋이 적힌다.
 - 실물은 아직 없다.
 
-```text
-class:Task ──▶ 초기 상태 규칙: .id .minutes .status
-                method: judge(limit), label()
+```diagram
+[
+{"t":"map","rows":[{"from":{"t":"name","s":"class:Task"},"to":{"t":"box","kids":[{"t":"code","s":"초기 상태 규칙: .id .minutes .status"},{"t":"code","s":"method: judge(limit), label()"}],"tone":"hot"}}]}
+]
 ```
 
 **Step 2 — `new Task("T01", 94.2)`**
@@ -7916,12 +7715,10 @@ Output: false true
 
 **After**
 
-```text
-class:Task ──▶ method 2개 (여기 하나뿐)
-   ▲    ▲
-   │    │
- 실물1  실물2
- .status "PASS"   .status "HIGH"
+```diagram
+[
+{"t":"flow","kids":[{"t":"val","s":"class:Task","sub":"method 2개 — 여기 하나뿐","tone":"hot"},{"t":"cols","kids":[{"t":"record","rows":[[".status","\"PASS\""]],"title":"실물 1"},{"t":"record","rows":[[".status","\"HIGH\""]],"title":"실물 2"}]}],"vias":["두 실물이 이 method를 함께 쓴다"]}
+]
 ```
 
 ## 10. Visual Script
@@ -8123,39 +7920,27 @@ J21부터는 **아직 없는 결과**를 다룬다. 지금 도는 코드와 나�
 
 Promise는 상자 하나다. 지금은 비어 있고 나중에 딱 한 번 채워진다.
 
-```text
-  const task = delay(10, "결과");
-
-  task ──▶ ┌──────────────────────┐
-           │ Promise              │
-           │  상태: pending       │  ← 지금은 비어 있다
-           └──────────────────────┘
-                     │
-              10ms 뒤 한 번만
-                     ▼
-           ┌──────────────────────┐
-           │  상태: fulfilled     │
-           │  값:  "결과"         │  ← 여기서 다시 바뀌지 않는다
-           └──────────────────────┘
+```diagram
+[
+{"t":"code","s":"const task = delay(10, \"결과\");"},
+{"t":"flow","kids":[{"t":"map","rows":[{"from":{"t":"name","s":"task"},"to":{"t":"record","rows":[["상태","pending"]],"title":"Promise","tone":"warn","cap":"지금은 비어 있다"}}]},{"t":"record","rows":[["상태","fulfilled"],["값","\"결과\""]],"title":"Promise","tone":"ok","cap":"여기서 다시 바뀌지 않는다"}],"vias":["10ms 뒤 한 번만"]}
+]
 ```
 
 프로그램은 그 사이에 멈추지 않는다.
 
-```text
-  console.log("A")          ──▶ 지금
-  const task = delay(...)   ──▶ 지금 (상자만 만든다)
-  task.then(fn)             ──▶ 지금 (할 일을 붙여만 둔다)
-  console.log("C")          ──▶ 지금
-  ────────── 동기 코드 끝 ──────────
-  fn 실행                    ──▶ 나중
+```diagram
+[
+{"t":"flow","kids":[{"t":"step","s":"console.log(\"A\")","sub":"지금","tone":"ok"},{"t":"step","s":"const task = delay(...)","sub":"지금 — 상자만 만든다","tone":"ok"},{"t":"step","s":"task.then(fn)","sub":"지금 — 할 일을 붙여만 둔다","tone":"ok"},{"t":"step","s":"console.log(\"C\")","sub":"지금","tone":"ok"},{"t":"step","s":"fn 실행","sub":"나중","tone":"warn"}],"vias":["","","","동기 코드 끝"]}
+]
 ```
 
 `then`은 상자를 바꾸지 않는다. **새 상자**를 만들어 돌려준다. 그래서 이어 붙일 수 있다.
 
-```text
-  task ─┬─ .then(f) ──▶ 새 상자 ─┬─ .then(g) ──▶ 또 새 상자
-        │                        │
-     원본은 그대로           f가 돌려준 값이 여기 담긴다
+```diagram
+[
+{"t":"flow","kids":[{"t":"val","s":"task","sub":"원본","cap":"원본은 그대로"},{"t":"val","s":"새 상자","cap":"f가 돌려준 값이 여기 담긴다"},{"t":"val","s":"또 새 상자"}],"dir":"right","vias":[".then(f)",".then(g)"]}
+]
 ```
 
 ## 6. 핵심 문법 상세 해설
@@ -8560,26 +8345,19 @@ J22에서는 같은 기다림을 **위에서 아래로 읽히는 문법**으로 
 
 `await`는 그 함수의 프레임을 **호출 스택에서 잠시 내려놓는다**. 지역 변수는 그대로 든 채다.
 
-```text
-  await 이전               await 하는 동안           재개 후
-┌──────────────┐           ┌──────────────┐          ┌──────────────┐
-│ Call Stack   │           │ Call Stack   │          │ Call Stack   │
-│  global      │           │  global      │          │  global      │
-│  main#1      │           │              │          │  main#1      │
-│  loadValue#1 │  ──────▶  │   (비었다)   │ ──────▶  │  loadValue#1 │
-└──────────────┘           └──────────────┘          └──────────────┘
-                             멈춘 프레임은 옆에서
-                             지역 변수를 들고 기다린다
-                             그동안 다른 코드가 돈다
+```diagram
+[
+{"t":"flow","kids":[{"t":"box","kids":[{"t":"code","s":"Call Stack"},{"t":"code","s":"global"},{"t":"code","s":"main#1"},{"t":"code","s":"loadValue#1"}],"title":"await 이전"},{"t":"box","kids":[{"t":"code","s":"Call Stack"},{"t":"code","s":"global"},{"t":"note","s":"(비었다)"}],"title":"await 하는 동안","tone":"warn","cap":"멈춘 프레임은 옆에서 지역 변수를 들고 기다린다. 그동안 다른 코드가 돈다."},{"t":"box","kids":[{"t":"code","s":"Call Stack"},{"t":"code","s":"global"},{"t":"code","s":"main#1"},{"t":"code","s":"loadValue#1"}],"title":"재개 후","tone":"ok"}],"dir":"right","vias":["await","재개"]}
+]
 ```
 
 `async` 함수의 반환값은 언제나 Promise다.
 
-```text
-  async function answer() { return 42; }
-
-  answer()  ──▶  Promise { 42 }      ← 42가 아니다
-  await answer()  ──▶  42
+```diagram
+[
+{"t":"code","s":"async function answer() { return 42; }"},
+{"t":"map","rows":[{"from":{"t":"code","s":"answer()"},"to":{"t":"val","s":"Promise { 42 }","sub":"42가 아니다","tone":"warn"}},{"from":{"t":"code","s":"await answer()"},"to":{"t":"val","s":"42","tone":"ok"}}]}
+]
 ```
 
 그래서 `async` 함수를 부른 쪽도 기다릴 방법이 필요하다. `await`나 `.then`이다.
@@ -9032,33 +8810,20 @@ J23에서는 지금까지 배운 것을 하나의 프로그램으로 잇는다. 
 
 데이터는 여섯 번 모양을 바꾼다. 각 화살표가 한 단계다.
 
-```text
-        Promise                      ← 아직 값이 아니다
-           │ await
-           ▼
-        JSON 문자열                   ← 글자의 나열
-           │ JSON.parse
-           ▼
-        Array<Object>                ← 상자들
-           │ map(toMinutes)
-           ▼
-        Array<Number | null>         ← 실패한 자리는 null
-           │ filter(!== null)
-           ▼
-        Array<Number>                ← 쓸 수 있는 값만
-           │ filter + reduce
-           ▼
-        Summary Object               ← 보고서
+```diagram
+[
+{"t":"flow","kids":[{"t":"val","s":"Promise","sub":"아직 값이 아니다"},{"t":"val","s":"JSON 문자열","sub":"글자의 나열"},{"t":"val","s":"Array<Object>","sub":"상자들"},{"t":"val","s":"Array<Number | null>","sub":"실패한 자리는 null"},{"t":"val","s":"Array<Number>","sub":"쓸 수 있는 값만"},{"t":"val","s":"Summary Object","sub":"보고서","tone":"ok"}],"vias":["await","JSON.parse","map(toMinutes)","filter(!== null)","filter + reduce"]}
+]
 ```
 
 각 함수가 무엇을 받아 무엇을 돌려주는지 이 표로 고정해 두면, 메서드가 다섯 개 이어져도 길을 잃지 않는다.
 
 실패는 파이프라인을 끊지 않고 **결과에 담긴다**.
 
-```text
-  성공: { validCount: 2, passCount: 1, average: 97.75, error: null }
-  실패: { validCount: 0, passCount: 0, average: null,  error: "..." }
-             ↑ 키가 같다. 호출자는 error만 보면 된다.
+```diagram
+[
+{"t":"cols","kids":[{"t":"record","rows":[["validCount","2"],["passCount","1"],["average","97.75"],["error","null"]],"title":"성공","tone":"ok"},{"t":"record","rows":[["validCount","0"],["passCount","0"],["average","null"],["error","\"...\""]],"title":"실패","tone":"bad"}],"cap":"키가 같다. 호출자는 error만 보면 된다."}
+]
 ```
 
 ## 6. 핵심 문법 상세 해설

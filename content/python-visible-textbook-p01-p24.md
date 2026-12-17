@@ -137,12 +137,10 @@ Python 코드를 처음 보면 완성된 문장처럼 한꺼번에 이해하려 
 
 처음에는 실행 위치를 책갈피라고 생각하자. Python은 파일의 첫 실행 문장에 책갈피를 놓고, 문장을 완료하면 보통 다음 실행 문장으로 이동한다.
 
-```text
-코드                         출력
-
-▶ print("START")    ─────→  START
-  # 준비 완료                (아무 변화 없음)
-  print("END")
+```diagram
+[
+{"t":"flow","kids":[{"t":"box","kids":[{"t":"code","s":"print(\"START\")","tone":"accent","cap":"▶ 지금 실행하는 줄"},{"t":"code","s":"# 준비 완료","tone":"dim","cap":"주석 — 실행되지 않는다"},{"t":"code","s":"print(\"END\")"}],"title":"코드"},{"t":"box","kids":[{"t":"val","s":"START"},{"t":"note","s":"주석 줄은 아무 변화도 일으키지 않는다"}],"title":"출력"}],"dir":"right","vias":["실행"]}
+]
 ```
 
 `print()`는 출력 패널에 내용을 추가하지만, 그 내용을 자동으로 변수에 보관하지는 않는다. 주석에서는 책갈피가 멈춰 실행하지 않는다.
@@ -437,8 +435,10 @@ print(day_id, duration)
 
 Python 변수는 “값이 들어 있는 고정 상자”보다 **객체에 붙인 이름표**로 생각하는 편이 정확하다.
 
-```text
-duration ─────→ 12.5 (float 객체)
+```diagram
+[
+{"t":"map","rows":[{"from":{"t":"name","s":"duration"},"to":{"t":"val","s":"12.5","sub":"float 객체"}}]}
+]
 ```
 
 재할당하면 이름표의 연결이 바뀐다.
@@ -448,9 +448,10 @@ duration = 12.5
 duration = 13.1
 ```
 
-```text
-Before: duration ─→ 12.5
-After:  duration ─→ 13.1
+```diagram
+[
+{"t":"flow","kids":[{"t":"box","kids":[{"t":"map","rows":[{"from":{"t":"name","s":"duration"},"to":{"t":"val","s":"12.5","tone":"dim"}}]}],"title":"Before"},{"t":"box","kids":[{"t":"map","rows":[{"from":{"t":"name","s":"duration"},"to":{"t":"val","s":"13.1","tone":"ok"}}]}],"title":"After"}],"dir":"right","vias":["꼬리표를 새 값으로 옮긴다"]}
+]
 ```
 
 이 그림은 입문용 모델이다. 실제 메모리 주소나 객체 수명 규칙을 모두 보여주지는 않지만, P06의 alias를 이해하기에 충분히 정확하다.
@@ -775,20 +776,18 @@ P03에서는 이름에 연결된 숫자들을 이용해 표현식을 만들고, 
 
 긴 숫자 표현식은 한 번에 계산되는 검은 상자가 아니라, 작은 표현식들이 차례로 **값 카드 하나로 접히는 과정**이다.
 
-```text
-2 + 3 * 4
-    └─12─┘
-2 + 12
-└─14─┘
+```diagram
+[
+{"t":"flow","kids":[{"t":"code","s":"2 + 3 * 4"},{"t":"code","s":"2 + 12"},{"t":"val","s":"14","tone":"ok"}],"dir":"right","vias":["3 * 4 를 먼저 → 12","2 + 12 → 14"]}
+]
 ```
 
 의도를 분명히 하고 싶다면 괄호를 쓴다.
 
-```text
-(2 + 3) * 4
- └─5─┘
-5 * 4
-└─20─┘
+```diagram
+[
+{"t":"flow","kids":[{"t":"code","s":"(2 + 3) * 4"},{"t":"code","s":"5 * 4"},{"t":"val","s":"20","tone":"ok"}],"dir":"right","vias":["괄호 안 2 + 3 을 먼저 → 5","5 * 4 → 20"]}
+]
 ```
 
 ## 6. 핵심 문법 상세 해설
@@ -1074,11 +1073,10 @@ Day ID, 일정 이름, 판정 상태는 숫자만으로 표현할 수 없다. �
 
 문자열은 번호가 붙은 문자 카드의 **불변 열**로 생각할 수 있다.
 
-```text
-문자열: "D01-A"
-인덱스:   0 1 2 3 4
-문자:     D 0 1 - A
-음수:    -5-4-3-2-1
+```diagram
+[
+{"t":"cells","cells":["D","0","1","-","A"],"idx":[0,1,2,3,4],"idx2":[-5,-4,-3,-2,-1],"title":"문자열 \"D01-A\"","cap":"위: 앞에서 센 인덱스 · 아래: 뒤에서 센 음수 인덱스"}
+]
 ```
 
 `text[0]`은 첫 문자를 읽고, `text[1:3]`은 인덱스 1부터 3 **직전**까지 읽는다. 원본 카드 열을 수정하는 것이 아니라 새 문자열 값을 얻는다.
@@ -1394,15 +1392,18 @@ P05에서는 문자열과 숫자를 서로 비교해 질문을 만들고, 그 �
 
 비교식은 답이 두 장뿐인 질문 카드다.
 
-```text
-duration <= 12.0  ──평가──→ True 또는 False
+```diagram
+[
+{"t":"flow","kids":[{"t":"code","s":"duration <= 12.0"},{"t":"cols","kids":[{"t":"val","s":"True","tone":"ok"},{"t":"val","s":"False","tone":"bad"}]}],"dir":"right","vias":["평가 → 둘 중 하나"]}
+]
 ```
 
 논리 연산자는 질문 카드를 조합한다.
 
-```text
-low <= value     value <= high
-      True   AND   False       → False
+```diagram
+[
+{"t":"flow","kids":[{"t":"cols","kids":[{"t":"box","kids":[{"t":"code","s":"low <= value"},{"t":"val","s":"True","tone":"ok"}]},{"t":"box","kids":[{"t":"code","s":"value <= high"},{"t":"val","s":"False","tone":"bad"}]}]},{"t":"val","s":"False","tone":"bad","cap":"AND — 둘 다 True여야 True"}],"vias":["AND"]}
+]
 ```
 
 `and`는 둘 다 필요하고, `or`는 하나만 참이어도 된다. `not`은 결과를 뒤집는다.
@@ -1689,10 +1690,10 @@ values = [10.1, 10.3, 10.2]
 backup = values
 ```
 
-```text
-values ─┐
-        ├──→ List 객체 A [10.1, 10.3, 10.2]
-backup ─┘
+```diagram
+[
+{"t":"alias","names":["values","backup"],"to":{"t":"cells","cells":["10.1","10.3","10.2"],"idx":[0,1,2],"title":"List 객체 A"},"cap":"이름은 둘, 객체는 하나"}
+]
 ```
 
 리스트를 `backup`으로 “복사했다”고 말하기 쉽지만, 이 할당은 리스트 객체를 복제하지 않는다. 같은 객체에 이름표를 하나 더 붙인다.
@@ -1784,11 +1785,10 @@ print(grid)  # [[1, 0], [0, 0]]
 
 바깥 리스트는 별개지만 두 바깥 리스트의 0번 슬롯이 같은 안쪽 리스트를 가리킨다.
 
-```text
-grid      ─→ Outer A ─┬→ Inner X [1, 0]
-                      └→ Inner Y [0, 0]
-grid_copy ─→ Outer B ─┬→ Inner X [1, 0]
-                      └→ Inner Y [0, 0]
+```diagram
+[
+{"t":"flow","kids":[{"t":"cols","kids":[{"t":"map","rows":[{"from":{"t":"name","s":"grid"},"to":{"t":"val","s":"Outer A"}}]},{"t":"map","rows":[{"from":{"t":"name","s":"grid_copy"},"to":{"t":"val","s":"Outer B","tone":"ok"}}]}]},{"t":"cols","kids":[{"t":"cells","cells":["[1, 0]","[0, 0]"],"title":"Inner X · Inner Y","cap":"안쪽 두 List는 한 벌뿐이다"}]}],"vias":["두 바깥 List가 같은 안쪽 List 둘을 가리킨다"]}
+]
 ```
 
 완전히 독립된 중첩 구조가 필요할 때는 표준 라이브러리의 `copy.deepcopy()`를 검토한다. 다만 복사 정책은 객체 의미에 따라 달라지므로 무조건 깊은 복사가 정답은 아니다.
@@ -1855,28 +1855,32 @@ a ─→ List A [1, 2]
 
 **Step 2 — `b = a`**
 
-```text
-a ─┐
-   ├→ List A [1, 2]
-b ─┘
+```diagram
+[
+{"t":"alias","names":["a","b"],"to":{"t":"cells","cells":["1","2"],"idx":[0,1],"title":"List A"}}
+]
 ```
 
 새 리스트 객체는 생기지 않는다.
 
 **Step 3 — `c = a.copy()`**
 
-```text
-a, b ─→ List A [1, 2]
-c    ─→ List B [1, 2]
+```diagram
+[
+{"t":"alias","names":["a","b"],"to":{"t":"cells","cells":["1","2"],"idx":[0,1],"title":"List A"}},
+{"t":"map","rows":[{"from":{"t":"name","s":"c"},"to":{"t":"cells","cells":["1","2"],"idx":[0,1],"title":"List B"}}]}
+]
 ```
 
 **Step 4 — `b[1] = 7`**
 
 `b`를 따라 List A를 찾고 인덱스 1의 연결을 `2`에서 `7`로 바꾼다.
 
-```text
-List A [1, 7] ← a, b
-List B [1, 2] ← c
+```diagram
+[
+{"t":"alias","names":["a","b"],"to":{"t":"cells","cells":["1","7"],"idx":[0,1],"title":"List A","tone":"warn","cap":"7로 바뀌었다"}},
+{"t":"map","rows":[{"from":{"t":"name","s":"c"},"to":{"t":"cells","cells":["1","2"],"idx":[0,1],"title":"List B"}}]}
+]
 ```
 
 **Step 5 — `c.append(3)`**
@@ -2055,13 +2059,10 @@ Task 기록에서 `"day_id"`, `"task_id"`, `"minutes"`처럼 필드 이름으로
 
 Dictionary는 번호가 붙은 서랍보다 **라벨이 붙은 조회표**에 가깝다.
 
-```text
-record
-┌────────────┬────────┐
-│ "day_id"   │ "D01"  │
-│ "task_id"  │ "T03"  │
-│ "minutes"  │ 10.2   │
-└────────────┴────────┘
+```diagram
+[
+{"t":"record","rows":[["\"day_id\"","\"D01\""],["\"task_id\"","\"T03\""],["\"minutes\"","10.2"]],"title":"record"}
+]
 ```
 
 Set은 출입 명단처럼 생각한다. 같은 이름을 여러 번 추가해도 소속은 한 번뿐이다. Set에는 “몇 번째”라는 안정된 위치 개념을 두지 않는다.
@@ -2366,14 +2367,10 @@ P08에서는 지금까지 만든 비교 결과와 데이터 조회를 이용해,
 
 `if`/`elif`/`else` 체인은 위에서 아래로 내려오는 **검문소**다.
 
-```text
-if 조건 A? ──True──→ A 블록 실행 ──→ 체인 밖
-    │False
-    ▼
-elif 조건 B? ─True─→ B 블록 실행 ──→ 체인 밖
-    │False
-    ▼
-else ─────────────→ else 블록 실행 ─→ 체인 밖
+```diagram
+[
+{"t":"flow","kids":[{"t":"step","s":"if 조건 A?","n":"1","tone":"accent","side":{"node":{"t":"step","s":"A 블록 실행 → 체인 밖","tone":"ok"},"via":"True"}},{"t":"step","s":"elif 조건 B?","n":"2","tone":"accent","side":{"node":{"t":"step","s":"B 블록 실행 → 체인 밖","tone":"ok"},"via":"True"}},{"t":"step","s":"else","n":"3","tone":"accent","side":{"node":{"t":"step","s":"else 블록 실행 → 체인 밖"},"via":"언제나"}}],"vias":["False","False"]}
+]
 ```
 
 한 검문소에서 `True`가 나오면 그 분기를 실행한 뒤 아래 `elif` 조건은 검사조차 하지 않는다. 서로 독립된 `if` 두 개와 가장 큰 차이다.
@@ -2699,13 +2696,11 @@ P09에서는 한 경로를 한 번 선택하는 데서 나아가, 여러 값에 
 
 `for item in items:`는 컨베이어에서 다음 원소를 하나씩 꺼내 `item` 이름표를 다시 붙이는 과정이다.
 
-```text
-대기: ["T01", "T02", "T03"]
-            │ 다음 값
-            ▼
-item ─→ "T01" → 본문 실행 → 반복문 처음으로 이동
-item ─→ "T02" → 본문 실행 → 반복문 처음으로 이동
-item ─→ "T03" → 본문 실행 → 다음 값 없음 → 반복 종료
+```diagram
+[
+{"t":"cells","cells":["T01","T02","T03"],"title":"대기 중인 값"},
+{"t":"box","kids":[{"t":"flow","kids":[{"t":"name","s":"item"},{"t":"val","s":"\"T01\""},{"t":"step","s":"본문 실행"},{"t":"step","s":"반복문 처음으로","tone":"dim"}],"dir":"right","vias":["가리킴","","다음 값"]},{"t":"flow","kids":[{"t":"name","s":"item"},{"t":"val","s":"\"T02\""},{"t":"step","s":"본문 실행"},{"t":"step","s":"반복문 처음으로","tone":"dim"}],"dir":"right","vias":["가리킴","","다음 값"]},{"t":"flow","kids":[{"t":"name","s":"item"},{"t":"val","s":"\"T03\""},{"t":"step","s":"본문 실행"},{"t":"step","s":"다음 값 없음 → 반복 종료","tone":"ok"}],"dir":"right","vias":["가리킴","","다음 값"]}],"title":"한 바퀴마다"}
+]
 ```
 
 반복 변수는 별도 복사 컬렉션이 아니라 이번 차례의 현재 값을 가리키는 이름이다.
@@ -3004,13 +2999,10 @@ P10에서는 iterable의 끝이 아니라 조건이 참인 동안 반복하고, 
 
 `while`은 원형 트랙이다.
 
-```text
-         ┌──────── 재검사 ◀──── 갱신 ◀──── 본문
-         ▼
-조건 검사 ──True──────────────────────────┘
-    │False
-    ▼
-반복문 다음 줄
+```diagram
+[
+{"t":"flow","kids":[{"t":"step","s":"조건 검사","n":"1","tone":"accent","side":{"node":{"t":"step","s":"반복문 다음 줄","tone":"ok"},"via":"False"}},{"t":"step","s":"본문 실행","n":"2"},{"t":"step","s":"갱신","n":"3"},{"t":"step","s":"↺ 조건 검사로 돌아간다","tone":"hot"}],"vias":["True","",""]}
+]
 ```
 
 `continue`는 본문 중간에서 **조건 검사 지점**으로 점프한다. `break`는 원형 트랙 바깥으로 점프한다.
@@ -3324,21 +3316,18 @@ Day마다 여러 Task를 확인하거나, 표의 행과 열 모든 조합을 처
 
 중첩 반복은 시계의 분침과 시침보다 **행을 하나 고정하고 그 행의 모든 열을 방문한 뒤 다음 행으로 이동하는 스캐너**로 생각하는 것이 좋다.
 
-```text
-          k=0   k=1   k=2
-i=0        ①     ②     ③
-i=1        ④     ⑤     ⑥
-i=2        ⑦     ⑧     ⑨
+```diagram
+[
+{"t":"table","rows":[["i=0","①","②","③"],["i=1","④","⑤","⑥"],["i=2","⑦","⑧","⑨"]],"head":["","k=0","k=1","k=2"],"rowHead":true,"cap":"번호는 안쪽 반복이 도는 순서"}
+]
 ```
 
 방문 순서:
 
-```text
-(0,0) → (0,1) → (0,2)
-                      ↓ 안쪽 종료, 바깥 다음 값
-(1,0) → (1,1) → (1,2)
-                      ↓
-(2,0) → (2,1) → (2,2) → 전체 종료
+```diagram
+[
+{"t":"flow","kids":[{"t":"box","kids":[{"t":"flow","kids":[{"t":"code","s":"(0,0)"},{"t":"code","s":"(0,1)"},{"t":"code","s":"(0,2)"}],"dir":"right"}],"title":"i = 0"},{"t":"box","kids":[{"t":"flow","kids":[{"t":"code","s":"(1,0)"},{"t":"code","s":"(1,1)"},{"t":"code","s":"(1,2)"}],"dir":"right"}],"title":"i = 1"},{"t":"box","kids":[{"t":"flow","kids":[{"t":"code","s":"(2,0)"},{"t":"code","s":"(2,1)"},{"t":"code","s":"(2,2)"}],"dir":"right"},{"t":"note","s":"→ 전체 종료"}],"title":"i = 2"}],"vias":["안쪽 종료 · 바깥 다음 값","안쪽 종료 · 바깥 다음 값"]}
+]
 ```
 
 `i=0`인 동안 k가 0, 1, 2를 **전부** 지난다. i와 k가 `(0,0) → (1,1) → (2,2)`처럼 같이 움직이지 않는다.
@@ -3369,11 +3358,10 @@ for i in range(3):
 
 구조를 들여쓰기 기준으로 읽는다.
 
-```text
-바깥 for의 본문
-├─ 안쪽 for 전체
-│  └─ print(i, k)
-└─ (여기에 같은 들여쓰기 코드가 있다면 안쪽 종료 후 실행)
+```diagram
+[
+{"t":"box","kids":[{"t":"box","kids":[{"t":"code","s":"print(i, k)"}],"title":"안쪽 for 전체","tone":"accent"},{"t":"note","s":"(여기에 같은 들여쓰기 코드가 있다면 안쪽 종료 후 실행)"}],"title":"바깥 for의 본문"}
+]
 ```
 
 안쪽 `range(3)` 객체는 바깥 각 회차에서 그 `for` 문에 다시 도달할 때 새 순회를 시작한다. 그래서 i=1이 되면 k는 이전의 2 다음인 3이 아니라 다시 0부터다.
@@ -3609,16 +3597,10 @@ for i in range(1, 3):
 
 각 격자 방문 안에서 다음 미니 흐름을 삽입한다.
 
-```text
-Global/Module frame: i=1, k=2
-        │ mul(i, k) 호출
-        ▼
-mul frame 생성: a=1, b=2
-        │ a*b → 2
-        │ return 2
-        ▼
-mul frame 삭제, 호출 위치로 복귀
-value=2 연결 → print → inner header 복귀
+```diagram
+[
+{"t":"flow","kids":[{"t":"box","kids":[{"t":"code","s":"i=1, k=2"}],"title":"Global / Module frame"},{"t":"box","kids":[{"t":"code","s":"a=1, b=2"}],"title":"mul frame 생성","tone":"accent"},{"t":"box","kids":[{"t":"code","s":"호출 위치로 복귀"}],"title":"mul frame 삭제"},{"t":"step","s":"value=2 연결 → print → inner header 복귀","tone":"ok"}],"vias":["mul(i, k) 호출 · a*b → 2 · return 2","mul frame 삭제"]}
+]
 ```
 
 격자 이동은 함수가 반환된 뒤에만 계속된다. 함수 내부 실행 중에는 i와 k가 바뀌지 않는다.
@@ -3806,16 +3788,10 @@ y = 4
 result = multiply(x, y)
 ```
 
-```text
-호출 전 Module frame
-x=3, y=4
-       │ multiply(x, y)
-       ▼
-새 multiply frame
-a=3, b=4, 복귀 위치=result = [여기]
-       │ return 12
-       ▼
-frame 종료 → 호출 표현식 값이 12 → result=12
+```diagram
+[
+{"t":"flow","kids":[{"t":"box","kids":[{"t":"code","s":"x=3, y=4"}],"title":"호출 전 · Module frame"},{"t":"box","kids":[{"t":"record","rows":[["a","3"],["b","4"],["복귀 위치","result = [여기]"]]}],"title":"새 multiply frame","tone":"accent"},{"t":"box","kids":[{"t":"code","s":"호출 표현식의 값이 12 → result = 12","tone":"ok"}],"title":"frame 종료"}],"vias":["multiply(x, y) 호출","return 12"]}
+]
 ```
 
 호출 때마다 새 프레임이 생긴다. 같은 함수를 두 번 호출하면 지역 이름 a, b가 매번 새로 만들어진다.
@@ -4177,16 +4153,11 @@ P13에서는 함수 프레임 안팎에 같은 이름이 있을 때 Python이 �
 
 이름을 찾을 때 Python은 현재 책상 서랍부터 바깥 서랍으로 검색한다.
 
-```text
-[Local frame]       value 있음? → 있으면 사용하고 탐색 종료
-      ↓ 없으면
-[Enclosing function]
-      ↓ 없으면
-[Global/Module]
-      ↓ 없으면
-[Builtins]
-      ↓ 없으면
-NameError
+```diagram
+[
+{"t":"note","s":"이름 value를 찾는 순서 — 있으면 거기서 탐색을 끝낸다"},
+{"t":"flow","kids":[{"t":"step","s":"Local frame","side":{"node":{"t":"step","s":"사용하고 탐색 종료","tone":"ok"},"via":"있으면"}},{"t":"step","s":"Enclosing function","side":{"node":{"t":"step","s":"사용하고 탐색 종료","tone":"ok"},"via":"있으면"}},{"t":"step","s":"Global / Module","side":{"node":{"t":"step","s":"사용하고 탐색 종료","tone":"ok"},"via":"있으면"}},{"t":"step","s":"Builtins","side":{"node":{"t":"step","s":"사용하고 탐색 종료","tone":"ok"},"via":"있으면"}},{"t":"step","s":"NameError","tone":"bad"}],"vias":["없으면","없으면","없으면","없으면"]}
+]
 ```
 
 읽기와 할당을 구분해야 한다. 함수 안에서 단순 할당한 이름은 기본적으로 그 함수의 local 이름이 된다.
@@ -4525,9 +4496,11 @@ P14에서는 함수와 반복문을 조합해 데이터 처리 작업을 변환,
 
 컨베이어의 세 작업대로 생각한다.
 
-```text
-입력 "10.2" ─[변환 float]→ 10.2 ─[필터 유효?]→ 10.2 ─[집계]→ total/count
-입력 "N/A"  ─[변환]──────→ None ─[필터]──────→ 탈락
+```diagram
+[
+{"t":"box","kids":[{"t":"flow","kids":[{"t":"val","s":"\"10.2\""},{"t":"step","s":"변환 float"},{"t":"val","s":"10.2"},{"t":"step","s":"필터 유효?"},{"t":"val","s":"10.2"},{"t":"step","s":"집계"},{"t":"val","s":"total / count","tone":"ok"}],"dir":"right"}],"title":"유효한 입력"},
+{"t":"box","kids":[{"t":"flow","kids":[{"t":"val","s":"\"N/A\""},{"t":"step","s":"변환"},{"t":"val","s":"None","tone":"warn"},{"t":"step","s":"필터"},{"t":"val","s":"탈락","tone":"bad"}],"dir":"right"}],"title":"유효하지 않은 입력"}
+]
 ```
 
 한 번에 전체 리스트가 순간 이동하지 않는다. 각 원소가 현재 작업대를 차례로 지난다. 구현은 한 반복 안에 합칠 수도, 여러 함수/단계로 나눌 수도 있다.
@@ -5111,17 +5084,18 @@ P16에서는 반복할 때 값뿐 아니라 위치를 함께 받고, 두 iterabl
 
 `enumerate(values)`는 원본을 바꾸지 않고 순번표를 옆에 붙여 `(순번, 원소)` 티켓을 한 장씩 건넨다.
 
-```text
-values:       A      B      C
-enumerate:  (0,A)  (1,B)  (2,C)
+```diagram
+[
+{"t":"flow","kids":[{"t":"cells","cells":["A","B","C"],"title":"values"},{"t":"cells","cells":["(0,A)","(1,B)","(2,C)"],"title":"enumerate 결과","tone":"accent"}],"vias":["enumerate"]}
+]
 ```
 
 `zip(a, b)`는 두 컨베이어에서 동시에 한 장씩 꺼내 묶는다.
 
-```text
-a:       A1       A2       A3
-b:       B1       B2
-zip:   (A1,B1)  (A2,B2)    ← 짧은 쪽이 끝나면 종료
+```diagram
+[
+{"t":"flow","kids":[{"t":"cols","kids":[{"t":"cells","cells":["A1","A2","A3"],"title":"a"},{"t":"cells","cells":["B1","B2"],"title":"b"}]},{"t":"cells","cells":["(A1,B1)","(A2,B2)"],"title":"zip 결과","tone":"accent","cap":"짧은 쪽이 끝나면 종료 — A3은 쓰이지 않는다"}],"vias":["zip"]}
+]
 ```
 
 Unpacking은 묶음 티켓을 이름별 슬롯에 펼친다.
@@ -5416,13 +5390,11 @@ Task 기록를 값이 큰 순서, Day ID 순서, 상태 우선순위로 보고�
 
 정렬할 때 레코드 전체가 서로 계속 싸우는 그림보다, 먼저 각 레코드에 **정렬표(key tag)**를 붙인 뒤 그 표를 기준으로 이동한다고 생각하자.
 
-```text
-{"id":"T01","value":10.4} ─key→ 10.4
-{"id":"T02","value": 9.8} ─key→  9.8
-{"id":"T03","value":10.1} ─key→ 10.1
-
-key 순서 9.8 < 10.1 < 10.4
-원본 객체 순서: T02, T03, T01
+```diagram
+[
+{"t":"map","rows":[{"from":{"t":"code","s":"{\"id\":\"T01\",\"value\":10.4}"},"to":{"t":"val","s":"10.4"},"via":"key"},{"from":{"t":"code","s":"{\"id\":\"T02\",\"value\": 9.8}"},"to":{"t":"val","s":"9.8"},"via":"key"},{"from":{"t":"code","s":"{\"id\":\"T03\",\"value\":10.1}"},"to":{"t":"val","s":"10.1"},"via":"key"}]},
+{"t":"flow","kids":[{"t":"val","s":"key 순서  9.8 < 10.1 < 10.4"},{"t":"cells","cells":["T02","T03","T01"],"title":"원본 객체 순서","tone":"ok"}],"vias":["이 순서로 줄 세운다"]}
+]
 ```
 
 Python의 정렬 구현은 key 함수를 각 원소마다 한 번 호출해 기준을 준비하는 방식으로 이해해도 좋다.
@@ -5718,14 +5690,10 @@ P18에서는 메모리 안 데이터에서 벗어나 파일이라는 외부 자�
 
 파일 경계를 세 영역으로 나눈다.
 
-```text
-[Disk file: bytes]
-       │ open(..., encoding="utf-8")
-       ▼
-[File object: cursor + mode]
-       │ read()/write()
-       ▼
-[Python memory: str]
+```diagram
+[
+{"t":"flow","kids":[{"t":"val","s":"Disk file","sub":"bytes"},{"t":"val","s":"File object","sub":"cursor + mode","tone":"accent"},{"t":"val","s":"Python memory","sub":"str"}],"dir":"right","vias":["open(..., encoding=\"utf-8\")","read() / write()"]}
+]
 ```
 
 `open()`만 했다고 파일 전체가 문자열로 들어오는 것이 아니다. 파일 객체라는 통로가 생기며 `read`, 반복, `write`에서 데이터가 이동한다. `with` 블록을 나가면 통로가 닫힌다.
@@ -6033,12 +6001,11 @@ P19에서는 파일 없음, 숫자 변환 실패처럼 정상 실행을 중단�
 
 코드는 정상 레일을 달리다가 예외가 생기면 **오류 레일**로 즉시 갈아탄다.
 
-```text
-try 정상 레일:  문장1 → 문장2 [예외!]  문장3(건너뜀)
-                           │
-                           ▼
-except 호환 타입? ─Yes→ 처리 블록 → finally → 다음 코드
-                   No ─→ 바깥 호출 프레임으로 전파
+```diagram
+[
+{"t":"box","kids":[{"t":"flow","kids":[{"t":"step","s":"문장1"},{"t":"step","s":"문장2","sub":"예외 발생!","tone":"bad"},{"t":"step","s":"문장3","sub":"건너뜀","tone":"dim"}],"dir":"right"}],"title":"try 레일"},
+{"t":"flow","kids":[{"t":"step","s":"except 호환 타입?","tone":"accent","side":{"node":{"t":"step","s":"처리 블록 → finally → 다음 코드","tone":"ok"},"via":"Yes"}},{"t":"step","s":"바깥 호출 프레임으로 전파","tone":"bad"}],"vias":["No"]}
+]
 ```
 
 예외는 단순 출력 메시지가 아니다. 실행 위치를 바꾸는 객체다.
@@ -6363,15 +6330,10 @@ P20에서는 코드가 커질 때 여러 Python 파일로 나누고, import가 �
 
 두 파일을 나란히 둔다.
 
-```text
-task_utils.py                           main.py
-┌────────────────────────────┐          ┌─────────────────────────────┐
-│ def is_short_task(...):    │          │ import task_utils           │
-│ DEFAULT_MINUTES = 30       │  ─────→  │                             │
-│                            │          │                             │
-│                            │          │ task_utils.is_short_task    │
-└────────────────────────────┘          └─────────────────────────────┘
-       module namespace                        main namespace
+```diagram
+[
+{"t":"flow","kids":[{"t":"box","kids":[{"t":"code","s":"def is_short_task(...)"},{"t":"code","s":"DEFAULT_MINUTES = 30"}],"title":"task_utils.py — module namespace"},{"t":"box","kids":[{"t":"code","s":"import task_utils"},{"t":"code","s":"task_utils.is_short_task","tone":"accent"}],"title":"main.py — main namespace"}],"dir":"right","vias":["import"]}
+]
 ```
 
 `import task_utils`는 함수 내용을 main에 복사하는 것이 아니다. module 객체를 만들거나 재사용하고 main의 `task_utils` 이름이 그 객체를 가리키게 한다. 점 `.`은 그 module namespace 안의 이름을 찾는다.
@@ -6681,13 +6643,11 @@ Task 기록을 Dictionary로 표현할 수 있다. 하지만 같은 필드와 �
 
 Class는 설계도, instance는 설계도로 만든 실물이라는 비유가 유용하다. 다만 Python에서 Class 자체도 이름으로 가리키는 객체이며, `__init__`이 instance를 “반환해 만드는” 함수라고 이해하면 정확하지 않다. Class 호출 과정이 먼저 새 instance를 준비하고, `__init__`은 그 객체의 초기 상태를 설정한다.
 
-```text
-Task class
-  ├─ shared method: mark_done(...)
-  └─ initial state rule: task_id, minutes, done
-
-task_a ─→ Instance A {task_id:"T01", minutes:25, done:False}
-task_b ─→ Instance B {task_id:"T02", minutes:40, done:False}
+```diagram
+[
+{"t":"box","kids":[{"t":"step","s":"shared method","sub":"mark_done(...)"},{"t":"step","s":"initial state rule","sub":"task_id, minutes, done"}],"title":"Task class","tone":"hot"},
+{"t":"map","rows":[{"from":{"t":"name","s":"task_a"},"to":{"t":"record","rows":[["task_id","\"T01\""],["minutes","25"],["done","False"]],"title":"Instance A"}},{"from":{"t":"name","s":"task_b"},"to":{"t":"record","rows":[["task_id","\"T02\""],["minutes","40"],["done","False"]],"title":"Instance B"}}]}
+]
 ```
 
 ## 6. 핵심 문법 상세 해설
@@ -7029,27 +6989,20 @@ CSV와 JSON은 데이터를 저장하고 교환하는 흔한 텍스트 형식이
 
 CSV 파이프라인:
 
-```text
-파일 텍스트 한 줄
-"D01,T03,25"
-      │ csv.DictReader: 구조 해석
-      ▼
-{"day_id":"D01", "task_id":"T03", "minutes":"25"}
-      │ 우리 코드: type conversion
-      ▼
-{"day_id":"D01", "task_id":"T03", "minutes":25.0}
-      │ validation/classification
-      ▼
-검증된 업무 레코드
+```diagram
+[
+{"t":"flow","kids":[{"t":"val","s":"\"D01,T03,25\"","sub":"파일 텍스트 한 줄"},{"t":"record","rows":[["day_id","\"D01\""],["task_id","\"T03\""],["minutes","\"25\""]],"title":"dict — 글자 그대로"},{"t":"record","rows":[["day_id","\"D01\""],["task_id","\"T03\""],["minutes","25.0"]],"title":"dict — 숫자로 바꿈","tone":"accent"},{"t":"val","s":"검증된 업무 레코드","tone":"ok"}],"vias":["csv.DictReader: 구조 해석","우리 코드: type conversion","validation / classification"]}
+]
 ```
 
 CSV reader는 쉼표와 따옴표 규칙을 해석하지만 `"25"`를 자동으로 float로 바꾸지 않는다.
 
 JSON 파이프라인:
 
-```text
-JSON text ─loads/load→ Python dict/list/str/int/float/bool/None
-Python object ─dumps/dump→ JSON text
+```diagram
+[
+{"t":"map","rows":[{"from":{"t":"val","s":"JSON text"},"to":{"t":"val","s":"Python dict / list / str / int / float / bool / None"},"via":"loads · load"},{"from":{"t":"val","s":"Python object"},"to":{"t":"val","s":"JSON text"},"via":"dumps · dump"}]}
+]
 ```
 
 ## 6. 핵심 문법 상세 해설
@@ -7355,15 +7308,18 @@ P23에서는 iterable을 즉시 모두 만들지 않고 필요할 때 한 값씩
 
 List comprehension은 보통 완성된 결과 선반을 만든다.
 
-```text
-입력 → 전부 계산 → [결과1, 결과2, 결과3] 보관
+```diagram
+[
+{"t":"flow","kids":[{"t":"val","s":"입력"},{"t":"val","s":"계산","sub":"전부 한꺼번에"},{"t":"cells","cells":["결과1","결과2","결과3"],"title":"list로 보관"}],"dir":"right","vias":["","전부 계산"]}
+]
 ```
 
 Generator는 주문이 올 때마다 한 제품을 내보내는 작업대다.
 
-```text
-next 요청 → 실행 → yield 값1 → 정지
-next 요청 → 정지 위치 다음부터 → yield 값2 → 정지
+```diagram
+[
+{"t":"box","kids":[{"t":"flow","kids":[{"t":"step","s":"next 요청"},{"t":"step","s":"실행"},{"t":"step","s":"yield 값1","tone":"ok"},{"t":"step","s":"정지","tone":"dim"}],"dir":"right"},{"t":"flow","kids":[{"t":"step","s":"next 요청"},{"t":"step","s":"정지 위치 다음부터"},{"t":"step","s":"yield 값2","tone":"ok"},{"t":"step","s":"정지","tone":"dim"}],"dir":"right"}],"title":"next 한 번마다"}
+]
 ```
 
 `any`와 `all`은 이 스트림을 받아 답이 결정되는 즉시 더 요청하지 않을 수 있다.
@@ -7644,13 +7600,10 @@ P24에서는 지금까지의 문법을 하루 할 일별 분 단위 소요 시�
 
 이번 실습은 가상의 근무일 `D01`에 등록된 Task들의 소요 시간을 다음 파이프라인으로 처리한다. 입력 순서는 Task ID `T01`~`T07`에 대응하며, Task 시간 레코드는 `{"task_id": "T01", "minutes": 10.2}`처럼 표현할 수 있다. 이번 핵심 추적에서는 같은 순서를 유지한 `minutes` 값 List를 사용해 파싱과 집계 흐름에 집중한다.
 
-```text
-혼합 입력
-  → 변환(parse)
-  → 유효성 검사
-  → 범위 판정(classify)
-  → 집계(count/sum/min/max)
-  → 요약(report)
+```diagram
+[
+{"t":"flow","kids":[{"t":"step","s":"혼합 입력"},{"t":"step","s":"변환(parse)"},{"t":"step","s":"유효성 검사"},{"t":"step","s":"범위 판정(classify)"},{"t":"step","s":"집계(count/sum/min/max)"},{"t":"step","s":"요약(report)","tone":"ok"}],"dir":"right"}
+]
 ```
 
 한 함수가 모든 책임을 떠안지 않도록 `parse_value`, `classify_value`, `summarize`로 나눈다. 특정 회사의 일정 정책을 가정하지 않으며 9.5~10.5분은 학습용 가상 소요 시간 범위다.
@@ -7675,26 +7628,18 @@ P24에서는 지금까지의 문법을 하루 할 일별 분 단위 소요 시�
 
 각 입력 원소는 여권 심사를 받는 한 사람처럼 파이프라인을 통과한다.
 
-```text
-raw="9.8"
-   │ parse: 문자열 숫자를 float로
-   ▼
-value=9.8
-   │ validate: 유한한 숫자인가?
-   ▼
-valid
-   │ classify: 9.5 <= value <= 10.5?
-   ▼
-PASS
-   │ aggregate
-   ▼
-valid_count +1, pass_count +1, total +9.8
+```diagram
+[
+{"t":"flow","kids":[{"t":"val","s":"raw = \"9.8\""},{"t":"val","s":"value = 9.8"},{"t":"val","s":"valid","tone":"ok"},{"t":"val","s":"PASS","tone":"ok"},{"t":"step","s":"valid_count +1 · pass_count +1 · total +9.8"}],"vias":["parse: 문자열 숫자를 float로","validate: 유한한 숫자인가?","classify: 9.5 <= value <= 10.5?","aggregate"]}
+]
 ```
 
 잘못된 값은 파이프라인에서 사라지는 것이 아니라 invalid 경로로 기록된다.
 
-```text
-raw="N/A" → parse 결과 None → invalid_count +1 → 다음 입력
+```diagram
+[
+{"t":"flow","kids":[{"t":"val","s":"raw = \"N/A\""},{"t":"val","s":"None","tone":"warn","cap":"parse 결과"},{"t":"step","s":"invalid_count +1","tone":"bad"},{"t":"step","s":"다음 입력"}],"dir":"right","vias":["parse","","건너뜀"]}
+]
 ```
 
 여기서 `None`은 파싱 함수가 **유효한 분 단위 소요 시간을 만들지 못했다는 공통 결과**로 사용한다. 원래 이유를 더 자세히 보존해야 한다면 후속 확장에서 `(value, reason)`이나 별도 결과 객체로 발전시킬 수 있다.
@@ -7954,19 +7899,10 @@ result = summarize(test_values, low=5.0, high=7.0)
 
 ### Before — summarize 진입
 
-```text
-Call Stack:
-┌─ summarize frame ──┐
-│ raw_values ────────┼──→ Raw List A
-│ low = 9.5          │
-│ high = 10.5        │
-└────────────────────┘
-
-valid_values=[]
-invalid_count=0
-pass_count=0
-review_count=0
-review_indices=[]
+```diagram
+[
+{"t":"cols","kids":[{"t":"box","kids":[{"t":"box","kids":[{"t":"record","rows":[["raw_values","→ Raw List A"],["low","9.5"],["high","10.5"]]}],"title":"summarize frame","tone":"accent"}],"title":"Call Stack"},{"t":"record","rows":[["valid_values","[]"],["invalid_count","0"],["pass_count","0"],["review_count","0"],["review_indices","[]"]],"title":"집계 변수"}]}
+]
 ```
 
 ### Step 1 — index 0, raw `10.2`
@@ -8050,12 +7986,10 @@ review_indices=[5]
 
 다음 입력이 없으므로 for를 빠져나간다.
 
-```text
-valid_count = len(valid_values) → 4
-sum(valid_values) → 40.7
-average = 40.7 / 4 → 10.175
-minimum = 9.8
-maximum = 10.7
+```diagram
+[
+{"t":"record","rows":[["valid_count = len(valid_values)","4"],["sum(valid_values)","40.7"],["average = 40.7 / 4","10.175"],["minimum","9.8"],["maximum","10.7"]],"title":"계산"}
+]
 ```
 
 ### Step 9 — 반환
@@ -8066,18 +8000,10 @@ maximum = 10.7
 
 Module frame:
 
-```text
-raw_durations ─→ Raw List A
-summary ─→ {
-  valid_count: 4,
-  invalid_count: 3,
-  pass_count: 3,
-  review_count: 1,
-  average: 10.175,
-  minimum: 9.8,
-  maximum: 10.7,
-  review_indices: [5]
-}
+```diagram
+[
+{"t":"map","rows":[{"from":{"t":"name","s":"raw_durations"},"to":{"t":"val","s":"Raw List A"}},{"from":{"t":"name","s":"summary"},"to":{"t":"record","rows":[["valid_count","4"],["invalid_count","3"],["pass_count","3"],["review_count","1"],["average","10.175"],["minimum","9.8"],["maximum","10.7"],["review_indices","[5]"]],"title":"dict"}}]}
+]
 ```
 
 각 print가 dict에서 값을 읽고 f-string을 만든다. `.2f`는 표시만 반올림한다.
@@ -8404,26 +8330,26 @@ Python 입문 과정은 여기서 하나의 완성된 파이프라인으로 닫�
 
 배열은 **한 줄로 놓인 같은 종류의 값**이고, `shape`는 그 줄을 어떻게 접어서 볼지 정한 안경이다.
 
-```text
-메모리(한 줄)     25   40   15   30   20   45
-                  │    │    │    │    │    │
-shape (2, 3)  →  [25   40   15]    ← 0행
-                 [30   20   45]    ← 1행
+```diagram
+[
+{"t":"flow","kids":[{"t":"cells","cells":["25","40","15","30","20","45"],"title":"메모리 (한 줄)"},{"t":"table","rows":[["0행","25","40","15"],["1행","30","20","45"]],"head":["","열 0","열 1","열 2"],"rowHead":true}],"vias":["shape (2, 3)로 읽으면"]}
+]
 ```
 
 배열 연산은 새 배열을 하나 더 놓는 일이다.
 
-```text
-minutes ─→ [25 40 15 60]
-minutes * 2 ─→ [50 80 30 120]   (새 배열, minutes는 그대로)
+```diagram
+[
+{"t":"map","rows":[{"from":{"t":"name","s":"minutes"},"to":{"t":"cells","cells":["25","40","15","60"]}},{"from":{"t":"name","s":"minutes * 2"},"to":{"t":"cells","cells":["50","80","30","120"],"tone":"ok","cap":"새 배열 — minutes는 그대로"}}]}
+]
 ```
 
 하지만 슬라이스는 새 줄을 만들지 않고 **같은 줄의 일부를 창으로 보여 준다.**
 
-```text
-minutes ─→ [25 40 15 60]
-                └──┬──┘
-window  ─→       [40 15]      ← 같은 메모리. 여기서 고치면 minutes도 바뀐다
+```diagram
+[
+{"t":"map","rows":[{"from":{"t":"name","s":"minutes"},"to":{"t":"cells","cells":["25","40","15","60"],"hl":[1,2]}},{"from":{"t":"name","s":"window"},"to":{"t":"cells","cells":["40","15"],"tone":"warn","cap":"같은 메모리 — 여기서 고치면 minutes도 바뀐다"},"via":"같은 칸"}]}
+]
 ```
 
 반대로 마스크로 고른 값은 조건에 맞는 칸을 **새 줄로 복사**한다.
@@ -8774,24 +8700,18 @@ P22에서 CSV를 읽으면 행마다 dict가 하나씩 생겼다. 하루치 Task
 
 DataFrame은 **같은 행 이름을 공유하는 Series들의 묶음**이다.
 
-```text
-        day    task   minutes      ← 열 이름
-index
-  0     D01    T01      25
-  1     D01    T02      40
-  2     D02    T01      30
-  3     D02    T03      55
-  ↑
- 행 이름
+```diagram
+[
+{"t":"table","rows":[["0","D01","T01","25"],["1","D01","T02","40"],["2","D02","T01","30"],["3","D02","T03","55"]],"head":["index","day","task","minutes"],"rowHead":true,"cap":"위 줄: 열 이름 · 왼쪽 칸: 행 이름(index)"}
+]
 ```
 
 연산은 대부분 새 객체를 돌려준다.
 
-```text
-tasks ─→ 4행 표
-tasks["minutes"] > 30 ─→ [False, True, False, True]   (새 Series)
-tasks[마스크] ─→ 1번, 3번 행만 든 새 표     ← 행 이름 1, 3이 그대로 남는다
-tasks["hours"] = ... ─→ 원본 tasks에 열이 하나 늘어난다
+```diagram
+[
+{"t":"map","rows":[{"from":{"t":"name","s":"tasks"},"to":{"t":"val","s":"4행 표"}},{"from":{"t":"code","s":"tasks[\"minutes\"] > 30"},"to":{"t":"cells","cells":["False","True","False","True"],"cap":"새 Series"}},{"from":{"t":"code","s":"tasks[마스크]"},"to":{"t":"table","rows":[["1","D01","T02","40"],["3","D02","T03","55"]],"head":["index","day","task","minutes"],"rowHead":true,"cap":"1번, 3번 행만 든 새 표 — 행 이름 1, 3이 그대로 남는다"}},{"from":{"t":"code","s":"tasks[\"hours\"] = ..."},"to":{"t":"val","s":"원본 tasks에 열이 하나 늘어난다","tone":"warn"}}]}
+]
 ```
 
 그래서 줄마다 물을 질문은 하나다. **이 줄은 새 표를 만드는가, 원본을 바꾸는가?**
@@ -9128,19 +9048,18 @@ P26에서 하루 합계를 계산했다면 이제 그것을 한눈에 보고 싶
 
 그림은 **그림판 → 축 → 그림 요소**의 세 겹이다.
 
-```text
-Figure (그림판)
- └─ Axes (축)  ← title, xlabel, ylabel
-     ├─ 선 1  (x: [1,2,3]  y: [25,40,15])
-     └─ 막대들
+```diagram
+[
+{"t":"box","kids":[{"t":"box","kids":[{"t":"code","s":"title · xlabel · ylabel"},{"t":"code","s":"선 1  (x: [1,2,3]  y: [25,40,15])"},{"t":"step","s":"막대들"}],"title":"Axes (축)","tone":"accent"}],"title":"Figure (그림판)"}
+]
 ```
 
 `plt`는 **"지금 현재인 축"을 기억하는 리모컨**이다.
 
-```text
-plt.plot(...)       현재 축에 선을 놓는다 (현재 축이 없으면 새로 만든다)
-plt.title("A")      현재 축의 제목을 정한다
-plt.subplots()      새 Figure와 새 Axes를 만들고, 새 Axes를 현재로 바꾼다
+```diagram
+[
+{"t":"map","rows":[{"from":{"t":"code","s":"plt.plot(...)"},"to":{"t":"val","s":"현재 축에 선을 놓는다","sub":"현재 축이 없으면 새로 만든다"}},{"from":{"t":"code","s":"plt.title(\"A\")"},"to":{"t":"val","s":"현재 축의 제목을 정한다"}},{"from":{"t":"code","s":"plt.subplots()"},"to":{"t":"val","s":"새 Figure와 새 Axes를 만들고, 새 Axes를 현재로 바꾼다"}}]}
+]
 ```
 
 그래서 새 그림을 만든 뒤의 `plt.title(...)`은 **새 그림**에 적용된다. 앞의 그림은 그대로다.
@@ -9432,30 +9351,10 @@ numpy, pandas, matplotlib은 데이터 분석의 기본 도구 세 가지다. �
 
 ## 큰 흐름
 
-```text
-P01 관찰(print)
-  ↓
-P02 이름과 값 ─→ P03 숫자 표현식 ─→ P04 문자열 표현식
-  ↓                                      ↓
-P05 불리언 질문 ─────────────────────→ P08 분기
-  ↓                                      ↓
-P06 List/Tuple ─→ P07 Dict/Set ──────→ P09 for
-                                           ↓
-                                      P10 while/점프
-                                           ↓
-                                      P11 중첩 반복
-                                           ↓
-P12 함수 frame ─→ P13 scope ──────────────┤
-                                           ↓
-P14 변환·필터·집계 ─→ P15 comprehension ─→ P16 병렬 순회
-                                           ↓
-                                      P17 key 정렬
-                                           ↓
-P18 파일 경계 ─→ P19 예외 경로 ─→ P20 module 분리
-                                           ↓
-P21 객체 모델 ─→ P22 CSV/JSON 경계 ─→ P23 lazy stream
-                                           ↓
-                               P24 TaskRecord 파이프라인
+```diagram
+[
+{"t":"flow","kids":[{"t":"box","kids":[{"t":"flow","kids":[{"t":"step","s":"P01 관찰(print)"},{"t":"step","s":"P02 이름과 값"},{"t":"step","s":"P03 숫자 표현식"},{"t":"step","s":"P04 문자열 표현식"}],"dir":"right"}],"title":"값과 표현식"},{"t":"box","kids":[{"t":"flow","kids":[{"t":"step","s":"P05 불리언 질문"},{"t":"step","s":"P08 분기"}],"dir":"right"}],"title":"판단"},{"t":"box","kids":[{"t":"flow","kids":[{"t":"step","s":"P06 List/Tuple"},{"t":"step","s":"P07 Dict/Set"},{"t":"step","s":"P09 for"},{"t":"step","s":"P10 while/점프"},{"t":"step","s":"P11 중첩 반복"}],"dir":"right"}],"title":"묶음과 반복"},{"t":"box","kids":[{"t":"flow","kids":[{"t":"step","s":"P12 함수 frame"},{"t":"step","s":"P13 scope"}],"dir":"right"}],"title":"함수와 이름 규칙"},{"t":"box","kids":[{"t":"flow","kids":[{"t":"step","s":"P14 변환·필터·집계"},{"t":"step","s":"P15 comprehension"},{"t":"step","s":"P16 병렬 순회"},{"t":"step","s":"P17 key 정렬"}],"dir":"right"}],"title":"데이터 처리"},{"t":"box","kids":[{"t":"flow","kids":[{"t":"step","s":"P18 파일 경계"},{"t":"step","s":"P19 예외 경로"},{"t":"step","s":"P20 module 분리"}],"dir":"right"}],"title":"바깥 세계와 구조"},{"t":"box","kids":[{"t":"flow","kids":[{"t":"step","s":"P21 객체 모델"},{"t":"step","s":"P22 CSV/JSON 경계"},{"t":"step","s":"P23 lazy stream"},{"t":"step","s":"P24 TaskRecord 파이프라인"}],"dir":"right"}],"title":"객체와 흐름","tone":"accent"}],"vias":["","","","","",""]}
+]
 ```
 
 ## 앞 개념이 뒤에서 어떻게 재사용되는가

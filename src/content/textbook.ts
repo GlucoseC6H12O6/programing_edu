@@ -11,7 +11,7 @@
  * P09와 J08을 나란히 놓고 "여기서 두 언어가 갈린다"고 말할 수 있다.
  */
 
-import { diagramSvg, hasShapes } from "./diagram.ts";
+import { bindHtml, cardsHtml, cardsLabel } from "./cards.ts";
 import { existsSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 
@@ -160,6 +160,15 @@ function renderBlock(code: string, lang: string): string {
       `</figure>`
     );
 
+  // §5의 도식. 글자로 그린 그림 대신 카드·상자·화살표로 그린다(cards.ts).
+  if (lang === "diagram")
+    return (
+      `<figure class="diagram diagram-cards" role="img" aria-label="${escapeHtml(cardsLabel(body))}">` +
+      cardsHtml(body) +
+      `<figcaption>그림</figcaption>` +
+      `</figure>`
+    );
+
   const label = CODE_LANGS[lang];
   if (label)
     return (
@@ -184,13 +193,9 @@ function renderBlock(code: string, lang: string): string {
   // §5는 Mental Model이다. 이 절의 text 블록은 정의상 프로그램이 뱉은 것이
   // 아니라 그림이다(원고 24개 레슨 전부 그렇다). 선 문자가 없는 그림도 있어서
   // — P04의 인덱스 자, P11의 방문 격자 — 글자 모양만 보면 놓친다.
-  if (hasShapes(body))
-    return (
-      `<figure class="diagram diagram-svg">` +
-      diagramSvg(body) +
-      `<figcaption>그림</figcaption>` +
-      `</figure>`
-    );
+  const binding = currentSection === 5 ? null : bindHtml(body);
+  if (binding)
+    return `<figure class="diagram diagram-cards">${binding}<figcaption>상태</figcaption></figure>`;
   if (currentSection === 5 || DIAGRAM_GLYPHS.test(body))
     return (
       `<figure class="diagram">` +

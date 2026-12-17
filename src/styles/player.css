@@ -1479,22 +1479,6 @@ kbd {
   text-align: center;
 }
 
-/* 선 문자 그림은 diagram.ts가 SVG로 다시 그린다. */
-.diagram-svg { overflow: hidden; }
-.diagram .dg { display: block; max-width: 100%; height: auto; }
-.diagram .dg-box { fill: var(--surface-2); stroke: none; }
-.diagram .dg-line {
-  fill: none;
-  stroke: var(--text-dim);
-  stroke-width: 1.5;
-  stroke-linecap: round;
-  stroke-linejoin: round;
-}
-.diagram .dg-head { fill: var(--text-dim); }
-.diagram .dg text { fill: var(--text); }
-.diagram .dg-s { font-family: var(--sans); font-size: 14px; }
-.diagram .dg-m { font-family: var(--mono); font-size: 13px; }
-
 @media (max-width: 620px) {
   .diagram pre { font-size: 11px; }
 }
@@ -2067,3 +2051,223 @@ html:not([data-practice="ready"]) .snippet-run { display: none; }
 .exercise-task > h3 { margin: 0 0 6px; font-size: 15px; }
 .exercise-task > p { margin: 0 0 10px; color: var(--text-dim); font-size: 13px; }
 .exercise-task > .exercise-note { margin: 0 0 10px; }
+
+/* ── 카드형 도식 (cards.ts) ─────────────────────────────── */
+.diagram-cards { width: auto; max-width: 100%; }
+.dc {
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+  padding: 26px 22px 20px;
+  font-family: var(--sans);
+  font-size: 14px;
+  line-height: 1.45;
+  color: var(--text);
+}
+.dc-block { display: flex; flex-direction: column; align-items: flex-start; gap: 6px; min-width: 0; }
+.dc-block > * { max-width: 100%; }
+.dc-txt { font-family: var(--mono); font-size: 13px; }
+.dc-cap, .dc-note {
+  margin: 0;
+  font-size: 12.5px;
+  color: var(--text-dim);
+}
+.dc-note { margin-top: 2px; }
+
+/* 톤 — 의미를 색 하나에만 맡기지 않도록 글자·모양도 함께 쓴다. */
+.dc-ok { --dc-c: var(--done); --dc-bg: var(--done-bg); }
+.dc-bad { --dc-c: var(--error); --dc-bg: var(--error-bg); }
+.dc-warn { --dc-c: var(--current); --dc-bg: var(--current-bg); }
+.dc-hot { --dc-c: var(--hot); --dc-bg: var(--hot-bg); }
+.dc-accent { --dc-c: var(--accent); --dc-bg: var(--accent-soft); }
+.dc-dim { --dc-c: var(--text-faint); --dc-bg: transparent; opacity: 0.75; }
+
+/* 이름표 — 변수 이름. 못 달린 꼬리표처럼 왼쪽이 뾰족하다. */
+.dc-name {
+  display: inline-block;
+  padding: 3px 12px 3px 14px;
+  border: 1.5px solid var(--dc-c, var(--accent));
+  border-radius: 4px 14px 14px 4px;
+  background: var(--dc-bg, var(--accent-soft));
+  color: var(--text);
+  font-family: var(--mono);
+  font-size: 13px;
+  white-space: nowrap;
+}
+
+/* 값 카드 */
+.dc-val {
+  display: inline-flex;
+  flex-direction: column;
+  min-width: 56px;
+  padding: 6px 14px;
+  border: 1.5px solid var(--dc-c, var(--border-strong));
+  border-radius: 8px;
+  background: var(--dc-bg, var(--surface-2));
+  font-family: var(--mono);
+  font-size: 13.5px;
+}
+.dc-val > small { margin-top: 1px; font-family: var(--sans); font-size: 11.5px; color: var(--text-dim); }
+
+/* 칸이 이어진 줄 */
+.dc-title {
+  padding: 3px 12px;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  color: var(--text-dim);
+}
+.dc-cellsbox { display: inline-block; }
+.dc-cellgrid {
+  display: grid;
+  grid-template-columns: repeat(var(--n), minmax(44px, auto));
+  justify-items: stretch;
+}
+.dc-idx { display: contents; }
+.dc-idx > span {
+  padding: 0 4px 3px;
+  text-align: center;
+  font-family: var(--mono);
+  font-size: 11.5px;
+  color: var(--text-faint);
+}
+.dc-idx2 > span { padding: 3px 4px 0; }
+.dc-strip { display: contents; }
+.dc-cell {
+  padding: 7px 12px;
+  border: 1.5px solid var(--dc-c, var(--border-strong));
+  border-left-width: 0;
+  background: var(--dc-bg, var(--surface-2));
+  text-align: center;
+  font-family: var(--mono);
+  font-size: 13.5px;
+  white-space: nowrap;
+}
+.dc-cell:first-child { border-left-width: 1.5px; border-radius: 8px 0 0 8px; }
+.dc-cell:last-child { border-radius: 0 8px 8px 0; }
+.dc-cell:only-child { border-radius: 8px; }
+.dc-hl { background: var(--current-bg) !important; box-shadow: inset 0 0 0 1.5px var(--current); }
+/* 인덱스·칸·인덱스2가 한 열 격자에 들어가도록 줄마다 순서를 준다. */
+.dc-cellgrid > .dc-idx:not(.dc-idx2) > span { grid-row: 1; }
+.dc-cellgrid > .dc-strip > .dc-cell { grid-row: 2; }
+.dc-cellgrid > .dc-idx2 > span { grid-row: 3; }
+.dc-cellgrid:not(:has(> .dc-idx:not(.dc-idx2))) > .dc-strip > .dc-cell { grid-row: 1; }
+.dc-cellgrid:not(:has(> .dc-idx:not(.dc-idx2))) > .dc-idx2 > span { grid-row: 2; }
+
+/* 기록 카드 */
+.dc-record {
+  display: inline-grid;
+  grid-template-columns: auto 1fr;
+  min-width: 170px;
+  border: 1.5px solid var(--dc-c, var(--border-strong));
+  border-radius: 8px;
+  background: var(--surface-2);
+  overflow: hidden;
+}
+.dc-record > .dc-title { grid-column: 1 / -1; background: var(--dc-bg, var(--border)); border-bottom: 1px solid var(--border-strong); padding: 4px 12px; }
+.dc-kv { display: contents; }
+.dc-kv > * { border-top: 1px solid var(--border); }
+.dc-kv:first-child > *, .dc-title + .dc-kv > * { border-top: 0; }
+.dc-k, .dc-v { padding: 5px 12px; font-family: var(--mono); font-size: 13px; }
+.dc-k { flex: 0 0 auto; min-width: 84px; background: var(--dc-bg, var(--border)); color: var(--text-dim); border-right: 1px solid var(--border-strong); }
+.dc-v { flex: 1 1 auto; }
+
+/* 표 */
+.dc-table { border-collapse: separate; border-spacing: 0; font-family: var(--mono); font-size: 13px; }
+.dc-table th, .dc-table td { padding: 6px 14px; border: 1px solid var(--border-strong); border-left-width: 0; border-top-width: 0; text-align: center; background: var(--surface-2); }
+.dc-table tr > :first-child { border-left-width: 1px; }
+.dc-table tr:first-child > * { border-top-width: 1px; }
+.dc-table thead th { background: var(--accent-soft); font-family: var(--sans); font-size: 12.5px; }
+.dc-table tbody th { background: var(--border); font-weight: 500; color: var(--text-dim); }
+.dc-table thead tr:first-child > :first-child { border-top-left-radius: 8px; }
+.dc-table thead tr:first-child > :last-child { border-top-right-radius: 8px; }
+.dc-table tbody tr:last-child > :first-child { border-bottom-left-radius: 8px; }
+.dc-table tbody tr:last-child > :last-child { border-bottom-right-radius: 8px; }
+
+/* 중첩 상자 */
+.dc-box {
+  border: 1.5px solid var(--dc-c, var(--border-strong));
+  border-radius: 12px;
+  background: var(--dc-bg, transparent);
+  padding: 6px 12px 12px;
+}
+.dc-box > .dc-title { padding-left: 0; }
+.dc-stack { display: flex; flex-direction: column; align-items: flex-start; gap: 10px; }
+.dc-box .dc-box { background: var(--surface-2); }
+
+.dc-cols { display: flex; flex-wrap: wrap; gap: 18px 26px; align-items: flex-start; }
+.dc-col { display: flex; flex-direction: column; align-items: flex-start; gap: 6px; min-width: 0; }
+
+/* 단계 카드 */
+.dc-step {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 8px 14px;
+  border: 1.5px solid var(--dc-c, var(--border-strong));
+  border-radius: 10px;
+  background: var(--dc-bg, var(--surface-2));
+}
+.dc-num {
+  flex: 0 0 auto;
+  display: grid;
+  place-items: center;
+  min-width: 22px;
+  height: 22px;
+  margin-top: 1px;
+  border-radius: 999px;
+  background: var(--dc-c, var(--accent));
+  color: var(--surface);
+  font-size: 12px;
+  font-weight: 700;
+}
+.dc-steptxt { display: flex; flex-direction: column; }
+.dc-steptxt > small { font-size: 12px; color: var(--text-dim); }
+.dc-code {
+  display: inline-block;
+  padding: 4px 12px;
+  border: 1px solid var(--border-strong);
+  border-radius: 6px;
+  background: var(--surface-2);
+  font-family: var(--mono);
+  font-size: 13px;
+  white-space: pre-wrap;
+}
+
+/* 화살표 */
+.dc-edge { display: flex; align-items: center; justify-content: center; color: var(--text-dim); }
+.dc-edge > span { font-size: 12px; white-space: nowrap; }
+.dc-edge > i { position: relative; display: block; background: currentColor; }
+.dc-edge > i::after { content: ""; position: absolute; }
+.dc-edge-right { flex: 0 0 auto; flex-direction: column-reverse; align-items: stretch; gap: 3px; min-width: 34px; }
+.dc-edge-right > span { text-align: center; white-space: normal; max-width: 220px; line-height: 1.25; }
+.dc-edge-right > i { width: 100%; min-width: 34px; height: 1.5px; }
+.dc-edge-right > i::after { right: -1px; top: -4px; border: 5px solid transparent; border-left: 8px solid currentColor; border-right-width: 0; }
+.dc-edge-down { flex-direction: row-reverse; gap: 8px; width: 100%; justify-content: flex-end; padding-left: 22px; }
+.dc-edge-down > i { width: 1.5px; height: 22px; }
+.dc-edge-down > i::after { bottom: -1px; left: -4px; border: 5px solid transparent; border-top: 8px solid currentColor; border-bottom-width: 0; }
+
+.dc-flow { display: flex; }
+.dc-flow-down { flex-direction: column; align-items: flex-start; }
+.dc-flow-right { flex-direction: row; flex-wrap: wrap; align-items: center; gap: 6px 4px; }
+.dc-item { min-width: 0; }
+.dc-sidegroup { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+
+.dc-map { display: flex; flex-direction: column; gap: 8px; align-items: flex-start; }
+.dc-maprow { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.dc-from, .dc-to { display: flex; flex-direction: column; align-items: flex-start; gap: 3px; }
+
+.dc-alias { display: flex; align-items: center; gap: 0; flex-wrap: wrap; }
+.dc-names { display: flex; flex-direction: column; gap: 8px; }
+.dc-bracket {
+  align-self: stretch;
+  width: 14px;
+  margin: 12px 0 12px 6px;
+  border: 1.5px solid var(--text-dim);
+  border-left: 0;
+  border-radius: 0 8px 8px 0;
+}
+
+@media (max-width: 620px) {
+  .dc { padding: 22px 14px 16px; }
+}
