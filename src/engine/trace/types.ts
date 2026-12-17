@@ -197,6 +197,8 @@ export interface ChartItem {
   label: string;
   x: number[];
   y: number[];
+  /** 막대의 폭(x 단위). 막대에만 있다. */
+  w?: number[];
 }
 
 export interface HeapChart {

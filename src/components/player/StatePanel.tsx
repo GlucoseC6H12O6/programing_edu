@@ -115,14 +115,15 @@ function ChartSvg({ chart }: { chart: HeapChart }) {
   const hasBars = chart.items.some((i) => i.kind === "bar");
   const x0 = xs.length ? Math.min(...xs) : 0;
   const x1 = xs.length ? Math.max(...xs) : 1;
-  const xPad = hasBars ? 0.6 : (x1 - x0) * 0.08 || 1;
+  // 막대는 가운데 x에서 폭의 절반씩 양옆으로 뻗으므로 눈금 범위도 그만큼 넓힌다.
+  const widest = Math.max(0, ...chart.items.flatMap((i) => i.w ?? []));
+  const xPad = hasBars ? widest / 2 + (widest ? 0 : 0.6) + (widest ? (x1 - x0) * 0.04 : 0) : (x1 - x0) * 0.08 || 1;
   const xLo = x0 - xPad, xHi = x1 + xPad;
   const yLo = ys.length ? Math.min(0, ...ys) : 0;
   const yTop = ys.length ? Math.max(...ys) : 1;
   const yHi = yTop + (yTop - yLo) * 0.08 || 1;
   const px = (x: number) => L + ((x - xLo) / (xHi - xLo)) * (W - L - R);
   const py = (y: number) => H - B - ((y - yLo) / (yHi - yLo)) * (H - T - B);
-  const barW = hasBars && xs.length > 1 ? ((W - L - R) / (xHi - xLo)) * 0.7 : 24;
   const yTicks = [yLo, (yLo + yTop) / 2, yTop];
   const xTicks = chart.xticks ?? [...new Set(xs)].slice(0, 6).map(fmt);
   const xTickPos = chart.xticks ? chart.xticks.map((_, i) => i) : [...new Set(xs)].slice(0, 6);
@@ -152,9 +153,13 @@ function ChartSvg({ chart }: { chart: HeapChart }) {
         if (item.kind === "bar")
           return (
             <g key={k} fill={color}>
-              {item.x.map((x, i) => (
-                <rect key={i} x={px(x) - barW / 2} y={Math.min(py(item.y[i]!), py(0))} width={barW} height={Math.abs(py(0) - py(item.y[i]!))} />
-              ))}
+              {item.x.map((x, i) => {
+                // plt.bar는 폭 0.8이 기본이지만 값으로 읽은 폭을 그대로 쓴다
+                const width = Math.max(1, (item.w?.[i] ?? 0.8) * ((W - L - R) / (xHi - xLo)));
+                return (
+                  <rect key={i} x={px(x) - width / 2} y={Math.min(py(item.y[i]!), py(0))} width={width} height={Math.abs(py(0) - py(item.y[i]!))} stroke="var(--surface-2)" strokeWidth={0.5} />
+                );
+              })}
             </g>
           );
         if (item.kind === "scatter")

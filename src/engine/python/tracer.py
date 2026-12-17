@@ -171,7 +171,7 @@ NUMPY_NAMES = (
 
 
 PANDAS_NAMES = "DataFrame Series concat merge isna notna to_numeric NA"
-PYPLOT_NAMES = "figure subplots plot bar scatter xlabel ylabel title legend grid xlim ylim gcf gca get_fignums tight_layout"
+PYPLOT_NAMES = "figure subplots plot bar scatter xlabel ylabel title legend grid xlim ylim gcf gca get_fignums tight_layout hist close"
 _mpl = None  # (Figure, Axes) 클래스. import하는 순간에 채운다.
 
 
@@ -700,7 +700,9 @@ class Recorder:
             label = container.get_label()
             items.append({"kind": "bar", "label": "" if label.startswith("_") else label,
                           "x": nums(p.get_x() + p.get_width() / 2 for p in container.patches),
-                          "y": nums(p.get_height() for p in container.patches)})
+                          "y": nums(p.get_height() for p in container.patches),
+                          # 히스토그램은 막대가 서로 붙어 있고 폭이 구간 크기다
+                          "w": nums(p.get_width() for p in container.patches)})
         for collection in ax.collections:
             offsets = collection.get_offsets()
             label = collection.get_label()

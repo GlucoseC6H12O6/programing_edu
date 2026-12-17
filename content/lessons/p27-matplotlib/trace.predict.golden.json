@@ -155,6 +155,20 @@
             }
           },
           {
+            "key": "hist",
+            "value": {
+              "kind": "ref",
+              "id": "fn:hist"
+            }
+          },
+          {
+            "key": "close",
+            "value": {
+              "kind": "ref",
+              "id": "fn:close"
+            }
+          },
+          {
             "key": "show",
             "value": {
               "kind": "ref",
